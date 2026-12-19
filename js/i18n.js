@@ -1,0 +1,146 @@
+/*
+ * Exo-Manager – Sprachen (i18n)
+ * Englisch ist die Basissprache: Alle Texte im Code stehen auf Englisch.
+ * Weitere Sprachen liegen in js/lang/<code>.js und werden über add() ergänzt.
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else { root.Exo = root.Exo || {}; root.Exo.i18n = api; }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  'use strict';
+
+  const LANGS = Object.freeze([
+    Object.freeze({ id: 'en', label: 'English' }),
+    Object.freeze({ id: 'de', label: 'Deutsch' }),
+    Object.freeze({ id: 'fr', label: 'Français' }),
+    Object.freeze({ id: 'es', label: 'Español' }),
+  ]);
+  const STORAGE_KEY = 'exo.lang.v1';
+  const packs = { en: {}, de: {}, fr: {}, es: {} };
+  let current = 'en';
+  const listeners = [];
+
+  function normalizeLanguage(value) {
+    const tag = String(value === undefined || value === null ? '' : value).toLowerCase().trim();
+    for (let i = 0; i < LANGS.length; i += 1) {
+      const id = LANGS[i].id;
+      if (tag === id || tag.indexOf(id + '-') === 0 || tag.indexOf(id + '_') === 0) return id;
+    }
+    return 'en';
+  }
+
+  function detectLanguage() {
+    try {
+      const store = root && root.localStorage;
+      const saved = store && store.getItem(STORAGE_KEY);
+      if (saved) return normalizeLanguage(saved);
+    } catch (error) { /* Speicher gesperrt */ }
+    try {
+      const nav = root && root.navigator;
+      const tag = (nav && ((nav.languages && nav.languages[0]) || nav.language)) || 'en';
+      return normalizeLanguage(tag);
+    } catch (error) { return 'en'; }
+  }
+
+  function langLabel(id) {
+    const key = normalizeLanguage(id);
+    for (let i = 0; i < LANGS.length; i += 1) if (LANGS[i].id === key) return LANGS[i].label;
+    return 'English';
+  }
+
+  // Neue Sprachpakete ergänzen; vorhandene Schlüssel der Sprache werden überschrieben.
+  function add(lang, pack) {
+    const id = normalizeLanguage(lang);
+    if (!packs[id]) packs[id] = {};
+    if (pack && typeof pack === 'object') {
+      Object.keys(pack).forEach(function (key) {
+        if (typeof pack[key] === 'string') packs[id][key] = pack[key];
+      });
+    }
+    return id;
+  }
+
+  function getLanguage() { return current; }
+
+  function setLanguage(lang) {
+    const next = normalizeLanguage(lang);
+    current = next;
+    try {
+      const store = root && root.localStorage;
+      if (store) store.setItem(STORAGE_KEY, next);
+    } catch (error) { /* Speicher gesperrt */ }
+    for (let i = 0; i < listeners.length; i += 1) {
+      try { listeners[i](next); } catch (error) { /* Zuhörer ignorieren */ }
+    }
+    return next;
+  }
+
+  function interpolate(text, params) {
+    return String(text).replace(/\{(\w+)\}/g, function (match, name) {
+      const value = params[name];
+      return value === undefined || value === null ? match : String(value);
+    });
+  }
+
+  // Text in der aktuellen Sprache. Fehlt eine Übersetzung, bleibt der englische Basistext stehen.
+  function t(text, params) {
+    if (text === undefined || text === null) return '';
+    const key = String(text);
+    let out = key;
+    if (current !== 'en') {
+      const pack = packs[current];
+      if (pack && Object.prototype.hasOwnProperty.call(pack, key)) out = pack[key];
+    }
+    return params ? interpolate(out, params) : out;
+  }
+
+  function has(text) {
+    const key = String(text);
+    if (current === 'en') return true;
+    const pack = packs[current];
+    return Boolean(pack && Object.prototype.hasOwnProperty.call(pack, key));
+  }
+
+  // Übersetzt alle Elemente mit data-i18n* im Dokument (oder in rootEl).
+  function apply(rootEl) {
+    const doc = rootEl || (typeof document !== 'undefined' ? document : null);
+    if (!doc || !doc.querySelectorAll) return;
+    if (doc.documentElement) doc.documentElement.lang = current;
+    const list = function (selector) { return Array.prototype.slice.call(doc.querySelectorAll(selector)); };
+    list('[data-i18n]').forEach(function (node) { node.textContent = t(node.getAttribute('data-i18n')); });
+    [['data-i18n-placeholder', 'placeholder'], ['data-i18n-title', 'title'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-content', 'content']].forEach(function (pair) {
+      list('[' + pair[0] + ']').forEach(function (node) { node.setAttribute(pair[1], t(node.getAttribute(pair[0]))); });
+    });
+  }
+
+  function formatWhen(ts) {
+    const date = new Date(ts || Date.now());
+    try {
+      return new Intl.DateTimeFormat(current === 'en' ? 'en-GB' : current, {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+      }).format(date);
+    } catch (error) {
+      return date.toLocaleString();
+    }
+  }
+
+  function formatNumber(n) {
+    try { return new Intl.NumberFormat(current === 'en' ? 'en-GB' : current).format(n); } catch (error) { return String(n); }
+  }
+
+  function onChange(fn) { if (typeof fn === 'function') listeners.push(fn); }
+
+  function coverage(lang) {
+    const id = normalizeLanguage(lang);
+    const keys = Object.keys(packs.en || {});
+    const missing = keys.filter(function (key) { return !Object.prototype.hasOwnProperty.call(packs[id] || {}, key); });
+    return { total: keys.length, missing: missing };
+  }
+
+  return {
+    LANGS, STORAGE_KEY, add, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel,
+    t, has, apply, formatWhen, formatNumber, onChange, coverage,
+  };
+});

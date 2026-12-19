@@ -1,0 +1,1904 @@
+/*
+ * Exo-Manager – Spiellogik (Ausbau v2)
+ * Level, Tutorial, Bevölkerung, Rohstoffketten, Ereignisse und Runden.
+ * Kein DOM, kein Canvas. Läuft im Browser und in Node.
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else { root.Exo = root.Exo || {}; root.Exo.logic = api; }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
+  'use strict';
+
+  // Sprachmodul: Texte werden in der aktuellen Sprache ausgegeben. Englisch ist die Basis.
+  const I18N = (root && root.Exo && root.Exo.i18n)
+    ? root.Exo.i18n
+    : (typeof require === 'function' ? (function () { try { return require('./i18n.js'); } catch (error) { return null; } })() : null);
+
+  function tr(text, params) {
+    if (I18N) return I18N.t(text, params);
+    if (!params) return String(text === undefined || text === null ? '' : text);
+    return String(text).replace(/\{(\w+)\}/g, function (match, name) {
+      const value = params[name];
+      return value === undefined || value === null ? match : String(value);
+    });
+  }
+
+  const COLS = 16;
+  const ROWS = 12;
+  const BASE_TILE = Object.freeze({ x: 8, y: 6 });
+  const BASE_CAPACITY = 3;
+  const BASE_ENERGY = 3;
+  const CHILDHOOD_ROUNDS = 3;
+  const FENCE_PROTECT = 5;
+  const BASE_BIRTH_RATE = 0.24;
+  const WASTE_NOTICE = 20;
+
+  // Wartung: Jedes betriebsbereite Gebäude braucht alle zwei Runden 1 Metall (versetzt
+  // nach Runde und Gebäude-ID). Fehlt das Metall, verschleißt das Gebäude: Der Schaden
+  // steigt mit jeder verpassten Wartung, bis der Zustand 0 erreicht ist – dann ist das
+  // Gebäude eine Ruine und arbeitet nicht mehr, bis es repariert wird.
+  const MAINTENANCE = Object.freeze({ cost: Object.freeze({ metal: 1 }), interval: 2, baseWear: 20 });
+
+  const RESOURCE_NAMES = Object.freeze({
+    oxygen: 'Oxygen', food: 'Food', water: 'Water', energy: 'Energy', medicine: 'Medicine',
+    ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater',
+  });
+
+  const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater' });
+  const DEPOSIT_NAMES = Object.freeze({ ore: 'ore deposit', silicon: 'silicon deposit', ice: 'ice deposit' });
+  const DIRS = Object.freeze([{ dx: 1, dy: 0 }, { dx: -1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 0, dy: -1 }]);
+
+  const CATEGORIES = Object.freeze([
+    { id: 'basis', name: 'Basics' },
+    { id: 'energie', name: 'Energy' },
+    { id: 'rohstoffe', name: 'Raw materials' },
+    { id: 'industrie', name: 'Industry' },
+    { id: 'schutz', name: 'Protection' },
+  ]);
+
+  const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family']);
+  const FOCUSES = Object.freeze({
+    balanced: Object.freeze({ id: 'balanced', name: 'Balanced', short: 'No bonuses', description: 'No advantages or disadvantages. The colony runs as normal.' }),
+    supply: Object.freeze({ id: 'supply', name: 'Supply', short: '+2 food · +2 water · +1 O₂', description: 'Better logistics: +2 food, +2 water and +1 O₂ per round.', supply: Object.freeze({ food: 2, water: 2, oxygen: 1 }) }),
+    industry: Object.freeze({ id: 'industry', name: 'Expansion', short: '+25 % material yield', description: 'Mining and manufacturing run at full tilt: +25 % ore, silicon, ice, metal and semiconductors (rounded up).', industryMult: 1.25 }),
+    safety: Object.freeze({ id: 'safety', name: 'Safety', short: '+2 health · better protection', description: 'Guards and prevention: +2 health per round. Wild animal attacks are 2 levels weaker, infections need 1 medicine less (min. 1).', healthBonus: 2, beastReduction: 2, medicineReduction: 1 }),
+    family: Object.freeze({ id: 'family', name: 'Family', short: '+50 % births · +1 satisfaction', description: 'Child support: birth progress +50 % and +1 satisfaction per round.', birthMult: 1.5, satisfactionBonus: 1 }),
+  });
+
+  // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
+  // "unpowered" = Energiemangel (halbe Kraft).
+  const BUILDINGS = Object.freeze({
+    home: Object.freeze({ id: 'home', category: 'basis', name: 'Habitat', cost: { metal: 6, chips: 1 }, workers: 0, energyGen: 5, housing: 3, oxygenUse: 1, waterUse: 1, satisfaction: 2, icon: 'home', accent: '#ffb454', card: '+3 housing · +5 energy · +2 satisfaction', upkeep: '1 O₂ + 1 water', summary: 'Housing, solar power and satisfaction. Children grow up here.' }),
+    oxygen: Object.freeze({ id: 'oxygen', category: 'basis', name: 'Oxygen Habitat', cost: { metal: 6, chips: 2 }, workers: 2, energyUse: 2, oxygen: { powered: 8, unpowered: 4 }, icon: 'oxygen', accent: '#5fdcff', card: '+8 O₂ per round', upkeep: '2 energy', summary: 'Splits rock and produces breathable oxygen.' }),
+    greenhouse: Object.freeze({ id: 'greenhouse', category: 'basis', name: 'Greenhouse', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 3, waterUse: { powered: 2, unpowered: 1 }, food: { powered: 6, unpowered: 3 }, oxygen: { powered: 1, unpowered: 0 }, icon: 'greenhouse', accent: '#8de28d', card: '+6 food · +1 O₂', upkeep: '2 water + 3 energy', summary: 'Food for adults and children. Needs water and energy.' }),
+    clinic: Object.freeze({ id: 'clinic', category: 'basis', name: 'Clinic & Lab', cost: { metal: 8, chips: 2 }, workers: 2, energyUse: 2, waterUse: { powered: 2, unpowered: 2 }, medicine: 1, healthBonus: { powered: 3, unpowered: 0 }, icon: 'clinic', accent: '#7de3c3', card: '+1 medicine · +3 health', upkeep: '2 water + 2 energy', summary: 'Produces medicine and raises health. Protects against infections.' }),
+    solar: Object.freeze({ id: 'solar', category: 'energie', name: 'Solar Array', cost: { metal: 4, chips: 2 }, workers: 1, energyGen: 6, icon: 'solar', accent: '#ffd166', card: '+6 energy per round', upkeep: 'No upkeep', summary: 'Reliable power with no running costs.' }),
+    wind: Object.freeze({ id: 'wind', category: 'energie', name: 'Wind Turbine', cost: { metal: 5, chips: 1 }, workers: 1, energyGen: 5, icon: 'wind', accent: '#9bd8ff', card: '+5 energy per round', upkeep: 'No upkeep', summary: 'Cheap in semiconductors, delivers slightly less power than solar.' }),
+    mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 2, ore: { powered: 4, unpowered: 2 }, icon: 'mine', accent: '#f0b27a', card: '+4 ore per round', upkeep: '2 energy', summary: 'Extracts ore for the smelter.' }),
+    siliconMine: Object.freeze({ id: 'siliconMine', category: 'rohstoffe', name: 'Silicon Quarry', cost: { metal: 6 }, workers: 2, energyUse: 2, silicon: { powered: 3, unpowered: 2 }, icon: 'siliconMine', accent: '#b9c7ff', card: '+3 silicon per round', upkeep: '2 energy', summary: 'Yields silicon for the semiconductor plant.' }),
+    iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 2, ice: { powered: 4, unpowered: 2 }, icon: 'iceDrill', accent: '#aee9ff', card: '+4 ice per round', upkeep: '2 energy', summary: 'Drills water ice for the water plant.' }),
+    smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal', upkeep: '4 ore + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building.' }),
+    fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 2, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor', upkeep: '3 silicon + 2 energy', summary: 'Makes semiconductors for power, water and medicine.' }),
+    waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 6, unpowered: 3 }, icon: 'waterPlant', accent: '#63c7ff', card: '2 ice → 6 water', upkeep: '2 ice + 2 energy', summary: 'Turns ice into drinking water.' }),
+    treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 2, treat: { powered: 30, unpowered: 15 }, recycle: { powered: 18, unpowered: 9 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 30 wastewater → 18 water', upkeep: '2 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
+  });
+
+  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'treatment']);
+  const ENERGY_USERS = Object.freeze(ORDER.filter((id) => BUILDINGS[id].energyUse));
+
+  // Anschluss: Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam.
+  // Die Basis ist der Startpunkt. Gebäude direkt nebeneinander sind automatisch
+  // verbunden und reichen den Anschluss weiter.
+  const UTILITIES = Object.freeze({
+    link: Object.freeze({ id: 'link', category: 'basis', name: 'Connection', cost: Object.freeze({ metal: 2 }), icon: 'link', accent: '#e8d8b0', card: 'Connects buildings to the base · carries path, power and water', upkeep: 'No upkeep', summary: 'Connects a tile to the base. Each connection tile carries path, power cable and water pipe together. Buildings that stand directly next to each other are connected automatically and pass the connection on.' }),
+  });
+  const UTILITY_ORDER = Object.freeze(['link']);
+
+  // Zaun: wie der Anschluss ein Feldnetz. Zaunfelder schließen sich automatisch an
+  // benachbarte Zaunfelder an. Ein geschlossener Zaun um Basis und alle Gebäude hält
+  // wilde Tiere fern. Auf Planeten ohne Tiere wird kein Zaun gebraucht.
+  const FENCE = Object.freeze({
+    id: 'fence', category: 'schutz', name: 'Safety Fence', cost: Object.freeze({ metal: 4 }), icon: 'fence', accent: '#ffb454',
+    card: 'Encloses the colony · keeps animals out', upkeep: 'No upkeep',
+    summary: 'Fences join up with fence tiles next to them. A closed fence around the base and all buildings keeps wild animals out. Closed habitats need no fence around each building. On planets without animals no fence is needed.',
+  });
+  const TOOL_ORDER = Object.freeze(ORDER.concat(UTILITY_ORDER, ['fence']));
+
+  // Gelände- und Anschlussregeln pro Gebäude.
+  // terrain: erlaubte Untergründe (Krater sind immer gesperrt)
+  // deposit: benötigtes Vorkommen auf dem Feld
+  // connect: braucht eine Verbindung zur Basis (direkt neben der Basis, einem
+  // angeschlossenen Gebäude oder einem Anschlussfeld)
+  const BUILDING_RULES = Object.freeze({
+    home: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'consumer' }),
+    oxygen: Object.freeze({ terrain: ['basalt'], connect: true }),
+    greenhouse: Object.freeze({ terrain: ['regolith', 'sand'], connect: true, waterRole: 'consumer' }),
+    clinic: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'consumer' }),
+    solar: Object.freeze({ terrain: ['sand', 'regolith'], connect: true }),
+    wind: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, needsAtmosphere: true }),
+    mine: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ore' }),
+    siliconMine: Object.freeze({ terrain: ['sand', 'regolith'], connect: true, deposit: 'silicon' }),
+    iceDrill: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ice' }),
+    smelter: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
+    fab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
+    waterPlant: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'source' }),
+    treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
+  });
+
+  // ---------------------------------------------------------------------------
+  // Tutorial und Level
+  // ---------------------------------------------------------------------------
+
+  const TUTORIAL_STEPS = Object.freeze([
+    { id: 'home', title: 'Build a Habitat.', hint: 'Not in craters or on sand. Right next to the base it is connected automatically.' },
+    { id: 'connect', title: 'Connect a building with one click.', hint: 'Buildings directly next to the base or to another connected building need no line. For a gap, pick "Connection" in the "Basics" category and click a tile. Each connection tile carries path, power cable and water pipe together. Buildings directly next to each other share the connection.' },
+    { id: 'power', title: 'Build a Solar Array or a Wind Turbine.', hint: 'Both supply energy. Wind turbines only run on planets with an atmosphere. Otherwise you need solar arrays.' },
+    { id: 'metal', title: 'Build an Ore Mine and a Smelter.', hint: 'The mine needs an ore deposit (orange chunks). The smelter turns ore into metal.' },
+    { id: 'chips', title: 'Build a Silicon Quarry and a Semiconductor Plant.', hint: 'The quarry needs a silicon deposit (bright crystals). Semiconductors are used in many facilities.' },
+    { id: 'water', title: 'Build an Ice Extractor and a Water Plant.', hint: 'The ice extractor needs an ice deposit (blue shards). The water plant must be connected to the base.' },
+    { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
+    { id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
+    { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections. A closed fence around the base and all buildings keeps the animals out.' },
+    { id: 'focus', title: 'Pick a focus (e.g. Supply).', hint: 'Focuses tell the colony what matters most next.' },
+    { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
+    { id: 'treatment', title: 'Build a Wastewater Plant.', hint: 'Only on rock. It cleans wastewater and returns water to the supply.' },
+    { id: 'target', title: 'Reach 8 residents.', hint: 'Build more habitats and greenhouses. Children grow up after 3 rounds and then start families.' },
+  ]);
+
+  const LEVELS = Object.freeze([
+    Object.freeze({
+      id: 'landung', index: 0, name: 'Landing', subtitle: 'Tutorial', target: 8, tutorial: true,
+      intro: 'Small colony, clear tasks. Get to know terrain, deposits and connections. Buildings next to each other connect automatically.',
+      startAdults: 3, startChildren: [], start: { oxygen: 36, food: 44, water: 48, energy: 50, medicine: 1, ore: 2, silicon: 2, ice: 2, metal: 64, chips: 10, wastewater: 0 }, satisfaction: 76, health: 86,
+      beastsChance: 0, infectionChance: 0, windfallChance: 0.08,
+      scriptedEvents: Object.freeze({ 14: 'infection' }),
+    }),
+    Object.freeze({
+      id: 'aufbruch', index: 1, name: 'Breakout', subtitle: 'Level 2', target: 20, tutorial: false,
+      intro: 'The colony is growing. Watch the terrain, the deposits and the connections. Buildings next to each other are connected automatically.',
+      startAdults: 5, startChildren: [2], start: { oxygen: 28, food: 30, water: 28, energy: 40, medicine: 2, ore: 2, silicon: 2, ice: 2, metal: 28, chips: 5, wastewater: 0 }, satisfaction: 74, health: 84,
+      startBuildings: Object.freeze([
+        { type: 'home', x: 7, y: 5 }, { type: 'greenhouse', x: 7, y: 7 }, { type: 'waterPlant', x: 8, y: 7 }, { type: 'oxygen', x: 9, y: 7 },
+        { type: 'solar', x: 9, y: 5 }, { type: 'wind', x: 10, y: 5 }, { type: 'smelter', x: 10, y: 6 }, { type: 'fab', x: 11, y: 6 },
+        { type: 'siliconMine', x: 6, y: 5 }, { type: 'mine', x: 6, y: 6 }, { type: 'iceDrill', x: 11, y: 7 }, { type: 'fence', x: 6, y: 7 },
+      ]),
+      startTerrain: Object.freeze({
+        '7,5': { kind: 'regolith' }, '7,7': { kind: 'regolith' }, '8,7': { kind: 'basalt' }, '9,7': { kind: 'basalt' },
+        '9,5': { kind: 'sand' }, '10,5': { kind: 'regolith' }, '10,6': { kind: 'basalt' }, '11,6': { kind: 'regolith' },
+        '6,5': { kind: 'sand', deposit: 'silicon' }, '6,6': { kind: 'basalt', deposit: 'ore' }, '11,7': { kind: 'regolith', deposit: 'ice' }, '6,7': { kind: 'regolith' },
+      }),
+      beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.07,
+      scriptedEvents: Object.freeze({ 5: 'beasts', 10: 'infection', 15: 'beasts', 20: 'infection', 25: 'beasts' }),
+    }),
+    Object.freeze({
+      id: 'bestaendigkeit', index: 2, name: 'Endurance', subtitle: 'Level 3', target: 32, tutorial: false,
+      intro: 'Big colony, harsh conditions. Keep connections, protection and supplies intact.',
+      startAdults: 7, startChildren: [2, 1], start: { oxygen: 30, food: 38, water: 32, energy: 40, medicine: 2, ore: 4, silicon: 2, ice: 2, metal: 28, chips: 5, wastewater: 8 }, satisfaction: 72, health: 82,
+      startBuildings: Object.freeze([
+        { type: 'solar', x: 6, y: 4 }, { type: 'home', x: 7, y: 4 }, { type: 'home', x: 9, y: 4 }, { type: 'solar', x: 12, y: 3 }, { type: 'oxygen', x: 12, y: 4 },
+        { type: 'solar', x: 6, y: 3 }, { type: 'solar', x: 10, y: 3 },
+        { type: 'solar', x: 5, y: 5 }, { type: 'siliconMine', x: 6, y: 5 }, { type: 'iceDrill', x: 10, y: 5 }, { type: 'fab', x: 11, y: 5 },
+        { type: 'mine', x: 4, y: 5 }, { type: 'treatment', x: 4, y: 6 }, { type: 'smelter', x: 6, y: 6 }, { type: 'smelter', x: 10, y: 6 }, { type: 'clinic', x: 12, y: 7 }, { type: 'mine', x: 11, y: 4 },
+        { type: 'siliconMine', x: 5, y: 7 }, { type: 'waterPlant', x: 6, y: 7 }, { type: 'greenhouse', x: 7, y: 7 }, { type: 'waterPlant', x: 8, y: 7 }, { type: 'greenhouse', x: 9, y: 7 }, { type: 'oxygen', x: 10, y: 7 }, { type: 'iceDrill', x: 11, y: 7 },
+        { type: 'fence', x: 7, y: 8 }, { type: 'fence', x: 9, y: 8 },
+      ]),
+      startTerrain: Object.freeze({
+        '6,4': { kind: 'sand' }, '7,4': { kind: 'regolith' }, '9,4': { kind: 'regolith' }, '10,4': { kind: 'sand' }, '12,4': { kind: 'basalt' },
+        '6,3': { kind: 'sand' }, '10,3': { kind: 'sand' }, '12,3': { kind: 'sand' },
+        '8,4': { kind: 'regolith' }, '8,3': { kind: 'regolith' }, '8,2': { kind: 'regolith' },
+        '11,3': { kind: 'regolith' }, '10,3': { kind: 'regolith' }, '12,3': { kind: 'regolith' }, '11,2': { kind: 'regolith' },
+        '5,4': { kind: 'regolith' }, '4,4': { kind: 'regolith' }, '5,3': { kind: 'regolith' }, '4,3': { kind: 'regolith' }, '3,3': { kind: 'regolith' },
+        '5,5': { kind: 'sand' }, '6,5': { kind: 'sand', deposit: 'silicon' }, '10,5': { kind: 'regolith', deposit: 'ice' }, '11,5': { kind: 'regolith' },
+        '4,5': { kind: 'basalt', deposit: 'ore' }, '11,4': { kind: 'regolith', deposit: 'ore' },
+        '4,6': { kind: 'basalt' }, '6,6': { kind: 'basalt' }, '10,6': { kind: 'basalt' }, '12,7': { kind: 'regolith' }, '13,6': { kind: 'regolith' },
+        '5,7': { kind: 'sand', deposit: 'silicon' }, '6,7': { kind: 'basalt' }, '7,7': { kind: 'regolith' }, '8,7': { kind: 'basalt' }, '9,7': { kind: 'regolith' }, '10,7': { kind: 'basalt' }, '11,7': { kind: 'regolith', deposit: 'ice' },
+        '7,8': { kind: 'regolith' }, '9,8': { kind: 'regolith' },
+      }),
+      beastsChance: 0.11, infectionChance: 0.09, windfallChance: 0.06,
+      scriptedEvents: Object.freeze({ 4: 'beasts', 9: 'infection', 13: 'beasts', 17: 'infection', 21: 'beasts', 25: 'infection', 29: 'beasts', 33: 'infection' }),
+    }),
+  ]);
+
+  // Wählbare Planeten. Die Atmosphäre entscheidet, ob Windräder laufen.
+  // Kraterzahl und Vorkommen verändern die Geländeerzeugung.
+  const PLANETS = Object.freeze([
+    Object.freeze({
+      id: 'kepler', name: 'Kepler-442 b', tag: 'Thin atmosphere', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'thin atmosphere',
+      color: '#ffb454',
+      description: 'Temperate world with a thin oxygen atmosphere. Wind turbines run and animals live here, so a fence must surround the colony. Balanced deposits, 5–7 craters.',
+      craterBase: 5, deposits: Object.freeze({ ore: 12, silicon: 9, ice: 9 }),
+    }),
+    Object.freeze({
+      id: 'gaia', name: 'Gaia-7', tag: 'Earth-like', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'breathable atmosphere',
+      color: '#7ddc8a', biome: 'green',
+      description: 'Green, Earth-like world with a breathable atmosphere and a mild climate. Wind turbines run and animals live here, so a fence must surround the colony. Fewer craters (3–6) and slightly richer deposits.',
+      craterBase: 3, deposits: Object.freeze({ ore: 12, silicon: 10, ice: 10 }),
+    }),
+    Object.freeze({
+      id: 'erebus', name: 'Erebus-9', tag: 'Dense atmosphere', atmosphere: true, oxygen: false, animals: false, atmosphereText: 'dense atmosphere',
+      color: '#ff8a5c',
+      description: 'Volcanic world with a dense, oxygen-free atmosphere. Wind turbines run, but there are no animals and no fence is needed. Many craters (8–10), but rich ore deposits (+4 ore).',
+      craterBase: 8, deposits: Object.freeze({ ore: 15, silicon: 9, ice: 9 }),
+    }),
+    Object.freeze({
+      id: 'nyx', name: 'Nyx-4', tag: 'No atmosphere', atmosphere: false, oxygen: false, animals: false, atmosphereText: 'no atmosphere – no wind turbines',
+      color: '#8fb7ff',
+      description: 'Airless world: wind turbines are locked, only solar arrays supply power. No animals live here, so no fence is needed. Lots of sand and rich silicon deposits (+4 silicon).',
+      craterBase: 5, deposits: Object.freeze({ ore: 12, silicon: 12, ice: 9 }),
+    }),
+  ]);
+
+  // Freies Spiel: immer verfügbar, kein Tutorial, kein Ende am Ziel.
+  const SANDBOX_LEVEL = Object.freeze({
+    id: 'sandbox', index: 3, name: 'Free Play', subtitle: 'Sandbox', target: 40, tutorial: false, sandbox: true,
+    intro: 'Free sandbox with no mission constraints. Build at your own pace; from 40 residents the goal counts as reached, but you can keep building.',
+    startAdults: 5, startChildren: [2], start: { oxygen: 36, food: 44, water: 48, energy: 50, medicine: 2, ore: 4, silicon: 4, ice: 4, metal: 64, chips: 12, wastewater: 0 }, satisfaction: 76, health: 86,
+    beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08,
+    scriptedEvents: Object.freeze({}),
+  });
+
+  function getPlanet(planetId) {
+    for (let i = 0; i < PLANETS.length; i += 1) if (PLANETS[i].id === planetId) return PLANETS[i];
+    return PLANETS[0];
+  }
+
+  // ---------------------------------------------------------------------------
+  // Gelände
+  // ---------------------------------------------------------------------------
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hash2(x, y, seed) {
+    let h = Math.imul(x + 374761393, 668265263) ^ Math.imul(y + 1274126177, 2246822519);
+    h ^= Math.imul(seed | 0, 3266489917);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function valueNoise(x, y, seed) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = smooth(x - xi), yf = smooth(y - yi);
+    const a = hash2(xi, yi, seed), b = hash2(xi + 1, yi, seed), c = hash2(xi, yi + 1, seed), d = hash2(xi + 1, yi + 1, seed);
+    return a + (b - a) * xf + (c - a) * yf + (a - b - c + d) * xf * yf;
+  }
+
+  function tileKey(x, y) { return x + ',' + y; }
+
+  function generateTerrain(seed, level, planet) {
+    seed = seed >>> 0;
+    planet = planet || PLANETS[0];
+    const ns = (seed ^ 0x9e3779b9) >>> 0;
+    const tiles = [];
+    for (let y = 0; y < ROWS; y += 1) {
+      for (let x = 0; x < COLS; x += 1) {
+        const broad = valueNoise(x * 0.36 + 3.1, y * 0.4 + 7.7, ns);
+        const fine = valueNoise(x * 0.85 + 11.3, y * 0.85 + 2.4, (ns ^ 0x51f15e) >>> 0);
+        const value = broad * 0.7 + fine * 0.3;
+        let kind = 'regolith';
+        if (value < 0.41) kind = 'basalt';
+        else if (value > 0.59) kind = 'sand';
+        tiles.push({ kind, deposit: null, variant: hash2(x * 3 + 1, y * 5 + 2, (seed ^ 0xabcdef) >>> 0), shade: hash2(x + 17, y + 29, seed) });
+      }
+    }
+    const rng = mulberry32((seed ^ 0x51ed270b) >>> 0);
+    const wanted = (planet.craterBase || 5) + Math.floor(rng() * 3);
+    const chosen = [];
+    let guard = 0, extraUsed = false;
+    while (chosen.length < wanted && guard < 200) {
+      guard += 1;
+      const x = Math.floor(rng() * COLS), y = Math.floor(rng() * ROWS);
+      if (Math.abs(x - BASE_TILE.x) <= 2 && Math.abs(y - BASE_TILE.y) <= 2) continue;
+      if (chosen.some((c) => Math.max(Math.abs(c.x - x), Math.abs(c.y - y)) < 2)) continue;
+      const tile = tiles[y * COLS + x];
+      if (tile.kind === 'crater') continue;
+      tile.kind = 'crater';
+      tile.variant = hash2(x, y, (seed ^ 0x7777) >>> 0);
+      chosen.push({ x, y });
+      if (!extraUsed) {
+        extraUsed = true;
+        const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        const d = dirs[Math.floor(rng() * 4)];
+        const nx = x + d[0], ny = y + d[1];
+        if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && !(Math.abs(nx - BASE_TILE.x) <= 1 && Math.abs(ny - BASE_TILE.y) <= 1)) {
+          const n = tiles[ny * COLS + nx];
+          n.kind = 'crater';
+          n.variant = hash2(nx + 7, ny + 11, (seed ^ 0x7777) >>> 0);
+        }
+      }
+    }
+
+    // Vorbereitete Bauplätze: Gelände und Vorkommen fest vorgeben.
+    const forced = (level && level.startTerrain) || {};
+    Object.keys(forced).forEach((key) => {
+      const parts = key.split(',');
+      const x = Number(parts[0]), y = Number(parts[1]);
+      if (!inBounds(x, y)) return;
+      const spec = forced[key];
+      const tile = tiles[y * COLS + x];
+      if (spec.kind) tile.kind = spec.kind;
+      if (spec.deposit) tile.deposit = spec.deposit;
+      if (spec.kind) tile.variant = hash2(x + 3, y + 5, (seed ^ 0x7777) >>> 0);
+    });
+
+    // Rohstoffvorkommen verteilen: Erz auf Gestein/Geröll, Silizium auf Sand/Geröll, Eis auf Gestein/Geröll.
+    // Die Vorkommen sind begrenzt und gleichmäßig über die Karte verteilt:
+    // - jedes Vorkommen hält mindestens ein Feld Abstand zum nächsten (auch diagonal),
+    // - die Felder werden reihum über zwölf Sektoren (4 × 4 Felder) verteilt,
+    // - in Basissnähe liegt nur eine kleine Startreserve.
+    const forcedBase = forced;
+    const startCoords = {};
+    ((level && level.startBuildings) || []).forEach((b) => { startCoords[tileKey(b.x, b.y)] = true; });
+    const depositTerrains = { ore: ['basalt', 'regolith'], silicon: ['sand', 'regolith'], ice: ['basalt', 'regolith'] };
+    const targets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
+    const nearWanted = Object.assign({ ore: 1, silicon: 1, ice: 1 }, (planet && planet.nearDeposits) || {});
+    const depositSeed = (seed ^ 0x0d0e5a11) >>> 0;
+    const depositTypes = ['ore', 'silicon', 'ice'];
+    const marked = [];
+    const distBase = (x, y) => Math.abs(x - BASE_TILE.x) + Math.abs(y - BASE_TILE.y);
+    const markDeposit = (x, y, tile, type) => {
+      tile.deposit = type;
+      tile.variant = hash2(x + 3, y + 5, (seed ^ 0x7777) >>> 0);
+      marked.push({ x: x, y: y, type: type });
+    };
+    const isFreeTile = (x, y) => {
+      const tile = tiles[y * COLS + x];
+      const key = tileKey(x, y);
+      if (tile.deposit || tile.kind === 'crater') return false;
+      if (key === tileKey(BASE_TILE.x, BASE_TILE.y)) return false;
+      if (startCoords[key] && !forcedBase[key]) return false;
+      return true;
+    };
+    const spacingOk = (x, y, minDist) => marked.every((mk) => Math.max(Math.abs(mk.x - x), Math.abs(mk.y - y)) >= minDist);
+
+    depositTypes.forEach((type) => {
+      let have = 0, nearHave = 0;
+      tiles.forEach((tile, i) => {
+        if (tile.deposit !== type) return;
+        have += 1;
+        if (distBase(i % COLS, Math.floor(i / COLS)) <= 5) nearHave += 1;
+      });
+      if (have >= targets[type]) return;
+      const need = () => targets[type] - have;
+      const salt = targets[type] * 13 + type.length;
+      // Setzt ein Vorkommen auf ein freies Feld mit Abstand. convert = true macht das Gelände
+      // bei Bedarf passend (Silizium -> Sand, sonst Gestein/Geröll statt Sand/Krater).
+      const placeAt = (x, y, convert) => {
+        if (!isFreeTile(x, y) || !spacingOk(x, y, 2)) return false;
+        const tile = tiles[y * COLS + x];
+        const fits = depositTerrains[type].indexOf(tile.kind) !== -1;
+        if (!fits) {
+          if (!convert) return false;
+          if (type === 'silicon') tile.kind = 'sand';
+          else if (tile.kind === 'sand') tile.kind = 'regolith';
+        }
+        markDeposit(x, y, tile, type);
+        have += 1;
+        if (distBase(x, y) <= 5) nearHave += 1;
+        return true;
+      };
+
+      // 1) Kleine Startreserve: ein Vorkommen je Art in Basissnähe.
+      if (nearHave < nearWanted[type] && need() > 0) {
+        const near = [];
+        for (let y = 0; y < ROWS; y += 1) {
+          for (let x = 0; x < COLS; x += 1) {
+            if (distBase(x, y) > 5 || !isFreeTile(x, y)) continue;
+            if (depositTerrains[type].indexOf(tiles[y * COLS + x].kind) === -1) continue;
+            near.push({ x: x, y: y, r: hash2(x + 13, y + 41, depositSeed + salt) });
+          }
+        }
+        near.sort((a, b) => a.r - b.r);
+        for (let i = 0; i < near.length && nearHave < nearWanted[type] && need() > 0; i += 1) placeAt(near[i].x, near[i].y, false);
+      }
+
+      // 2) Rest gleichmäßig über die zwölf Sektoren (4 × 4 Felder) verteilen:
+      //    Das nächste Vorkommen geht immer an einen Sektor mit den wenigsten Vorkommen
+      //    dieser Art. So unterscheiden sich die Sektoren am Ende um höchstens eins.
+      const sectors = [];
+      for (let sy = 0; sy < 3; sy += 1) {
+        for (let sx = 0; sx < 4; sx += 1) sectors.push({ sx: sx, sy: sy, r: hash2(sx * 5 + 1, sy * 7 + 3, depositSeed + salt + 311) });
+      }
+      const sectorCount = (sec) => {
+        let n = 0;
+        for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
+          for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+            if (tiles[y * COLS + x].deposit === type) n += 1;
+          }
+        }
+        return n;
+      };
+      let guardSec = 0;
+      while (need() > 0 && guardSec < 60) {
+        guardSec += 1;
+        const order = sectors.slice().sort((a, b) => (sectorCount(a) - sectorCount(b)) || (a.r - b.r));
+        const fewest = sectorCount(order[0]);
+        let placed = false;
+        for (let oi = 0; oi < order.length && !placed; oi += 1) {
+          const sec = order[oi];
+          if (sectorCount(sec) > fewest) break;
+          const cands = [];
+          for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
+            for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+              if (!isFreeTile(x, y) || !spacingOk(x, y, 2)) continue;
+              const tile = tiles[y * COLS + x];
+              const fits = depositTerrains[type].indexOf(tile.kind) !== -1 ? 1 : 0;
+              const minD = marked.reduce((best, mk) => Math.min(best, Math.max(Math.abs(mk.x - x), Math.abs(mk.y - y))), 99);
+              cands.push({ x: x, y: y, fits: fits, score: Math.min(minD, 4), r: hash2(x + 13, y + 41, depositSeed + salt + guardSec * 17) });
+            }
+          }
+          // passendes Gelände zuerst, dann möglichst großer Abstand zu anderen Vorkommen
+          cands.sort((a, b) => (b.fits - a.fits) || (b.score - a.score) || (a.r - b.r));
+          for (let ci = 0; ci < cands.length; ci += 1) {
+            if (placeAt(cands[ci].x, cands[ci].y, cands[ci].fits === 0)) { placed = true; break; }
+          }
+        }
+        if (!placed) break;
+      }
+
+      // 3) Notfall: Falls trotzdem etwas fehlt, übrige freie Felder auffüllen (passendes Gelände zuerst).
+      if (need() > 0) {
+        const rest = [];
+        for (let y = 0; y < ROWS; y += 1) {
+          for (let x = 0; x < COLS; x += 1) {
+            if (!isFreeTile(x, y)) continue;
+            rest.push({ x: x, y: y, fits: depositTerrains[type].indexOf(tiles[y * COLS + x].kind) !== -1 ? 1 : 0, r: hash2(x + 13, y + 41, depositSeed + salt + 500) });
+          }
+        }
+        rest.sort((a, b) => (b.fits - a.fits) || (a.r - b.r));
+        for (let i = 0; i < rest.length && need() > 0; i += 1) placeAt(rest[i].x, rest[i].y, rest[i].fits === 0);
+      }
+    });
+    return tiles;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Zustand
+  // ---------------------------------------------------------------------------
+
+  function createGame(levelIndex, seed, options) {
+    options = options || {};
+    const mode = options.mode === 'sandbox' ? 'sandbox' : 'campaign';
+    const idx = mode === 'sandbox' ? 0 : Math.max(0, Math.min(LEVELS.length - 1, Number(levelIndex) || 0));
+    const level = mode === 'sandbox' ? SANDBOX_LEVEL : LEVELS[idx];
+    const planet = getPlanet(options.planetId);
+    const safeSeed = (seed === undefined ? (Date.now() & 0x7fffffff) : seed) >>> 0;
+    const state = {
+      seed: safeSeed, rngState: (safeSeed ^ 0x51ed270b) >>> 0,
+      cols: COLS, rows: ROWS, levelIndex: idx, levelId: level.id, levelTarget: level.target,
+      mode: mode, planetId: planet.id, atmosphere: planet.atmosphere, oxygen: planet.oxygen !== false, animals: planet.animals !== false, atmosphereText: planet.atmosphereText,
+      manager: String(options.manager || '').slice(0, 32), colonyName: String(options.colonyName || '').slice(0, 36),
+      terrain: generateTerrain(safeSeed, level, planet), buildings: [], nextBuildingId: 1,
+      networks: { link: [], fence: [] },
+      base: { x: BASE_TILE.x, y: BASE_TILE.y },
+      round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null,
+      population: { adults: level.startAdults, children: level.startChildren.slice() },
+      resources: Object.assign({}, level.start),
+      satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
+      focus: 'balanced', tutorialStep: 0, log: [],
+    };
+    (level.startBuildings || []).forEach((b) => {
+      if (b.type === 'fence') return;
+      state.buildings.push({ id: state.nextBuildingId, type: b.type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
+      state.nextBuildingId += 1;
+    });
+    // Vorbereitete Missionen mit Zaun: Auf Planeten mit Tieren umgibt ein geschlossener
+    // Zaun die Startgebäude. Ohne Tiere wird kein Zaun gebraucht.
+    if (planet.animals !== false && (level.startBuildings || []).some((b) => b.type === 'fence')) buildStartFence(state);
+    if (level.startBuildings && level.startBuildings.length) ensureStartConnected(state);
+    syncTutorial(state);
+    return state;
+  }
+
+  function getLevel(state) {
+    if (!state) return LEVELS[0];
+    if (state.mode === 'sandbox' || state.levelId === 'sandbox') return SANDBOX_LEVEL;
+    return LEVELS[state.levelIndex] || LEVELS[0];
+  }
+  function levelIndexForId(levelId) {
+    for (let i = 0; i < LEVELS.length; i += 1) if (LEVELS[i].id === levelId) return i;
+    return -1;
+  }
+  function getPopulation(state) {
+    const adults = state.population.adults;
+    const children = state.population.children.length;
+    return { adults, children, total: adults + children };
+  }
+  function countBuildings(state) {
+    const counts = { total: 0 };
+    for (let i = 0; i < ORDER.length; i += 1) counts[ORDER[i]] = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      // Ruinen zählen nicht als Gebäude (kein Wohnraum, keine Tutorial-Schritte).
+      if (isRuin(state.buildings[i])) continue;
+      const t = state.buildings[i].type;
+      if (Object.prototype.hasOwnProperty.call(counts, t)) counts[t] += 1;
+      counts.total += 1;
+    }
+    return counts;
+  }
+  function inBounds(x, y) { return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && x < COLS && y >= 0 && y < ROWS; }
+  function tileAt(state, x, y) { return inBounds(x, y) ? state.terrain[y * COLS + x] : null; }
+  function isBaseTile(state, x, y) { return state.base.x === x && state.base.y === y; }
+  function buildingAt(state, x, y) {
+    for (let i = 0; i < state.buildings.length; i += 1) { const b = state.buildings[i]; if (b.x === x && b.y === y) return b; }
+    return null;
+  }
+  function coordLabel(x, y) { return inBounds(x, y) ? String.fromCharCode(65 + x) + (y + 1) : '—'; }
+  function terrainName(kind) { return TERRAIN_NAMES[kind] || 'Surface'; }
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+  function signed(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '±0'; }
+  function plural(n, one, many) { return n === 1 ? one : many; }
+  // Wilde Tiere gibt es nur auf Planeten mit Sauerstoff-Atmosphäre, auf denen Tiere leben.
+  function animalsOn(state) { return Boolean(state && state.animals !== false && state.oxygen !== false); }
+
+  // Zustand eines Gebäudes: 100 = wie neu, 0 = Ruine (defekt).
+  function conditionOf(b) { return b && typeof b.condition === 'number' ? b.condition : 100; }
+  function isRuin(b) { return conditionOf(b) <= 0; }
+  function maintenanceDue(state, b) { return ((state.round + b.id) % MAINTENANCE.interval) === 0; }
+  // Reparatur kostet Metall: 1 je angefangene 20 % fehlendem Zustand (höchstens 5).
+  function repairCostFor(b) {
+    const missing = 100 - conditionOf(b);
+    if (missing <= 0) return null;
+    return { metal: Math.max(1, Math.ceil(missing / 20)) };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tutorial
+  // ---------------------------------------------------------------------------
+
+  function tutorialStepDone(state, id) {
+    const c = countBuildings(state);
+    const pop = getPopulation(state);
+    switch (id) {
+      case 'home': return c.home >= 1;
+      case 'connect': return state.networks.link.length >= 1;
+      case 'power': return c.solar + c.wind >= 1;
+      case 'metal': return c.mine >= 1 && c.smelter >= 1;
+      case 'chips': return c.siliconMine >= 1 && c.fab >= 1;
+      case 'water': return c.iceDrill >= 1 && c.waterPlant >= 1;
+      case 'food': return c.greenhouse >= 1;
+      case 'oxygen': return c.oxygen >= 1;
+      case 'fence': return ((state.networks && state.networks.fence) || []).length >= 1;
+      case 'focus': return state.focus !== 'balanced';
+      case 'clinic': return c.clinic >= 1;
+      case 'treatment': return c.treatment >= 1;
+      case 'target': return pop.total >= getLevel(state).target;
+      default: return false;
+    }
+  }
+
+  function syncTutorial(state) {
+    if (!getLevel(state).tutorial) return;
+    while (state.tutorialStep < TUTORIAL_STEPS.length && tutorialStepDone(state, TUTORIAL_STEPS[state.tutorialStep].id)) {
+      state.tutorialStep += 1;
+    }
+  }
+
+  function tutorialInfo(state) {
+    const level = getLevel(state);
+    if (!level.tutorial) return null;
+    const steps = TUTORIAL_STEPS.map((s, i) => ({ id: s.id, title: s.title, hint: s.hint, done: i < state.tutorialStep, active: i === state.tutorialStep }));
+    const active = state.tutorialStep < TUTORIAL_STEPS.length ? TUTORIAL_STEPS[state.tutorialStep] : null;
+    return { steps, active, done: Math.min(state.tutorialStep, TUTORIAL_STEPS.length), total: TUTORIAL_STEPS.length, complete: state.tutorialStep >= TUTORIAL_STEPS.length };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Bauen und Schwerpunkte
+  // ---------------------------------------------------------------------------
+
+  function missingCosts(state, type) {
+    const def = toolDef(type);
+    if (!def) return null;
+    const cost = def.cost;
+    const missing = {};
+    let any = false;
+    Object.keys(cost).forEach((res) => {
+      const have = state.resources[res] || 0;
+      if (have < cost[res]) { missing[res] = cost[res] - have; any = true; }
+    });
+    return any ? missing : null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Anschluss: Felder mit Weg, Kabel und Rohr. Ein Feld trägt alle drei gemeinsam.
+  function isUtility(type) { return Object.prototype.hasOwnProperty.call(UTILITIES, type); }
+  function isNetTool(type) { return isUtility(type) || type === 'fence'; }
+  function toolDef(type) { return BUILDINGS[type] || UTILITIES[type] || (type === 'fence' ? FENCE : null); }
+
+  function utilityAt(state, x, y) {
+    const list = (state.networks && state.networks.link) || [];
+    for (let i = 0; i < list.length; i += 1) {
+      if (list[i].x === x && list[i].y === y) return { x: list[i].x, y: list[i].y, kind: 'link' };
+    }
+    return null;
+  }
+
+  function fenceAt(state, x, y) {
+    const list = (state.networks && state.networks.fence) || [];
+    for (let i = 0; i < list.length; i += 1) {
+      if (list[i].x === x && list[i].y === y) return { x: list[i].x, y: list[i].y, kind: 'fence' };
+    }
+    return null;
+  }
+
+  // Alle Felder, die über eine durchgehende Kette orthogonal benachbarter Felder mit
+  // der Basis verbunden sind: Basis, Anschlussfelder und Gebäude. Gebäude reichen den
+  // Anschluss weiter, deshalb sind direkt nebeneinander stehende Gebäude automatisch
+  // miteinander verbunden.
+  function connectedSet(state) {
+    const linked = new Set();
+    const baseKey = tileKey(state.base.x, state.base.y);
+    linked.add(baseKey);
+    for (let i = 0; i < state.buildings.length; i += 1) linked.add(tileKey(state.buildings[i].x, state.buildings[i].y));
+    const list = (state.networks && state.networks.link) || [];
+    for (let i = 0; i < list.length; i += 1) linked.add(tileKey(list[i].x, list[i].y));
+    const seen = new Set([baseKey]);
+    const queue = [{ x: state.base.x, y: state.base.y }];
+    while (queue.length) {
+      const t = queue.shift();
+      for (let d = 0; d < DIRS.length; d += 1) {
+        const nx = t.x + DIRS[d].dx, ny = t.y + DIRS[d].dy;
+        const key = tileKey(nx, ny);
+        if (linked.has(key) && !seen.has(key)) { seen.add(key); queue.push({ x: nx, y: ny }); }
+      }
+    }
+    return seen;
+  }
+
+  function analyzeNetworks(state) {
+    const connected = connectedSet(state);
+    const status = {};
+    const disconnected = [];
+    let offlineCount = 0, cutOffCount = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      const rule = BUILDING_RULES[b.type];
+      const ok = !rule.connect || connected.has(tileKey(b.x, b.y));
+      // Eine Ruine ist angeschlossen, arbeitet aber nicht, bis sie repariert ist.
+      status[b.id] = { connected: ok, operational: ok && !isRuin(b), ruin: isRuin(b) };
+      if (!ok) { offlineCount += 1; disconnected.push({ id: b.id, type: b.type, x: b.x, y: b.y }); }
+      if (b.type === 'home' && !ok) cutOffCount += 1;
+    }
+    return { connected, status, disconnected, offlineCount, cutOffCount };
+  }
+
+  // Zaun: Welche Felder liegen hinter einem geschlossenen Zaun? Flutfüllung vom
+  // Kartenrand über alle Felder, die keine Zaunfelder sind. Basis und alle Gebäude
+  // müssen umschlossen sein, sonst ist die Kolonie nicht geschützt.
+  function analyzeFence(state) {
+    const list = (state.networks && state.networks.fence) || [];
+    const walls = new Set();
+    for (let i = 0; i < list.length; i += 1) walls.add(tileKey(list[i].x, list[i].y));
+    const seen = new Set();
+    const queue = [];
+    const push = (x, y) => {
+      if (!inBounds(x, y)) return;
+      const key = tileKey(x, y);
+      if (walls.has(key) || seen.has(key)) return;
+      seen.add(key);
+      queue.push({ x, y });
+    };
+    for (let x = 0; x < COLS; x += 1) { push(x, 0); push(x, ROWS - 1); }
+    for (let y = 0; y < ROWS; y += 1) { push(0, y); push(COLS - 1, y); }
+    for (let qi = 0; qi < queue.length; qi += 1) {
+      const cur = queue[qi];
+      for (let d = 0; d < DIRS.length; d += 1) push(cur.x + DIRS[d].dx, cur.y + DIRS[d].dy);
+    }
+    const inside = (x, y) => inBounds(x, y) && !walls.has(tileKey(x, y)) && !seen.has(tileKey(x, y));
+    let outside = 0;
+    if (!inside(state.base.x, state.base.y)) outside += 1;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!inside(b.x, b.y)) outside += 1;
+    }
+    return { tiles: list.length, enclosed: list.length > 0 && outside === 0, outside: outside, inside: inside, walls: walls };
+  }
+
+  // Geschlossener Startzaun um Basis und alle Startgebäude (für vorbereitete Missionen).
+  // Krater auf dem Zaunring werden verfüllt.
+  function buildStartFence(state) {
+    const min = { x: state.base.x, y: state.base.y }, max = { x: state.base.x, y: state.base.y };
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (b.x < min.x) min.x = b.x;
+      if (b.x > max.x) max.x = b.x;
+      if (b.y < min.y) min.y = b.y;
+      if (b.y > max.y) max.y = b.y;
+    }
+    const x0 = min.x - 1, x1 = max.x + 1, y0 = min.y - 1, y1 = max.y + 1;
+    if (x0 < 0 || y0 < 0 || x1 >= COLS || y1 >= ROWS) return 0;
+    if (!state.networks) state.networks = { link: [], fence: [] };
+    if (!Array.isArray(state.networks.fence)) state.networks.fence = [];
+    let added = 0;
+    const add = (x, y) => {
+      if (isBaseTile(state, x, y) || buildingAt(state, x, y) || fenceAt(state, x, y)) return;
+      const tile = tileAt(state, x, y);
+      if (tile && tile.kind === 'crater') {
+        tile.kind = 'regolith';
+        tile.deposit = null;
+        tile.variant = hash2(x + 3, y + 5, (state.seed ^ 0x7777) >>> 0);
+      }
+      state.networks.fence.push({ x, y });
+      added += 1;
+    };
+    for (let x = x0; x <= x1; x += 1) { add(x, y0); add(x, y1); }
+    for (let y = y0 + 1; y < y1; y += 1) { add(x0, y); add(x1, y); }
+    return added;
+  }
+
+  // Sucht für ein nicht angeschlossenes Gebäude die kürzeste Kette neuer Anschlussfelder
+  // ab dem bereits angeschlossenen Bereich. Vorkommen werden nach Möglichkeit gemieden.
+  function findConnectChain(state, connected) {
+    const linked = new Set(connected);
+    const targets = new Set();
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!connected.has(tileKey(b.x, b.y))) targets.add(tileKey(b.x, b.y));
+    }
+    if (!targets.size) return null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      const avoidDeposits = attempt === 0;
+      const passable = (x, y) => {
+        if (!inBounds(x, y) || isBaseTile(state, x, y)) return false;
+        const tile = tileAt(state, x, y);
+        if (tile.kind === 'crater') return false;
+        if (avoidDeposits && tile.deposit) return false;
+        return true;
+      };
+      const prev = new Map();
+      const queue = [];
+      const pushStart = (x, y) => {
+        if (!passable(x, y)) return;
+        const key = tileKey(x, y);
+        if (prev.has(key)) return;
+        prev.set(key, null);
+        queue.push({ x, y });
+      };
+      connected.forEach((key) => {
+        const parts = key.split(',');
+        const cx = Number(parts[0]), cy = Number(parts[1]);
+        for (let d = 0; d < DIRS.length; d += 1) pushStart(cx + DIRS[d].dx, cy + DIRS[d].dy);
+      });
+      let goal = null;
+      for (let qi = 0; qi < queue.length && !goal; qi += 1) {
+        const cur = queue[qi];
+        for (let d = 0; d < DIRS.length; d += 1) {
+          if (targets.has(tileKey(cur.x + DIRS[d].dx, cur.y + DIRS[d].dy))) { goal = cur; break; }
+        }
+        if (goal) break;
+        for (let d = 0; d < DIRS.length; d += 1) {
+          const nx = cur.x + DIRS[d].dx, ny = cur.y + DIRS[d].dy;
+          if (!passable(nx, ny)) continue;
+          const key = tileKey(nx, ny);
+          if (prev.has(key)) continue;
+          prev.set(key, cur);
+          queue.push({ x: nx, y: ny });
+        }
+      }
+      if (!goal) continue;
+      const found = [];
+      let step = goal;
+      while (step) {
+        if (!linked.has(tileKey(step.x, step.y))) found.push({ x: step.x, y: step.y });
+        step = prev.get(tileKey(step.x, step.y));
+      }
+      found.reverse();
+      if (found.length) return found;
+    }
+    return null;
+  }
+
+  // Verbindet Gebäude automatisch über Anschlussfelder mit der Basis (für vorbereitete Missionen und Tests).
+  // free = true: Kosten werden nicht berechnet (Startaufbau).
+  function autoConnect(state, free) {
+    if (!state.networks || !Array.isArray(state.networks.link)) migrateState(state);
+    if (!Array.isArray(state.networks.fence)) state.networks.fence = [];
+    let placed = 0;
+    const price = UTILITIES.link.cost.metal || 0;
+    for (let guard = 0; guard < state.buildings.length + 2; guard += 1) {
+      const chain = findConnectChain(state, connectedSet(state));
+      if (!chain) break;
+      const cost = chain.length * price;
+      if (!free && (state.resources.metal || 0) < cost) break;
+      if (!free && cost > 0) state.resources.metal -= cost;
+      for (let i = 0; i < chain.length; i += 1) {
+        state.networks.link.push({ x: chain[i].x, y: chain[i].y });
+        placed += 1;
+      }
+    }
+    return placed;
+  }
+
+  // Ältere Spielstände hatten drei getrennte Netze (Wege, Kabel, Rohre). Sie werden
+  // zu einem gemeinsamen Anschluss zusammengeführt.
+  function migrateState(state) {
+    if (!state || typeof state !== 'object') return state;
+    const nets = state.networks;
+    if (nets && !Array.isArray(nets.link)) {
+      const seen = new Set();
+      const link = [];
+      ['path', 'cable', 'pipe'].forEach((kind) => {
+        const list = Array.isArray(nets[kind]) ? nets[kind] : [];
+        list.forEach((t) => {
+          if (!t || !Number.isInteger(t.x) || !Number.isInteger(t.y)) return;
+          const key = t.x + ',' + t.y;
+          if (seen.has(key)) return;
+          seen.add(key);
+          link.push({ x: t.x, y: t.y });
+        });
+      });
+      state.networks = { link, fence: [] };
+    }
+    if (state.networks && !Array.isArray(state.networks.fence)) state.networks.fence = [];
+    // Alte Spielstände hatten Zäune als Gebäude. Sie werden zu Zaunfeldern.
+    if (Array.isArray(state.buildings) && state.networks) {
+      const keep = [];
+      let moved = 0;
+      for (let i = 0; i < state.buildings.length; i += 1) {
+        const b = state.buildings[i];
+        if (b && b.type === 'fence') {
+          if (Number.isInteger(b.x) && Number.isInteger(b.y) && !fenceAt(state, b.x, b.y)) {
+            state.networks.fence.push({ x: b.x, y: b.y });
+            moved += 1;
+          }
+        } else {
+          keep.push(b);
+        }
+      }
+      if (moved > 0) state.buildings = keep;
+    }
+    if (state.networks && typeof state.animals !== 'boolean') {
+      const planet = getPlanet(state.planetId);
+      state.animals = planet.animals !== false;
+      if (typeof state.oxygen !== 'boolean') state.oxygen = planet.oxygen !== false;
+    }
+    // Alte Spielstände: Gebäude starten in gutem Zustand.
+    if (Array.isArray(state.buildings)) {
+      for (let i = 0; i < state.buildings.length; i += 1) {
+        const b = state.buildings[i];
+        if (b && typeof b.condition !== 'number') b.condition = 100;
+        if (b && typeof b.neglect !== 'number') b.neglect = 0;
+      }
+    }
+    return state;
+  }
+
+  // Für vorbereitete Missionen: Falls Krater den Weg versperren, werden die Krater
+  // auf dem kürzesten Korridor zu einem nicht angeschlossenen Gebäude verfüllt.
+  function ensureStartConnected(state) {
+    for (let attempt = 0; attempt < 16; attempt += 1) {
+      autoConnect(state, true);
+      const net = analyzeNetworks(state);
+      if (net.offlineCount === 0) break;
+      const target = net.disconnected[0];
+      let goal = null, bestPrev = null, allowedDeposits = false;
+      // Vier Varianten: Vorkommen meiden / erlauben, Krater gesperrt / verfüllbar.
+      for (let mode = 0; mode < 4 && !goal; mode += 1) {
+        const avoidDeposits = mode < 2;
+        const allowCraters = mode >= 2;
+        const passable = (x, y) => {
+          if (!inBounds(x, y) || isBaseTile(state, x, y)) return false;
+          const tile = tileAt(state, x, y);
+          if (!allowCraters && tile.kind === 'crater') return false;
+          if (avoidDeposits && tile.deposit) return false;
+          return true;
+        };
+        const prev = new Map();
+        const queue = [];
+        const pushStart = (x, y) => {
+          if (!passable(x, y)) return;
+          const key = tileKey(x, y);
+          if (prev.has(key)) return;
+          prev.set(key, null);
+          queue.push({ x, y });
+        };
+        for (let d = 0; d < DIRS.length; d += 1) pushStart(state.base.x + DIRS[d].dx, state.base.y + DIRS[d].dy);
+        for (let qi = 0; qi < queue.length && !goal; qi += 1) {
+          const cur = queue[qi];
+          if (Math.abs(cur.x - target.x) + Math.abs(cur.y - target.y) === 1) { goal = cur; bestPrev = prev; allowedDeposits = !avoidDeposits; break; }
+          for (let d = 0; d < DIRS.length; d += 1) {
+            const nx = cur.x + DIRS[d].dx, ny = cur.y + DIRS[d].dy;
+            if (!passable(nx, ny)) continue;
+            const key = tileKey(nx, ny);
+            if (prev.has(key)) continue;
+            prev.set(key, cur);
+            queue.push({ x: nx, y: ny });
+          }
+        }
+      }
+      if (!goal) break;
+      let step = goal;
+      while (step) {
+        const tile = tileAt(state, step.x, step.y);
+        if (tile && tile.kind === 'crater') {
+          tile.kind = 'regolith';
+          tile.deposit = null;
+          tile.variant = hash2(step.x + 3, step.y + 5, (state.seed ^ 0x7777) >>> 0);
+        }
+        step = bestPrev.get(tileKey(step.x, step.y));
+      }
+    }
+    return state;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Bauen und Schwerpunkte
+  // ---------------------------------------------------------------------------
+
+  function canPlace(state, type, x, y) {
+    if (state.phase !== 'playing') return { ok: false, reason: 'phase' };
+    const isNet = isNetTool(type);
+    const def = toolDef(type);
+    if (!def) return { ok: false, reason: 'unknown' };
+    if (!inBounds(x, y)) return { ok: false, reason: 'bounds' };
+    if (isBaseTile(state, x, y)) return { ok: false, reason: 'base' };
+    // Regeln für belegte Felder:
+    // - Ein Gebäude darf auf ein Anschlussfeld gebaut werden (das Anschlussfeld bleibt darunter).
+    // - Auf ein bestehendes Gebäude darf kein Anschlussfeld und kein Zaunfeld: Gebäude reichen
+    //   den Anschluss an Nachbarn weiter und werden nie abgerissen.
+    // - Zaunfelder sind Wände und dürfen nicht überbaut werden. Ein Anschlussfeld darf unter
+    //   einem Zaunfeld hindurchlaufen (Weg, Kabel und Rohr unter dem Zaun).
+    if (buildingAt(state, x, y)) return { ok: false, reason: 'occupied' };
+    if (fenceAt(state, x, y) && type !== 'link') return { ok: false, reason: 'fenceTaken' };
+    if (type === 'link' && utilityAt(state, x, y)) return { ok: false, reason: 'utility' };
+    const tile = tileAt(state, x, y);
+    if (isNet) {
+      if (tile.kind === 'crater') return { ok: false, reason: 'terrain', terrain: tile.kind, network: true };
+    } else {
+      const rule = BUILDING_RULES[type];
+      if (tile.kind === 'crater' || rule.terrain.indexOf(tile.kind) === -1) return { ok: false, reason: 'terrain', terrain: tile.kind, allowed: rule.terrain };
+      if (rule.needsAtmosphere && state.atmosphere === false) return { ok: false, reason: 'atmosphere' };
+      if (rule.deposit && tile.deposit !== rule.deposit) return { ok: false, reason: 'deposit', deposit: rule.deposit, found: tile.deposit || null };
+    }
+    const missing = missingCosts(state, type);
+    if (missing) return { ok: false, reason: 'cost', missing };
+    return { ok: true };
+  }
+
+  function placeBuilding(state, type, x, y, now) {
+    const check = canPlace(state, type, x, y);
+    if (!check.ok) return { ok: false, check };
+    const def = toolDef(type);
+    Object.keys(def.cost).forEach((res) => { state.resources[res] -= def.cost[res]; });
+    if (isNetTool(type)) {
+      const tile = { x, y };
+      if (type === 'fence') {
+        if (!Array.isArray(state.networks.fence)) state.networks.fence = [];
+        state.networks.fence.push(tile);
+      } else {
+        state.networks.link.push(tile);
+      }
+      syncTutorial(state);
+      return { ok: true, network: true, kind: type, tile, added: [type] };
+    }
+    const building = { id: state.nextBuildingId, type, x, y, builtRound: state.round, builtAt: typeof now === 'number' ? now : 0, condition: 100, neglect: 0 };
+    state.nextBuildingId += 1;
+    state.buildings.push(building);
+    syncTutorial(state);
+    return { ok: true, building };
+  }
+
+  function setFocus(state, focusId) {
+    if (state.phase !== 'playing' || !FOCUSES[focusId]) return { ok: false, focus: state.focus };
+    state.focus = focusId;
+    syncTutorial(state);
+    return { ok: true, focus: focusId };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rundenströme
+  // ---------------------------------------------------------------------------
+
+  function industry(amount, focus) {
+    if (amount <= 0) return 0;
+    return focus.industryMult ? Math.ceil(amount * focus.industryMult) : amount;
+  }
+
+  function computeFlow(state) {
+    const counts = countBuildings(state);
+    const pop = getPopulation(state);
+    const focus = FOCUSES[state.focus] || FOCUSES.balanced;
+    const r = state.resources;
+    const level = getLevel(state);
+    const net = analyzeNetworks(state);
+    const status = net.status;
+    const fence = analyzeFence(state);
+
+    // Nur angeschlossene Gebäude arbeiten. "on" zählt die betriebsbereiten Anlagen je Typ.
+    const on = {};
+    for (let i = 0; i < ORDER.length; i += 1) on[ORDER[i]] = 0;
+    let energyGeneration = BASE_ENERGY;
+    let energyDemand = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!status[b.id].operational) continue;
+      on[b.type] += 1;
+      const d = BUILDINGS[b.type];
+      if (d.energyGen) energyGeneration += d.energyGen;
+      if (d.energyUse) energyDemand += d.energyUse;
+    }
+    // Windräder liefern nur auf Planeten mit Atmosphäre Strom.
+    const windIdle = state.atmosphere === false ? on.wind : 0;
+    if (windIdle > 0) energyGeneration -= windIdle * BUILDINGS.wind.energyGen;
+    const powerShortage = r.energy + energyGeneration < energyDemand;
+    const mode = powerShortage ? 'unpowered' : 'powered';
+
+    // Rohstoffe fördern und verarbeiten (nur betriebsbereite Anlagen)
+    const oreMined = industry(on.mine * BUILDINGS.mine.ore[mode], focus);
+    const siliconMined = industry(on.siliconMine * BUILDINGS.siliconMine.silicon[mode], focus);
+    const iceMined = industry(on.iceDrill * BUILDINGS.iceDrill.ice[mode], focus);
+
+    const sm = BUILDINGS.smelter;
+    const smIn = sm.inputPer[mode], smOut = sm.outputPer[mode];
+    const smelterRuns = Math.min(on.smelter, Math.floor((r.ore + oreMined) / smIn));
+    const oreUsed = smelterRuns * smIn;
+    const metalProduced = industry(smelterRuns * smOut, focus);
+
+    // Wartung: betriebsbereite Gebäude zahlen alle zwei Runden 1 Metall (versetzt nach
+    // Runde und ID). Reicht das Metall nicht, werden die übrigen Gebäude diese Runde
+    // nicht gewartet und verschleißen; der Schaden steigt mit jeder verpassten Wartung.
+    let metalLeft = r.metal + metalProduced;
+    const maintenance = { due: 0, paid: 0, paidMetal: 0, unpaid: [], dueIds: [], unpaidIds: [] };
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!status[b.id].operational || !maintenanceDue(state, b)) continue;
+      maintenance.due += 1;
+      maintenance.dueIds.push(b.id);
+      const cost = MAINTENANCE.cost.metal;
+      if (metalLeft >= cost) {
+        metalLeft -= cost;
+        maintenance.paid += 1;
+        maintenance.paidMetal += cost;
+      } else {
+        const wear = Math.min(100, MAINTENANCE.baseWear * (1 + (b.neglect || 0)));
+        maintenance.unpaid.push({ id: b.id, type: b.type, wear: wear, next: Math.max(0, conditionOf(b) - wear) });
+        maintenance.unpaidIds.push(b.id);
+      }
+    }
+
+    const fb = BUILDINGS.fab;
+    const fabIn = fb.inputPer[mode], fabOut = fb.outputPer[mode];
+    const fabRuns = Math.min(on.fab, Math.floor((r.silicon + siliconMined) / fabIn));
+    const siliconUsed = fabRuns * fabIn;
+    const chipsProduced = industry(fabRuns * fabOut, focus);
+
+    // Abwasser reinigen (nur der Bestand vom Rundenanfang)
+    const tr = BUILDINGS.treatment;
+    const treatCap = on.treatment * tr.treat[mode];
+    const treated = Math.min(r.wastewater, treatCap);
+    const recycleCap = on.treatment * tr.recycle[mode];
+    const recycledWater = treated <= 0 ? 0 : (treated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(treated * 0.6)));
+
+    // Wasserwerk
+    const wp = BUILDINGS.waterPlant;
+    const wpIn = wp.inputPer[mode], wpOut = wp.outputPer[mode];
+    const waterPlantRuns = Math.min(on.waterPlant, Math.floor((r.ice + iceMined) / wpIn));
+    const iceUsed = waterPlantRuns * wpIn;
+    const waterFromIce = waterPlantRuns * wpOut;
+
+    const supplyBonus = focus.supply || { food: 0, water: 0, oxygen: 0 };
+    const waterProduction = waterFromIce + recycledWater + supplyBonus.water;
+    let waterRemaining = r.water + waterProduction;
+
+    // Wasserzuteilung: Menschen zuerst, dann Wohnungen, Gewächshäuser, Kliniken.
+    // Trinkwasser erreicht nur Bewohner in Wohnhabitäten, die über Weg und Rohr angeschlossen sind.
+    const capacity = BASE_CAPACITY + counts.home * BUILDINGS.home.housing;
+    const servedCapacity = BASE_CAPACITY + on.home * BUILDINGS.home.housing;
+    const connectedShare = capacity > 0 ? Math.min(1, servedCapacity / capacity) : 1;
+    const needPeople = pop.adults * 2 + pop.children * 1;
+    const needPeopleServed = Math.ceil(needPeople * connectedShare);
+    const cutOffHomes = net.cutOffCount;
+    const needHomes = on.home;
+    const ghWaterPer = BUILDINGS.greenhouse.waterUse[mode];
+    const clinicWaterPer = BUILDINGS.clinic.waterUse[mode];
+    const needGH = on.greenhouse * ghWaterPer;
+    const needClinics = on.clinic * clinicWaterPer;
+
+    const waterPeople = Math.min(waterRemaining, needPeopleServed); waterRemaining -= waterPeople;
+    const waterHomes = Math.min(waterRemaining, needHomes); waterRemaining -= waterHomes;
+    const fundedGH = Math.min(on.greenhouse, Math.floor(waterRemaining / ghWaterPer));
+    const waterGH = fundedGH * ghWaterPer; waterRemaining -= waterGH;
+    const fundedClinics = Math.min(on.clinic, Math.floor(waterRemaining / clinicWaterPer));
+    const waterClinics = fundedClinics * clinicWaterPer; waterRemaining -= waterClinics;
+
+    const waterUsed = waterPeople + waterHomes + waterGH + waterClinics;
+    const waterAfter = waterRemaining;
+    // Abwasser entsteht nur durch Menschen und Wohnungen. Gewächshäuser und
+    // Kliniken nutzen Wasser, das nicht in die Kanalisation fließt.
+    const wastewaterProduced = waterPeople + waterHomes;
+    const wastewaterAfter = r.wastewater - treated + wastewaterProduced;
+
+    const ghFood = fundedGH * BUILDINGS.greenhouse.food[mode];
+    const ghOxygen = fundedGH * BUILDINGS.greenhouse.oxygen[mode];
+    const oxygenProduction = on.oxygen * BUILDINGS.oxygen.oxygen[mode] + ghOxygen + supplyBonus.oxygen;
+    const oxygenConsumption = pop.total * 1 + counts.home * BUILDINGS.home.oxygenUse;
+    const oxygenNet = oxygenProduction - oxygenConsumption;
+    const oxygenRaw = r.oxygen + oxygenNet;
+    const oxygenAfter = Math.max(0, oxygenRaw);
+
+    const foodProduction = ghFood + supplyBonus.food;
+    const foodConsumption = pop.adults * 2 + pop.children * 1;
+    const foodNet = foodProduction - foodConsumption;
+    const foodRaw = r.food + foodNet;
+    const foodAfter = Math.max(0, foodRaw);
+
+    const medicineProduced = fundedClinics * BUILDINGS.clinic.medicine;
+    const healthFromClinics = fundedClinics * BUILDINGS.clinic.healthBonus[mode];
+    const energyStockAfter = powerShortage ? 0 : r.energy + energyGeneration - energyDemand;
+    const waterShortagePeople = waterPeople < needPeopleServed || cutOffHomes > 0;
+
+    return {
+      counts, operational: on, population: pop, focus, powerShortage, mode,
+      network: {
+        offlineCount: net.offlineCount, cutOffCount: cutOffHomes, disconnected: net.disconnected,
+        connected: net.connected, status: status, tiles: state.networks.link.length,
+      },
+      energy: { generation: energyGeneration, demand: energyDemand, net: energyGeneration - energyDemand, stockBefore: r.energy, stockAfter: energyStockAfter, windIdle },
+      oxygen: { production: oxygenProduction, consumption: oxygenConsumption, net: oxygenNet, raw: oxygenRaw, after: oxygenAfter, shortage: oxygenRaw <= 0 },
+      food: { production: foodProduction, consumption: foodConsumption, net: foodNet, raw: foodRaw, after: foodAfter, shortage: foodRaw <= 0 },
+      water: {
+        fromIce: waterFromIce, recycled: recycledWater, supplyBonus: supplyBonus.water, production: waterProduction,
+        available: r.water + waterProduction, used: waterUsed, totalNeed: needPeople + needHomes + needGH + needClinics,
+        needPeople, needPeopleServed, after: waterAfter, net: waterAfter - r.water, shortagePeople: waterShortagePeople,
+        greenhouseWaterMet: fundedGH === on.greenhouse, clinicsWaterMet: fundedClinics === on.clinic,
+        peopleWater: waterPeople, run: waterPlantRuns, fundedGH, fundedClinics, cutOffHomes,
+      },
+      wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater },
+      medicine: { produced: medicineProduced, clinics: fundedClinics },
+      healthFromClinics,
+      ore: { mined: oreMined, used: oreUsed, net: oreMined - oreUsed, after: r.ore + oreMined - oreUsed },
+      silicon: { mined: siliconMined, used: siliconUsed, net: siliconMined - siliconUsed, after: r.silicon + siliconMined - siliconUsed },
+      ice: { mined: iceMined, used: iceUsed, net: iceMined - iceUsed, after: r.ice + iceMined - iceUsed },
+      metal: { produced: metalProduced, after: metalLeft },
+      maintenance: { due: maintenance.due, paid: maintenance.paid, paidMetal: maintenance.paidMetal, unpaid: maintenance.unpaid, dueIds: maintenance.dueIds, unpaidIds: maintenance.unpaidIds },
+      chips: { produced: chipsProduced, after: r.chips + chipsProduced },
+      housing: { capacity, servedCapacity, used: pop.total, free: Math.max(0, capacity - pop.total), connectedFree: Math.max(0, servedCapacity - pop.total) },
+      fence: { tiles: fence.tiles, enclosed: fence.enclosed, outside: fence.outside },
+      raw: { smelterRuns, fabRuns, waterPlantRuns, fundedGH, fundedClinics, treated, recycledWater },
+    };
+  }
+
+  function satisfactionDeltaFor(flow, focus) {
+    let d = 0;
+    const calm = !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage;
+    if (calm) d += flow.operational.home * BUILDINGS.home.satisfaction;
+    if (flow.oxygen.shortage) d -= 25;
+    if (flow.food.shortage) d -= 15;
+    if (flow.water.shortagePeople) d -= 15;
+    if (flow.powerShortage) d -= 8;
+    if (flow.network.cutOffCount > 0) d -= 8;
+    if (focus.satisfactionBonus) d += focus.satisfactionBonus;
+    return clamp(d, -60, 60);
+  }
+
+  function healthDeltaFor(flow, focus) {
+    let d = flow.healthFromClinics;
+    const calm = !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage;
+    if (calm) d += 1;
+    if (flow.oxygen.shortage) d -= 15;
+    if (flow.food.shortage) d -= 8;
+    if (flow.water.shortagePeople) d -= 10;
+    if (flow.powerShortage) d -= 3;
+    if (flow.network.cutOffCount > 0) d -= 2;
+    if (focus.healthBonus) d += focus.healthBonus;
+    return clamp(d, -45, 45);
+  }
+
+  function eventInfoFor(state, flow) {
+    const level = getLevel(state);
+    const focus = FOCUSES[state.focus] || FOCUSES.balanced;
+    const scripted = level.scriptedEvents[state.round] || null;
+    let nextScriptedB = null, nextScriptedI = null;
+    Object.keys(level.scriptedEvents).map(Number).sort((a, b) => a - b).forEach((r) => {
+      if (r <= state.round) return;
+      const type = level.scriptedEvents[r];
+      if (type === 'beasts' && nextScriptedB === null) nextScriptedB = r;
+      if (type === 'infection' && nextScriptedI === null) nextScriptedI = r;
+    });
+    const popTotal = flow.population.total;
+    const safety = focus.id === 'safety';
+    const animals = animalsOn(state);
+    const strength = Math.max(1, 4 + level.index * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
+    const enclosed = Boolean(flow.fence && flow.fence.enclosed);
+    const needed = Math.max(1, 1 + level.index + Math.floor(popTotal / 8) - (safety ? focus.medicineReduction : 0));
+    const available = state.resources.medicine + flow.medicine.produced;
+    const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
+    const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + Math.min(0.25, flow.wastewater.after / 100) + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.6);
+    return {
+      scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
+      beasts: { chance: scripted ? (scripted === 'beasts' && animals ? 1 : 0) : beastsChance, strength, enclosed, safe: !animals || enclosed, animals },
+      infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed },
+      windfall: { chance: scripted ? 0 : level.windfallChance },
+      wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
+    };
+  }
+
+  function forecast(state) {
+    const flow = computeFlow(state);
+    const focus = flow.focus;
+    const satisfactionDelta = satisfactionDeltaFor(flow, focus);
+    const healthDelta = healthDeltaFor(flow, focus);
+    const satisfactionAfter = clamp(state.satisfaction + satisfactionDelta, 0, 100);
+    const healthAfter = clamp(state.health + healthDelta, 0, 100);
+    const birthReady = !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
+    return Object.assign({}, flow, {
+      satisfactionDelta, healthDelta, satisfactionAfter, healthAfter,
+      events: eventInfoFor(state, flow),
+      birthReady,
+      birthsPossible: birthReady && flow.housing.free > 0,
+      healthCollapse: healthAfter <= 0,
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rundenabschluss
+  // ---------------------------------------------------------------------------
+
+  function nextRandom(state) {
+    state.rngState = (state.rngState + 0x6d2b79f5) | 0;
+    let t = state.rngState;
+    t = Math.imul(t ^ (t >>> 15), 1 | t);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  function killFromPop(pop, amount) {
+    const total = pop.adults + pop.children.length;
+    const actual = Math.min(Math.max(0, amount), total);
+    if (actual <= 0) return 0;
+    let childrenKilled = Math.min(pop.children.length, Math.round(actual * pop.children.length / total));
+    let adultsKilled = actual - childrenKilled;
+    if (adultsKilled > pop.adults) {
+      const over = adultsKilled - pop.adults;
+      adultsKilled = pop.adults;
+      childrenKilled = Math.min(pop.children.length, childrenKilled + over);
+    }
+    pop.adults -= adultsKilled;
+    pop.children.splice(pop.children.length - childrenKilled, childrenKilled);
+    return adultsKilled + childrenKilled;
+  }
+
+  function resolveRound(state) {
+    if (state.phase !== 'playing') return null;
+    const level = getLevel(state);
+    const round = state.round;
+    const before = Object.assign({}, state.resources);
+    const popBefore = getPopulation(state);
+    const satBefore = state.satisfaction, healthBefore = state.health;
+    const flow = computeFlow(state);
+    const focus = flow.focus;
+    const info = eventInfoFor(state, flow);
+
+    // Arbeitswerte nach Produktion und Verbrauch
+    let oxygen = flow.oxygen.after, food = flow.food.after, water = flow.water.after, energy = flow.energy.stockAfter;
+    let medicine = before.medicine + flow.medicine.produced;
+    let metal = Math.max(0, before.metal + flow.metal.produced - flow.maintenance.paidMetal);
+    let chips = before.chips + flow.chips.produced;
+    let satisfactionDelta = satisfactionDeltaFor(flow, focus);
+    let healthDelta = healthDeltaFor(flow, focus);
+    const pop = { adults: state.population.adults, children: state.population.children.slice() };
+
+    // Ereignis würfeln
+    let eventType = level.scriptedEvents[round] || null;
+    if (eventType === 'beasts' && !animalsOn(state)) eventType = null;
+    if (!eventType) {
+      const roll = nextRandom(state);
+      const p1 = info.beasts.chance, p2 = info.infection.chance, p3 = info.windfall.chance;
+      if (roll < p1) eventType = 'beasts';
+      else if (roll < p1 + p2) eventType = 'infection';
+      else if (roll < p1 + p2 + p3) eventType = 'windfall';
+    }
+
+    let event = null;
+    if (eventType === 'beasts') {
+      const strength = info.beasts.strength, enclosed = info.beasts.enclosed;
+      if (enclosed) {
+        event = { type: 'beasts', outcome: 'repelled', title: 'Wild animal attack repelled', strength, enclosed: true, deaths: 0 };
+      } else {
+        const wanted = Math.max(1, Math.floor(strength / 3));
+        const deaths = killFromPop(pop, wanted);
+        event = { type: 'beasts', outcome: 'breach', title: 'Wild animal attack', strength, enclosed: false, deaths };
+        healthDelta -= 6; satisfactionDelta -= 8;
+      }
+    } else if (eventType === 'infection') {
+      const needed = info.infection.needed;
+      if (medicine >= needed) {
+        medicine -= needed;
+        event = { type: 'infection', outcome: 'contained', title: 'Infection contained', needed, used: needed, missing: 0, deaths: 0 };
+        healthDelta -= 3;
+      } else {
+        const missing = needed - medicine;
+        event = { type: 'infection', outcome: 'uncontrolled', title: 'Infection out of control', needed, used: medicine, missing, deaths: 0 };
+        medicine = 0;
+        event.deaths = killFromPop(pop, missing);
+        healthDelta -= 12; satisfactionDelta -= 8;
+      }
+    } else if (eventType === 'windfall') {
+      const bonus = { metal: 5 + level.index * 2, chips: 1 + level.index, medicine: level.index >= 1 ? 1 : 0 };
+      metal += bonus.metal; chips += bonus.chips; medicine += bonus.medicine;
+      event = { type: 'windfall', outcome: 'found', title: 'Supply capsule recovered', bonus, deaths: 0 };
+    }
+
+    const eventDeaths = event ? event.deaths : 0;
+
+    // Todesfälle durch Mangel
+    let oxygenDeaths = 0, healthDeaths = 0;
+    if (flow.oxygen.shortage) oxygenDeaths = killFromPop(pop, 1);
+    const satisfaction = clamp(state.satisfaction + satisfactionDelta, 0, 100);
+    const health = clamp(state.health + healthDelta, 0, 100);
+    const healthCollapse = health <= 0;
+    if (healthCollapse) healthDeaths = killFromPop(pop, 1);
+    const totalDeaths = eventDeaths + oxygenDeaths + healthDeaths;
+
+    // Kinder altern lassen
+    let matured = 0;
+    const nextChildren = [];
+    for (let i = 0; i < pop.children.length; i += 1) {
+      if (pop.children[i] <= 1) matured += 1;
+      else nextChildren.push(pop.children[i] - 1);
+    }
+    pop.children = nextChildren;
+    pop.adults += matured;
+
+    // Geburten
+    const calm = totalDeaths === 0 && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0;
+    const tutorialGate = level.tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1; // Zuzug erst, wenn die Grundversorgung steht
+    const freeHousing = Math.max(0, flow.housing.capacity - (pop.adults + pop.children.length));
+    let births = 0;
+    let birthProgress = state.birthProgress;
+    if (calm && !tutorialGate && satisfaction >= 50 && health >= 40) {
+      const satFactor = 0.7 + satisfaction / 200;
+      const healthFactor = 0.6 + health / 200;
+      let pool = birthProgress + pop.adults * BASE_BIRTH_RATE * (focus.birthMult || 1) * satFactor * healthFactor;
+      births = Math.min(freeHousing, Math.floor(pool));
+      pool -= births;
+      for (let i = 0; i < births; i += 1) pop.children.push(CHILDHOOD_ROUNDS);
+      birthProgress = pool;
+    } else if (freeHousing === 0) {
+      birthProgress = Math.min(birthProgress, 0.95);
+    }
+
+    const popAfter = { adults: pop.adults, children: pop.children.length, total: pop.adults + pop.children.length };
+
+    // Wartung anwenden: bezahlte Gebäude sind gepflegt, unbezahlte verschleißen.
+    // Der Schaden wächst mit jeder verpassten Wartung, bis das Gebäude zur Ruine wird.
+    const decayed = [], ruined = [];
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      b.condition = conditionOf(b);
+      if (typeof b.neglect !== 'number') b.neglect = 0;
+      const st = flow.network.status[b.id];
+      if (!st || !st.operational || !maintenanceDue(state, b)) continue;
+      if (flow.maintenance.unpaidIds.indexOf(b.id) === -1) { b.neglect = 0; continue; }
+      const wear = Math.min(100, MAINTENANCE.baseWear * (1 + b.neglect));
+      b.neglect += 1;
+      b.condition = Math.max(0, b.condition - wear);
+      decayed.push({ id: b.id, type: b.type });
+      if (b.condition <= 0) ruined.push({ id: b.id, type: b.type });
+    }
+
+    // Zustand schreiben
+    state.resources = {
+      oxygen, food, water, energy, medicine,
+      ore: flow.ore.after, silicon: flow.silicon.after, ice: flow.ice.after, metal, chips,
+      wastewater: flow.wastewater.after,
+    };
+    state.population = pop;
+    state.satisfaction = satisfaction;
+    state.health = health;
+    state.birthProgress = birthProgress;
+    state.roundsCompleted += 1;
+
+    if (popAfter.total === 0) {
+      state.phase = 'lost';
+      state.lossReason = oxygenDeaths > 0 || flow.oxygen.shortage ? 'oxygen' : (eventDeaths > 0 ? 'event' : 'health');
+    } else if (!level.sandbox && popAfter.total >= level.target) {
+      state.phase = 'won';
+    }
+
+    const result = {
+      round, flow, before, after: Object.assign({}, state.resources), popBefore, popAfter,
+      event, births, matured, birthProgress,
+      deaths: { total: totalDeaths, event: eventDeaths, oxygen: oxygenDeaths, health: healthDeaths },
+      oxygenShortage: flow.oxygen.shortage, foodShortage: flow.food.shortage, waterShortage: flow.water.shortagePeople,
+      powerShortage: flow.powerShortage, healthCollapse,
+      satisfactionDelta, healthDelta, satisfactionBefore: satBefore, healthBefore,
+      satisfactionAfter: satisfaction, healthAfter: health,
+      capacity: flow.housing.capacity, focus: focus.id, phase: state.phase, levelTarget: level.target,
+      roundsCompleted: state.roundsCompleted,
+      maintenance: { paidMetal: flow.maintenance.paidMetal, paid: flow.maintenance.paid, due: flow.maintenance.due, decayed: decayed, ruined: ruined },
+    };
+
+    if (state.phase === 'playing') state.round += 1;
+    result.roundAfter = state.round;
+
+    let msg = describeRound(result);
+    if (getLevel(state).tutorial && state.phase === 'playing') {
+      const tip = tutorialInfo(state).active;
+      if (tip) msg = { tone: msg.tone, text: msg.text, detail: tr('{detail} Next goal: {goal}', { detail: msg.detail, goal: tr(tip.title) }) };
+    }
+    result.message = msg;
+    state.log.push({ round, tone: msg.tone, text: msg.text });
+    if (state.log.length > 5) state.log.shift();
+    syncTutorial(state);
+    return result;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hinweistexte
+  // ---------------------------------------------------------------------------
+
+  function balanceText(result) {
+    return tr('Balance: O₂ {oxygen} · Food {food} · Water {water} · Energy {energy}', {
+      oxygen: signed(result.after.oxygen - result.before.oxygen),
+      food: signed(result.after.food - result.before.food),
+      water: signed(result.after.water - result.before.water),
+      energy: signed(result.after.energy - result.before.energy),
+    });
+  }
+
+  function describeRound(result) {
+    const d = result.deaths;
+    const balance = balanceText(result);
+    const count = result.popAfter.total;
+    const extras = [];
+    if (result.births > 0) extras.push(result.births === 1 ? tr('1 child born') : tr('{count} children born', { count: result.births }));
+    if (result.matured > 0) extras.push(result.matured === 1 ? tr('1 child grown up') : tr('{count} children grown up', { count: result.matured }));
+    const mnt = result.maintenance || { decayed: [], ruined: [] };
+    const maintenanceNames = (list) => {
+      const names = [];
+      list.forEach((d) => { const n = tr(BUILDINGS[d.type].name); if (names.indexOf(n) === -1) names.push(n); });
+      return names.join(', ');
+    };
+    // Verschleiß ohne Ruine hängen wir an jede Rundenmeldung an, damit er nie untergeht.
+    if (mnt.decayed.length > 0 && mnt.ruined.length === 0) extras.push(tr('{names}: no metal for maintenance – wearing out', { names: maintenanceNames(mnt.decayed) }));
+    const extra = extras.length ? ' ' + extras.join(', ') + '.' : '';
+
+    if (result.phase === 'lost') {
+      let why = tr('The supplies and health were used up.');
+      if (result.event && result.event.deaths > 0 && result.event.type === 'beasts') why = tr('Wild animals overran the defenceless colony.');
+      else if (result.event && result.event.deaths > 0) why = tr('An infection wiped out the colony.');
+      else if (result.oxygenShortage) why = tr('Oxygen was at 0.');
+      else if (result.healthCollapse) why = tr('Health was at 0.');
+      return { tone: 'bad', text: tr('The colony is lost – nobody survived.'), detail: tr('{reason} Round {round}.', { reason: why, round: result.round }) };
+    }
+
+    if (result.phase === 'won') {
+      return {
+        tone: 'good', text: tr('Mission complete – {count} residents!', { count }),
+        detail: tr('Target population reached after {rounds} rounds. {balance}.', { rounds: result.roundsCompleted, balance }),
+      };
+    }
+
+    // Tödliche Ereignisse zuerst
+    if (result.event && result.event.deaths > 0) {
+      const n = result.event.deaths;
+      if (result.event.type === 'beasts') {
+        return {
+          tone: 'bad', text: tr('Wild animals attack – {count} {colonists} killed!', { count: n, colonists: tr(n === 1 ? 'colonist' : 'colonists') }),
+          detail: tr('Attack strength {strength}. Close the fence around the base and all buildings.', { strength: result.event.strength }) +
+            (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra,
+        };
+      }
+      return {
+        tone: 'bad', text: tr('Infection out of control – {count} {colonists} died!', { count: n, colonists: tr(n === 1 ? 'colonist' : 'colonists') }),
+        detail: tr('{count} medicine was missing. A clinic produces medicine every round.', { count: result.event.missing }) +
+          (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra,
+      };
+    }
+
+    if (d.oxygen > 0) {
+      return {
+        tone: 'bad', text: tr('Oxygen at 0 – 1 colonist died!'),
+        detail: tr('{balance}. Build an oxygen habitat.', { balance }) + (result.waterShortage ? tr(' Water is running short too.') : '') + (result.foodShortage ? tr(' Food is running short too.') : ''),
+      };
+    }
+    if (d.health > 0) {
+      return {
+        tone: 'bad', text: tr('Health at 0 – 1 colonist died!'),
+        detail: tr('{balance}. Secure food, water and medical care.', { balance }) + extra,
+      };
+    }
+
+    if (result.event && result.event.type === 'beasts') {
+      return { tone: 'good', text: tr('Wild animal attack repelled!'), detail: tr('The fence around the colony held: attack strength {strength}.', { strength: result.event.strength }) + extra };
+    }
+    if (result.event && result.event.type === 'infection') {
+      return { tone: 'good', text: tr('Infection contained!'), detail: tr('{count} {medicine} used. The colony stays healthy.', { count: result.event.used, medicine: tr(result.event.used === 1 ? 'medicine' : 'medicines') }) + extra };
+    }
+    if (result.event && result.event.type === 'windfall') {
+      const b = result.event.bonus;
+      return { tone: 'good', text: tr('Supply capsule recovered!'), detail: tr('+{metal} metal, +{chips} semiconductors', { metal: b.metal, chips: b.chips }) + (b.medicine ? tr(', +{count} medicine', { count: b.medicine }) : '') + tr(' from old stockpiles.') + extra };
+    }
+
+    // Wartung: Ruinen und Verschleiß melden, wenn nichts Dringenderes vorliegt.
+    if (mnt.ruined.length > 0) {
+      return {
+        tone: 'bad',
+        text: tr(mnt.ruined.length === 1 ? '{count} building broke down into a ruin!' : '{count} buildings broke down into ruins!', { count: mnt.ruined.length }),
+        detail: tr('No metal for maintenance: {names}. Repair the ruins in their building panel and expand the metal supply.', { names: maintenanceNames(mnt.ruined) }) + extra,
+      };
+    }
+    if (mnt.decayed.length > 0) {
+      return {
+        tone: 'warn',
+        text: tr(mnt.decayed.length === 1 ? '{count} building is wearing out!' : '{count} buildings are wearing out!', { count: mnt.decayed.length }),
+        detail: tr('No metal for maintenance. Repair worn buildings in their building panel and expand the metal supply.') + extra,
+      };
+    }
+
+    const offlineBuildings = result.flow && result.flow.network ? result.flow.network.disconnected : [];
+    if (offlineBuildings.length > 0) {
+      const names = [];
+      offlineBuildings.slice(0, 3).forEach((d) => { const n = tr(BUILDINGS[d.type].name); if (names.indexOf(n) === -1) names.push(n); });
+      return {
+        tone: 'warn', text: tr(offlineBuildings.length === 1 ? '{count} building is not connected!' : '{count} buildings are not connected!', { count: offlineBuildings.length }),
+        detail: tr('Without a connection they do not work: {names}{more}. Pick a connection tile in the Basics category and lay tiles from the base to the building. Buildings that stand directly next to each other are connected automatically.', { names: names.join(', '), more: offlineBuildings.length > 3 ? ' …' : '' }) + extra,
+      };
+    }
+    if (result.powerShortage) {
+      return { tone: 'bad', text: tr('Power shortage – many facilities only run at half power!'), detail: tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra };
+    }
+    if (result.waterShortage) {
+      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build an ice extractor, a water plant or a wastewater plant.', { balance }) + extra };
+    }
+    if (result.foodShortage) {
+      return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +6 food per round.', { balance }) + extra };
+    }
+
+    if (result.births > 0) {
+      const b = result.births;
+      const word = b === 1 ? tr('A child was born!') : tr('{count} children were born!', { count: b });
+      return { tone: 'good', text: word, detail: tr(b === 1 ? 'It will grow up after {rounds} rounds and then start a family.' : 'They will grow up after {rounds} rounds and then start families.', { rounds: CHILDHOOD_ROUNDS }) + extra };
+    }
+    if (result.matured > 0) {
+      return { tone: 'good', text: result.matured === 1 ? tr('A child has grown up!') : tr('{count} children have grown up!', { count: result.matured }), detail: tr('Adults can now start families of their own. {balance}.', { balance }) };
+    }
+
+    const dO2 = result.after.oxygen - result.before.oxygen;
+    const dFood = result.after.food - result.before.food;
+    const dWater = result.after.water - result.before.water;
+    const dEnergy = result.after.energy - result.before.energy;
+    if (dO2 < 0) return { tone: 'warn', text: tr('Oxygen is falling!'), detail: tr('{balance} · Stock: {value} O₂.', { balance, value: result.after.oxygen }) };
+    if (dWater < 0) return { tone: 'warn', text: tr('Water is falling!'), detail: tr('{balance} · Stock: {value} water.', { balance, value: result.after.water }) };
+    if (dFood < 0) return { tone: 'warn', text: tr('Food is falling!'), detail: tr('{balance} · Stock: {value} food.', { balance, value: result.after.food }) };
+    if (dEnergy < 0) return { tone: 'info', text: tr('Energy is falling.'), detail: tr('{balance} · Stock: {value} energy.', { balance, value: result.after.energy }) };
+
+    let growthNote = '';
+    if (result.popAfter.total >= result.capacity) growthNote = tr('Housing is full ({total} / {capacity}). Build a habitat.', { total: result.popAfter.total, capacity: result.capacity });
+    else if (result.satisfactionAfter < 50) growthNote = tr('Growing the population needs satisfaction of at least 50.');
+    else if (result.healthAfter < 40) growthNote = tr('Growing the population needs health of at least 40.');
+    else growthNote = tr('Birth progress: {percent} %.', { percent: Math.floor(result.birthProgress * 100) });
+    return { tone: 'good', text: tr('Round {round} was stable.', { round: result.round }), detail: balance + '. ' + growthNote };
+  }
+
+  function terrainList(kinds) { return (kinds || []).map((k) => tr(TERRAIN_NAMES[k] || k)).join(', '); }
+  function depositPhrase(kind) {
+    if (kind === 'ore') return tr('an ore deposit');
+    if (kind === 'silicon') return tr('a silicon deposit');
+    if (kind === 'ice') return tr('an ice deposit');
+    return tr('a deposit');
+  }
+  function describePlacementFailure(check, state, type) {
+    const def = toolDef(type);
+    const isNet = isNetTool(type);
+    const name = def ? tr(def.name) : tr('Structure');
+    if (check.reason === 'cost') {
+      const parts = Object.keys(check.missing).map((res) => check.missing[res] + ' ' + tr(RESOURCE_NAMES[res]));
+      return { tone: 'warn', text: tr('Not enough building material for {name}.', { name }), detail: tr('Missing: {parts}. Build production facilities or wait one round.', { parts: parts.join(', ') }) };
+    }
+    if (check.reason === 'base') return { tone: 'info', text: tr('The landing site is occupied.'), detail: tr('The base stands on this tile and every network starts here. Choose another tile.') };
+    if (check.reason === 'occupied') {
+      const detail = isUtility(type)
+        ? tr('A building already stands on this tile and passes the connection on. Choose a free tile.')
+        : tr('A building already stands on this tile. Choose a free tile.');
+      return { tone: 'info', text: tr('This tile is occupied.'), detail: detail };
+    }
+    if (check.reason === 'utility') {
+      return { tone: 'info', text: tr('A connection is already on this tile.'), detail: tr('This tile is already connected. Choose a free tile.') };
+    }
+    if (check.reason === 'fenceTaken') {
+      return { tone: 'info', text: tr('A fence is already on this tile.'), detail: tr('Fence tiles cannot be built over. Choose a free tile.') };
+    }
+    if (check.reason === 'bounds') return { tone: 'info', text: tr('This tile is outside the map.'), detail: tr('Choose a tile inside the grid.') };
+    if (check.reason === 'phase') return { tone: 'info', text: tr('The mission has already ended.'), detail: tr('Start a new colony to keep building.') };
+    if (check.reason === 'atmosphere') {
+      return { tone: 'warn', text: tr('Wind turbines need an atmosphere.'), detail: (state && state.atmosphere === false ? tr('This planet has no atmosphere. ') : '') + tr('Build solar arrays for power instead.') };
+    }
+    if (check.reason === 'deposit') {
+      const need = depositPhrase(check.deposit);
+      const found = check.found
+        ? tr('There is only {found} here.', { found: depositPhrase(check.found) })
+        : tr('There is no {need} on this tile.', { need });
+      return { tone: 'warn', text: tr('{name} needs {need}.', { name, need }), detail: found + ' ' + tr('Look for a tile with the matching symbol on the map.') };
+    }
+    if (check.reason === 'terrain') {
+      if (isNet) return { tone: 'warn', text: tr('{name} cannot be placed in a crater.', { name }), detail: tr('Craters are locked. Choose a tile of rock, gravel or sand.') };
+      if (check.terrain === 'crater') {
+        return { tone: 'warn', text: tr('{name} cannot be built in a crater.', { name }), detail: tr('Craters are locked for all structures. Allowed here: {allowed}.', { allowed: terrainList(check.allowed) }) };
+      }
+      return { tone: 'warn', text: tr('{name} cannot be built here.', { name }), detail: tr('This tile is {terrain}. Allowed: {allowed}.', { terrain: tr(TERRAIN_NAMES[check.terrain] || 'unsuitable'), allowed: terrainList(check.allowed) }) };
+    }
+    return { tone: 'warn', text: tr('This structure cannot be built here.'), detail: tr('Choose a free tile and a known structure.') };
+  }
+
+  function costText(def) {
+    const keys = Object.keys(def.cost);
+    if (!keys.length) return tr('Free');
+    return keys.map((res) => def.cost[res] + ' ' + tr(RESOURCE_NAMES[res])).join(' · ');
+  }
+
+  function describeSelection(type, state) {
+    const def = toolDef(type);
+    if (!def) return { tone: 'info', text: tr('Choose a structure.'), detail: '' };
+    if (type === 'fence') {
+      return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click an empty tile (not the base or a crater). Each fenced tile costs {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
+    }
+    if (isUtility(type)) {
+      return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click a free tile (not the base, a crater or a building). A building can later be built on a connection tile. Cost: {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
+    }
+    const rule = BUILDING_RULES[type];
+    const missing = missingCosts(state, type);
+    if (missing) return describePlacementFailure({ ok: false, reason: 'cost', missing }, state, type);
+    let detail = tr('Only on {terrain}, not in a crater.', { terrain: terrainList(rule.terrain) });
+    if (rule.deposit) detail += ' ' + tr('Needs {deposit}.', { deposit: depositPhrase(rule.deposit) });
+    if (rule.needsAtmosphere && state && state.atmosphere === false) detail += ' ' + tr('This planet has no atmosphere – wind turbines are locked.');
+    detail += ' ' + (rule.connect ? tr('Needs a connection to the base. Directly next to the base or next to a connected building it needs no line.') : tr('No connection needed.'));
+    detail += ' ' + tr('Cost: {cost} · {card}.', { cost: costText(def), card: tr(def.card) });
+    return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: detail };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Gebäude-Info: alles Wichtige zu einem Gebäude (Klick auf das Gebäude)
+
+  const INPUT_ICONS = Object.freeze({ ore: 'i-ore', silicon: 'i-silicon', ice: 'i-ice', water: 'i-water' });
+
+  function modeValue(value, mode) {
+    if (typeof value === 'number') return value;
+    return value ? (value[mode] || 0) : 0;
+  }
+
+  function buildingInfo(state, id) {
+    const found = state.buildings.filter(function (x) { return x.id === id; });
+    if (!found.length) return null;
+    const b = found[0];
+    const def = BUILDINGS[b.type];
+    const rule = BUILDING_RULES[b.type];
+    const f = forecast(state);
+    const st = (f.network.status && f.network.status[b.id]) || { connected: false, operational: false };
+    const connected = Boolean(st.connected);
+    const running = Boolean(st.operational);
+    const condition = conditionOf(b);
+    const ruin = condition <= 0;
+    const mode = f.mode;
+    const tile = tileAt(state, b.x, b.y);
+    const outputs = [];
+    const costs = [];
+
+    // Rang unter den betriebsbereiten Gebäuden desselben Typs (in Baureihenfolge).
+    // Damit lässt sich die tatsächliche Erzeugung zuordnen, wenn nicht alle Gebäude
+    // eines Typs versorgt werden können (Wasser, Erz, Silizium, Eis, Abwasser).
+    let rank = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const other = state.buildings[i];
+      if (other.id === b.id) break;
+      if (other.type === b.type && f.network.status[other.id] && f.network.status[other.id].operational) rank += 1;
+    }
+    const calm = running && !f.oxygen.shortage && !f.food.shortage && !f.water.shortagePeople && !f.powerShortage;
+    const notes = [];
+    let waterOk = true; // false, wenn dieses Gebäude kein Wasser bekommt und deshalb stillsteht
+
+    // Ohne Anschluss: „—“. Angeschlossen, aber ohne Versorgung: „±0“ mit Hinweis.
+    function addOut(icon, label, active, text) {
+      if (!running) { outputs.push({ icon: icon, label: tr(label), value: '—', tone: 'muted' }); return; }
+      outputs.push({ icon: icon, label: tr(label), value: active ? text : '±0', tone: active ? 'ok' : 'muted' });
+    }
+    function addCost(icon, label, n) {
+      costs.push({ icon: icon, label: tr(label), value: n > 0 ? '−' + n : '±0', tone: 'cost' });
+    }
+
+    // Erzeugung je Runde: tatsächliche Werte (bei Energiemangel mit halber Kraft)
+    if (def.energyGen) {
+      const gen = (b.type === 'wind' && state.atmosphere === false) ? 0 : def.energyGen;
+      addOut('i-energy', 'Energy', gen > 0, '+' + gen);
+    }
+    if (def.oxygen) {
+      const n = modeValue(def.oxygen, mode);
+      const funded = def.food ? rank < f.water.fundedGH : true;
+      if (def.food || n > 0) addOut('i-oxygen', 'Oxygen', funded && n > 0, '+' + n);
+    }
+    if (def.food) {
+      const n = modeValue(def.food, mode);
+      const funded = rank < f.water.fundedGH;
+      waterOk = funded;
+      addOut('i-food', 'Food', funded && n > 0, '+' + n);
+      if (running && !funded) notes.push(tr('Not enough water: this building is not producing.'));
+    }
+    if (def.output === 'water') {
+      const n = modeValue(def.outputPer, mode);
+      const active = rank < f.raw.waterPlantRuns;
+      addOut('i-water', 'Water', active && n > 0, '+' + n);
+      if (running && !active) notes.push(tr('Not enough ice: this building is not producing.'));
+    }
+    if (def.medicine) {
+      const funded = rank < f.water.fundedClinics;
+      waterOk = funded;
+      addOut('i-med', 'Medicine', funded, '+' + def.medicine);
+      if (running && !funded) notes.push(tr('Not enough water: this building is not producing.'));
+    }
+    if (def.ore) { const n = modeValue(def.ore, mode); addOut('i-ore', 'Ore', n > 0, '+' + n); }
+    if (def.silicon) { const n = modeValue(def.silicon, mode); addOut('i-silicon', 'Silicon', n > 0, '+' + n); }
+    if (def.ice) { const n = modeValue(def.ice, mode); addOut('i-ice', 'Ice', n > 0, '+' + n); }
+    if (def.output === 'metal') {
+      const n = modeValue(def.outputPer, mode);
+      const active = rank < f.raw.smelterRuns;
+      addOut('i-metal', 'Metal', active && n > 0, '+' + n);
+      if (running && !active) notes.push(tr('Not enough ore: this building is not producing.'));
+    }
+    if (def.output === 'chips') {
+      const n = modeValue(def.outputPer, mode);
+      const active = rank < f.raw.fabRuns;
+      addOut('i-chips', 'Semiconductors', active && n > 0, '+' + n);
+      if (running && !active) notes.push(tr('Not enough silicon: this building is not producing.'));
+    }
+    if (def.treat) {
+      const cap = modeValue(def.treat, mode);
+      const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
+      addOut('i-wastewater', 'Wastewater', cleaned > 0, tr('{n} cleaned', { n: cleaned }));
+      if (running && cleaned <= 0) notes.push(tr('No wastewater to clean.'));
+    }
+    if (def.recycle) {
+      const cap = modeValue(def.treat, mode);
+      const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
+      const rec = cleaned <= 0 ? 0 : (cleaned >= cap ? modeValue(def.recycle, mode) : Math.floor(cleaned * 0.6));
+      addOut('i-water', 'Water', rec > 0, '+' + rec);
+    }
+    if (def.housing) addOut('i-home', 'Housing', true, '+' + def.housing);
+    if (def.satisfaction) addOut('i-satisfaction', 'Satisfaction', calm, '+' + def.satisfaction);
+    if (def.healthBonus) {
+      const n = modeValue(def.healthBonus, mode);
+      addOut('i-health', 'Health', rank < f.water.fundedClinics && n > 0, '+' + n);
+    }
+
+    // Verbrauch je Runde
+    if (def.energyUse) addCost('i-energy', 'Energy', def.energyUse);
+    if (def.waterUse) addCost('i-water', 'Water', waterOk ? modeValue(def.waterUse, mode) : 0);
+    if (def.oxygenUse) addCost('i-oxygen', 'Oxygen', def.oxygenUse);
+    if (def.input && def.inputPer) addCost(INPUT_ICONS[def.input] || 'i-ore', RESOURCE_NAMES[def.input], modeValue(def.inputPer, mode));
+    // Wartung: 1 Metall alle 2 Runden, versetzt. Eine Ruine braucht keine Wartung.
+    const dueNow = maintenanceDue(state, b);
+    const maintMetal = MAINTENANCE.cost.metal;
+    if (!ruin) {
+      costs.push({
+        icon: 'i-metal', label: tr('Maintenance'),
+        value: dueNow ? tr('{n} · due this round', { n: '−' + maintMetal }) : tr('{n} every 2 rounds', { n: '−' + maintMetal }),
+        tone: 'cost',
+      });
+    }
+
+    // Straße, Strom und Wasser kommen gemeinsam über den Anschluss.
+    const connectionRows = [];
+    if (rule.connect) {
+      [['i-path', 'Road'], ['i-cable', 'Power cable'], ['i-pipe', 'Water pipe']].forEach(function (row) {
+        connectionRows.push({ icon: row[0], label: tr(row[1]), value: tr(connected ? 'Connected' : 'Not connected'), ok: connected });
+      });
+    }
+
+    if (rule.connect && !connected) notes.push(tr('Without a connection this building does not work.'));
+    if (rule.connect && connected && f.powerShortage && def.energyUse) notes.push(tr('Power shortage: this building runs at reduced power.'));
+    if (ruin) notes.push(tr('Broken – only a ruin is left. Repair the building to use it again.'));
+    else if (condition < 100) notes.push(tr('Wearing out. Repair the building to restore it.'));
+
+    // Direkt angrenzende Gebäude, Basis oder Anschlussfelder (nur bei Anschluss)
+    const links = [];
+    if (connected) {
+      for (let d = 0; d < DIRS.length; d += 1) {
+        const nx = b.x + DIRS[d].dx, ny = b.y + DIRS[d].dy;
+        if (isBaseTile(state, nx, ny)) { links.push(tr('Base camp')); continue; }
+        const nb = buildingAt(state, nx, ny);
+        if (nb) { links.push(tr(BUILDINGS[nb.type].name)); continue; }
+        if (utilityAt(state, nx, ny)) links.push(tr(UTILITIES.link.name));
+      }
+    }
+
+    return {
+      id: b.id, type: b.type, name: tr(def.name), icon: def.icon, accent: def.accent,
+      coord: coordLabel(b.x, b.y), terrain: tr(terrainName(tile ? tile.kind : 'regolith')),
+      summary: tr(def.summary), needsConnection: Boolean(rule.connect), connected: connected, operational: running,
+      statusText: ruin ? tr('Ruined') : (!rule.connect ? tr('No connection needed') : tr(connected ? 'Connected' : 'Not connected')),
+      statusTone: ruin ? 'bad' : (!rule.connect ? 'muted' : (connected ? 'good' : 'bad')),
+      condition: condition, ruin: ruin, repairCost: repairCostFor(b), maintenanceDue: dueNow, maintenanceCost: maintMetal,
+      notes: notes, connectionRows: connectionRows, links: links,
+      workers: def.workers || 0, workforce: getPopulation(state).adults,
+      outputs: outputs, costs: costs,
+    };
+  }
+
+  // Repariert ein Gebäude in der Gebäudeinfo: kostet Metall je nach fehlendem Zustand
+  // (1 je angefangene 20 %, höchstens 5) und setzt den Zustand auf 100 %.
+  function repairBuilding(state, id) {
+    if (!state || state.phase !== 'playing') return { ok: false, reason: 'phase' };
+    const found = state.buildings.filter((x) => x.id === id);
+    if (!found.length) return { ok: false, reason: 'missing' };
+    const b = found[0];
+    const cost = repairCostFor(b);
+    if (!cost) return { ok: false, reason: 'ok' };
+    const have = state.resources.metal || 0;
+    if (have < cost.metal) return { ok: false, reason: 'cost', cost: cost, missing: { metal: cost.metal - have } };
+    state.resources.metal -= cost.metal;
+    b.condition = 100;
+    b.neglect = 0;
+    syncTutorial(state);
+    return { ok: true, building: b, cost: cost };
+  }
+
+  function describeNetworkPlacement(kind, state) {
+    const def = UTILITIES[kind];
+    const net = analyzeNetworks(state);
+    const tiles = state.networks.link.length;
+    const served = state.buildings.filter((b) => net.connected.has(tileKey(b.x, b.y))).length;
+    return {
+      tone: 'good', text: tr('{name} laid.', { name: tr(def.name) }),
+      detail: tr('Connection tiles: {tiles} · supplied buildings: {served}. Buildings directly next to each other are connected automatically and pass the connection on.', { tiles, served }),
+    };
+  }
+
+  function describePlacement(type, state) {
+    if (type === 'fence') {
+      const f = analyzeFence(state);
+      return {
+        tone: f.enclosed ? 'good' : 'info', text: tr('Fence tile placed.'),
+        detail: f.enclosed ? tr('The fence is closed around the colony. Wild animals cannot get in.') : tr('The fence is not closed yet. It must surround the base and all buildings.'),
+      };
+    }
+    if (isUtility(type)) return describeNetworkPlacement(type, state);
+    const def = BUILDINGS[type];
+    const name = tr(def.name);
+    const f = forecast(state);
+    const base = tr('{summary} Running: {card} ({upkeep}).', { summary: tr(def.summary), card: tr(def.card), upkeep: tr(def.upkeep) });
+    const st = f.network.status[state.nextBuildingId - 1];
+    if (st && !st.operational) {
+      return {
+        tone: 'warn', text: tr('{name} built – not connected yet.', { name }),
+        detail: tr('Connect it with tiles from the base in the Basics category, or place it directly next to the base or a connected building.'),
+      };
+    }
+    if (f.powerShortage) {
+      return { tone: 'bad', text: tr('{name} built – not enough power!', { name }), detail: tr('Forecast: power shortage. Check the power cables and build a solar array or a habitat.') };
+    }
+    if (f.oxygen.shortage && state.population.adults + state.population.children.length > 0) {
+      return { tone: 'warn', text: tr('{name} built – but oxygen is running out!', { name }), detail: tr('Forecast: oxygen falls to 0 next round. Build an oxygen habitat.') };
+    }
+    if (f.water.shortagePeople) {
+      return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build an ice extractor, a water plant or a wastewater plant.') };
+    }
+    if (f.food.shortage) {
+      return { tone: 'warn', text: tr('{name} built – but there is not enough food!', { name }), detail: tr('Forecast: food shortage. A greenhouse supplies +6 food per round.') };
+    }
+    if (animalsOn(state)) {
+      const fence = analyzeFence(state);
+      if (fence.tiles > 0 && !fence.enclosed) {
+        return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { name }), detail: tr('Wild animals can get in. Extend the fence so it surrounds the base and all buildings.') };
+      }
+    }
+    return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
+  }
+
+  return {
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE,
+    RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
+    createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
+    MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
+    isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
+    tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,
+    computeFlow, forecast, resolveRound, describeRound, describePlacementFailure, describeSelection, describePlacement,
+    balanceText, signed, plural, costText, generateTerrain,
+  };
+});
