@@ -1,6 +1,6 @@
 # Exo-Manager – ゲームガイドとドキュメント
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · **日本語** · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · **日本語** · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
 
 このガイドでは、Exo-Manager の遊び方、ルール、画面の構成を説明します。
 
@@ -21,7 +21,7 @@
 
 ## 2. スタート画面
 
-スタート画面は小さな「ようこそ」で始まります。次に11個の言語ボタン（English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon）で言語を選びます。ブラウザが対応言語を通知しない場合は、英語が既定で選ばれます。アラビア語を選ぶと、画面は右から左へ表示されます。
+スタート画面は小さな「ようこそ」で始まります。次に15個の言語ボタン（English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon、Italiano、Українська、Ελληνικά、Latina）で言語を選びます。ブラウザが対応言語を通知しない場合は、英語が既定で選ばれます。アラビア語を選ぶと、画面は右から左へ表示されます。
 
 次に3つの遊び方から1つを選びます:
 
@@ -36,7 +36,7 @@
 - **ゲームモード:** フリープレイとマルチプレイでは速い・標準・難しいを選びます. モードは開始資源と消費量を決め、マルチプレイではラウンド数も決めます. キャンペーンは固定の値です.
 - **スタートページのガイド:** 3つの遊び方の下にある「ゲームガイドを読む」ボタンで、ゲームを始めずに選んだ言語のガイドを開けます.
 - **ゲーム内ガイド:** ヘッダー上部の「ガイド」ボタンで、ゲームを離れずに選んだ言語のゲームガイドを開けます. 「閉じる」、`Esc`、または横をクリックすると閉じます.
-- **言語:** スタート画面には11個の言語ボタンがあります. ゲーム内では右上で言語を切り替えます. 「戻る」でどのサブ画面からもスタート画面に戻ります.
+- **言語:** スタート画面には15個の言語ボタンがあります. ゲーム内では右上で言語を切り替えます. 「戻る」でどのサブ画面からもスタート画面に戻ります.
 
 ## 3. 惑星
 

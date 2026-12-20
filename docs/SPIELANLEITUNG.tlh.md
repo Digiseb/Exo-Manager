@@ -1,6 +1,6 @@
 # Exo-Manager – Game Guide (tlhIngan Hol)
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · **Klingon**
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · **Klingon** · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
 
 Guidevam jatlh chay' Exo-Manager DagameS, nuq rules lo', 'ej chay' interface ghuHlu'.
 
@@ -21,7 +21,7 @@ Target ghotpu' DachavDI' mission Davlu'. ghot 'anbe'DI' mission luj.
 
 ## 2. Start screen
 
-start screen poSDI' mach "nuqneH" 'ang. vaj Hol Daj wIv: eleven language buttonmey (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon). browser Hol Sovbe'DI' English wIvlu'.
+start screen poSDI' mach "nuqneH" 'ang. vaj Hol Daj wIv: fifteen language buttonmey (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). browser Hol Sovbe'DI' English wIvlu'.
 
 vaj wej options wIv:
 
@@ -36,7 +36,7 @@ latlh Sov:
 - **Game mode:** free play multiplayervaD Fast, Standard pagh Hard wIv. mode starting resources consumption je, multiplayerDaq rondmey je Set; campaign fixed values ghaj.
 - **Guide on the start page:** three play options bIngDaq "Read the game guide" button guide poS, Hol wIvlu'bogh lo' 'ej game taghbe'.
 - **Guide in the game:** header DungDaq "Guide" button game guide poS, Hol wIvlu'bogh lo' 'ej game mevbe'. "Close", `Esc`, pagh dan click lo' 'ej SoQmoH.
-- **Language:** start screen eleven language buttonmey 'ang. gameDaq nIH DungDaq Hol DachoH. "Back" subwindow Hochvo' start screen cheghmoH.
+- **Language:** start screen fifteen language buttonmey 'ang. gameDaq nIH DungDaq Hol DachoH. "Back" subwindow Hochvo' start screen cheghmoH.
 
 ## 3. The planets
 

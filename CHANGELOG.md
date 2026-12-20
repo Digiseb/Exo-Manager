@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.14.0] – 2026-12-20
+
+### Neu
+- Vier weitere Sprachen: Italiano, Українська, Ελληνικά und Latina (Latein).
+- Jede neue Sprache hat ein vollständiges Sprachpaket (703 Texte) und eine eigene Spielanleitung in `docs/`.
+- Die Sprachknöpfe auf der Startseite, die Auswahl im Spiel und die Sprachwechsel-Zeilen der Anleitungen umfassen jetzt fünfzehn Sprachen.
+
 ## [1.13.0] – 2026-12-20
 
 ### Neu

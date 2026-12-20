@@ -1,6 +1,6 @@
 # Exo-Manager – Guide du jeu et documentation
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · **Français** · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · **Français** · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
 
 Ce guide décrit comment jouer à Exo-Manager, quelles règles s'appliquent et comment l'interface est organisée.
 
@@ -21,7 +21,7 @@ Une mission est gagnée dès que la population cible est atteinte. Elle est perd
 
 ## 2. Écran de démarrage
 
-L'écran de démarrage commence par un petit « Bienvenue ». Tu choisis ensuite ta langue avec les onze boutons de langue (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon). En arabe, l'interface s'affiche de droite à gauche. Si le navigateur n'annonce aucune langue prise en charge, English est sélectionné par défaut.
+L'écran de démarrage commence par un petit « Bienvenue ». Tu choisis ensuite ta langue avec les quinze boutons de langue (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). En arabe, l'interface s'affiche de droite à gauche. Si le navigateur n'annonce aucune langue prise en charge, English est sélectionné par défaut.
 
 Puis tu choisis l'une des trois options :
 
@@ -36,7 +36,7 @@ Informations complémentaires :
 - **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ et la consommation, et en multijoueur aussi le nombre de tours ; la campagne a des valeurs fixes.
 - **Guide sur la page d'accueil :** le bouton « Lire le guide du jeu » sous les trois options de jeu ouvre le guide dans la langue choisie sans lancer de partie.
 - **Guide dans le jeu :** le bouton « Guide » en haut de l'en-tête ouvre le guide du jeu dans la langue choisie sans quitter la partie. Ferme-le avec « Fermer », `Échap` ou un clic à côté.
-- **Langue :** l'écran de démarrage montre onze boutons de langue ; en arabe, l'interface s'affiche de droite à gauche. Pendant la partie, tu changes la langue en haut à droite. « Retour » ramène de chaque sous-fenêtre à l'écran de démarrage.
+- **Langue :** l'écran de démarrage montre quinze boutons de langue ; en arabe, l'interface s'affiche de droite à gauche. Pendant la partie, tu changes la langue en haut à droite. « Retour » ramène de chaque sous-fenêtre à l'écran de démarrage.
 
 ## 3. Les planètes
 

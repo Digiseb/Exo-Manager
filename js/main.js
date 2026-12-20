@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.13.0';
+  const APP_VERSION = '1.14.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -560,6 +560,10 @@
     ja: 'docs/SPIELANLEITUNG.ja.md',
     eo: 'docs/SPIELANLEITUNG.eo.md',
     tlh: 'docs/SPIELANLEITUNG.tlh.md',
+    it: 'docs/SPIELANLEITUNG.it.md',
+    uk: 'docs/SPIELANLEITUNG.uk.md',
+    el: 'docs/SPIELANLEITUNG.el.md',
+    la: 'docs/SPIELANLEITUNG.la.md',
   };
   const guideCache = {};
   let guideRequest = 0;

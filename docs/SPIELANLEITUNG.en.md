@@ -1,6 +1,6 @@
 # Exo-Manager – Game Guide and Documentation
 
-[Deutsch](SPIELANLEITUNG.md) · **English** · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md)
+[Deutsch](SPIELANLEITUNG.md) · **English** · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
 
 This guide describes how to play Exo-Manager, which rules apply and how the interface is organised.
 
@@ -21,7 +21,7 @@ A mission is won as soon as the target population is reached. It is lost when no
 
 ## 2. Start screen
 
-The start screen opens with a small "Welcome". Then choose your language with the eleven language buttons (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon). With Arabic the interface runs from right to left. If the browser reports no supported language, English is selected by default.
+The start screen opens with a small "Welcome". Then choose your language with the fifteen language buttons (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). With Arabic the interface runs from right to left. If the browser reports no supported language, English is selected by default.
 
 Then choose one of three options:
 
@@ -36,7 +36,7 @@ More information:
 - **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
 - **Guide on the start page:** the "Read the game guide" button under the three play options opens the guide in the selected language without starting a game.
 - **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
-- **Language:** the start screen shows eleven language buttons; with Arabic the interface runs from right to left. In the game you change the language at the top right. "Back" returns from any subwindow to the start screen.
+- **Language:** the start screen shows fifteen language buttons; with Arabic the interface runs from right to left. In the game you change the language at the top right. "Back" returns from any subwindow to the start screen.
 
 ## 3. The planets
 

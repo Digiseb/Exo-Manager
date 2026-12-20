@@ -24,9 +24,13 @@
     Object.freeze({ id: 'ja', label: '日本語' }),
     Object.freeze({ id: 'eo', label: 'Esperanto' }),
     Object.freeze({ id: 'tlh', label: 'Klingon' }),
+    Object.freeze({ id: 'it', label: 'Italiano' }),
+    Object.freeze({ id: 'uk', label: 'Українська' }),
+    Object.freeze({ id: 'el', label: 'Ελληνικά' }),
+    Object.freeze({ id: 'la', label: 'Latina' }),
   ]);
   const STORAGE_KEY = 'exo.lang.v1';
-  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {} };
+  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {} };
   let current = 'en';
   const listeners = [];
 
