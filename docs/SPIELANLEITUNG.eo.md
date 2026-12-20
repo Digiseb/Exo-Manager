@@ -200,7 +200,8 @@ Reguloj en plurludado:
 - `worker.js` alportas la saman ludon kaj la saman plurludan API al Freebuff Sites (Cloudflare Worker). Ĉambroj estas konservataj tie en la D1-datumbazo `DB`.
 - Plurludaj finpunktoj: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Mesaĝoj por vivaj ĝisdatigoj funkcias per Server-Sent Events (fluo), la ĵetono iras en la `Authorization`-kapo.
 - Konservoloko de lokaj plurludaj datumoj: `data/multiplayer.json` (ŝanĝebla per `EXO_DATA_DIR`).
-- La enluda gvidilo ŝargas la Markdown-dosierojn el `docs/` (sur la retejo sub `/docs/`); malgranda desegnilo en `js/main.js` transformas ilin en sekuran HTML.
+- `scripts/build.js` kunigas la skriptojn kaj ĉiujn lingvodosierojn el `js/` kaj `js/lang/` sen dependaĵoj en `js/app.bundle.js`. Post ĉiu ŝanĝo al skriptoj aŭ tekstoj rulu `node scripts/build.js`.
+- La enluda gvidilo kaj la butono "Legi la ludgvidilon" sur la startpaĝo (inter la lingvoelekto kaj la ludebloj) ŝargas la Markdown-dosierojn el `docs/` (sur la retejo sub `/docs/`); malgranda desegnilo en `js/main.js` transformas ilin en sekuran HTML.
 - Versiado: `VERSION`, `CHANGELOG.md` kaj Git-etikedoj `vMAJOR.MINOR.PATCH` (vidu README).
 
 ## 15. Permesilo

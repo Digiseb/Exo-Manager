@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.16.1] – 2026-12-20
+
+### Geändert
+- Die README beschreibt jetzt den Build-Schritt mit `node scripts/build.js` zu `js/app.bundle.js` und nennt alle 26 Sprachen und 26 Anleitungen.
+- Die README nennt den Knopf „Spielanleitung lesen“ auf der Startseite.
+- Abschnitt 14 aller 26 Anleitungen erklärt das Build-Skript und den Startseiten-Knopf für die Anleitung.
+
 ## [1.16.0] – 2026-12-20
 
 ### Geändert

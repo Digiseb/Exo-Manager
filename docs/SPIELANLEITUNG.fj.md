@@ -200,7 +200,8 @@ Lawa ena multiplayer:
 - `worker.js` e kauta mai na qito vata ga kei na multiplayer API vata ga ki na Freebuff Sites (Cloudflare Worker). Na rumu era maroroi e kea ena D1 database `DB`.
 - Na endpoint ni multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Na itukutuku ni veivakavoui ena gauna sara ga e lako ena Server-Sent Events (stream), na token e lako ena `Authorization` header.
 - Na vanua ni maroroi ni itukutuku ni multiplayer ena kena yaga: `data/multiplayer.json` (veisautaki ena `EXO_DATA_DIR`).
-- Na iTukutuku ena loma ni qito e lavaki na faili Markdown mai na `docs/` (ena website ena ruku ni `/docs/`); e dua na renderer lalai ena `js/main.js` e veisautaka me HTML taqomaki.
+- `scripts/build.js` e sema na scripts kei na faili ni vosa kece mai na `js/` kei na `js/lang/` ka sega na dependency ki na `js/app.bundle.js`. Ni oti na veisau kece ena script se na text, vakayacora na `node scripts/build.js`.
+- Na iTukutuku ena loma ni qito kei na buto "Wilika na iTukutuku ni qito" ena tabana ni tekivu (ena maliwa ni digidigi ni vosa kei na sala ni qito) era lavaki na faili Markdown mai na `docs/` (ena website ena ruku ni `/docs/`); e dua na renderer lalai ena `js/main.js` e veisautaka me HTML taqomaki.
 - Versioning: `VERSION`, `CHANGELOG.md` kei na Git tag `vMAJOR.MINOR.PATCH` (raica na README).
 
 ## 15. Laiseni

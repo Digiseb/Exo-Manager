@@ -200,7 +200,8 @@ Ngā ture i te tākaro takitini:
 - Ka kawe `worker.js` i te kēmu kotahi me te API tākaro takitini kotahi ki Freebuff Sites (Cloudflare Worker). Ka rongoatia ngā rūma ki te pātengi raraunga D1 `DB`.
 - Ngā pito tākaro takitini: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ka rere ngā karere mō ngā whakahou ora mā Server-Sent Events (stream), ka haere te tohu ki te pane `Authorization`.
 - Te wāhi rongoa mō ngā raraunga tākaro takitini ā-rohe: `data/multiplayer.json` (ka taea te huri mā `EXO_DATA_DIR`).
-- Ka uta te aratohu i te kēmu i ngā kōnae Markdown mai i `docs/` (i te paetukutuku i raro i `/docs/`); ka huri tētahi kaiwhakaputa iti i `js/main.js` i ērā hei HTML haumaru.
+- Ka whakarōpū `scripts/build.js` i ngā hōtaka me ngā kōnae reo katoa mai i `js/` me `js/lang/` ki te `js/app.bundle.js`, me te kore whakawhirinaki. Whai muri i ia panonitanga ki ngā hōtaka, ki ngā tuhinga rānei, whakahaeretia te `node scripts/build.js`.
+- Ka uta te aratohu i te kēmu me te pā "Pānuitia te aratohu kēmu" i te whārangi tīmata (i waenga i te kōwhiringa reo me ngā huarahi tākaro) i ngā kōnae Markdown mai i `docs/` (i te paetukutuku i raro i `/docs/`); ka huri tētahi kaiwhakaputa iti i `js/main.js` i ērā hei HTML haumaru.
 - Te whakaputanga: `VERSION`, `CHANGELOG.md` me ngā tohu Git `vMAJOR.MINOR.PATCH` (tirohia te README).
 
 ## 15. Raihana

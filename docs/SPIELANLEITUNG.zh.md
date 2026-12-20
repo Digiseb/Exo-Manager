@@ -200,7 +200,8 @@
 - `worker.js` 把相同的游戏和相同的多人游戏 API 带到 Freebuff Sites（Cloudflare Worker）。房间存储在那里的 D1 数据库 `DB` 中。
 - 多人游戏端点：`/api/mp/ping`、`/api/mp/rooms`、`/api/mp/rooms/<CODE>/join|start|action|leave|state|events`。实时更新消息通过服务器发送事件（stream）传输，令牌放在 `Authorization` 请求头中。
 - 本地多人游戏数据的存储位置：`data/multiplayer.json`（可通过 `EXO_DATA_DIR` 更改）。
-- 游戏内指南从 `docs/` 加载 Markdown 文件（网站上是 `/docs/`）；`js/main.js` 中的一个小型渲染器把它们转换成安全的 HTML。
+- `scripts/build.js` 把 `js/` 和 `js/lang/` 中的脚本及所有语言文件打包到 `js/app.bundle.js`，不需要依赖。每次修改脚本或文本后运行 `node scripts/build.js`。
+- 游戏内指南和开始页上的“阅读游戏指南”按钮（在语言选择与游戏选项之间）从 `docs/` 加载 Markdown 文件（网站上是 `/docs/`）；`js/main.js` 中的一个小型渲染器把它们转换成安全的 HTML。
 - 版本管理：`VERSION`、`CHANGELOG.md` 和 Git 标签 `vMAJOR.MINOR.PATCH`（见 README）。
 
 ## 15. 许可证

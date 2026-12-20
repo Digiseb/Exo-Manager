@@ -1,4 +1,4 @@
-/* Exo-Manager 1.16.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.16.1 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -24298,7 +24298,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.16.0';
+  const APP_VERSION = '1.16.1';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }

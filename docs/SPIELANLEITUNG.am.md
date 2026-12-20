@@ -200,7 +200,8 @@
 - `worker.js` ተመሳሳዩን ጨዋታና ተመሳሳዩን የብዙ ተጫዋች API ወደ Freebuff Sites (Cloudflare Worker) ያመጣል። ክፍሎች እዚያ በD1 ውሂብ ጎታ `DB` ውስጥ ይቀመጣሉ።
 - የብዙ ተጫዋች መጨረሻ ነጥቦች፦ `/api/mp/ping`፣ `/api/mp/rooms`፣ `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`። ለቀጥታ ዝማኔ የሚያገለግሉ መልዕክቶች በServer-Sent Events (stream) ይላካሉ፣ ቶከኑ በ`Authorization` አርዕስት ይሄዳል።
 - የአካባቢ የብዙ ተጫዋች ውሂብ ማከማቻ፦ `data/multiplayer.json` (በ`EXO_DATA_DIR` ሊቀየር ይችላል)።
-- በጨዋታው ውስጥ ያለው መመሪያ የMarkdown ፋይሎችን ከ`docs/` (በድረ-ገጹ ላይ ከ`/docs/` በታች) ይጭናል፤ በ`js/main.js` ውስጥ ያለ ትንሽ አቅራቢ ወደ አስተማማኝ HTML ይቀይራቸዋል።
+- `scripts/build.js` ስክሪፕቶቹንና ከ`js/` እና `js/lang/` ያሉትን ሁሉንም የቋንቋ ፋይሎች ያለ ጥገኝነት ወደ `js/app.bundle.js` ያዋህዳል። ከስክሪፕቶች ወይም ጽሑፎች ለውጥ በኋላ `node scripts/build.js` ያስኪዱ።
+- በጨዋታው ውስጥ ያለው መመሪያ እና በመነሻ ገጹ ላይ ያለው "የጨዋታ መመሪያውን አንብብ" ቁልፍ (በቋንቋ ምርጫና በጨዋታ አማራጮች መካከል) የMarkdown ፋይሎችን ከ`docs/` (በድረ-ገጹ ላይ ከ`/docs/` በታች) ይጭናሉ፤ በ`js/main.js` ውስጥ ያለ ትንሽ አቅራቢ ወደ አስተማማኝ HTML ይቀይራቸዋል።
 - የስሪት አስተዳደር፦ `VERSION`፣ `CHANGELOG.md` እና የGit መለያዎች `vMAJOR.MINOR.PATCH` (READMEን ይመልከቱ)።
 
 ## 15. ፈቃድ

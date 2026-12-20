@@ -200,7 +200,8 @@ Multiplayer rules:
 - `worker.js` game rur multiplayer API rur je Freebuff Sites (Cloudflare Worker) qem. Rooms D1 database `DB`Daq pol.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. live update messages Server-Sent Events (stream) lo'; token `Authorization` headerDaq 'el.
 - local multiplayer data pol: `data/multiplayer.json` (`EXO_DATA_DIR` lo' 'ej choHlaH).
-- in-game guide `docs/`vo' Markdown files loads (websiteDaq `/docs/` bIngDaq); `js/main.js`Daq mach renderer safe HTML moH.
+- `scripts/build.js` scripts 'ej Hoch Hol files `js/` `js/lang/`vo' dependencies Hutlh `js/app.bundle.js`Daq rar. Scripts texts jo' Hoch choHmey: `node scripts/build.js` yIlo'.
+- in-game guide 'ej start pageDaq "Read the game guide" button (Hol wIv 'ej three play options betweenDaq) `docs/`vo' Markdown files loads (websiteDaq `/docs/` bIngDaq); `js/main.js`Daq mach renderer safe HTML moH.
 - Versioning: `VERSION`, `CHANGELOG.md` 'ej Git tags `vMAJOR.MINOR.PATCH` (README yIlegh).
 
 ## 15. License

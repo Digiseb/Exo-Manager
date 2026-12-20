@@ -200,7 +200,8 @@
 - `worker.js` वही खेल और वही मल्टीप्लेयर API Freebuff Sites (Cloudflare Worker) पर लाता है. कमरे वहाँ D1 डेटाबेस `DB` में रखे जाते हैं.
 - मल्टीप्लेयर एंडपॉइंट: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. लाइव अपडेट के संदेश Server-Sent Events (स्ट्रीम) से चलते हैं, टोकन `Authorization` हेडर में जाता है.
 - स्थानीय मल्टीप्लेयर डेटा की जगह: `data/multiplayer.json` (`EXO_DATA_DIR` से बदली जा सकती है).
-- खेल में गाइड `docs/` की Markdown फ़ाइलें लोड करती है (वेबसाइट पर `/docs/` के नीचे); `js/main.js` का छोटा रेंडरर उन्हें सुरक्षित HTML में बदलता है.
+- `scripts/build.js` स्क्रिप्ट और सभी भाषा फ़ाइलों को `js/` और `js/lang/` से बिना निर्भरता के `js/app.bundle.js` में जोड़ता है. स्क्रिप्ट या टेक्स्ट में हर बदलाव के बाद `node scripts/build.js` चलाएँ.
+- खेल में गाइड और शुरुआती पेज का बटन «खेल गाइड पढ़ें» (भाषा चयन और खेल विकल्पों के बीच) `docs/` की Markdown फ़ाइलें लोड करते हैं (वेबसाइट पर `/docs/` के नीचे); `js/main.js` का छोटा रेंडरर उन्हें सुरक्षित HTML में बदलता है.
 - संस्करण: `VERSION`, `CHANGELOG.md` और Git टैग `vMAJOR.MINOR.PATCH` (README देखें).
 
 ## 15. लाइसेंस

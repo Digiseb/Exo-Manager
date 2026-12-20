@@ -10,14 +10,14 @@
 
 Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten gegeneinander spielen.
 
-Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
+Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.16.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.16.1`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
-- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) ([English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md))
+- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) und 25 weitere Sprachen: [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md)
 - **Änderungen:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ### Schnellstart
@@ -47,7 +47,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Vier Planeten mit eigenen Vorkommen, eigenem Wasserweg und eigener Optik.
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
 - Drei Spielmodi für freies Spiel und Multiplayer: Schnell (8 Runden), Standard (16 Runden) und Schwer (24 Runden) mit eigenen Startvorräten und eigenem Verbrauch.
-- Spielanleitung direkt im Spiel: Der Knopf „Anleitung“ oben im Header öffnet die Anleitung in der gewählten Sprache.
+- Spielanleitung direkt im Spiel und auf der Startseite: Der Knopf „Spielanleitung lesen“ auf der Startseite (zwischen Sprachauswahl und Spieloptionen) und der Knopf „Anleitung“ oben im Header öffnen die Anleitung in der gewählten Sprache.
 - Barrierefreie Bedienung: Tastatur- und Screenreader-Unterstützung, sichtbarer Fokus, Sprung zum Hauptinhalt, beschriftete Fortschrittsbalken und Formulare sowie größere Schrift und Touch-Ziele auf Mobilgeräten. Die Bauleiste steht mobil direkt unter der Karte.
 - 16 Gebäude, Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
 - Bevölkerung mit Wohnraum, Geburten, Arbeitskräften, Überbelegung und Hygiene.
@@ -57,7 +57,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
 - 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift), Tastaturbedienung und reduzierte Bewegung.
 
-Die vollständige Anleitung steht in [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) (Deutsch) sowie auf [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md) und [Español](docs/SPIELANLEITUNG.es.md).
+Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
 
 ### Projektstruktur
 
@@ -74,11 +74,12 @@ js/main.js              Verbindet Logik, Zeichnen, Oberfläche und Multiplayer
 js/profile.js           Konten, Profil und Speicherstände
 js/mp.js                Multiplayer-Client
 js/i18n.js              Sprachumschaltung
-js/lang/{en,de,fr,es}.js Sprachpakete
+js/lang/*.js            Sprachpakete (26 Sprachen)
+js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
+scripts/build.js        Bündelt Skripte und Sprachdateien zu js/app.bundle.js
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
-docs/SPIELANLEITUNG.en.md Spielanleitung (English)
-docs/SPIELANLEITUNG.fr.md Spielanleitung (Français)
-docs/SPIELANLEITUNG.es.md Spielanleitung (Español)
+docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
+images/titelbild.png    Titelbild für README und Anleitungen
 README.md               Diese README (Deutsch und English)
 CHANGELOG.md            Änderungsverlauf
 VERSION                 Aktuelle Version
@@ -100,7 +101,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 ### Entwicklung
 
-- Kein Build-Schritt, kein Paketmanager. Änderungen an HTML, CSS oder JS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
+- Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte und alle Sprachdateien aus `js/` und `js/lang/` ohne Abhängigkeiten zu `js/app.bundle.js`. Nach Änderungen an JavaScript- oder Sprachdateien das Build-Skript ausführen. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
@@ -154,14 +155,14 @@ Exo-Manager steht unter der GNU General Public License, Version 3 (`GPL-3.0-only
 
 Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can compete on a shared planet.
 
-The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
+The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.16.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.16.1`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
-- **Languages:** English, Deutsch, Français, Español
+- **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
-- **Game guide:** [`docs/SPIELANLEITUNG.en.md`](docs/SPIELANLEITUNG.en.md) ([Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md))
+- **Game guide:** [`docs/SPIELANLEITUNG.en.md`](docs/SPIELANLEITUNG.en.md) and 25 more languages: [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md)
 - **Changes:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ### Quick start
@@ -191,7 +192,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Four planets with their own deposits, water source and look.
 - Campaign with three missions and free play (sandbox).
 - Three game modes for free play and multiplayer: Fast (8 rounds), Standard (16 rounds) and Hard (24 rounds) with their own starting resources and consumption.
-- Game guide directly in the game: the "Guide" button at the top of the header opens the guide in the selected language.
+- Game guide directly in the game and on the start screen: the "Read the game guide" button on the start screen (between the language choice and the play options) and the "Guide" button at the top of the header open the guide in the selected language.
 - Accessible controls: keyboard and screen reader support, visible focus, skip link to the main content, labelled progress bars and forms, and larger text and touch targets on mobile. On mobile, the build bar sits directly below the map.
 - 16 buildings, connections and fence; buildings connect automatically when they stand next to each other.
 - Population with housing, births, workers, overcrowding and hygiene.
@@ -201,7 +202,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
 - 26 languages (Arabic with right-to-left layout, Klingon in romanized form), keyboard control and reduced motion.
 
-The full guide is available in [English](docs/SPIELANLEITUNG.en.md), [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md) and [Español](docs/SPIELANLEITUNG.es.md).
+The full guide is available in 26 languages in `docs/`; the links are above under "Game guide".
 
 ### Project structure
 
@@ -220,11 +221,10 @@ scripts/build.js        Bundles scripts and language files into js/app.bundle.js
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
 js/i18n.js              Language switching
-js/lang/{en,de,fr,es}.js Language packs
+js/lang/*.js            Language packs (26 languages)
 docs/SPIELANLEITUNG.md  Game guide and documentation (German)
-docs/SPIELANLEITUNG.en.md Game guide (English)
-docs/SPIELANLEITUNG.fr.md Game guide (French)
-docs/SPIELANLEITUNG.es.md Game guide (Spanish)
+docs/SPIELANLEITUNG.*.md Game guide in 25 more languages
+images/titelbild.png    Title image for README and guides
 README.md               This README (German and English)
 CHANGELOG.md            Change history
 VERSION                 Current version
@@ -246,7 +246,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 
 ### Development
 
-- No build step, no package manager. Changes to HTML, CSS or JS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
+- No package manager, but one build step: `node scripts/build.js` bundles the browser scripts and all language files from `js/` and `js/lang/` into `js/app.bundle.js` without dependencies. Run the build script after changes to JavaScript or language files. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
 - All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.

@@ -200,7 +200,8 @@ Reglas en multijugador:
 - `worker.js` lleva el mismo juego y la misma API multijugador a Freebuff Sites (Cloudflare Worker). Las salas se guardan allí en la base de datos D1 `DB`.
 - Endpoints multijugador: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Los mensajes para actualización en vivo van por Server-Sent Events (flujo), el token viaja en la cabecera `Authorization`.
 - Ubicación de los datos multijugador locales: `data/multiplayer.json` (modificable con `EXO_DATA_DIR`).
-- La guía en el juego carga los archivos Markdown de `docs/` (en la web bajo `/docs/`); un pequeño renderizador en `js/main.js` los convierte en HTML seguro.
+- `scripts/build.js` agrupa los scripts y todos los archivos de idioma de `js/` y `js/lang/` en `js/app.bundle.js` sin dependencias. Después de cada cambio en scripts o textos, ejecuta `node scripts/build.js`.
+- La guía en el juego y el botón «Leer la guía del juego» en la página de inicio (entre la elección de idioma y las opciones de juego) cargan los archivos Markdown de `docs/` (en la web bajo `/docs/`); un pequeño renderizador en `js/main.js` los convierte en HTML seguro.
 - Versionado: `VERSION`, `CHANGELOG.md` y etiquetas Git `vMAJOR.MINOR.PATCH` (ver README).
 
 ## 15. Licencia

@@ -200,7 +200,8 @@
 - `worker.js` একই খেলা ও একই বহুখেলোয়াড় API Freebuff Sites-এ (Cloudflare Worker) নিয়ে যায়। রুমগুলো সেখানে `DB` নামের D1 ডেটাবেসে রাখা হয়।
 - বহুখেলোয়াড়ের এন্ডপয়েন্ট: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`। সরাসরি হালনাগাদের বার্তা আসে Server-Sent Events (stream) দিয়ে, টোকেন যায় `Authorization` হেডারে।
 - স্থানীয় বহুখেলোয়াড় তথ্যের সংরক্ষণস্থান: `data/multiplayer.json` (`EXO_DATA_DIR` দিয়ে বদলানো যায়)।
-- খেলার ভেতরের নির্দেশিকা `docs/` থেকে Markdown ফাইল লোড করে (ওয়েবসাইটে `/docs/`-এর নিচে); `js/main.js`-এর ছোট রেন্ডারার সেগুলোকে নিরাপদ HTML-এ বদলায়।
+- `scripts/build.js` কোনো নির্ভরতা ছাড়াই `js/` ও `js/lang/`-এর স্ক্রিপ্ট ও সব ভাষার ফাইল `js/app.bundle.js`-এ যুক্ত করে। স্ক্রিপ্ট বা লেখায় প্রতিটি পরিবর্তনের পরে `node scripts/build.js` চালাও।
+- খেলার ভেতরের নির্দেশিকা ও শুরুর পাতার „খেলার নির্দেশিকা পড়ো“ বোতাম (ভাষা নির্বাচন ও খেলার বিকল্পগুলোর মাঝে) `docs/` থেকে Markdown ফাইল লোড করে (ওয়েবসাইটে `/docs/`-এর নিচে); `js/main.js`-এর ছোট রেন্ডারার সেগুলোকে নিরাপদ HTML-এ বদলায়।
 - সংস্করণ: `VERSION`, `CHANGELOG.md` এবং Git ট্যাগ `vMAJOR.MINOR.PATCH` (README দেখো)।
 
 ## 15. লাইসেন্স

@@ -200,7 +200,8 @@ Rules in multiplayer:
 - `worker.js` brings the same game and the same multiplayer API to Freebuff Sites (Cloudflare Worker). Rooms are stored there in the D1 database `DB`.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Messages for live updates run via Server-Sent Events (stream), the token goes in the `Authorization` header.
 - Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
-- The in-game guide loads the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
+- `scripts/build.js` bundles the scripts and all language files from `js/` and `js/lang/` into `js/app.bundle.js` without dependencies. Run `node scripts/build.js` after every change to scripts or texts.
+- The in-game guide and the start screen button "Read the game guide" (between the language choice and the play options) load the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
 - Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
 
 ## 15. License

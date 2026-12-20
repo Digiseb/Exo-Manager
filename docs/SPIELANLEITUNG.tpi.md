@@ -200,7 +200,8 @@ Ol lo long multiplayer:
 - `worker.js` i bringim wankis gem na wankis multiplayer API long Freebuff Sites (Cloudflare Worker). Ol rum i stap long D1 detabes `DB`.
 - Ol endpoint bilong multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ol meseg bilong live apdet i ran long Server-Sent Events (stream), token i go long `Authorization` header.
 - Ples bilong data bilong lokal multiplayer: `data/multiplayer.json` (yu inap senisim long `EXO_DATA_DIR`).
-- Gaed insait long gem i lodim ol Markdown fail long `docs/` (long website aninit long `/docs/`); wanpela liklik rendera long `js/main.js` i mekim ol i kamap sef HTML.
+- `scripts/build.js` i bungim ol script na olgeta fail bilong tokples long `js/` na `js/lang/` wantaim no depedensi long `js/app.bundle.js`. Bihain long olgeta senis long ol script o ol tekst, ranim `node scripts/build.js`.
+- Gaed insait long gem na buten "Rit long gaed bilong gem" long start page (namel long tokples na ol opsen bilong plei) i lodim ol Markdown fail long `docs/` (long website aninit long `/docs/`); wanpela liklik rendera long `js/main.js` i mekim ol i kamap sef HTML.
 - Vesening: `VERSION`, `CHANGELOG.md` na ol Git tag `vMAJOR.MINOR.PATCH` (lukim README).
 
 ## 15. Laikens

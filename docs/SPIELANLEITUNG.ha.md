@@ -200,7 +200,8 @@ Dokoki a wasa tare:
 - `worker.js` yana kawo wannan wasan da wannan API na wasa tare zuwa Freebuff Sites (Cloudflare Worker). Ana adana dakuna a can a cikin bayanan D1 `DB`.
 - Hanyoyin wasa tare: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Saƙonnin sabuntawa kai tsaye suna tafiya ta Server-Sent Events (stream), ana sanya token a kan `Authorization`.
 - Wurin adana bayanan wasa tare a gida: `data/multiplayer.json` (ana iya canza shi da `EXO_DATA_DIR`).
-- Jagorar cikin wasa tana loda fayilolin Markdown daga `docs/` (a shafin yanar gizo a ƙarƙashin `/docs/`); ƙaramin mai zana a `js/main.js` yana mai da su HTML mai aminci.
+- `scripts/build.js` yana haɗa rubuce-rubucen (scripts) da duk fayilolin harshe daga `js/` da `js/lang/` ba tare da dogaro ba zuwa `js/app.bundle.js`. Bayan kowane canji a rubuce-rubuce ko matani, gudanar da `node scripts/build.js`.
+- Jagorar cikin wasa da maɓallin shafin farko "Karanta jagorar wasa" (tsakanin zaɓin harshe da zaɓuɓɓukan wasa) suna loda fayilolin Markdown daga `docs/` (a shafin yanar gizo a ƙarƙashin `/docs/`); ƙaramin mai zana a `js/main.js` yana mai da su HTML mai aminci.
 - Sarrafa siga: `VERSION`, `CHANGELOG.md` da alamun Git `vMAJOR.MINOR.PATCH` (duba README).
 
 ## 15. Lasisin
