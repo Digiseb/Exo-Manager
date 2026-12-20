@@ -10,6 +10,18 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.2.2] – 2026-12-20
+
+### Hinzugefügt
+
+- README jetzt zweisprachig (Deutsch und English).
+- Transparenz-Bereich in der README: Owner-kuratiert, KI-generiert, Modell DeepSeek V4.1 Flash, Dank an Freebuff für die Inferenz-Kapazität.
+- Spielanleitung zusätzlich auf English, Français und Español (`docs/SPIELANLEITUNG.en.md`, `.fr.md`, `.es.md`).
+
+### Geändert
+
+- Kleinere Korrekturen in der Anleitung: Multiplayer auf der Website ohne lokalen Server, Speicherorte klar benannt.
+
 ## [1.2.1] – 2026-12-20
 
 ### Hinzugefügt

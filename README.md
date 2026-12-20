@@ -1,24 +1,30 @@
 # Exo-Manager
 
+**Deutsch** · [English](#english)
+
+---
+
+## Deutsch
+
 Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten gegeneinander spielen.
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.2.1`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.2.2`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
-- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md)
+- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) ([English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md))
 - **Änderungen:** [`CHANGELOG.md`](CHANGELOG.md)
 
-## Schnellstart
+### Schnellstart
 
-### Direkt im Browser spielen
+#### Direkt im Browser spielen
 
 Öffne <https://exo-manager.freebuff.site>. Das Spiel läuft ohne Anmeldung. Einzelspieler und Multiplayer funktionieren dort direkt. Konten und Spielstände bleiben im jeweiligen Browser.
 
-### Lokal starten
+#### Lokal starten
 
 Voraussetzung ist [Node.js](https://nodejs.org/) (empfohlen Version 18 oder neuer). Es müssen keine Pakete installiert werden.
 
@@ -32,9 +38,9 @@ Dann öffne `http://localhost:3000` im Browser.
 
 Der Server liefert das Spiel aus und stellt die Multiplayer-Schnittstelle unter `/api/mp/*` bereit. Für einen größeren Bildschirm nutze die Vollbildfunktion des Browsers (F11 unter Windows/Linux, Ctrl+Cmd+F unter macOS). Das Spiel hat keinen eigenen Vollbildknopf.
 
-Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.css` und der Ordner `js/` lassen sich mit jedem statischen Webserver ausliefern. Multiplayer braucht immer `node server.js`.
+Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.css` und der Ordner `js/` lassen sich mit jedem statischen Webserver ausliefern. Multiplayer braucht lokal `node server.js`, auf der veröffentlichten Website übernimmt `worker.js` diese Aufgabe.
 
-## Funktionen
+### Funktionen
 
 - Vier Planeten mit eigenen Vorkommen, eigenem Wasserweg und eigener Optik.
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
@@ -46,9 +52,9 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel und 12 Runden.
 - Vier Sprachen, Tastaturbedienung und reduzierte Bewegung.
 
-Die vollständige Anleitung steht in [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md).
+Die vollständige Anleitung steht in [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) (Deutsch) sowie auf [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md) und [Español](docs/SPIELANLEITUNG.es.md).
 
-## Projektstruktur
+### Projektstruktur
 
 ```text
 index.html              Oberfläche und Startseite
@@ -64,13 +70,17 @@ js/profile.js           Konten, Profil und Speicherstände
 js/mp.js                Multiplayer-Client
 js/i18n.js              Sprachumschaltung
 js/lang/{en,de,fr,es}.js Sprachpakete
-docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation
+docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
+docs/SPIELANLEITUNG.en.md Spielanleitung (English)
+docs/SPIELANLEITUNG.fr.md Spielanleitung (Français)
+docs/SPIELANLEITUNG.es.md Spielanleitung (Español)
+README.md               Diese README (Deutsch und English)
 CHANGELOG.md            Änderungsverlauf
 VERSION                 Aktuelle Version
 LICENSE                 GNU GPL v3
 ```
 
-## Server und Einstellungen
+### Server und Einstellungen
 
 `server.js` nutzt nur die Node-Module `http`, `fs`, `path` und `crypto`.
 
@@ -83,7 +93,7 @@ LICENSE                 GNU GPL v3
 
 Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespeichert und nach längerer Inaktivität aufgeräumt. Benutzerkonten und Einzelspieler-Spielstände bleiben im Browser des Spielers.
 
-## Entwicklung
+### Entwicklung
 
 - Kein Build-Schritt, kein Paketmanager. Änderungen an HTML, CSS oder JS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, `de.js`, `fr.js` und `es.js` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen vier Paketen gleich sein.
@@ -91,7 +101,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
 
-## Veröffentlichung
+### Veröffentlichung
 
 Die Website läuft auf Freebuff Sites:
 
@@ -109,7 +119,7 @@ rsync -a --delete index.html styles.css LICENSE js site-assets/
 
 Dann `site-manifest.json` mit den Werkzeugen für Freebuff Sites veröffentlichen. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
 
-## Versionierung
+### Versionierung
 
 Jede Weiterentwicklung wird versioniert:
 
@@ -120,6 +130,156 @@ Jede Weiterentwicklung wird versioniert:
 
 Neue Funktionen erhöhen die MINOR-Version, Fehlerbehebungen die PATCH-Version, inkompatible Änderungen die MAJOR-Version.
 
-## Lizenz
+### Transparenz
+
+Exo-Manager ist **Owner-kuratiert, aber KI-generiert**.
+
+- **Owner und Kuratierung:** Digiseb hat das Spiel in Auftrag gegeben, die Anforderungen und Regeln festgelegt, Entscheidungen getroffen, Ergebnisse geprüft und die Veröffentlichungen freigegeben.
+- **KI-Erstellung:** Quellcode, Spieltexte, Übersetzungen, Anleitung und Dokumentation wurden mit dem KI-Coding-Agenten **Buffy** auf Freebuff erstellt.
+- **Eingesetztes Modell:** **DeepSeek V4.1 Flash**.
+- **Inferenz-Kapazität:** Vielen Dank an [Freebuff](https://freebuff.com) für die Bereitstellung der Inferenz-Kapazität, mit der dieses Projekt entwickelt und veröffentlicht werden konnte.
+
+### Lizenz
 
 Exo-Manager steht unter der GNU General Public License, Version 3 (`GPL-3.0-only`). Siehe [`LICENSE`](LICENSE).
+
+---
+
+## English
+
+Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can compete on a shared planet.
+
+The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
+
+- **Version:** see [`VERSION`](VERSION) – currently `1.2.2`
+- **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
+- **Languages:** English, Deutsch, Français, Español
+- **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
+- **Copyright:** © 2026 Digiseb
+- **Game guide:** [`docs/SPIELANLEITUNG.en.md`](docs/SPIELANLEITUNG.en.md) ([Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md))
+- **Changes:** [`CHANGELOG.md`](CHANGELOG.md)
+
+### Quick start
+
+#### Play directly in the browser
+
+Open <https://exo-manager.freebuff.site>. The game runs without registration. Single-player and multiplayer work there directly. Accounts and saves stay in the respective browser.
+
+#### Start locally
+
+You need [Node.js](https://nodejs.org/) (version 18 or newer recommended). No packages need to be installed.
+
+```bash
+git clone https://github.com/Digiseb/Exo-Manager.git
+cd Exo-Manager
+node server.js
+```
+
+Then open `http://localhost:3000` in your browser.
+
+The server serves the game and provides the multiplayer interface under `/api/mp/*`. For a larger screen, use the browser's fullscreen mode (F11 on Windows/Linux, Ctrl+Cmd+F on macOS). The game has no fullscreen button of its own.
+
+Single-player also works without a server as a plain website: `index.html`, `styles.css` and the `js/` folder can be served by any static web server. Multiplayer needs `node server.js` locally; on the published website, `worker.js` handles this task.
+
+### Features
+
+- Four planets with their own deposits, water source and look.
+- Campaign with three missions and free play (sandbox).
+- 16 buildings, connections and fence; buildings connect automatically when they stand next to each other.
+- Population with housing, births, workers, overcrowding and hygiene.
+- Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
+- Politics with six colony options (including family and gender segregation).
+- User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
+- Multiplayer for 2–4 players with a shared planet, trade and 12 rounds.
+- Four languages, keyboard control and reduced motion.
+
+The full guide is available in [English](docs/SPIELANLEITUNG.en.md), [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md) and [Español](docs/SPIELANLEITUNG.es.md).
+
+### Project structure
+
+```text
+index.html              Interface and start screen
+styles.css              Styling
+server.js               Local server and multiplayer API (Node built-ins only)
+worker.js               Cloudflare Worker for the website (files + multiplayer API)
+site-manifest.json      Deployment manifest
+js/logic.js             Game logic, rules, rounds, forecast
+js/render.js            Drawing the map and buildings on canvas
+js/input.js             Mouse, touch and keyboard
+js/main.js              Connects logic, drawing, interface and multiplayer
+js/profile.js           Accounts, profile and saves
+js/mp.js                Multiplayer client
+js/i18n.js              Language switching
+js/lang/{en,de,fr,es}.js Language packs
+docs/SPIELANLEITUNG.md  Game guide and documentation (German)
+docs/SPIELANLEITUNG.en.md Game guide (English)
+docs/SPIELANLEITUNG.fr.md Game guide (French)
+docs/SPIELANLEITUNG.es.md Game guide (Spanish)
+README.md               This README (German and English)
+CHANGELOG.md            Change history
+VERSION                 Current version
+LICENSE                 GNU GPL v3
+```
+
+### Server and settings
+
+`server.js` uses only the Node modules `http`, `fs`, `path` and `crypto`.
+
+| Environment variable | Default | Meaning |
+| --- | --- | --- |
+| `PORT` | `3000` | Server port |
+| `HOST` | `0.0.0.0` | Address the server listens on |
+| `EXO_DATA_DIR` | `./data` | Folder for multiplayer data (`multiplayer.json`) |
+| `EXO_OFFLINE_MS` | `15000` | Time without a sign of life after which a player counts as away |
+
+The `data/` folder is not versioned. Multiplayer rooms are stored there and cleaned up after a longer period of inactivity. User accounts and single-player saves stay in the player's browser.
+
+### Development
+
+- No build step, no package manager. Changes to HTML, CSS or JS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
+- All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, `de.js`, `fr.js` and `es.js` only the translations. The placeholders `{name}` must be the same in all four packs.
+- Do not include external libraries, CDNs, fonts or images.
+- Animations stay calm; `prefers-reduced-motion` is respected.
+- Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.
+
+### Deployment
+
+The website runs on Freebuff Sites:
+
+- Address: <https://exo-manager.freebuff.site>
+- Preview: <https://exo-manager-3paeba-preview.freebuff.site>
+- Site ID: `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`
+- Entry point: `worker.js` (Cloudflare Worker, ESM)
+- Storage: D1 database with the binding `DB` (table `rooms` is created on the first request)
+
+For a new deployment, first copy the public files into the unversioned folder `site-assets/`:
+
+```bash
+rsync -a --delete index.html styles.css LICENSE js site-assets/
+```
+
+Then deploy `site-manifest.json` with the Freebuff Sites tools. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
+
+### Versioning
+
+Every further development is versioned:
+
+1. Increase the version in [`VERSION`](VERSION) according to Semantic Versioning.
+2. Add the change to [`CHANGELOG.md`](CHANGELOG.md) under `Unreleased` or a new version.
+3. Commit the change and add a tag `vMAJOR.MINOR.PATCH`, for example `git tag v1.0.0`.
+4. Push the commit and tag to `main`.
+
+New features increase the MINOR version, bug fixes the PATCH version, incompatible changes the MAJOR version.
+
+### Transparency
+
+Exo-Manager is **owner-curated but AI-generated**.
+
+- **Owner and curation:** Digiseb commissioned the game, defined the requirements and rules, made decisions, reviewed results and approved the releases.
+- **AI generation:** Source code, game texts, translations, guide and documentation were created with the AI coding agent **Buffy** on Freebuff.
+- **Model used:** **DeepSeek V4.1 Flash**.
+- **Inference capacity:** Many thanks to [Freebuff](https://freebuff.com) for providing the inference capacity that made this project possible to build and publish.
+
+### License
+
+Exo-Manager is released under the GNU General Public License, version 3 (`GPL-3.0-only`). See [`LICENSE`](LICENSE).

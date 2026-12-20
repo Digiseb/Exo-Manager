@@ -1,0 +1,183 @@
+# Exo-Manager – Game Guide and Documentation
+
+[Deutsch](SPIELANLEITUNG.md) · **English** · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md)
+
+This guide describes how to play Exo-Manager, which rules apply and how the interface is organised.
+
+## 1. Goal of the game
+
+You lead a colony on an alien planet. Fighting hunger, water shortages, oxygen shortages, power shortages, diseases and wild animals, your settlement grows from round to round.
+
+- **Campaign:** three missions that unlock one after another.
+  - **Landing** (tutorial): target 60 inhabitants, a short introduction to terrain, deposits and connections.
+  - **Breakout:** target 75 inhabitants, start with prepared buildings and a fence.
+  - **Endurance:** target 90 inhabitants, a large colony under hard conditions.
+- **Free play:** sandbox without a mission target. From 100 inhabitants the target counts as reached, but you can keep building.
+- **Multiplayer:** 2–4 players on a shared planet. After 12 rounds, the largest colony wins.
+
+A mission is won as soon as the target population is reached. It is lost when no inhabitant is alive anymore.
+
+## 2. Start screen
+
+On the start screen you set your name and colony name, choose a planet and start the campaign or free play. You also find:
+
+- **Accounts:** create a new player or log in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone.
+- **Saved games:** autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create an own slot.
+- **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
+- **Multiplayer:** create rooms or join with a room code. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
+- **Language:** switch between English, Deutsch, Français and Español, also during the game at the top right.
+
+## 3. The planets
+
+Each planet has its own terrain, its own deposits and its own water source.
+
+| Planet | Atmosphere | Water | Animals | Special features |
+| --- | --- | --- | --- | --- |
+| Kepler-442 b | thin, with oxygen | ice | yes | wind turbines work, fence needed, balanced deposits |
+| Gaia-7 | breathable | ponds | yes | pond pumps on pond tiles, slightly richer deposits, fewer craters |
+| Erebus-9 | dense, without oxygen | deep wells | no | deep well pumps, many craters, rich ore deposits, no fence needed |
+| Nyx-4 | none | ice | no | wind turbines locked, only solar arrays supply power, rich silicon deposits, no fence needed |
+
+Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **pond**. Craters are always locked. Deposits are **ore**, **silicon** and **ice** (only on ice planets). Each deposit can be built on only once and is limited.
+
+## 4. Controls
+
+- **Mouse or finger:** choose a category at the bottom left, then click a build card, then click a tile on the map. Clicking an existing building opens the building info.
+- **Cancel:** `Esc` or another click on the same build card.
+- **Hotkeys:** `1` to `6` select the build cards of the open category. `N` starts the next round.
+- **Map by keyboard:** press `Tab` to focus the map, use the arrow keys to move the cursor, and `Enter` or `Space` to build on or select the tile.
+- Hotkeys work only during a running game and not while you type in an input field.
+
+## 5. Sequence of a round
+
+A round runs in a fixed order as soon as you press "Next round" or type `N`:
+
+1. Buildings produce and consume raw materials, energy and water.
+2. Food, oxygen and medicine are consumed; shortages lower satisfaction and health.
+3. Events can happen (animal attacks, infections, windfalls).
+4. Births and coming of age: children become adults after 3 rounds and then start families.
+5. Maintenance: every second building pays 1 metal in turn. Without metal, the building wears and becomes a ruin at 0 %.
+6. The round increases by one.
+
+The **forecast** and the **balance** on the right show what will happen before the round. The hint line below the map explains errors and consequences.
+
+## 6. Raw materials and displays
+
+- **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round, and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
+- **Food:** adults eat 2, children 1 food per round. A shortage lowers satisfaction and health.
+- **Water:** adults need 2, children 1 water per round. Water reaches only inhabitants in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
+- **Energy:** the base supplies 20 energy per round. During an energy shortage, facilities work at half power.
+- **Medicine and health:** the clinic produces medicine and raises health. Medicine protects against infections.
+- **Ore, silicon, ice:** extracted in mines and in the ice extractor and processed in the smelter, semiconductor plant and water plant.
+- **Metal and semiconductors:** building material for almost all buildings and for repairs.
+- **Wastewater and waste:** wastewater comes from people and homes, waste from people and running facilities. Too much wastewater raises the infection risk, too much waste lowers hygiene.
+
+## 7. Buildings
+
+All buildings need a connection to the base, except the base itself. Buildings directly next to the base or next to a connected building are connected automatically. For gaps you lay **connection tiles** (2 metal). A connection tile carries path, power cable and water pipe together. Buildings pass the connection on. Buildings are never demolished; at 0 % condition they are ruins and can be repaired.
+
+Values apply per round. "Shortage" means energy shortage (half power).
+
+| Building | Cost | Workers | Effect | Consumption | Terrain |
+| --- | --- | --- | --- | --- | --- |
+| Habitat | 6 metal, 1 semiconductor | 0 | +15 energy, +10 housing, +2 satisfaction | 1 O₂, 1 water | rock, regolith |
+| Oxygen Habitat | 6 metal, 2 semiconductors | 2 | +40 O₂ (shortage: +20) | 6 energy | rock |
+| Greenhouse | 5 metal, 1 semiconductor | 2 | +40 food, +3 O₂ (shortage: +20, +0) | 10 water, 6 energy | regolith, sand |
+| Clinic & Lab | 8 metal, 2 semiconductors | 2 | +2 medicine, +3 health (shortage: +0) | 4 water, 4 energy | rock, regolith |
+| Solar Array | 4 metal, 2 semiconductors | 1 | +25 energy | – | sand, regolith |
+| Wind Turbine | 5 metal, 1 semiconductor | 1 | +20 energy (only with atmosphere) | – | rock, regolith |
+| Ore Mine | 6 metal | 2 | +8 ore (shortage: +4) | 6 energy | rock, regolith with ore |
+| Silicon Quarry | 6 metal | 2 | +3 silicon (shortage: +2) | 6 energy | sand, regolith with silicon |
+| Ice Extractor | 5 metal | 2 | +4 ice (shortage: +2) | 6 energy | rock, regolith with ice |
+| Smelter | 6 metal | 2 | up to 5 runs: 4 ore → 6 metal (shortage: 2 ore → 3 metal) | 6 energy | rock, regolith |
+| Semiconductor Plant | 8 metal | 2 | up to 5 runs: 4 silicon → 1 semiconductor | 6 energy | rock, regolith |
+| Water Plant | 6 metal, 1 semiconductor | 2 | up to 5 runs: +20 water per run (shortage: +10); ice: 2 ice per run; liquid planets: 1 run per pump | 6 energy | rock, regolith |
+| Deep Well Pump | 5 metal | 2 | supplies 1 run of raw water for a Water Plant | 6 energy | rock, regolith, sand (Erebus-9) |
+| Pond Pump | 5 metal | 2 | supplies 1 run of raw water for a Water Plant | 6 energy | pond tile only (Gaia-7) |
+| Wastewater Plant | 8 metal, 1 semiconductor | 2 | cleans 120 wastewater → 80 water (shortage: 60 → 40) | 6 energy | rock |
+| Recycling Station | 8 metal, 1 semiconductor | 2 | cleans 60 waste → 2 metal (shortage: 30 waste) | 6 energy | rock, regolith |
+| Connection | 2 metal | 0 | path, cable and pipe on one tile | – | no crater, no pond |
+| Safety Fence | 4 metal | 0 | closes the colony with fence tiles, buildings and field edge | – | free tile or building, no crater, no pond |
+
+Maintenance: every operational building pays 1 metal every two rounds. Without metal, wear increases. Repair costs 1 metal per started 20 % of missing condition, at most 5 metal.
+
+### Fence rules
+
+- Fence tiles connect to neighbouring fence tiles and to buildings.
+- A fence on a building and a building on a fence tile are allowed. Both count as a wall.
+- A fence that ends at the field edge is closed there.
+- The colony is safe when the base and all buildings lie inside a closed area and there is still free land outside. A single fence on a corner closes nothing.
+- On planets without animals (Erebus-9, Nyx-4), no fence is needed.
+
+## 8. Population and workers
+
+- **Housing:** the base offers 50 places, each habitat +10. The display shows occupancy and hygiene. 80–100 % of the supplied capacity count as optimal and give satisfaction. Above that is overcrowding and lowers satisfaction, health and hygiene.
+- **Water and housing:** an unconnected habitat does not count as supplied. The water demand of the inhabitants depends on the supplied people.
+- **Children and births:** adults increase birth progress when free housing is available. With full housing, progress stops at 95 % at most. Children become adults after 3 rounds.
+- **Workers:** every building needs workers (see table). If the adults are not enough for all jobs, all facilities work proportionally weaker (efficiency = adults ÷ jobs). The building info shows the actual yield and the percentage.
+- **Waste and hygiene:** people and running facilities produce waste. The recycling station cleans it. Above 100 waste, hygiene falls and with it health.
+
+## 9. Politics
+
+You choose one policy at any time. It applies immediately for the next round.
+
+| Policy | Effect |
+| --- | --- |
+| Balanced | No advantages or disadvantages |
+| Supply | +2 food, +2 water, +1 O₂ per round |
+| Expansion | +25 % ore, silicon, ice, metal and semiconductors (rounded up) |
+| Safety | +2 health, animal attacks 2 levels weaker, infections need 1 medicine less (at least 1) |
+| Family | +50 % birth progress, +1 satisfaction per round |
+| Gender Segregation | −50 % birth progress (counterpart to Family) |
+
+## 10. Events
+
+On planets with animals, animals can attack. A closed fence keeps them out. Infections cost medicine and health; clinics and hygiene help. Windfalls bring extra raw materials. The missions have fixed events in certain rounds; the forecast shows what threatens in the current round.
+
+## 11. Multiplayer
+
+1. Open the published website <https://exo-manager.freebuff.site>. The multiplayer server is already included there. Locally, start it with `node server.js` and open the game via the server address (e.g. `http://localhost:3000`).
+2. On the start screen under "Multiplayer", enter your name, choose planet and number of players (2–4) and press "Create room". You get a 5-character room code.
+3. The other players join with the room code.
+4. The host starts the game.
+
+Rules in multiplayer:
+
+- Everyone plays on the same planet. Each tile and each deposit can be used by only one player. Deposits have a shared stock and are mined by all players together.
+- Each player has an own base and an own game state. Building happens on your own turn, and the server checks every action.
+- **Trade:** offer raw materials or accept an offer. Up to 5 open offers per player are possible.
+- **Rounds:** when you are done, press "Ready for the next round". The round starts as soon as everyone is ready. A player who sends no sign of life for more than 15 seconds (e.g. because the browser is closed) counts as ready and does not block the round. If all players are away, no round continues.
+- After 12 rounds, the game ends. The colony with the most inhabitants wins.
+- No account needed: multiplayer remembers your seat in the browser. After a reload you can return to the same room as long as the game is running.
+
+## 12. Saving and accounts
+
+- The game saves automatically in the browser after every action.
+- With "Save" you also create an own save (up to 10).
+- Accounts are bound locally to the browser: user name and 8-character code (format `XXXX-XXXX`). The code is treated as a password and shown only once.
+- Multiplayer is not saved in the browser, but on the server (locally in the `data/` folder, on the website in the D1 database).
+
+## 13. Tips for the start
+
+1. First build a habitat for more housing and satisfaction.
+2. Provide power (solar array or wind turbine) and a water source with a water plant.
+3. Build a greenhouse for food and an oxygen habitat before stocks run low.
+4. Connect buildings in a chain or place them directly next to each other.
+5. Keep metal for maintenance and repairs.
+6. On planets with animals, build a closed fence around the base and all buildings before the first animal attacks come.
+7. Check the forecast and the hint line before every round.
+
+## 14. Technical structure (for developers)
+
+- `js/logic.js` contains rules and calculations and also runs in Node (for server and tests).
+- `js/render.js` draws the map. Slow animations run via a timer instead of every frame.
+- `js/main.js` connects interface, input, game state and multiplayer.
+- `server.js` uses only Node built-ins (`http`, `fs`, `path`, `crypto`) and delivers security headers including Content Security Policy. It is intended for local play and tests.
+- `worker.js` brings the same game and the same multiplayer API to Freebuff Sites (Cloudflare Worker). Rooms are stored there in the D1 database `DB`.
+- Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Messages for live updates run via Server-Sent Events (stream), the token goes in the `Authorization` header.
+- Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
+- Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
+
+## 15. License
+
+Exo-Manager – Copyright © 2026 Digiseb. Free software under the GNU General Public License, version 3 (`GPL-3.0-only`). See [`LICENSE`](../LICENSE).

@@ -1,5 +1,7 @@
 # Exo-Manager – Spielanleitung und Dokumentation
 
+**Deutsch** · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md)
+
 Diese Anleitung beschreibt, wie du Exo-Manager spielst, welche Regeln gelten und wie die Oberfläche aufgebaut ist.
 
 ## 1. Ziel des Spiels
@@ -22,7 +24,7 @@ Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten un
 - **Konten:** Neuer Spieler anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg.
 - **Gespeicherte Spiele:** Autosave und bis zu 10 eigene Speicherplätze je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
-- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Multiplayer braucht den laufenden Server (`node server.js`).
+- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
 - **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
 
 ## 3. Die Planeten
@@ -153,7 +155,7 @@ Regeln im Multiplayer:
 - Das Spiel speichert automatisch nach jeder Aktion im Browser.
 - Mit „Speichern“ legst du zusätzlich einen eigenen Spielstand an (bis zu 10 Stück).
 - Konten sind lokal an den Browser gebunden: Benutzername und 8-stelliger Code (Format `XXXX-XXXX`). Der Code wird als Passwort behandelt und nur einmal angezeigt.
-- Multiplayer wird nicht im Browser gespeichert, sondern auf dem Server im Ordner `data/`.
+- Multiplayer wird nicht im Browser gespeichert, sondern auf dem Server (lokal im Ordner `data/`, auf der Website in der D1-Datenbank).
 
 ## 13. Tipps für den Start
 
