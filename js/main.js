@@ -687,7 +687,7 @@
 
   function mpErrorText(error) {
     const map = {
-      name: 'Please enter a username.',
+      name: 'Please enter your player name.',
       noroom: 'This room does not exist. Check the code.',
       full: 'This room is full.',
       started: 'This game has already started.',
@@ -989,11 +989,19 @@
     el.overlay.hidden = false;
   }
 
+  function mpPlayerName() {
+    const user = P.currentUser();
+    if (user) return user;
+    return P.cleanText(el.mpName ? el.mpName.value : '', 20);
+  }
+
   function renderMpStart() {
     const panel = el.mpPanel;
     if (!panel) return;
-    panel.hidden = !P.currentUser();
-    if (panel.hidden) return;
+    // Multiplayer geht auch ohne Konto: Dann wird nur ein Spielername abgefragt.
+    panel.hidden = false;
+    const nameField = $('mp-name-field');
+    if (nameField) nameField.hidden = Boolean(P.currentUser());
     if (mpServerOk === null) {
       MP.available().then(function (ok) { mpServerOk = ok; renderMpStart(); }, function () { mpServerOk = false; renderMpStart(); });
     }
@@ -1044,7 +1052,8 @@
 
   function mpCreateRoom() {
     setMpError('mp-error', '');
-    const name = P.currentUser();
+    const name = mpPlayerName();
+    if (!name) { setMpError('mp-error', mpErrorText('name'), el.mpName); return; }
     const planetId = el.mpPlanet.value;
     const maxPlayers = Number(el.mpMax.value) || 4;
     MP.createRoom(name, planetId, maxPlayers).then(function (res) {
@@ -1059,7 +1068,9 @@
     setMpError('mp-error', '');
     const code = String(el.mpCode.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
     if (code.length !== 5) { setMpError('mp-error', tr('Enter the five-character room code.'), el.mpCode); return; }
-    MP.joinRoom(code, P.currentUser()).then(function (res) {
+    const name = mpPlayerName();
+    if (!name) { setMpError('mp-error', mpErrorText('name'), el.mpName); return; }
+    MP.joinRoom(code, name).then(function (res) {
       if (!res.ok) { setMpError('mp-error', mpErrorText(res.error), el.mpCode); return; }
       el.mpCode.value = '';
       mpNewSession(res.code, res.token, res.view);
@@ -1163,13 +1174,15 @@
     hideStartError();
     hideAuthError();
     renderAuth();
-    if (!P.currentUser()) return;
+    const user = P.currentUser();
     // Solange ein Multiplayer-Spiel läuft, zeigt die Startseite nur den Multiplayer-Bereich.
     const mpBusy = Boolean(mp && mp.view && mp.view.room.status === 'playing');
-    el.startGrid.hidden = mpBusy;
-    el.startFoot.hidden = mpBusy;
+    if (user) {
+      el.startGrid.hidden = mpBusy;
+      el.startFoot.hidden = mpBusy;
+    }
     renderMpStart();
-    if (mpBusy) return;
+    if (!user || mpBusy) return;
     el.startManager.value = profile.manager;
     el.startColony.value = profile.colonyName;
     renderPlanets();
@@ -1745,6 +1758,7 @@
     el.mpPlanet = $('mp-planet');
     el.mpMax = $('mp-max');
     el.mpCode = $('mp-code');
+    el.mpName = $('mp-name');
     el.mpPlanet.innerHTML = L.PLANETS.map(function (p) { return '<option value="' + p.id + '">' + escapeHtml(p.name) + '</option>'; }).join('');
     el.mpPlanet.value = profile.planetId || 'kepler';
 
@@ -1806,6 +1820,7 @@
     $('mp-join').addEventListener('click', mpJoinRoom);
     el.mpCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mpJoinRoom(); } });
     el.mpCode.addEventListener('input', function () { setMpError('mp-error', ''); });
+    if (el.mpName) el.mpName.addEventListener('input', function () { setMpError('mp-error', ''); });
     el.mpLobby.addEventListener('click', function (e) {
       const startBtn = e.target.closest ? e.target.closest('[data-mp-start]') : null;
       if (startBtn) { mpStartGame(); return; }

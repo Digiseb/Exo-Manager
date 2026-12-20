@@ -935,6 +935,7 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 /* ---------------------------------------------------------------------------
    Multiplayer, Lobby und Handel
 --------------------------------------------------------------------------- */
+.mp-name-row { margin-bottom: 16px; max-width: 360px; display: flex; flex-direction: column; gap: 6px; }
 .mp-lead { margin: -4px 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted-2); max-width: 780px; }
 .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .mp-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }

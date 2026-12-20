@@ -246,6 +246,10 @@
         <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.</p>
         <p class="start-error" id="mp-offline" hidden data-i18n="Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.">Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.</p>
         <div id="mp-home">
+          <div class="mp-name-row" id="mp-name-field" hidden>
+            <label class="start-field"><span data-i18n="Player name">Player name</span><input id="mp-name" type="text" maxlength="20" autocomplete="off" spellcheck="false" placeholder="Nova_7"></label>
+            <p class="auth-note" data-i18n="No account needed for multiplayer. Other players see this name.">No account needed for multiplayer. Other players see this name.</p>
+          </div>
           <div class="mp-grid">
             <div class="mp-col">
               <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="Create a new game">Create a new game</span></div>
