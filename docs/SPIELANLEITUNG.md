@@ -115,17 +115,18 @@ Wartung: Jedes betriebsbereite Gebäude bezahlt alle zwei Runden 1 Metall. Ohne 
 - **Arbeitskräfte:** Jedes Gebäude braucht Arbeiter (siehe Tabelle). Reichen die Erwachsenen nicht für alle Arbeitsplätze, arbeiten alle Anlagen anteilig schwächer (Effizienz = Erwachsene ÷ Arbeitsplätze). Die Gebäudeinfo zeigt den tatsächlichen Ertrag und den Prozentwert.
 - **Müll und Hygiene:** Menschen und laufende Anlagen erzeugen Müll. Die Recycling-Station reinigt ihn. Über 100 Müll sinkt die Hygiene und damit die Gesundheit.
 
-## 9. Schwerpunkte
+## 9. Politik
 
-Du wählst jederzeit einen Schwerpunkt. Er gilt sofort für die nächste Runde.
+Du wählst jederzeit eine Politik. Sie gilt sofort für die nächste Runde.
 
-| Schwerpunkt | Wirkung |
+| Politik | Wirkung |
 | --- | --- |
 | Ausgeglichen | Keine Vor- oder Nachteile |
 | Versorgung | +2 Nahrung, +2 Wasser, +1 O₂ pro Runde |
 | Ausbau | +25 % Erz, Silizium, Eis, Metall und Halbleiter (aufgerundet) |
 | Sicherheit | +2 Gesundheit, Tierangriffe 2 Stufen schwächer, Infektionen brauchen 1 Medizin weniger (mindestens 1) |
 | Familie | +50 % Geburtenfortschritt, +1 Zufriedenheit pro Runde |
+| Geschlechtertrennung | −50 % Geburtenfortschritt (Gegenpunkt zu Familie) |
 
 ## 10. Ereignisse
 

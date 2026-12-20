@@ -239,7 +239,7 @@
     if (!state || state.phase !== 'playing') return;
     const b = L.buildingAt(state, tile.x, tile.y);
     if (!b) {
-      if (clearBuildingSelection()) setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your focus.'));
+      if (clearBuildingSelection()) setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your policy.'));
       return;
     }
     selectedBuildingId = b.id;
@@ -340,7 +340,7 @@
       refreshHoverValid();
       renderBuildCards();
       scheduleDraw();
-      setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your focus.'));
+      setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your policy.'));
       return;
     }
     const missing = L.missingCosts(state, tool);
@@ -416,7 +416,7 @@
       mpAct({ type: 'focus', focus: focusId }).then(function (res) {
         if (!mp || !state || !res.ok) return;
         const def = L.FOCUSES[focusId];
-        setHint('info', tr('Focus: {name}.', { name: tr(def.name) }), tr(def.description));
+        setHint('info', tr('Politics: {name}.', { name: tr(def.name) }), tr(def.description));
         scheduleDraw();
       });
       return;
@@ -429,7 +429,7 @@
     let detail = tr(def.description);
     if (next && next.active) detail += ' ' + tr('Next goal: {title}', { title: tr(next.active.title) });
     autoSave();
-    setHint('info', tr('Focus: {name}.', { name: tr(def.name) }), detail);
+    setHint('info', tr('Politics: {name}.', { name: tr(def.name) }), detail);
     scheduleDraw();
   }
 

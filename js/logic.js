@@ -61,13 +61,14 @@
     { id: 'schutz', name: 'Protection' },
   ]);
 
-  const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family']);
+  const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family', 'separation']);
   const FOCUSES = Object.freeze({
     balanced: Object.freeze({ id: 'balanced', name: 'Balanced', short: 'No bonuses', description: 'No advantages or disadvantages. The colony runs as normal.' }),
     supply: Object.freeze({ id: 'supply', name: 'Supply', short: '+2 food · +2 water · +1 O₂', description: 'Better logistics: +2 food, +2 water and +1 O₂ per round.', supply: Object.freeze({ food: 2, water: 2, oxygen: 1 }) }),
     industry: Object.freeze({ id: 'industry', name: 'Expansion', short: '+25 % material yield', description: 'Mining and manufacturing run at full tilt: +25 % ore, silicon, ice, metal and semiconductors (rounded up).', industryMult: 1.25 }),
     safety: Object.freeze({ id: 'safety', name: 'Safety', short: '+2 health · better protection', description: 'Guards and prevention: +2 health per round. Wild animal attacks are 2 levels weaker, infections need 1 medicine less (min. 1).', healthBonus: 2, beastReduction: 2, medicineReduction: 1 }),
     family: Object.freeze({ id: 'family', name: 'Family', short: '+50 % births · +1 satisfaction', description: 'Child support: birth progress +50 % and +1 satisfaction per round.', birthMult: 1.5, satisfactionBonus: 1 }),
+    separation: Object.freeze({ id: 'separation', name: 'Gender Segregation', short: '−50 % births', description: 'Separate living areas for men and women: birth progress falls by 50 %.', birthMult: 0.5 }),
   });
 
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
@@ -152,7 +153,7 @@
     { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
     { id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
     { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections and with buildings. A fence that ends at the edge of the field is closed there. A closed fence around the base and all buildings keeps the animals out.' },
-    { id: 'focus', title: 'Pick a focus (e.g. Supply).', hint: 'Focuses tell the colony what matters most next.' },
+    { id: 'focus', title: 'Pick a policy (e.g. Supply).', hint: 'Policies tell the colony what matters most next.' },
     { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
     { id: 'treatment', title: 'Build a Wastewater Plant.', hint: 'Only on rock. It cleans wastewater and returns water to the supply.' },
     { id: 'recycler', title: 'Build a Recycling Station.', hint: 'It recycles waste, recovers metal and keeps hygiene high. Needs energy and a connection.' },

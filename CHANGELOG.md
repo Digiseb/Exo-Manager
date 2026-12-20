@@ -10,6 +10,16 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.1.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Politik-Option „Geschlechtertrennung“ (EN „Gender Segregation“): senkt den Geburtenfortschritt um 50 % und ist der Gegenpunkt zu „Familie“.
+
+### Geändert
+
+- Der Bereich „Fokus“ heißt jetzt „Politik“ (EN „Politics“, FR „Politique“, ES „Política“). Texte, Hinweise, Sprachpakete und Anleitung sind angepasst.
+
 ## [1.0.0] – 2026-12-20
 
 Erste versionierte Ausgabe von Exo-Manager.
