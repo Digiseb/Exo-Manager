@@ -111,7 +111,7 @@
   const FENCE = Object.freeze({
     id: 'fence', category: 'schutz', name: 'Safety Fence', cost: Object.freeze({ metal: 4 }), icon: 'fence', accent: '#ffb454',
     card: 'Encloses the colony · keeps animals out', upkeep: 'No upkeep',
-    summary: 'Fences join up with fence tiles next to them. A closed fence around the base and all buildings keeps wild animals out. Closed habitats need no fence around each building. On planets without animals no fence is needed.',
+    summary: 'Fences join up with fence tiles and buildings next to them. A fence that ends at the edge of the field is closed there. A closed fence around the base and all buildings keeps wild animals out. Closed habitats need no fence around each building. On planets without animals no fence is needed.',
   });
   const TOOL_ORDER = Object.freeze(ORDER.concat(UTILITY_ORDER, ['fence']));
 
@@ -152,7 +152,7 @@
     { id: 'water', title: 'Get water for the colony.', hint: 'On planets with no or very thin air, build an Ice Extractor and a Water Plant. On other planets, build a Deep Well Pump or a Pond Pump on a pond tile, and a Water Plant. One Water Plant processes up to five sources. All must be connected to the base.' },
     { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
     { id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
-    { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections. A closed fence around the base and all buildings keeps the animals out.' },
+    { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections and with buildings. A fence that ends at the edge of the field is closed there. A closed fence around the base and all buildings keeps the animals out.' },
     { id: 'focus', title: 'Pick a focus (e.g. Supply).', hint: 'Focuses tell the colony what matters most next.' },
     { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
     { id: 'treatment', title: 'Build a Wastewater Plant.', hint: 'Only on rock. It cleans wastewater and returns water to the supply.' },
@@ -756,36 +756,86 @@
     return { connected, status, disconnected, offlineCount, cutOffCount };
   }
 
-  // Zaun: Welche Felder liegen hinter einem geschlossenen Zaun? Flutfüllung vom
-  // Kartenrand über alle Felder, die keine Zaunfelder sind. Basis und alle Gebäude
-  // müssen umschlossen sein, sonst ist die Kolonie nicht geschützt.
+  // Zaun: Zaunfelder und Gebäude sind Wände. Der Spielfeldrand wirkt wie eine
+  // Außenmauer: Ein Zaun, der am Rand endet oder an einem Gebäude am Rand anliegt,
+  // ist dort geschlossen. Die Kolonie ist sicher, wenn Basis und alle Gebäude in
+  // einem Bereich liegen, der durch Zaun oder Rand vom Rest des Feldes getrennt ist.
   function analyzeFence(state) {
     const list = (state.networks && state.networks.fence) || [];
     const walls = new Set();
     for (let i = 0; i < list.length; i += 1) walls.add(tileKey(list[i].x, list[i].y));
-    const seen = new Set();
-    const queue = [];
-    const push = (x, y) => {
-      if (!inBounds(x, y)) return;
-      const key = tileKey(x, y);
-      if (walls.has(key) || seen.has(key)) return;
-      seen.add(key);
-      queue.push({ x, y });
-    };
-    for (let x = 0; x < COLS; x += 1) { push(x, 0); push(x, ROWS - 1); }
-    for (let y = 0; y < ROWS; y += 1) { push(0, y); push(COLS - 1, y); }
-    for (let qi = 0; qi < queue.length; qi += 1) {
-      const cur = queue[qi];
-      for (let d = 0; d < DIRS.length; d += 1) push(cur.x + DIRS[d].dx, cur.y + DIRS[d].dy);
+    for (let i = 0; i < state.buildings.length; i += 1) walls.add(tileKey(state.buildings[i].x, state.buildings[i].y));
+    // Bereiche der freien Felder (ohne Zaun und ohne Gebäude).
+    const comp = new Map();
+    let compCount = 0;
+    for (let y = 0; y < ROWS; y += 1) {
+      for (let x = 0; x < COLS; x += 1) {
+        const k = tileKey(x, y);
+        if (walls.has(k) || comp.has(k)) continue;
+        const id = compCount;
+        compCount += 1;
+        const queue = [{ x, y }];
+        comp.set(k, id);
+        for (let qi = 0; qi < queue.length; qi += 1) {
+          const cur = queue[qi];
+          for (let d = 0; d < DIRS.length; d += 1) {
+            const nx = cur.x + DIRS[d].dx, ny = cur.y + DIRS[d].dy;
+            if (!inBounds(nx, ny)) continue;
+            const nk = tileKey(nx, ny);
+            if (walls.has(nk) || comp.has(nk)) continue;
+            comp.set(nk, id);
+            queue.push({ x: nx, y: ny });
+          }
+        }
+      }
     }
-    const inside = (x, y) => inBounds(x, y) && !walls.has(tileKey(x, y)) && !seen.has(tileKey(x, y));
-    let outside = 0;
-    if (!inside(state.base.x, state.base.y)) outside += 1;
+    const baseComp = comp.get(tileKey(state.base.x, state.base.y));
+    const touchesBaseComp = (x, y) => {
+      for (let d = 0; d < DIRS.length; d += 1) {
+        if (comp.get(tileKey(x + DIRS[d].dx, y + DIRS[d].dy)) === baseComp) return true;
+      }
+      return false;
+    };
+    // Mauern (Zaun und Gebäude), die an den Bereich der Basis grenzen oder über
+    // eine Kette benachbarter Mauern daran hängen, gehören zur Kolonie. Zaun auf
+    // Gebäude und Gebäude auf Zaun wirken dabei gleich: Beide sind Teil der Mauer.
+    const reach = new Set();
+    const q = [];
+    for (let i = 0; i < list.length; i += 1) {
+      const k = tileKey(list[i].x, list[i].y);
+      if (!reach.has(k) && touchesBaseComp(list[i].x, list[i].y)) { reach.add(k); q.push({ x: list[i].x, y: list[i].y }); }
+    }
     for (let i = 0; i < state.buildings.length; i += 1) {
       const b = state.buildings[i];
-      if (!inside(b.x, b.y)) outside += 1;
+      const k = tileKey(b.x, b.y);
+      if (!reach.has(k) && touchesBaseComp(b.x, b.y)) { reach.add(k); q.push({ x: b.x, y: b.y }); }
     }
-    return { tiles: list.length, enclosed: list.length > 0 && outside === 0, outside: outside, inside: inside, walls: walls };
+    for (let qi = 0; qi < q.length; qi += 1) {
+      const cur = q[qi];
+      for (let d = 0; d < DIRS.length; d += 1) {
+        const nx = cur.x + DIRS[d].dx, ny = cur.y + DIRS[d].dy;
+        const nk = tileKey(nx, ny);
+        if (reach.has(nk) || !walls.has(nk)) continue;
+        reach.add(nk);
+        q.push({ x: nx, y: ny });
+      }
+    }
+    let outside = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!reach.has(tileKey(b.x, b.y))) outside += 1;
+    }
+    // Steht die Basis im Bereich, der das ganze Feld umfasst (alle vier Ecken),
+    // dann trennt kein Zaun die Kolonie ab (z. B. ein leerer Zaunring anderswo).
+    const corners = [[0, 0], [COLS - 1, 0], [0, ROWS - 1], [COLS - 1, ROWS - 1]];
+    let cornersInBase = 0;
+    for (let i = 0; i < corners.length; i += 1) {
+      if (comp.get(tileKey(corners[i][0], corners[i][1])) === baseComp) cornersInBase += 1;
+    }
+    const enclosed = list.length > 0 && outside === 0 && baseComp !== undefined && cornersInBase < 4;
+    // "Drinnen" sind freie Felder im Bereich der Basis und Gebäude an der Mauer.
+    const inside = (x, y) => comp.get(tileKey(x, y)) === baseComp || (reach.has(tileKey(x, y)) && Boolean(buildingAt(state, x, y)));
+    return { tiles: list.length, enclosed: enclosed, outside: outside, inside: inside, walls: walls, reach: reach };
   }
 
   // Geschlossener Startzaun um Basis und alle Startgebäude (für vorbereitete Missionen).
@@ -1030,13 +1080,16 @@
     // Multiplayer: Felder, auf denen ein anderer Spieler schon baut, sind belegt.
     if (isForeignTile(state, x, y)) return { ok: false, reason: 'foreign' };
     // Regeln für belegte Felder:
-    // - Ein Gebäude darf auf ein Anschlussfeld gebaut werden (das Anschlussfeld bleibt darunter).
-    // - Auf ein bestehendes Gebäude darf kein Anschlussfeld und kein Zaunfeld: Gebäude reichen
-    //   den Anschluss an Nachbarn weiter und werden nie abgerissen.
-    // - Zaunfelder sind Wände und dürfen nicht überbaut werden. Ein Anschlussfeld darf unter
-    //   einem Zaunfeld hindurchlaufen (Weg, Kabel und Rohr unter dem Zaun).
-    if (buildingAt(state, x, y)) return { ok: false, reason: 'occupied' };
-    if (fenceAt(state, x, y) && type !== 'link') return { ok: false, reason: 'fenceTaken' };
+    // - Ein Gebäude darf auf ein Anschlussfeld oder ein Zaunfeld gebaut werden
+    //   (Anschluss und Zaun bleiben darunter und wirken weiter; das Gebäude wird
+    //   damit Teil des Zauns).
+    // - Ein Zaunfeld darf auf ein Gebäude gesetzt werden: Das Gebäude wird zur
+    //   Außenmauer und zählt als Teil des Zauns.
+    // - Auf ein Gebäude darf kein Anschlussfeld und kein zweiter Zaun. Gebäude reichen
+    //   den Anschluss an Nachbarn weiter und werden nie abgerissen. Ein Anschlussfeld
+    //   darf unter einem Zaunfeld hindurchlaufen (Weg, Kabel und Rohr unter dem Zaun).
+    if (buildingAt(state, x, y) && type !== 'fence') return { ok: false, reason: 'occupied' };
+    if (fenceAt(state, x, y) && type === 'fence') return { ok: false, reason: 'fenceTaken' };
     if (type === 'link' && utilityAt(state, x, y)) return { ok: false, reason: 'utility' };
     const tile = tileAt(state, x, y);
     if (isNet) {
@@ -1643,7 +1696,7 @@
       if (result.event.type === 'beasts') {
         return {
           tone: 'bad', text: tr('Wild animals attack – {count} {colonists} killed!', { count: n, colonists: tr(n === 1 ? 'colonist' : 'colonists') }),
-          detail: tr('Attack strength {strength}. Close the fence around the base and all buildings.', { strength: result.event.strength }) +
+          detail: tr('Attack strength {strength}. Close the fence around the base and all buildings – or connect it to the edge of the field.', { strength: result.event.strength }) +
             (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra,
         };
       }
@@ -1783,7 +1836,7 @@
       return { tone: 'info', text: tr('A connection is already on this tile.'), detail: tr('This tile is already connected. Choose a free tile.') };
     }
     if (check.reason === 'fenceTaken') {
-      return { tone: 'info', text: tr('A fence is already on this tile.'), detail: tr('Fence tiles cannot be built over. Choose a free tile.') };
+      return { tone: 'info', text: tr('A fence is already on this tile.'), detail: tr('Each tile can hold only one fence.') };
     }
     if (check.reason === 'bounds') return { tone: 'info', text: tr('This tile is outside the map.'), detail: tr('Choose a tile inside the grid.') };
     if (check.reason === 'phase') return { tone: 'info', text: tr('The mission has already ended.'), detail: tr('Start a new colony to keep building.') };
@@ -1830,7 +1883,7 @@
     const def = toolDef(type);
     if (!def) return { tone: 'info', text: tr('Choose a structure.'), detail: '' };
     if (type === 'fence') {
-      return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click an empty tile (not the base or a crater). Each fenced tile costs {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
+      return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click an open tile or an existing building (not the base or a crater). Each fenced tile costs {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
     }
     if (isUtility(type)) {
       return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click a free tile (not the base, a crater or a building). A building can later be built on a connection tile. Cost: {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
@@ -2083,7 +2136,7 @@
       const f = analyzeFence(state);
       return {
         tone: f.enclosed ? 'good' : 'info', text: tr('Fence tile placed.'),
-        detail: f.enclosed ? tr('The fence is closed around the colony. Wild animals cannot get in.') : tr('The fence is not closed yet. It must surround the base and all buildings.'),
+        detail: f.enclosed ? tr('The fence is closed around the colony. Wild animals cannot get in.') : tr('The fence is not closed yet. It must surround the base and all buildings – or connect to the edge of the field.'),
       };
     }
     if (isUtility(type)) return describeNetworkPlacement(type, state);
@@ -2113,7 +2166,7 @@
     if (animalsOn(state)) {
       const fence = analyzeFence(state);
       if (fence.tiles > 0 && !fence.enclosed) {
-        return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { name }), detail: tr('Wild animals can get in. Extend the fence so it surrounds the base and all buildings.') };
+        return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { name }), detail: tr('Wild animals can get in. Extend the fence so it surrounds the base and all buildings, or connect it to the edge of the field.') };
       }
     }
     return { tone: 'good', text: tr('{name} built.', { name }), detail: base };

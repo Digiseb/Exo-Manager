@@ -1845,12 +1845,13 @@
 
   // Zaun: Zaunfelder schließen sich zu einer durchgehenden Linie zusammen
   // (auch über Ecken). Ein geschlossener Ring umgibt die ganze Kolonie.
-  function drawFenceNetwork(ctx, state) {
+  function drawFenceNetwork(ctx, state, connectList) {
     const list = (state.networks && state.networks.fence) || [];
     if (!list.length) return;
     const key = function (x, y) { return x + ',' + y; };
     const own = new Set();
-    for (let i = 0; i < list.length; i += 1) own.add(key(list[i].x, list[i].y));
+    const full = connectList || list;
+    for (let i = 0; i < full.length; i += 1) own.add(key(full[i].x, full[i].y));
     const segs = [];
     for (let i = 0; i < list.length; i += 1) {
       const t = list[i];
@@ -1911,6 +1912,18 @@
       ctx.fill();
     }
     ctx.restore();
+  }
+
+  // Zeichnet nur die Zaunfelder, die auf einem Gebäude sitzen, samt Verbindungen
+  // zu benachbarten Zaunfeldern. So wird ein Gebäude sichtbar Teil des Zauns.
+  function drawFenceOnBuildings(ctx, state) {
+    const all = (state.networks && state.networks.fence) || [];
+    if (!all.length || !state.buildings.length) return;
+    const bset = new Set();
+    for (let i = 0; i < state.buildings.length; i += 1) bset.add(state.buildings[i].x + ',' + state.buildings[i].y);
+    const onB = all.filter(function (t) { return bset.has(t.x + ',' + t.y); });
+    if (!onB.length) return;
+    drawFenceNetwork(ctx, { buildings: state.buildings, networks: { fence: onB } }, all);
   }
 
   // Hebt ein ausgewähltes Gebäude hervor und zeigt seine direkten Verbindungen
@@ -2299,6 +2312,10 @@
         if (!ruin && working && AMBIENT_TYPES.indexOf(b.type) !== -1) ambient = true;
         ctx.restore();
       }
+
+      // Zaunfelder auf Gebäuden: eigener Durchgang über den Gebäuden, damit die
+      // Außenmauer am Gebäude sichtbar ist.
+      drawFenceOnBuildings(ctx, state);
 
       // Ausgewähltes Gebäude mit seinen Verbindungen hervorheben
       if (selected) drawSelection(ctx, state, selected);
