@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.16.0] – 2026-12-20
+
+### Geändert
+- Der Knopf „Spielanleitung lesen“ steht jetzt zwischen der Sprachauswahl und der Auswahl des Spielmodus. Er ist als deutliche, volle Breite gehende Schaltfläche gestaltet, damit er sofort auffällt.
+- Die Anleitungen in allen 26 Sprachen beschreiben die neue Position des Knopfs.
+
 ## [1.15.0] – 2026-12-20
 
 ### Neu

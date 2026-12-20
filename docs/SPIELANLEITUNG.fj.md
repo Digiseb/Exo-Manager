@@ -34,7 +34,7 @@ iTukutuku tale:
 - **Akaude:** cakava e dua na akaude se curu mai ena yaca ni vakayagataki kei na code. Na code e vakaraitaki e dua ga na gauna ka cakacaka vaka password. Maroroya vinaka. Na akaude kei na qito maroroi e tiko walega ena browser (localStorage). Kevaka o bokoca na itukutuku ni browser, sa yali. Na multiplayer e sega ni gadreva na akaude.
 - **Kampeni:** na lista ni misioni kei na kena toso. Na misioni e dolavi walega muri na kena qaqa na misioni makawa.
 - **Mode ni qito:** ena qito salasala kei na multiplayer o digia na Totolo, Standard se Dredre. Na mode e virikotora na ivurevure ni tekivu kei na vakayagataki, ka ena multiplayer na naba ni rauni; na kampeni e tu ga na kena naba.
-- **iTukutuku ena tabana ni tekivu:** na buto "Wilika na iTukutuku ni qito" ena ruku ni tolu na sala ni qito e dolava na iTukutuku ena vosa o digitaka, sega ni tekivutaka e dua na qito.
+- **iTukutuku ena tabana ni tekivu:** na buto "Wilika na iTukutuku ni qito" ena maliwa ni digidigi ni vosa kei na tolu na sala ni qito e dolava na iTukutuku ena vosa o digitaka, sega ni tekivutaka e dua na qito.
 - **iTukutuku ena loma ni qito:** na buto "iTukutuku" ena dela ni ulutale e dolava na iTukutuku ni qito ena vosa o digitaka, sega ni biuta na qito. Coko ena "Coko", `Esc` se ena kiliki ena yasa ni kena.
 - **Vosa:** na tabana ni tekivu e vakaraitaka na ruasagavulu ka ono na buto ni vosa; ena Arabiki na interface e lako mai na imatau ki na imawi. Ena loma ni qito o veisautaka na vosa ena dela i matau. "Lesu" e kauti iko mai na kena buli kece ki na tabana ni tekivu.
 

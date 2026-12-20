@@ -34,7 +34,7 @@ Maelezo zaidi:
 - **Akaunti:** fungua akaunti au ingia na jina la mtumiaji na msimbo. Msimbo unaonyeshwa mara moja na hufanya kazi kama nenosiri. Uweke salama. Akaunti na hifadhi zipo kwenye kivinjari tu (localStorage). Ukifuta data ya kivinjari, zinaondoka. Wachezaji wengi hawahitaji akaunti.
 - **Kampeni:** orodha ya dhamira pamoja na maendeleo. Dhamira hufunguka tu baada ya iliyotangulia kushindwa.
 - **Hali ya mchezo:** kwenye mchezo huru na wachezaji wengi unachagua Haraka, Kawaida au Ngumu. Hali huweka rasilimali za kuanzia na matumizi, na kwa wachezaji wengi pia idadi ya raundi; kampeni ina thamani maalum.
-- **Mwongozo kwenye ukurasa wa mwanzo:** kitufe cha "Soma mwongozo wa mchezo" chini ya njia tatu za kucheza hufungua mwongozo kwa lugha iliyochaguliwa bila kuanza mchezo.
+- **Mwongozo kwenye ukurasa wa mwanzo:** kitufe cha "Soma mwongozo wa mchezo" kati ya uchaguzi wa lugha na njia tatu za kucheza hufungua mwongozo kwa lugha iliyochaguliwa bila kuanza mchezo.
 - **Mwongozo kwenye mchezo:** kitufe cha "Mwongozo" juu ya kichwa hufungua mwongozo wa mchezo kwa lugha iliyochaguliwa bila kuondoka kwenye mchezo. Funga kwa "Funga", `Esc` au bonyeza kando yake.
 - **Lugha:** ukurasa wa mwanzo unaonyesha vitufe ishirini na sita vya lugha; kwa Kiarabu kiolesura kinaenda kutoka kulia kwenda kushoto. Kwenye mchezo unabadilisha lugha juu kulia. "Nyuma" hukurudisha kutoka dirisha lolote dogo hadi ukurasa wa mwanzo.
 

@@ -34,7 +34,7 @@ Weitere Hinweise:
 - **Konten:** Konto anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg. Der Multiplayer braucht kein Konto.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
 - **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
-- **Anleitung auf der Startseite:** Der Knopf „Spielanleitung lesen“ unter den drei Spieloptionen öffnet die Anleitung in der gewählten Sprache, ohne ein Spiel zu starten.
+- **Anleitung auf der Startseite:** Der Knopf „Spielanleitung lesen“ zwischen der Sprachauswahl und den drei Spieloptionen öffnet die Anleitung in der gewählten Sprache, ohne ein Spiel zu starten.
 - **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
 - **Sprache:** Die Startseite zeigt sechsundzwanzig Sprachknöpfe; bei Arabisch läuft die Oberfläche von rechts nach links. Im Spiel wechselst du die Sprache oben rechts. Mit „Zurück“ kommst du von jedem Unterfenster zur Startseite.
 

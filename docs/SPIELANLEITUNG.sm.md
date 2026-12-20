@@ -34,7 +34,7 @@ Fa'amatalaga atili:
 - **Tala:** fausia se tala pe saini i totonu i le igoa fa'aaoga ma le code. O le code e tasi le taimi e fa'aalia ma e fai ma upu fa'alilolilo. Teu malu. O tala ma ta'aloga teu e na'o totonu o le browser (localStorage). Afai e tape lau fa'amaumauga o le browser, ua leai. E le mana'omia e le multiplayer se tala.
 - **Campaign:** lisi o misiona ma le alualu i luma. E na'o le misiona a mae'a le muamua e tatalaina.
 - **Faiga ta'aloga:** i le ta'aloga saoloto ma le multiplayer e te filifilia Vave, Standard po'o Faigata. O le faiga e tu'u ai mea amata ma le fa'aaogaina, ma i le multiplayer le numera o ta'amilosaga; e tumau fa'amaumauga a le campaign.
-- **Ta'iala i le itulau amata:** o le fa'amau „Faitau le ta'iala o le ta'aloga“ i lalo o avanoa e tolu e tatalaina ai le ta'iala i le gagana ua filifilia e aunoa ma le amataina o se ta'aloga.
+- **Ta'iala i le itulau amata:** o le fa'amau „Faitau le ta'iala o le ta'aloga“ i le va o le filifiliga o le gagana ma avanoa e tolu e tatalaina ai le ta'iala i le gagana ua filifilia e aunoa ma le amataina o se ta'aloga.
 - **Ta'iala i totonu o le ta'aloga:** o le fa'amau „Ta'iala“ i le pito i luga o le ulu e tatalaina ai le ta'iala o le ta'aloga i le gagana ua filifilia e aunoa ma le tu'ua o le ta'aloga. Tapuni i le „Tapuni“, `Esc` po'o se kiliki i tafatafa.
 - **Gagana:** o le itulau amata e fa'aalia ai le luasefulu ono fa'amau gagana; i le fa'arabia e fa'agaioi le fale fa'atonu mai le ta'atau i le agavale. I totonu o le ta'aloga e te suia le gagana i le pito i luga taumatau. O le „Toe fo'i“ e toe fa'afo'i mai so'o se subwindow i le itulau amata.
 

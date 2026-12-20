@@ -34,7 +34,7 @@ latlh Sov:
 - **Accounts:** account chenmoH pagh username 'ej code lo' 'ej yI'el. code wa'logh 'anglu' 'ej password rur. yIpol. Accounts saved games je browserDaq neH 'oH (localStorage). browser data Qaw'DI' Qaw'lu'. Multiplayer account po'be'.
 - **Campaign:** missions list progress je. wa' mission neH Davlu'DI' next mission poS.
 - **Game mode:** free play multiplayervaD Fast, Standard pagh Hard wIv. mode starting resources consumption je, multiplayerDaq rondmey je Set; campaign fixed values ghaj.
-- **Guide on the start page:** three play options bIngDaq "Read the game guide" button guide poS, Hol wIvlu'bogh lo' 'ej game taghbe'.
+- **Guide on the start page:** Hol wIv 'ej three play options betweenDaq "Read the game guide" button guide poS, Hol wIvlu'bogh lo' 'ej game taghbe'.
 - **Guide in the game:** header DungDaq "Guide" button game guide poS, Hol wIvlu'bogh lo' 'ej game mevbe'. "Close", `Esc`, pagh dan click lo' 'ej SoQmoH.
 - **Language:** start screen twenty-six language buttonmey 'ang. gameDaq nIH DungDaq Hol DachoH. "Back" subwindow Hochvo' start screen cheghmoH.
 

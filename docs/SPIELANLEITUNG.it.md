@@ -34,7 +34,7 @@ Altre informazioni:
 - **Account:** crea un account oppure accedi con nome utente e codice. Il codice viene mostrato una sola volta e vale come password. Conservalo con cura. Account e salvataggi esistono solo nel browser (localStorage). Se cancelli i dati del browser, spariscono. Il multigiocatore non richiede un account.
 - **Campagna:** elenco delle missioni con i progressi. Una missione si sblocca solo dopo aver vinto la precedente.
 - **Modalità di gioco:** nel gioco libero e nel multigiocatore scegli Veloce, Standard o Difficile. La modalità stabilisce risorse iniziali e consumi e, nel multigiocatore, anche il numero di turni; la campagna ha valori fissi.
-- **Guida sulla pagina iniziale:** il pulsante "Leggi la guida del gioco" sotto le tre opzioni di gioco apre la guida nella lingua scelta senza avviare una partita.
+- **Guida sulla pagina iniziale:** il pulsante "Leggi la guida del gioco" tra la scelta della lingua e le tre opzioni di gioco apre la guida nella lingua scelta senza avviare una partita.
 - **Guida nel gioco:** il pulsante "Guida" in alto nell'intestazione apre la guida del gioco nella lingua scelta senza uscire dalla partita. Si chiude con "Chiudi", `Esc` o un clic accanto.
 - **Lingua:** la pagina iniziale mostra ventisei pulsanti di lingua; con l'arabo l'interfaccia va da destra a sinistra. Nel gioco cambi lingua in alto a destra. "Indietro" riporta dalla finestra secondaria alla pagina iniziale.
 

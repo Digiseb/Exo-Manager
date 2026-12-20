@@ -34,7 +34,7 @@ Keterangan lain:
 - **Akun:** buat akun atau masuk dengan nama pengguna dan kode. Kode ditampilkan sekali dan berfungsi sebagai kata sandi. Simpan baik-baik. Akun dan simpanan hanya ada di browser (localStorage). Jika kamu menghapus data browser, semua itu hilang. Multipemain tidak butuh akun.
 - **Kampanye:** daftar misi dengan kemajuan. Sebuah misi terbuka hanya setelah misi sebelumnya dimenangkan.
 - **Mode permainan:** di permainan bebas dan multipemain kamu memilih Cepat, Standar, atau Sulit. Mode menentukan sumber daya awal dan konsumsi, di multipemain juga jumlah ronde; kampanye memakai nilai tetap.
-- **Panduan di halaman awal:** tombol "Baca panduan permainan" di bawah tiga opsi bermain membuka panduan dalam bahasa yang dipilih tanpa memulai permainan.
+- **Panduan di halaman awal:** tombol "Baca panduan permainan" di antara pilihan bahasa dan tiga opsi bermain membuka panduan dalam bahasa yang dipilih tanpa memulai permainan.
 - **Panduan di dalam permainan:** tombol "Panduan" di bagian atas header membuka panduan permainan dalam bahasa yang dipilih tanpa keluar dari permainan. Tutup dengan "Tutup", `Esc`, atau klik di sebelahnya.
 - **Bahasa:** halaman awal menampilkan dua puluh enam tombol bahasa; dengan bahasa Arab, antarmuka berjalan dari kanan ke kiri. Di dalam permainan kamu mengganti bahasa di kanan atas. "Kembali" mengembalikanmu dari subjendela mana pun ke halaman awal.
 

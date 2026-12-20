@@ -34,7 +34,7 @@ Kātahi kōwhiria tētahi o ngā huarahi e toru:
 - **Ngā pūkete:** waihangatia he pūkete, takiuruhia rānei mā te ingoa kaiwhakamahi me te nama. Ka whakaatuhia te nama kotahi anake, ā, he kupu huna tēnā. Puritia kia haumaru. Ko ngā pūkete me ngā kēmu kua tiakina kei te pūtirotiro anake (localStorage). Ki te mukua ngā raraunga pūtirotiro, ka ngaro. Kāore he pūkete e hiahiatia mō te tākaro takitini.
 - **Kampena:** te rārangi o ngā mīhana me te haere. Ka huaki he mīhana ina toa te mīhana o mua.
 - **Aratau kēmu:** i te tākaro noa me te tākaro takitini ka kōwhiria e koe Tere, Māori, Pakeke rānei. Ka whakatau te aratau i ngā rawa tīmatanga me te whakamahi, ā, i te tākaro takitini hoki te maha o ngā rauna; he uara pūmau ō te kampena.
-- **Aratohu i te whārangi tīmata:** ka whakatuwhera te pā "Pānuitia te aratohu kēmu" i raro i ngā huarahi tākaro e toru i te aratohu i te reo kua kōwhiria, me te kore e tīmata he kēmu.
+- **Aratohu i te whārangi tīmata:** ka whakatuwhera te pā "Pānuitia te aratohu kēmu" i waenga i te kōwhiringa reo me ngā huarahi tākaro e toru i te aratohu i te reo kua kōwhiria, me te kore e tīmata he kēmu.
 - **Aratohu i te kēmu:** ka whakatuwhera te pā "Aratohu" i te tihi o te pane i te aratohu kēmu i te reo kua kōwhiria, me te kore e wehe i te kēmu. Katia mā te "Katia", mā te `Esc`, mā te pāwhiri rānei i te taha.
 - **Reo:** ka whakaatu te whārangi tīmata i ngā pā reo e rua tekau mā ono; mō te reo Arabiana ka rere te atanga ki te taha mauī ki te taha matau. I te kēmu ka huri koe i te reo i te taha matau o runga. Ka hoki te "Hoki" mai i ngā matapihi iti katoa ki te whārangi tīmata.
 

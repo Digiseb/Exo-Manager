@@ -40,7 +40,7 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb454'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%231b1308'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='9' transform='rotate(-24 32 32)' fill='none' stroke='%231b1308' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=1.15.0">
+  <link rel="stylesheet" href="styles.css?v=1.16.0">
 </head>
 <body>
   <!-- Icon-Sprite: alles aus Canvas-Formen bzw. Inline-SVG, keine externen Assets -->
@@ -216,6 +216,9 @@
               <button class="lang-btn" type="button" data-lang="bn" lang="bn" aria-pressed="false">বাংলা</button>
             </div>
           </div>
+          <div class="home-block home-guide-block">
+            <button class="home-guide" id="home-guide" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span class="home-guide-txt" data-i18n="Read the game guide">Read the game guide</span><span class="home-guide-arrow" aria-hidden="true">→</span></button>
+          </div>
           <div class="home-divider" aria-hidden="true"></div>
           <div class="home-block">
             <h2 class="home-step" id="start-home-title" data-i18n="How do you want to play?">How do you want to play?</h2>
@@ -235,9 +238,6 @@
                 <span class="home-option-txt"><b data-i18n="Multiplayer mode">Multiplayer mode</b><small data-i18n="2–4 players on one planet">2–4 players on one planet</small></span>
                 <span class="home-option-arrow" aria-hidden="true">→</span>
               </button>
-            </div>
-            <div class="home-guide-row">
-              <button class="home-guide" id="home-guide" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="Read the game guide">Read the game guide</span></button>
             </div>
           </div>
         </div>
@@ -339,7 +339,7 @@
       </section>
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
-      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.15.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
+      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.16.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
     </main>
   </div>
 
@@ -590,6 +590,6 @@
     </div>
   </div>
 
-  <script src="js/app.bundle.js?v=1.15.0" defer></script>
+  <script src="js/app.bundle.js?v=1.16.0" defer></script>
 </body>
 </html>

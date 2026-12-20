@@ -34,7 +34,7 @@ Sa'an nan zaɓi ɗaya daga cikin zaɓuɓɓuka uku:
 - **Asusu:** ƙirƙiri asusu ko shiga da sunan mai amfani da lamba. Ana nuna lambar sau ɗaya kuma tana aiki a matsayin kalmar sirri. Ka adana ta. Asusu da ajiya suna zama a burauza kawai (localStorage). Idan ka goge bayanan burauza, sun tafi. Wasa tare ba ya bukatar asusu.
 - **Kamfen:** jerin ayyuka tare da ci gaba. Aiki na buɗewa ne kawai bayan an ci na baya.
 - **Yanayin wasa:** a wasa kyauta da wasa tare kana zaɓar Mai sauri, Daidaitacce ko Mai wahala. Yanayin yana ƙayyade albarkatun farawa da amfani, a wasa tare kuma yawan zagayen; kamfen yana da ƙayyadaddun ƙima.
-- **Jagora a shafin farko:** maɓallin "Karanta jagorar wasa" a ƙarƙashin zaɓuɓɓukan wasa uku yana buɗe jagorar a harshen da aka zaɓa ba tare da fara wasa ba.
+- **Jagora a shafin farko:** maɓallin "Karanta jagorar wasa" tsakanin zaɓin harshe da zaɓuɓɓukan wasa uku yana buɗe jagorar a harshen da aka zaɓa ba tare da fara wasa ba.
 - **Jagora a cikin wasa:** maɓallin "Jagora" a saman kan shafi yana buɗe jagorar wasa a harshen da aka zaɓa ba tare da barin wasan ba. Rufe ta da "Rufe", `Esc` ko danna gefen.
 - **Harshe:** shafin farko yana nuna maɓallan harshe ashirin da shida; da Larabci dubawa na tafiya daga dama zuwa hagu. A cikin wasa kana canza harshe a saman dama. "Baya" yana mayar da kai daga kowane ƙaramin shafi zuwa shafin farko.
 

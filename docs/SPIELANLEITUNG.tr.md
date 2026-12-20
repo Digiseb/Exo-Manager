@@ -34,7 +34,7 @@ Daha fazla bilgi:
 - **Hesaplar:** hesap oluştur ya da kullanıcı adı ve kodla giriş yap. Kod bir kez gösterilir ve şifre olarak çalışır. Onu güvende tut. Hesaplar ve kayıtlar yalnızca tarayıcıda (localStorage) bulunur. Tarayıcı verilerini silersen onlar da gider. Çok oyunculu mod hesap gerektirmez.
 - **Kampanya:** ilerlemeyle birlikte görev listesi. Bir görev ancak öncekisi kazanıldıktan sonra açılır.
 - **Oyun modu:** serbest oyunda ve çok oyunculu modda Hızlı, Standart veya Zor seçersin. Mod başlangıç kaynaklarını ve tüketimi, çok oyunculu modda ayrıca tur sayısını belirler; kampanyanın sabit değerleri vardır.
-- **Başlangıç sayfasında rehber:** üç oyun seçeneğinin altındaki „Oyun rehberini oku“ düğmesi rehberi seçilen dilde açar ve bir oyun başlatmaz.
+- **Başlangıç sayfasında rehber:** dil seçimi ile üç oyun seçeneği arasındaki „Oyun rehberini oku“ düğmesi rehberi seçilen dilde açar ve bir oyun başlatmaz.
 - **Oyunda rehber:** üst çubuktaki „Rehber“ düğmesi oyun rehberini seçilen dilde açar ve oyundan çıkmaz. „Kapat“, `Esc` veya yanına tıklayarak kapat.
 - **Dil:** başlangıç ekranı yirmi altı dil düğmesi gösterir. Oyunda dili sağ üstte değiştirirsin. „Geri“ seni her alt pencereden başlangıç ekranına götürür.
 

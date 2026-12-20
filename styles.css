@@ -824,15 +824,18 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .lang-btn.is-selected::before { content: "✓"; font-weight: 900; }
 .home-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--line-strong), transparent); }
 .home-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.home-guide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.home-guide-block { gap: 0; }
 .home-guide {
-  display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
-  background: transparent; border: 1px solid rgba(148, 170, 204, 0.28);
-  color: #eef3fb; font: inherit; font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; border-radius: 12px; cursor: pointer;
+  text-align: start; background: linear-gradient(135deg, rgba(255, 180, 84, 0.16), rgba(255, 150, 70, 0.06));
+  border: 1px solid rgba(255, 200, 120, 0.5); color: #ffe9c4; font: inherit; font-size: 14px; font-weight: 800;
   transition: border-color 0.15s, background 0.15s, color 0.15s;
 }
-.home-guide:hover { border-color: rgba(255, 200, 120, 0.55); background: rgba(255, 180, 84, 0.12); color: #fff; }
-.home-guide .icon { width: 15px; height: 15px; }
+.home-guide:hover { border-color: rgba(255, 216, 150, 0.85); background: linear-gradient(135deg, rgba(255, 190, 100, 0.26), rgba(255, 150, 70, 0.12)); color: #fff; }
+.home-guide .icon { width: 18px; height: 18px; color: var(--amber); flex: none; }
+.home-guide-txt { flex: 1; min-width: 0; }
+.home-guide-arrow { color: var(--amber-2); font-weight: 900; font-size: 16px; flex: none; }
+[dir="rtl"] .home-guide-arrow { transform: scaleX(-1); }
 .home-option {
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px;
   min-height: 168px; padding: 18px 16px; border-radius: 16px; cursor: pointer;
@@ -1062,7 +1065,7 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
   .home-option-ico { width: 40px; height: 40px; }
   .lang-buttons { gap: 8px; }
   .lang-btn { flex: 1 1 calc(50% - 8px); padding: 10px 12px; }
-  .home-guide { min-height: 44px; }
+  .home-guide { min-height: 46px; padding: 12px 14px; }
   .start-home-card { gap: 18px; }
 }
 @media (max-width: 900px) {

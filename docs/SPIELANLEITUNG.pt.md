@@ -34,7 +34,7 @@ Mais informações:
 - **Contas:** cria uma conta ou inicia sessão com nome de utilizador e código. O código é mostrado uma vez e funciona como palavra-passe. Guarda-o bem. As contas e os jogos guardados existem apenas no navegador (localStorage). Se apagares os dados do navegador, desaparecem. O multijogador não precisa de conta.
 - **Campanha:** lista de missões com progresso. Uma missão só desbloqueia depois de a anterior ser ganha.
 - **Modo de jogo:** no jogo livre e no multijogador escolhes Rápido, Padrão ou Difícil. O modo define os recursos iniciais e o consumo, e no multijogador também o número de rondas; a campanha tem valores fixos.
-- **Guia na página inicial:** o botão «Ler o guia do jogo» por baixo das três opções de jogo abre o guia no idioma escolhido sem iniciar um jogo.
+- **Guia na página inicial:** o botão «Ler o guia do jogo» entre a escolha de idioma e as três opções de jogo abre o guia no idioma escolhido sem iniciar um jogo.
 - **Guia no jogo:** o botão «Guia» no topo do cabeçalho abre o guia do jogo no idioma escolhido sem sair do jogo. Fecha-o com «Fechar», `Esc` ou um clique ao lado.
 - **Idioma:** a página inicial mostra vinte e seis botões de idioma; com o árabe a interface funciona da direita para a esquerda. No jogo mudas o idioma no canto superior direito. «Voltar» leva-te de qualquer subjanela de volta à página inicial.
 

@@ -34,7 +34,7 @@ Plura:
 - **Rationes:** rationem crea aut intra cum nomine usoris et codice. Codex semel ostenditur et tamquam tessera valet. Eum diligenter serva. Rationes et ludi servati tantum in navigatro exsistunt (localStorage). Si data navigatri deleveris, perierunt. Ludus multorum ratione non eget.
 - **Expeditio:** index missionum cum progressu. Missio tantum post victam priorem aperitur.
 - **Modus ludi:** in ludo libero et ludo multorum Celerem, Sollemnem aut Difficilem eligis. Modus copias initiales et consumptum ponit, in ludo multorum etiam numerum orbium; expeditio valores fixos habet.
-- **Dux in pagina initiali:** clavis "Ducem ludi legere" sub tribus optionibus ludi ducem in lingua electa aperit, sine ludo incipiendo.
+- **Dux in pagina initiali:** clavis "Ducem ludi legere" inter electionem linguae et tres optiones ludi ducem in lingua electa aperit, sine ludo incipiendo.
 - **Dux in ludo:** clavis "Dux" summo in capite ducem ludi in lingua electa aperit, sine ludo relinquendo. Eum claude cum "Claudere", `Esc` aut tactu iuxta.
 - **Lingua:** pagina initialis viginti sex claves linguarum ostendit; lingua Arabica interfaciem a dextra ad sinistram currit. In ludo linguam summo dextro mutas. "Retro" te ex quolibet subfenestra ad paginam initialem reducit.
 

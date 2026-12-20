@@ -34,7 +34,7 @@ Moanfo:
 - **Ol akaut:** mekim akaut o sain in wantaim nem bilong yusa na kod. Kod i so wanpela taim tasol na em i wok olsem paswod. Holim gut. Ol akaut na ol sev i stap tasol insait long brusa (localStorage). Sapos yu rausim data bilong brusa, ol i pinis. Multiplayer i no nid akaut.
 - **Kampen:** lista bilong ol misin wantaim progres. Wanpela misin i op tasol bihain long misin i go pas i win pinis.
 - **Mod bilong gem:** long fri plei na multiplayer yu makim Spid, Standard o Hat. Mod i makim ol stat risos na yus, na long multiplayer tu namba bilong ol raun; kampen i gat ol namba i stap strong.
-- **Gaed long start page:** buten "Rit long gaed bilong gem" aninit long tripela opsen bilong plei i opim gaed long tokples yu makim, wantaim no statim gem.
+- **Gaed long start page:** buten "Rit long gaed bilong gem" namel long tokples na tripela opsen bilong plei i opim gaed long tokples yu makim, wantaim no statim gem.
 - **Gaed insait long gem:** buten "Gaed" antap long header i opim gaed bilong gem long tokples yu makim, wantaim no lusim gem. Pasim wantaim "Pasim", `Esc` o wanpela klik klostu.
 - **Tokples:** start page i soim 26pela buten bilong tokples; wantaim Arabik skrin i ran long han sut i go long han kais. Insait long gem yu senisim tokples long antap han sut. "Go bek" i bringim yu long start page long olgeta subwindow.
 

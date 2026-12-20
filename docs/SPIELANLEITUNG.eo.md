@@ -34,7 +34,7 @@ Pliaj informoj:
 - **Kontoj:** kreu konton aŭ ensalutu per uzantnomo kaj kodo. La kodo montriĝas unufoje kaj funkcias kiel pasvorto. Konservu ĝin sekure. Kontoj kaj konservaĵoj ekzistas nur en la retumilo (localStorage). Se vi forigas la retumilajn datumojn, ili malaperas. Plurludado ne bezonas konton.
 - **Kampanjo:** listo de misioj kun progreso. Misio malŝlosiĝas nur post kiam la antaŭa estas venkita.
 - **Ludreĝimo:** en libera ludo kaj plurludado vi elektas Rapidan, Norman aŭ Malfacilan. La reĝimo difinas komencajn resursojn kaj konsumon, kaj en plurludado ankaŭ la nombron de rondoj; la kampanjo havas fiksajn valorojn.
-- **Gvidilo sur la startpaĝo:** la butono "Legi la ludgvidilon" sub la tri ludebloj malfermas la gvidilon en la elektita lingvo sen komenci ludon.
+- **Gvidilo sur la startpaĝo:** la butono "Legi la ludgvidilon" inter la lingvoelekto kaj la tri ludebloj malfermas la gvidilon en la elektita lingvo sen komenci ludon.
 - **Gvidilo en la ludo:** la butono "Gvidilo" supre en la kapo malfermas la ludgvidilon en la elektita lingvo sen forlasi la ludon. Fermu ĝin per "Fermi", `Esc` aŭ alklako apude.
 - **Lingvo:** la startpaĝo montras dudek ses lingvobutonojn. En la ludo vi ŝanĝas la lingvon supre dekstre. "Reen" revenigas vin de ĉiu subfenestro al la startpaĝo.
 
