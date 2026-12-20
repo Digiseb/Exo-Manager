@@ -134,7 +134,7 @@ Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält si
 
 ## 11. Multiplayer
 
-1. Server starten: `node server.js`, dann das Spiel über die Serveradresse öffnen (z. B. `http://localhost:3000`).
+1. Öffne die veröffentlichte Website <https://exo-manager-3paeba.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
 2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet und Spielerzahl (2–4) wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
 3. Die anderen Spieler treten mit dem Raumcode bei.
 4. Der Host startet das Spiel.
@@ -170,9 +170,10 @@ Regeln im Multiplayer:
 - `js/logic.js` enthält Regeln und Berechnungen und läuft auch in Node (für Server und Tests).
 - `js/render.js` zeichnet die Karte. Langsame Animationen laufen über einen Timer statt über jeden Frame.
 - `js/main.js` verbindet Oberfläche, Eingabe, Spielstand und Multiplayer.
-- `server.js` nutzt nur Node-Bordmittel (`http`, `fs`, `path`, `crypto`) und liefert Sicherheits-Header inklusive Content-Security-Policy.
+- `server.js` nutzt nur Node-Bordmittel (`http`, `fs`, `path`, `crypto`) und liefert Sicherheits-Header inklusive Content-Security-Policy. Er ist für lokales Spielen und Tests gedacht.
+- `worker.js` bringt dasselbe Spiel und dieselbe Multiplayer-API auf Freebuff Sites (Cloudflare Worker). Räume liegen dort in der D1-Datenbank `DB`.
 - Multiplayer-Endpunkte: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nachrichten für Live-Aktualisierung laufen über Server-Sent Events (Stream), das Token geht im `Authorization`-Header mit.
-- Speicherort der Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
+- Speicherort der lokalen Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
 - Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
 
 ## 15. Lizenz

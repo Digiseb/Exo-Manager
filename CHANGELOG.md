@@ -10,6 +10,19 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.2.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Veröffentlichte Website: <https://exo-manager-3paeba.freebuff.site> (ohne Login erreichbar, auch für Mobilgeräte).
+- `worker.js`: Cloudflare-Worker für die Website. Er liefert die Spieldateien aus und stellt dieselbe Multiplayer-API wie `server.js` bereit; die Räume liegen in der D1-Datenbank `DB`.
+- `site-manifest.json` und der nicht versionierte Ordner `site-assets/` als Veröffentlichungsvorlage für Freebuff Sites.
+- Die Content-Security-Policy der Website erlaubt das Analyse-Skript der Hosting-Plattform, damit die Browser-Konsole fehlerfrei bleibt.
+
+### Geändert
+
+- README und Spielanleitung beschreiben die veröffentlichte Adresse, den Online-Multiplayer und die Schritte für eine neue Veröffentlichung.
+
 ## [1.1.0] – 2026-12-20
 
 ### Hinzugefügt
