@@ -895,6 +895,10 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .resume-actions .btn { padding: 7px 12px; font-size: 11.5px; flex: 1; }
 .resume-actions .btn-ghost { flex: none; }
 .start-foot { margin: 0; padding: 0 6px; font-size: 10.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+.start-copyright { margin: -2px 0 0; padding: 0 6px; font-size: 10.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+.start-copyright a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.start-copyright a:hover { color: #ffe3b8; }
+.round-copy { margin: 0; text-align: center; font-size: 9px; color: var(--muted); white-space: nowrap; }
 @media (max-width: 980px) {
   .start-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .hero-art { order: -1; max-width: 380px; margin: 0 auto; width: 100%; }

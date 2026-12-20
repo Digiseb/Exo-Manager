@@ -633,5 +633,8 @@
     "Only on a pond tile, not on land.": "Uniquement sur une case d'étang, pas sur la terre ferme.",
     "Forecast: drinking water shortage. Check the water pipes and build a water source or a wastewater plant.": "Prévision : manque d'eau potable. Vérifie les conduites d'eau et construis une source d'eau ou une station d'épuration.",
     "{balance}. Check the connections and build a water source or a wastewater plant.": "{balance}. Vérifie les liaisons et construis une source d'eau ou une station d'épuration.",
+    "© 2026 J. m. Marc · Exo-Manager is open source software.": "© 2026 J. m. Marc · Exo-Manager est un logiciel libre.",
+    "MIT License": "Licence MIT",
+    "© 2026 J. m. Marc · MIT License": "© 2026 J. m. Marc · MIT License",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
