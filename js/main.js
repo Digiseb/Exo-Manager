@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.7.0';
+  const APP_VERSION = '1.8.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -45,6 +45,8 @@
   let helperStep = ''; // merkt den letzten Tutorial-Schritt für die Sprechblasen-Animation
   let profile = P.loadProfile();
   let pendingAccount = null; // neues Konto, dessen Code gerade angezeigt wird
+  let startView = 'home'; // Startseite: 'home' | 'new' | 'saves' | 'mp' | 'auth'
+  let authIntent = 'new'; // nach der Anmeldung: 'new' (neues Spiel) oder 'saves' (weiterspielen)
   let mp = null; // laufende Multiplayer-Sitzung: { code, token, view, inGame, ... }
   let mpServerOk = null; // null = noch unbekannt, true/false = Server erreichbar?
   const hotkeyMap = {};
@@ -491,6 +493,25 @@
     [el.langSelect, el.langSelectGame].forEach(function (select) {
       if (select && select.value !== lang) select.value = lang;
     });
+    updateLangButtons();
+  }
+
+  function updateLangButtons() {
+    if (!el.langButtons) return;
+    const lang = T && typeof T.getLanguage === 'function' ? T.getLanguage() : 'en';
+    Array.prototype.forEach.call(el.langButtons.querySelectorAll('[data-lang]'), function (btn) {
+      const on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('is-selected', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function focusStartPanel(panel) {
+    if (!panel) return;
+    const heading = panel.querySelector('h2');
+    if (!heading) return;
+    if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+    window.setTimeout(function () { if (!panel.hidden) heading.focus(); }, 0);
   }
 
   // Spielmodi: Auswahl, Beschriftung und Hinweistexte.
@@ -1015,16 +1036,15 @@
     mpDetachStream();
     mp = null;
     MP.clearSession();
+    startView = wasInGame ? 'home' : 'mp';
     if (wasInGame) {
       state = null;
       el.app.hidden = true;
       el.overlay.hidden = true;
       el.startScreen.hidden = false;
       profile = P.loadProfile();
-      renderStart();
-    } else {
-      renderMpStart();
     }
+    renderStart();
     if (error === 'noroom' || error === 'token') setMpError('mp-error', mpErrorText(error));
   }
 
@@ -1036,6 +1056,7 @@
       if (!res.ok) {
         if (res.error === 'noroom' || res.error === 'token') {
           MP.clearSession();
+          startView = 'mp';
           renderStart();
           setMpError('mp-error', mpErrorText(res.error));
           return;
@@ -1235,14 +1256,14 @@
     const startVisible = el.startScreen && !el.startScreen.hidden;
     if (status === 'lobby') {
       mp.inGame = false;
-      if (startVisible) renderMpStart();
+      if (startVisible) { startView = 'mp'; renderStart(); }
       return;
     }
     if (!view.state) return;
     if (startVisible) {
       // Auf der Startseite: Multiplayer-Spiel betreten (nur wenn nicht schon drin).
       if (!mp.inGame) enterMpGame(view);
-      else renderMpStart();
+      else renderStart();
       return;
     }
     if (!mp.inGame) { enterMpGame(view); return; }
@@ -1292,10 +1313,6 @@
     const user = P.currentUser();
     const view = mp && mp.view ? mp.view : null;
     const status = view ? view.room.status : '';
-    // Der Multiplayer-Bereich steht nur auf der ersten Startseite (ohne Anmeldung).
-    // Auf der angemeldeten Nutzerseite im Einzelspieler-Modus ist er ausgeblendet.
-    panel.hidden = Boolean(user) && status !== 'lobby' && status !== 'playing';
-    if (panel.hidden) return;
     const nameField = $('mp-name-field');
     if (nameField) nameField.hidden = Boolean(user);
     if (mpServerOk === null) {
@@ -1306,6 +1323,8 @@
     $('mp-home').hidden = status === 'lobby' || status === 'playing';
     $('mp-lobby').hidden = status !== 'lobby';
     $('mp-running').hidden = status !== 'playing';
+    const back = panel.querySelector('[data-start-back]');
+    if (back) back.hidden = status === 'lobby' || status === 'playing';
     if (status === 'lobby') renderMpLobby();
     else if (status === 'playing') renderMpRunning();
   }
@@ -1355,6 +1374,7 @@
     MP.createRoom(name, planetId, maxPlayers, gameMode).then(function (res) {
       if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
       mpNewSession(res.code, res.token, res.view);
+      startView = 'mp';
       renderStart();
       mpSyncNow();
     }, function () { setMpError('mp-error', mpErrorText('network')); });
@@ -1370,6 +1390,7 @@
       if (!res.ok) { setMpError('mp-error', mpErrorText(res.error), el.mpCode); return; }
       el.mpCode.value = '';
       mpNewSession(res.code, res.token, res.view);
+      startView = 'mp';
       renderStart();
       mpSyncNow();
     }, function () { setMpError('mp-error', mpErrorText('network')); });
@@ -1403,10 +1424,11 @@
       el.app.hidden = true;
       el.startScreen.hidden = false;
       profile = P.loadProfile();
-      renderStart();
+      startView = 'home';
     } else {
-      renderStart();
+      startView = 'mp';
     }
+    renderStart();
   }
 
   function mpRejoin() {
@@ -1439,14 +1461,11 @@
     });
   }
 
-  // Anmeldung: ohne Konto zeigt die Startseite nur die Anmeldung (neues Konto oder Code).
+  // Anmeldung: erscheint nur, wenn ein Einzelspiel gestartet oder fortgesetzt werden soll.
   function renderAuth() {
     const user = P.currentUser();
+    el.userChip.hidden = !user;
     if (!user) {
-      el.startGrid.hidden = true;
-      el.startFoot.hidden = true;
-      el.authPanel.hidden = false;
-      el.userChip.hidden = true;
       if (pendingAccount) {
         el.authForms.hidden = true;
         el.authReveal.hidden = false;
@@ -1458,10 +1477,6 @@
       }
       return;
     }
-    el.authPanel.hidden = true;
-    el.startGrid.hidden = false;
-    el.startFoot.hidden = false;
-    el.userChip.hidden = false;
     el.userChipName.textContent = tr('Signed in as {name}', { name: user });
   }
 
@@ -1470,21 +1485,48 @@
     renderModeSelects();
     hideStartError();
     hideAuthError();
-    renderAuth();
     const user = P.currentUser();
-    // Solange ein Multiplayer-Spiel läuft, zeigt die Startseite nur den Multiplayer-Bereich.
-    const mpBusy = Boolean(mp && mp.view && mp.view.room.status === 'playing');
-    if (user) {
-      el.startGrid.hidden = mpBusy;
-      el.startFoot.hidden = mpBusy;
-    }
+    const mpStatus = mp && mp.view ? mp.view.room.status : '';
+    if (mpStatus === 'lobby' || mpStatus === 'playing') startView = 'mp';
+    if (!user && (startView === 'new' || startView === 'saves')) startView = 'auth';
+    el.startHome.hidden = startView !== 'home';
+    el.authPanel.hidden = startView !== 'auth';
+    el.startNew.hidden = !(user && startView === 'new');
+    el.startSaves.hidden = !(user && startView === 'saves');
+    el.mpPanel.hidden = startView !== 'mp';
+    el.startFoot.hidden = startView === 'home' || startView === 'mp';
+    renderAuth();
     renderMpStart();
-    if (!user || mpBusy) return;
-    el.startManager.value = profile.manager;
-    el.startColony.value = profile.colonyName;
-    renderPlanets();
-    renderCampaignList();
-    renderResumeList();
+    if (user && startView === 'new') {
+      el.startManager.value = profile.manager;
+      el.startColony.value = profile.colonyName;
+      renderPlanets();
+      renderCampaignList();
+    }
+    if (user && startView === 'saves') renderResumeList();
+  }
+
+  function openStartView(view, panel) {
+    hideStartError();
+    hideAuthError();
+    if ((view === 'new' || view === 'saves') && !P.currentUser()) {
+      authIntent = view;
+      startView = 'auth';
+      renderStart();
+      focusStartPanel(el.authPanel);
+      return;
+    }
+    startView = view;
+    renderStart();
+    focusStartPanel(panel);
+  }
+
+  function backToStartHome() {
+    pendingAccount = null;
+    authIntent = 'new';
+    startView = 'home';
+    renderStart();
+    focusStartPanel(el.startHome);
   }
 
   function finishLogin(name) {
@@ -1495,8 +1537,12 @@
     el.authName.value = '';
     el.authCode.value = '';
     el.authNewName.value = '';
+    pendingAccount = null;
     hideAuthError();
+    startView = authIntent === 'saves' ? 'saves' : 'new';
+    authIntent = 'new';
     renderStart();
+    focusStartPanel(startView === 'saves' ? el.startSaves : el.startNew);
   }
 
   async function handleCreateAccount() {
@@ -1575,6 +1621,8 @@
     el.authName.value = '';
     el.authCode.value = '';
     el.authNewName.value = '';
+    authIntent = 'new';
+    startView = 'home';
     hideAuthError();
     renderStart();
     window.scrollTo(0, 0);
@@ -1594,6 +1642,9 @@
     // Ein beendetes Multiplayer-Spiel wird beim Verlassen abgeschlossen.
     if (mp && mp.view && mp.view.room.status === 'ended') mpCloseSession();
     profile = P.loadProfile();
+    pendingAccount = null;
+    authIntent = 'new';
+    startView = 'home';
     renderStart();
     window.scrollTo(0, 0);
   }
@@ -2077,7 +2128,10 @@
     el.startWrap = $('start-main');
     el.workspace = $('main-content');
     el.startScreen = $('start-screen');
-    el.startGrid = $('start-grid');
+    el.startHome = $('start-home');
+    el.startNew = $('start-new-panel');
+    el.startSaves = $('start-saves-panel');
+    el.langButtons = $('lang-buttons');
     el.startFoot = $('start-foot');
     el.startManager = $('start-manager');
     el.startColony = $('start-colony');
@@ -2152,6 +2206,18 @@
         return '<option value="' + lang.id + '">' + escapeHtml(lang.label) + '</option>';
       }).join('');
       select.addEventListener('change', function () { changeLanguage(select.value); });
+    });
+    if (el.langButtons) {
+      el.langButtons.addEventListener('click', function (e) {
+        const btn = e.target.closest ? e.target.closest('[data-lang]') : null;
+        if (btn) changeLanguage(btn.getAttribute('data-lang'));
+      });
+    }
+    if ($('home-new')) $('home-new').addEventListener('click', function () { openStartView('new', el.startNew); });
+    if ($('home-continue')) $('home-continue').addEventListener('click', function () { openStartView('saves', el.startSaves); });
+    if ($('home-mp')) $('home-mp').addEventListener('click', function () { openStartView('mp', el.mpPanel); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-start-back]'), function (btn) {
+      btn.addEventListener('click', backToStartHome);
     });
 
     // Barrierefreiheit: Sprung zum Hauptinhalt, Tastatur für Planetwahl und Kategorien.

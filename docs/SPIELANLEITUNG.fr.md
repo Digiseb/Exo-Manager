@@ -19,15 +19,21 @@ Une mission est gagnée dès que la population cible est atteinte. Elle est perd
 
 ## 2. Écran de démarrage
 
-Sur l'écran de démarrage, tu définis ton nom et le nom de la colonie, tu choisis une planète, un mode de jeu pour le jeu libre et tu lances la campagne ou le jeu libre. Tu y trouves aussi :
+L'écran de démarrage commence par un petit « Bienvenue ». Tu choisis ensuite ta langue avec les quatre boutons de langue (English, Deutsch, Français, Español). Si le navigateur n'annonce aucune langue prise en charge, English est sélectionné par défaut.
 
-- **Comptes :** créer un nouveau joueur ou se connecter avec un nom d'utilisateur et un code. Le code est affiché une seule fois et sert de mot de passe. Garde-le bien. Les comptes et les sauvegardes restent uniquement dans le navigateur (localStorage). Si tu supprimes les données du navigateur, ils sont perdus.
-- **Parties sauvegardées :** sauvegarde automatique et jusqu'à 10 emplacements personnels par compte. Le jeu sauvegarde automatiquement après presque chaque action. Avec « Sauvegarder », tu crées un emplacement personnel.
+Puis tu choisis l'une des trois options :
+
+- **Nouvelle partie solo :** ouvre la préparation d'une nouvelle colonie. Tu y définis ton nom et le nom de la colonie, tu choisis une planète et un mode de jeu pour le jeu libre, puis tu lances la campagne ou le jeu libre. Sans compte, la connexion ou la création de compte apparaît d'abord.
+- **Continuer une partie solo :** ouvre tes parties sauvegardées avec la sauvegarde automatique et jusqu'à 10 emplacements personnels par compte. Le jeu sauvegarde automatiquement après presque chaque action. Avec « Sauvegarder », tu crées un emplacement personnel. Sans compte, la connexion apparaît d'abord.
+- **Mode multijoueur :** ouvre la page multijoueur. Tu y crées un salon ou tu le rejoins avec un code de salon. L'hôte choisit le mode de jeu à la création du salon. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
+
+Informations complémentaires :
+
+- **Comptes :** créer un compte ou se connecter avec un nom d'utilisateur et un code. Le code est affiché une seule fois et sert de mot de passe. Garde-le bien. Les comptes et les sauvegardes restent uniquement dans le navigateur (localStorage). Si tu supprimes les données du navigateur, ils sont perdus. Le multijoueur ne demande pas de compte.
 - **Campagne :** liste des missions avec progression. Une mission n'est débloquée qu'après la victoire de la précédente.
 - **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ et la consommation, et en multijoueur aussi le nombre de tours ; la campagne a des valeurs fixes.
-- **Multijoueur :** créer un salon ou le rejoindre avec un code de salon. L'hôte choisit le mode de jeu à la création du salon. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
 - **Guide dans le jeu :** le bouton « Guide » en haut de l'en-tête ouvre le guide du jeu dans la langue choisie sans quitter la partie. Ferme-le avec « Fermer », `Échap` ou un clic à côté.
-- **Langue :** bascule entre English, Deutsch, Français et Español, aussi pendant la partie en haut à droite.
+- **Langue :** l'écran de démarrage montre quatre boutons de langue. Pendant la partie, tu changes la langue en haut à droite. « Retour » ramène de chaque sous-fenêtre à l'écran de démarrage.
 
 ## 3. Les planètes
 

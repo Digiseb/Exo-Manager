@@ -19,15 +19,21 @@ A mission is won as soon as the target population is reached. It is lost when no
 
 ## 2. Start screen
 
-On the start screen you set your name and colony name, choose a planet, choose a game mode for free play and start the campaign or free play. You also find:
+The start screen opens with a small "Welcome". Then choose your language with the four language buttons (English, Deutsch, Français, Español). If the browser reports no supported language, English is selected by default.
 
-- **Accounts:** create a new player or log in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone.
-- **Saved games:** autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create your own slot.
+Then choose one of three options:
+
+- **New single player:** opens the setup for a new colony. There you set your name and colony name, choose a planet and a game mode for free play, and start the campaign or free play. Without an account, sign-in or account creation appears first.
+- **Continue single player:** opens your saved games with the autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create your own slot. Without an account, sign-in appears first.
+- **Multiplayer mode:** opens the multiplayer page. There you create a room or join with a room code. The host chooses the game mode when creating the room. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
+
+More information:
+
+- **Accounts:** create an account or sign in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone. Multiplayer does not need an account.
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
 - **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
-- **Multiplayer:** create rooms or join with a room code. The host chooses the game mode when creating the room. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
 - **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
-- **Language:** switch between English, Deutsch, Français and Español, also during the game at the top right.
+- **Language:** the start screen shows four language buttons. In the game you change the language at the top right. "Back" returns from any subwindow to the start screen.
 
 ## 3. The planets
 

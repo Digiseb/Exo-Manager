@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.8.0] – 2026-12-20
+
+### Geändert
+- Neue, aufgeräumte Startseite: kleines „Welcome“, Sprachauswahl als vier Knöpfe (English, Deutsch, Français, Español; English ist vorausgewählt, wenn der Browser keine unterstützte Sprache meldet) und drei große Optionen: „Neues Einzelspiel“, „Einzelspiel weiterspielen“ und „Multiplayer-Modus“.
+- Jede Option öffnet ihr eigenes Fenster mit „Zurück“-Knopf. Die Anmeldung bzw. Kontoerstellung erscheint nur noch, wenn ein Einzelspiel gestartet oder fortgesetzt werden soll; der Multiplayer bleibt ohne Konto nutzbar.
+- Spielanleitung in allen vier Sprachen an die neue Startseite angepasst.
+
 ## [1.7.0] – 2026-12-20
 
 ### Geändert

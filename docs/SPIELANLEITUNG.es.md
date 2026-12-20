@@ -19,15 +19,21 @@ Una misión se gana en cuanto se alcanza la población objetivo. Se pierde cuand
 
 ## 2. Pantalla de inicio
 
-En la pantalla de inicio defines tu nombre y el nombre de la colonia, eliges un planeta, un modo de juego para el juego libre y empiezas la campaña o el juego libre. También encuentras allí:
+La pantalla de inicio empieza con un pequeño «Bienvenido». Después eliges tu idioma con los cuatro botones de idioma (English, Deutsch, Français, Español). Si el navegador no indica ningún idioma compatible, English queda seleccionado por defecto.
 
-- **Cuentas:** crear un jugador nuevo o iniciar sesión con nombre de usuario y código. El código se muestra una sola vez y sirve como contraseña. Guárdalo bien. Las cuentas y las partidas guardadas están solo en el navegador (localStorage). Si borras los datos del navegador, desaparecen.
-- **Partidas guardadas:** guardado automático y hasta 10 espacios propios por cuenta. El juego guarda automáticamente después de casi cada acción. Con «Guardar» creas un espacio propio.
+Luego eliges una de las tres opciones:
+
+- **Nueva partida individual:** abre la preparación de una nueva colonia. Allí defines tu nombre y el nombre de la colonia, eliges un planeta y un modo de juego para el juego libre, y empiezas la campaña o el juego libre. Sin cuenta, primero aparece el inicio de sesión o la creación de cuenta.
+- **Continuar partida individual:** abre tus partidas guardadas con el guardado automático y hasta 10 espacios propios por cuenta. El juego guarda automáticamente después de casi cada acción. Con «Guardar» creas un espacio propio. Sin cuenta, primero aparece el inicio de sesión.
+- **Modo multijugador:** abre la página multijugador. Allí creas una sala o te unes con un código de sala. El anfitrión elige el modo de juego al crear la sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
+
+Más información:
+
+- **Cuentas:** crear una cuenta o iniciar sesión con nombre de usuario y código. El código se muestra una sola vez y sirve como contraseña. Guárdalo bien. Las cuentas y las partidas guardadas están solo en el navegador (localStorage). Si borras los datos del navegador, desaparecen. El multijugador no necesita cuenta.
 - **Campaña:** lista de misiones con progreso. Una misión solo se desbloquea cuando se gana la anterior.
 - **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales y el consumo, y en multijugador también el número de rondas; la campaña tiene valores fijos.
-- **Multijugador:** crear salas o unirse con un código de sala. El anfitrión elige el modo de juego al crear la sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
 - **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
-- **Idioma:** cambio entre English, Deutsch, Français y Español, también durante la partida arriba a la derecha.
+- **Idioma:** la pantalla de inicio muestra cuatro botones de idioma. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
 
 ## 3. Los planetas
 

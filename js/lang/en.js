@@ -699,5 +699,13 @@
     "Too much waste lowers hygiene: −{penalty} % hygiene, higher infection risk.": "Too much waste lowers hygiene: −{penalty} % hygiene, higher infection risk.",
     "Waste is under control – hygiene is fine.": "Waste is under control – hygiene is fine.",
     "+{m} recycled": "+{m} recycled",
+    "Welcome": "Welcome",
+    "Choose your language": "Choose your language",
+    "New single player": "New single player",
+    "Continue single player": "Continue single player",
+    "Multiplayer mode": "Multiplayer mode",
+    "Sign in or create an account": "Sign in or create an account",
+    "An account keeps your progress and saved games on this device.": "An account keeps your progress and saved games on this device.",
+    "Back": "Back",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

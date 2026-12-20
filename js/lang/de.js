@@ -700,5 +700,13 @@
     "Too much waste lowers hygiene: −{penalty} % hygiene, higher infection risk.": "Zu viel Müll senkt die Hygiene: −{penalty} % Hygiene, höheres Infektionsrisiko.",
     "Waste is under control – hygiene is fine.": "Müll ist unter Kontrolle – die Hygiene stimmt.",
     "+{m} recycled": "+{m} recycelt",
+    "Welcome": "Willkommen",
+    "Choose your language": "Wähle deine Sprache",
+    "New single player": "Neues Einzelspiel",
+    "Continue single player": "Einzelspiel weiterspielen",
+    "Multiplayer mode": "Multiplayer-Modus",
+    "Sign in or create an account": "Anmelden oder Konto anlegen",
+    "An account keeps your progress and saved games on this device.": "Ein Konto speichert deinen Fortschritt und deine Spielstände auf diesem Gerät.",
+    "Back": "Zurück",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

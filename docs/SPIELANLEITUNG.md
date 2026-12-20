@@ -19,15 +19,21 @@ Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist ver
 
 ## 2. Startseite
 
-Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten, im freien Spiel einen Spielmodus und startest die Kampagne oder das freie Spiel. Außerdem findest du dort:
+Auf der Startseite begrüßt dich zuerst ein kleines „Welcome“. Danach wählst du deine Sprache über die vier Sprachknöpfe (English, Deutsch, Français, Español). Ist die Browsersprache nicht unterstützt, ist English vorausgewählt.
 
-- **Konten:** Neuer Spieler anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg.
-- **Gespeicherte Spiele:** Autosave und bis zu 10 eigene Speicherplätze je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an.
+Danach wählst du einen von drei Wegen:
+
+- **Neues Einzelspiel:** öffnet die Einrichtung für eine neue Kolonie. Dort legst du Name und Koloniename fest, wählst einen Planeten, im freien Spiel einen Spielmodus und startest die Kampagne oder das freie Spiel. Ohne Konto erscheint zuerst die Anmeldung oder die Kontoerstellung.
+- **Einzelspiel weiterspielen:** öffnet die gespeicherten Spiele mit Autosave und bis zu 10 eigenen Speicherplätzen je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an. Ohne Konto erscheint zuerst die Anmeldung.
+- **Multiplayer-Modus:** öffnet die Multiplayer-Seite. Dort erstellst du einen Raum oder trittst mit einem Raumcode bei. Der Host wählt beim Erstellen den Spielmodus. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
+
+Weitere Hinweise:
+
+- **Konten:** Konto anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg. Der Multiplayer braucht kein Konto.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
 - **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
-- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Der Host wählt beim Erstellen den Spielmodus. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
 - **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
-- **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
+- **Sprache:** Die Startseite zeigt vier Sprachknöpfe. Im Spiel wechselst du die Sprache oben rechts. Mit „Zurück“ kommst du von jedem Unterfenster zur Startseite.
 
 ## 3. Die Planeten
 

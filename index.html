@@ -106,27 +106,17 @@
       <header class="start-hero">
         <div class="hero-copy">
           <div class="hero-top">
-            <span class="hero-eyebrow"><svg class="icon" viewBox="0 0 24 24"><use href="#i-planet"/></svg><span data-i18n="Colony simulation in your browser">Colony simulation in your browser</span></span>
+            <span class="hero-eyebrow"><svg class="icon" viewBox="0 0 24 24"><use href="#i-planet"/></svg><span data-i18n="Welcome">Welcome</span></span>
             <span class="hero-tools">
               <span class="user-chip" id="user-chip" hidden>
                 <svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg>
                 <span class="user-chip-name" id="user-chip-name"></span>
                 <button class="mini-btn" id="logout-button" type="button" title="Log out" data-i18n-title="Log out"><span data-i18n="Log out">Log out</span></button>
               </span>
-              <label class="lang-switch" for="lang-select">
-                <svg class="icon" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
-                <span class="sr-only" data-i18n="Language">Language</span>
-                <select id="lang-select" aria-label="Language" data-i18n-aria-label="Language"></select>
-              </label>
             </span>
           </div>
           <h1>Exo-<span>Manager</span></h1>
           <p class="hero-lead" data-i18n="A new sky, an empty planet and you right in the middle. Found your colony, bring water, air and power to the people and watch a small landing craft turn into a home.">A new sky, an empty planet and you right in the middle. Found your colony, bring water, air and power to the people and watch a small landing craft turn into a home.</p>
-          <ul class="hero-points">
-            <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-planet"/></svg><span data-i18n="Four worlds with their own deposits">Four worlds with their own deposits</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-i18n="Buildings next to each other connect automatically">Buildings next to each other connect automatically</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="Campaign with three missions or free play">Campaign with three missions or free play</span></li>
-          </ul>
         </div>
         <div class="hero-art" aria-hidden="true">
           <svg viewBox="0 0 440 310" focusable="false">
@@ -193,9 +183,45 @@
         </div>
       </header>
 
-      <section class="auth-panel start-panel" id="auth-panel" aria-labelledby="auth-title" hidden>
-        <h2 class="start-title" id="auth-title" data-i18n="Welcome to Exo-Manager">Welcome to Exo-Manager</h2>
-        <p class="auth-lead" data-i18n="New player? Create an account. Already have a code? Sign in.">New player? Create an account. Already have a code? Sign in.</p>
+      <section class="start-home" id="start-home" aria-labelledby="start-home-title">
+        <div class="start-panel start-home-card">
+          <div class="home-block">
+            <h2 class="home-step" id="home-lang-title" data-i18n="Choose your language">Choose your language</h2>
+            <div class="lang-buttons" id="lang-buttons" role="group" aria-labelledby="home-lang-title">
+              <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+              <button class="lang-btn" type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch</button>
+              <button class="lang-btn" type="button" data-lang="fr" lang="fr" aria-pressed="false">Français</button>
+              <button class="lang-btn" type="button" data-lang="es" lang="es" aria-pressed="false">Español</button>
+            </div>
+          </div>
+          <div class="home-divider" aria-hidden="true"></div>
+          <div class="home-block">
+            <h2 class="home-step" id="start-home-title" data-i18n="How do you want to play?">How do you want to play?</h2>
+            <div class="home-options">
+              <button class="home-option is-primary" id="home-new" type="button">
+                <span class="home-option-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg></span>
+                <span class="home-option-txt"><b data-i18n="New single player">New single player</b><small data-i18n="Found a new colony">Found a new colony</small></span>
+                <span class="home-option-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="home-option" id="home-continue" type="button">
+                <span class="home-option-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-restart"/></svg></span>
+                <span class="home-option-txt"><b data-i18n="Continue single player">Continue single player</b><small data-i18n="Saved games">Saved games</small></span>
+                <span class="home-option-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="home-option" id="home-mp" type="button">
+                <span class="home-option-ico" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg></span>
+                <span class="home-option-txt"><b data-i18n="Multiplayer mode">Multiplayer mode</b><small data-i18n="2–4 players on one planet">2–4 players on one planet</small></span>
+                <span class="home-option-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-panel start-panel start-subview" id="auth-panel" aria-labelledby="auth-title" hidden>
+        <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
+        <h2 class="start-title" id="auth-title" data-i18n="Sign in or create an account">Sign in or create an account</h2>
+        <p class="auth-lead" data-i18n="An account keeps your progress and saved games on this device.">An account keeps your progress and saved games on this device.</p>
         <div class="auth-grid" id="auth-forms">
           <div class="auth-col">
             <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="New player">New player</span></div>
@@ -223,9 +249,9 @@
         <p class="start-error" id="auth-error" role="alert" hidden></p>
       </section>
 
-      <div class="start-grid" id="start-grid">
-        <section class="start-panel start-new" aria-labelledby="start-new-title">
-          <h2 class="start-title" id="start-new-title" data-i18n="Found a new colony">Found a new colony</h2>
+      <section class="start-panel start-new start-subview" id="start-new-panel" aria-labelledby="start-new-title" hidden>
+        <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
+        <h2 class="start-title" id="start-new-title" data-i18n="Found a new colony">Found a new colony</h2>
           <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="Who is reporting for duty?">Who is reporting for duty?</span></div>
           <div class="start-fields">
             <label class="start-field"><span data-i18n="Manager name">Manager name</span><input id="start-manager" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="e.g. A. Vogel" data-i18n-placeholder="e.g. A. Vogel"></label>
@@ -247,13 +273,14 @@
           <p class="start-action-note" data-i18n="The campaign guides you through three missions, from landing to a thriving colony. Free play is always open – with no mission goal.">The campaign guides you through three missions, from landing to a thriving colony. Free play is always open – with no mission goal.</p>
           <div class="start-sub"><span data-i18n="Campaign">Campaign</span> <span class="start-sub-note" id="campaign-progress"></span></div>
           <div class="campaign-list" id="campaign-list"></div>
-        </section>
-        <section class="start-panel start-saves-panel" aria-labelledby="start-saves-title">
-          <h2 class="start-title" id="start-saves-title"><span data-i18n="Saved games">Saved games</span> <span class="start-sub-note" id="save-count"></span></h2>
-          <div class="resume-list" id="resume-list"></div>
-        </section>
-      </div>
-      <section class="start-panel mp-panel" id="mp-panel" hidden aria-labelledby="mp-title">
+      </section>
+      <section class="start-panel start-saves-panel start-subview" id="start-saves-panel" aria-labelledby="start-saves-title" hidden>
+        <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
+        <h2 class="start-title" id="start-saves-title"><span data-i18n="Saved games">Saved games</span> <span class="start-sub-note" id="save-count"></span></h2>
+        <div class="resume-list" id="resume-list"></div>
+      </section>
+      <section class="start-panel mp-panel start-subview" id="mp-panel" hidden aria-labelledby="mp-title">
+        <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
         <h2 class="start-title" id="mp-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="start-sub-note" data-i18n="2–4 players on one planet">2–4 players on one planet</span></h2>
         <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.</p>
         <p class="start-error" id="mp-offline" hidden data-i18n="Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.">Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.</p>
@@ -287,7 +314,7 @@
       </section>
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
-      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.7.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
+      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.8.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
     </main>
   </div>
 
