@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.5.1] – 2026-12-20
+
+### Behoben
+
+- Horizontales Überlaufen der Fußzeile in der Bauleiste auf schmalen Desktop-Fenstern: Der Copyright- und GitHub-Text bricht jetzt um, statt die Seite breiter zu machen.
+
 ## [1.5.0] – 2026-12-20
 
 ### Hinzugefügt
