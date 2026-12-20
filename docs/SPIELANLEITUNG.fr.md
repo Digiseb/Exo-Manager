@@ -142,7 +142,7 @@ Tu choisis une politique à tout moment. Elle s'applique immédiatement pour le 
 | Développement | +25 % minerai, silicium, glace, métal et semi-conducteurs (arrondi au supérieur) |
 | Sécurité | +2 santé, attaques d'animaux 2 niveaux plus faibles, infections besoin de 1 médicament en moins (au moins 1) |
 | Famille | +50 % progression des naissances, +1 satisfaction par tour |
-| Séparation des sexes | −50 % progression des naissances (contrepartie de Famille) |
+| Séparation des sexes | −50 % progression des naissances, −2 satisfaction par tour (contrepartie de Famille) |
 
 ## 10. Événements
 

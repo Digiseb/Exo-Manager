@@ -142,7 +142,7 @@ Du wählst jederzeit eine Politik. Sie gilt sofort für die nächste Runde.
 | Ausbau | +25 % Erz, Silizium, Eis, Metall und Halbleiter (aufgerundet) |
 | Sicherheit | +2 Gesundheit, Tierangriffe 2 Stufen schwächer, Infektionen brauchen 1 Medizin weniger (mindestens 1) |
 | Familie | +50 % Geburtenfortschritt, +1 Zufriedenheit pro Runde |
-| Geschlechtertrennung | −50 % Geburtenfortschritt (Gegenpunkt zu Familie) |
+| Geschlechtertrennung | −50 % Geburtenfortschritt, −2 Zufriedenheit pro Runde (Gegenpunkt zu Familie) |
 
 ## 10. Ereignisse
 

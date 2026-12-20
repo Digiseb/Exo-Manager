@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.5.3] – 2026-12-20
+
+### Geändert
+
+- Politik „Geschlechtertrennung“ senkt zusätzlich zum Geburtenfortschritt (−50 %) die Zufriedenheit um 2 Punkte pro Runde. Beschreibung, Kurztext und Anleitungen in allen vier Sprachen sind angepasst.
+
 ## [1.5.2] – 2026-12-20
 
 ### Geändert

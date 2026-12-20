@@ -142,7 +142,7 @@ You choose one policy at any time. It applies immediately for the next round.
 | Expansion | +25 % ore, silicon, ice, metal and semiconductors (rounded up) |
 | Safety | +2 health, animal attacks 2 levels weaker, infections need 1 medicine less (at least 1) |
 | Family | +50 % birth progress, +1 satisfaction per round |
-| Gender Segregation | −50 % birth progress (counterpart to Family) |
+| Gender Segregation | −50 % birth progress, −2 satisfaction per round (counterpart to Family) |
 
 ## 10. Events
 

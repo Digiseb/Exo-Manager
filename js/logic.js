@@ -89,7 +89,7 @@
     industry: Object.freeze({ id: 'industry', name: 'Expansion', short: '+25 % material yield', description: 'Mining and manufacturing run at full tilt: +25 % ore, silicon, ice, metal and semiconductors (rounded up).', industryMult: 1.25 }),
     safety: Object.freeze({ id: 'safety', name: 'Safety', short: '+2 health · better protection', description: 'Guards and prevention: +2 health per round. Wild animal attacks are 2 levels weaker, infections need 1 medicine less (min. 1).', healthBonus: 2, beastReduction: 2, medicineReduction: 1 }),
     family: Object.freeze({ id: 'family', name: 'Family', short: '+50 % births · +1 satisfaction', description: 'Child support: birth progress +50 % and +1 satisfaction per round.', birthMult: 1.5, satisfactionBonus: 1 }),
-    separation: Object.freeze({ id: 'separation', name: 'Gender Segregation', short: '−50 % births', description: 'Separate living areas for men and women: birth progress falls by 50 %.', birthMult: 0.5 }),
+    separation: Object.freeze({ id: 'separation', name: 'Gender Segregation', short: '−50 % births · −2 satisfaction', description: 'Separate living areas for men and women: birth progress falls by 50 % and satisfaction drops by 2 per round.', birthMult: 0.5, satisfactionBonus: -2 }),
   });
 
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,

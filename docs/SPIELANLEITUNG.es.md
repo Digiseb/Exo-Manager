@@ -142,7 +142,7 @@ Eliges una política en cualquier momento. Se aplica de inmediato para la siguie
 | Expansión | +25 % de mineral, silicio, hielo, metal y semiconductores (redondeado hacia arriba) |
 | Seguridad | +2 de salud, ataques de animales 2 niveles más débiles, infecciones necesitan 1 medicamento menos (mínimo 1) |
 | Familia | +50 % de progreso de nacimientos, +1 de satisfacción por ronda |
-| Separación de sexos | −50 % de progreso de nacimientos (contraparte de Familia) |
+| Separación de sexos | −50 % de progreso de nacimientos, −2 de satisfacción por ronda (contraparte de Familia) |
 
 ## 10. Eventos
 
