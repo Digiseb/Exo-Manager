@@ -113,13 +113,6 @@
     const key = getSessionKey();
     return key ? readUsers().users[key].name : '';
   }
-  function listUsers() {
-    const users = readUsers().users;
-    return Object.keys(users).map(function (key) {
-      return { name: users[key].name, createdAt: users[key].createdAt || 0 };
-    }).sort(function (a, b) { return a.name.localeCompare(b.name); });
-  }
-
   function normalizeCode(code) {
     return String(code === undefined || code === null ? '' : code).toUpperCase().replace(/[^A-Z0-9]/g, '');
   }
@@ -413,26 +406,12 @@
     return items;
   }
 
-  // Spielstände und Profil des angemeldeten Kontos löschen (das Konto selbst bleibt).
-  function resetAll() {
-    const key = getSessionKey();
-    if (key) {
-      removeKey(profileKey(key));
-      removeKey(savesKey(key));
-      removeKey(autoKey(key));
-    } else {
-      removeKey(KEY_PROFILE);
-      removeKey(KEY_SAVES);
-      removeKey(KEY_AUTO);
-    }
-  }
-
   return {
     KEY_USERS, KEY_SESSION, KEY_PROFILE, KEY_SAVES, KEY_AUTO,
-    cleanText, cleanUsername, isValidUsername, currentUser, listUsers, normalizeCode, formatCode,
+    cleanText, cleanUsername, isValidUsername, currentUser, normalizeCode, formatCode,
     createAccount, commitAccount, loginUser, logoutUser,
     defaultProfile, loadProfile, saveProfile,
     isLevelUnlocked, nextCampaignIndex, markLevelWon,
-    isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable, resetAll,
+    isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable,
   };
 });

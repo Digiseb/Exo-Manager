@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.21.1] – 2026-12-20
+
+### Geändert
+- 15 nicht mehr genutzte i18n-Schlüssel wurden aus allen 26 Sprachpaketen entfernt. Jeder Schlüssel wurde vorher einzeln geprüft: Kein Literal und keine dynamische Verwendung im Code, in `index.html`, im Server oder in den Skripten. Jedes Paket hat jetzt 688 statt 703 Schlüssel.
+- Vier nicht genutzte Funktionen wurden entfernt: `formatNumber` und `coverage` aus `js/i18n.js` sowie `listUsers` und `resetAll` aus `js/profile.js` (samt ihren Exporten).
+
 ## [1.21.0] – 2026-12-20
 
 ### Geändert

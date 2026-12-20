@@ -1,4 +1,4 @@
-/* Exo-Manager 1.21.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.21.1 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -226,19 +226,10 @@ day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-d
 return date.toLocaleString();
 }
 }
-function formatNumber(n) {
-try { return new Intl.NumberFormat((current === 'en' || current === 'tlh') ? 'en-GB' : current).format(n); } catch (error) { return String(n); }
-}
 function onChange(fn) { if (typeof fn === 'function') listeners.push(fn); }
-function coverage(lang) {
-const id = normalizeLanguage(lang);
-const keys = Object.keys(packs.en || {});
-const missing = keys.filter(function (key) { return !Object.prototype.hasOwnProperty.call(packs[id] || {}, key); });
-return { total: keys.length, missing: missing };
-}
 return {
 LANGS, STORAGE_KEY, add, isLoaded, load, loadOrFallback, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
-t, has, apply, formatWhen, formatNumber, onChange, coverage, pluralCategory,
+t, has, apply, formatWhen, onChange, pluralCategory,
 };
 });
 (function (root, factory) {
@@ -4433,12 +4424,6 @@ function currentUser() {
 const key = getSessionKey();
 return key ? readUsers().users[key].name : '';
 }
-function listUsers() {
-const users = readUsers().users;
-return Object.keys(users).map(function (key) {
-return { name: users[key].name, createdAt: users[key].createdAt || 0 };
-}).sort(function (a, b) { return a.name.localeCompare(b.name); });
-}
 function normalizeCode(code) {
 return String(code === undefined || code === null ? '' : code).toUpperCase().replace(/[^A-Z0-9]/g, '');
 }
@@ -4692,25 +4677,13 @@ if (auto) { auto.isAuto = true; items.push(auto); }
 listSaves().forEach(function (rec) { rec.isAuto = false; items.push(rec); });
 return items;
 }
-function resetAll() {
-const key = getSessionKey();
-if (key) {
-removeKey(profileKey(key));
-removeKey(savesKey(key));
-removeKey(autoKey(key));
-} else {
-removeKey(KEY_PROFILE);
-removeKey(KEY_SAVES);
-removeKey(KEY_AUTO);
-}
-}
 return {
 KEY_USERS, KEY_SESSION, KEY_PROFILE, KEY_SAVES, KEY_AUTO,
-cleanText, cleanUsername, isValidUsername, currentUser, listUsers, normalizeCode, formatCode,
+cleanText, cleanUsername, isValidUsername, currentUser, normalizeCode, formatCode,
 createAccount, commitAccount, loginUser, logoutUser,
 defaultProfile, loadProfile, saveProfile,
 isLevelUnlocked, nextCampaignIndex, markLevelWon,
-isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable, resetAll,
+isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable,
 };
 });
 (function (root) {
@@ -4922,7 +4895,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.21.0';
+const APP_VERSION = '1.21.1';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
