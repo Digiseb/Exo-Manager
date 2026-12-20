@@ -1951,7 +1951,7 @@
       restartButton: $('restart-button'),
       hotkeys: hotkeyMap,
       nextRoundKey: 'n',
-      canInteract: function () { return Boolean(state && state.phase === 'playing'); },
+      canInteract: function () { return Boolean(state && state.phase === 'playing' && el.startScreen && el.startScreen.hidden); },
       getSelectedTool: function () { return selectedTool; },
       toTile: function (clientX, clientY) { return renderer.getTileAtPoint(clientX, clientY); },
       onSelectTool: selectTool,

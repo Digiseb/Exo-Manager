@@ -833,7 +833,10 @@
     for (let i = 0; i < corners.length; i += 1) {
       if (comp.get(tileKey(corners[i][0], corners[i][1])) === baseComp) cornersInBase += 1;
     }
-    const enclosed = list.length > 0 && outside === 0 && baseComp !== undefined && cornersInBase < 4;
+    // Ein einzelner Zaun an der Feldkante (z. B. Ecke 0,0) trennt nichts ab:
+    // Dann ist der Bereich der Basis der einzige freie Bereich auf dem Feld.
+    // Geschlossen ist der Zaun nur, wenn es noch freies Land außerhalb gibt.
+    const enclosed = list.length > 0 && outside === 0 && baseComp !== undefined && cornersInBase < 4 && compCount > 1;
     // "Drinnen" sind freie Felder im Bereich der Basis und Gebäude an der Mauer.
     const inside = (x, y) => comp.get(tileKey(x, y)) === baseComp || (reach.has(tileKey(x, y)) && Boolean(buildingAt(state, x, y)));
     return { tiles: list.length, enclosed: enclosed, outside: outside, inside: inside, walls: walls, reach: reach };

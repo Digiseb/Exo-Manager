@@ -757,6 +757,8 @@ const server = http.createServer(function (req, res) {
     url = new URL(req.url, 'http://localhost');
     pathname = decodeURIComponent(url.pathname);
   } catch (error) { res.writeHead(400); res.end('Bad request'); return; }
+  // Nullbytes im Pfad lassen fs.stat abstürzen (z. B. /%00) – sofort ablehnen.
+  if (pathname.indexOf('\0') !== -1) { res.writeHead(400); res.end('Bad request'); return; }
   if (pathname.indexOf('/api/mp/') === 0) {
     handleApi(req, res, pathname, url).catch(function (error) {
       console.error('API-Fehler:', error);

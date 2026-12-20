@@ -72,7 +72,7 @@
     function onKeyDown(e) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
       if (e.key === 'Escape') { if (interactive()) options.onSelectTool(null); return; }
-      if (Object.prototype.hasOwnProperty.call(hotkeys, e.key)) { e.preventDefault(); toggleTool(hotkeys[e.key]); return; }
+      if (Object.prototype.hasOwnProperty.call(hotkeys, e.key)) { if (interactive()) { e.preventDefault(); toggleTool(hotkeys[e.key]); } return; }
       if (nextRoundKey && e.key.toLowerCase() === nextRoundKey) { if (interactive()) { e.preventDefault(); options.onNextRound(); } }
     }
 
