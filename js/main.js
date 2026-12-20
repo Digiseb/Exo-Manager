@@ -1003,16 +1003,20 @@
     const panel = el.mpPanel;
     if (!panel) return;
     // Multiplayer geht auch ohne Konto: Dann wird nur ein Spielername abgefragt.
-    panel.hidden = false;
+    const user = P.currentUser();
+    const view = mp && mp.view ? mp.view : null;
+    const status = view ? view.room.status : '';
+    // Der Multiplayer-Bereich steht nur auf der ersten Startseite (ohne Anmeldung).
+    // Auf der angemeldeten Nutzerseite im Einzelspieler-Modus ist er ausgeblendet.
+    panel.hidden = Boolean(user) && status !== 'lobby' && status !== 'playing';
+    if (panel.hidden) return;
     const nameField = $('mp-name-field');
-    if (nameField) nameField.hidden = Boolean(P.currentUser());
+    if (nameField) nameField.hidden = Boolean(user);
     if (mpServerOk === null) {
       MP.available().then(function (ok) { mpServerOk = ok; renderMpStart(); }, function () { mpServerOk = false; renderMpStart(); });
     }
     const offline = $('mp-offline');
     if (offline) offline.hidden = mpServerOk !== false;
-    const view = mp && mp.view ? mp.view : null;
-    const status = view ? view.room.status : '';
     $('mp-home').hidden = status === 'lobby' || status === 'playing';
     $('mp-lobby').hidden = status !== 'lobby';
     $('mp-running').hidden = status !== 'playing';
