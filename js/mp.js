@@ -92,7 +92,7 @@
       return request(roomPath(code, 'join'), { method: 'POST', body: { name: name, playerKey: playerKey() } });
     },
     sync: function (code, token) {
-      return request(roomPath(code, 'state') + '?token=' + encodeURIComponent(token));
+      return request(roomPath(code, 'state'), { headers: { Accept: 'application/json', Authorization: 'Bearer ' + token } });
     },
     act: function (code, token, action) {
       return request(roomPath(code, 'action'), { method: 'POST', body: { token: token, action: action } });
@@ -104,18 +104,53 @@
       return request(roomPath(code, 'leave'), { method: 'POST', body: { token: token } });
     },
     // Live-Hinweis: Der Server schickt "change", sobald sich im Raum etwas ändert.
+    // Das Token geht im Authorization-Header mit, nicht in der URL (Logs, Verlauf).
     subscribe: function (code, token, onChange) {
-      if (typeof EventSource === 'undefined') return function () {};
-      let es;
-      try {
-        es = new EventSource(roomPath(code, 'events') + '?token=' + encodeURIComponent(token));
-      } catch (error) { return function () {}; }
-      es.onmessage = function (ev) {
-        if (ev && ev.data === 'change') {
-          try { onChange(); } catch (error) { /* Zuhörer ignorieren */ }
-        }
+      if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return function () {};
+      const ctrl = new AbortController();
+      let stopped = false;
+      let retryTimer = 0;
+      function connect() {
+        if (stopped) return;
+        fetch(roomPath(code, 'events'), {
+          method: 'GET',
+          headers: { Accept: 'text/event-stream', Authorization: 'Bearer ' + token },
+          cache: 'no-store',
+          signal: ctrl.signal,
+        }).then(function (res) {
+          if (!res.ok || !res.body || typeof res.body.getReader !== 'function') throw new Error('stream');
+          const reader = res.body.getReader();
+          const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder() : null;
+          let buffer = '';
+          function pump() {
+            return reader.read().then(function (part) {
+              if (part.done) throw new Error('end');
+              if (!decoder) return pump();
+              buffer += decoder.decode(part.value, { stream: true });
+              let idx;
+              while ((idx = buffer.indexOf('\n\n')) !== -1) {
+                const block = buffer.slice(0, idx);
+                buffer = buffer.slice(idx + 2);
+                const data = block.split('\n').filter(function (line) { return line.indexOf('data:') === 0; })
+                  .map(function (line) { return line.slice(5).trim(); }).join('\n');
+                if (data === 'change') {
+                  try { onChange(); } catch (error) { /* Zuhörer ignorieren */ }
+                }
+              }
+              return pump();
+            });
+          }
+          return pump();
+        }).catch(function () {
+          if (!stopped) retryTimer = setTimeout(connect, 2000);
+        });
+      }
+      connect();
+      return function () {
+        stopped = true;
+        if (retryTimer) clearTimeout(retryTimer);
+        try { ctrl.abort(); } catch (error) { /* egal */ }
       };
-      return function () { try { es.close(); } catch (error) { /* egal */ } };
     },
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

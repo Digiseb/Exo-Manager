@@ -65,6 +65,18 @@
   // Zeichnen
   // ---------------------------------------------------------------------------
 
+  // Langsame Dauer-Animationen (Windrad, Fensterlichter usw.) brauchen keine 60 fps.
+  // Ein Timer zeichnet sie mehrmals pro Sekunde neu, statt jeden Frame voll zu rendern.
+  const AMBIENT_FRAME_MS = 250;
+  let ambientTimer = 0;
+  function scheduleAmbient() {
+    if (ambientTimer) return;
+    ambientTimer = window.setTimeout(function () {
+      ambientTimer = 0;
+      scheduleDraw();
+    }, AMBIENT_FRAME_MS);
+  }
+
   function scheduleDraw() {
     if (framePending) return;
     framePending = true;
@@ -78,8 +90,9 @@
         const rule = L.BUILDING_RULES[sel.type];
         selected = { x: sel.x, y: sel.y, type: sel.type, connected: !rule.connect || Boolean(status && status.connected) };
       }
-      const animating = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing, world: mpActive() && state.mp ? state.mp.world : null });
-      if (animating) scheduleDraw();
+      const out = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing, world: mpActive() && state.mp ? state.mp.world : null });
+      if (out && out.fast) scheduleDraw();
+      else if (out && out.ambient) scheduleAmbient();
     });
   }
 
@@ -179,9 +192,14 @@
     if (el.buildingUse) el.buildingUse.setAttribute('href', '#' + (ICONS[info.icon] || 'b-home'));
     if (el.buildingSub) el.buildingSub.textContent = tr('Field {coord} · {terrain}', { coord: info.coord, terrain: info.terrain });
     if (el.buildingIco) el.buildingIco.style.color = def.accent;
+    // Der Reparatur-Knopf behält den Tastaturfokus, auch wenn das Panel neu geschrieben wird.
+    const hadRepairFocus = Boolean(el.buildingBody && document.activeElement && document.activeElement.id === 'repair-button');
     if (el.buildingBody) el.buildingBody.innerHTML = html;
     const repairBtn = $('repair-button');
-    if (repairBtn) repairBtn.addEventListener('click', handleRepairBuilding);
+    if (repairBtn) {
+      repairBtn.addEventListener('click', handleRepairBuilding);
+      if (hadRepairFocus) repairBtn.focus();
+    }
     card.hidden = false;
   }
 
@@ -485,6 +503,7 @@
       renderBuildCards();
       updateUI();
       if (el.overlay && !el.overlay.hidden) showEndOverlay();
+      if (mp && mp.view) renderMpTrades();
       if (renderer) renderer.invalidateTerrain();
       scheduleDraw();
       setHint('info', tr('Language: {lang}.', { lang: T.langLabel(lang) }), tr('All texts were switched immediately.'));
@@ -520,6 +539,7 @@
   }
 
   function beginGame(nextState) {
+    if (nextState && typeof L.migrateState === 'function') L.migrateState(nextState);
     state = nextState;
     selectedTool = null;
     selectedBuildingId = null;
@@ -858,9 +878,13 @@
       html += '<div class="trade-item is-done"><span class="trade-text"><b>' + escapeHtml(t.fromName) + '</b>: ' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + ' → ' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + ' · ' + escapeHtml(statusText) + '</span></div>';
     });
     listEl.innerHTML = html;
-    if (!$('trade-give').options.length) {
-      $('trade-give').innerHTML = resourceOptions('ore');
-      $('trade-want').innerHTML = resourceOptions('metal');
+    // Auswahllisten bei jedem Aufbau neu beschriften (Sprachwechsel), Auswahl bleibt erhalten.
+    const giveSel = $('trade-give'), wantSel = $('trade-want');
+    if (giveSel && wantSel) {
+      const giveVal = giveSel.value || 'ore';
+      const wantVal = wantSel.value || 'metal';
+      giveSel.innerHTML = resourceOptions(giveVal);
+      wantSel.innerHTML = resourceOptions(wantVal);
     }
   }
 
@@ -1410,6 +1434,7 @@
       const chip = $(chipId);
       chip.classList.toggle('is-danger', chipClass === 'danger');
       chip.classList.toggle('is-warn', chipClass === 'warn');
+      chip.classList.toggle('is-good', chipClass === 'good');
     }
     // In den Kennzahlen reicht die vorzeichenbehaftete Zahl (z. B. „+2“, „−4“).
     const perRound = function (n) { return signed(n); };
@@ -1926,7 +1951,22 @@
       el.tutorialToggle.textContent = tutorialOpen ? tr('Hide steps') : tr('Show all steps');
     });
 
-    // Ende-Dialog
+    // Ende-Dialog: Der Tastaturfokus bleibt im Dialog (Tab und Umschalt+Tab kreisen).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab' || !el.overlay || el.overlay.hidden || !el.dialog) return;
+      const items = Array.prototype.slice.call(el.dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(function (n) {
+        return !n.hidden && !n.disabled && n.offsetParent !== null;
+      });
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      const inside = el.dialog.contains(document.activeElement);
+      if (e.shiftKey) {
+        if (!inside || document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else if (!inside || document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    });
+
     $('restart-button').addEventListener('click', restartCurrent);
     $('next-level').addEventListener('click', function () {
       if (!state) return;
@@ -1953,6 +1993,8 @@
       nextRoundKey: 'n',
       canInteract: function () { return Boolean(state && state.phase === 'playing' && el.startScreen && el.startScreen.hidden); },
       getSelectedTool: function () { return selectedTool; },
+      mapSize: function () { return { cols: L.COLS, rows: L.ROWS }; },
+      getCursorStart: function () { return state ? { x: state.base.x, y: state.base.y } : null; },
       toTile: function (clientX, clientY) { return renderer.getTileAtPoint(clientX, clientY); },
       onSelectTool: selectTool,
       onSelectCategory: function (cat) { selectCategory(cat, true); },

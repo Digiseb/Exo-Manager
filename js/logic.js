@@ -32,7 +32,6 @@
   const BASE_CAPACITY = 50;
   const BASE_ENERGY = 20;
   const CHILDHOOD_ROUNDS = 3;
-  const FENCE_PROTECT = 5;
   const BASE_BIRTH_RATE = 0.06;
   const WASTE_NOTICE = 80;
   const WASTE_LIMIT = 100;
@@ -96,7 +95,6 @@
   // Jedes Verarbeitungsgebäude (Schmelze, Halbleiterwerk, Wasserwerk) schafft bis zu
   // 5 Durchläufe pro Runde – also die Zulieferung von bis zu 5 Quellen.
   const RUNS_PER_PROCESSOR = 5;
-  const ENERGY_USERS = Object.freeze(ORDER.filter((id) => BUILDINGS[id].energyUse));
 
   // Anschluss: Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam.
   // Die Basis ist der Startpunkt. Gebäude direkt nebeneinander sind automatisch
@@ -200,7 +198,7 @@
       ]),
       startTerrain: Object.freeze({
         '6,4': { kind: 'sand' }, '7,4': { kind: 'regolith' }, '9,4': { kind: 'regolith' }, '10,4': { kind: 'sand' }, '12,4': { kind: 'basalt' },
-        '6,3': { kind: 'sand' }, '10,3': { kind: 'sand' }, '12,3': { kind: 'sand' },
+        '6,3': { kind: 'sand' },
         '8,4': { kind: 'regolith' }, '8,3': { kind: 'regolith' }, '8,2': { kind: 'regolith' },
         '11,3': { kind: 'regolith' }, '10,3': { kind: 'regolith' }, '12,3': { kind: 'regolith' }, '11,2': { kind: 'regolith' },
         '5,4': { kind: 'regolith' }, '4,4': { kind: 'regolith' }, '5,3': { kind: 'regolith' }, '4,3': { kind: 'regolith' }, '3,3': { kind: 'regolith' },
@@ -610,7 +608,6 @@
   function terrainName(kind) { return TERRAIN_NAMES[kind] || 'Surface'; }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? '−' + Math.abs(n) : '±0'; }
-  function plural(n, one, many) { return n === 1 ? one : many; }
   // Wilde Tiere gibt es nur auf Planeten mit Sauerstoff-Atmosphäre, auf denen Tiere leben.
   function animalsOn(state) { return Boolean(state && state.animals !== false && state.oxygen !== false); }
 
@@ -978,6 +975,18 @@
       state.networks = { link, fence: [] };
     }
     if (state.networks && !Array.isArray(state.networks.fence)) state.networks.fence = [];
+    // Kaputte Zahlenwerte sanieren (z. B. aus beschädigten Spielständen).
+    const num = (v, lo, hi, fallback) => (typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : fallback);
+    state.round = Math.floor(num(state.round, 1, 1e6, 1));
+    state.roundsCompleted = Math.floor(num(state.roundsCompleted, 0, 1e6, Math.max(0, state.round - 1)));
+    state.satisfaction = num(state.satisfaction, 0, 100, 50);
+    state.health = num(state.health, 0, 100, 50);
+    if (state.resources && typeof state.resources === 'object') {
+      Object.keys(RESOURCE_NAMES).forEach((key) => { state.resources[key] = num(state.resources[key], 0, 1e9, 0); });
+    }
+    if (state.population && typeof state.population === 'object') {
+      state.population.adults = Math.floor(num(state.population.adults, 0, 1e6, 0));
+    }
     // Alte Spielstände hatten Zäune als Gebäude. Sie werden zu Zaunfeldern.
     if (Array.isArray(state.buildings) && state.networks) {
       const keep = [];
@@ -1316,7 +1325,7 @@
     const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
     const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
     const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
-    const oxygenConsumption = pop.total * 1 + counts.home * BUILDINGS.home.oxygenUse;
+    const oxygenConsumption = pop.total * 1 + on.home * BUILDINGS.home.oxygenUse;
     const oxygenNet = oxygenProduction - oxygenConsumption;
     const oxygenRaw = r.oxygen + oxygenNet;
     const oxygenAfter = Math.max(0, oxygenRaw);
@@ -1446,10 +1455,13 @@
     const healthDelta = healthDeltaFor(flow, focus);
     const satisfactionAfter = clamp(state.satisfaction + satisfactionDelta, 0, 100);
     const healthAfter = clamp(state.health + healthDelta, 0, 100);
-    const birthReady = !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
+    const events = eventInfoFor(state, flow);
+    // In Runden mit möglichen Todesfällen durch Tiere oder Infektion wird nicht geboren.
+    const deathRisk = Boolean((events.beasts.chance > 0 && !events.beasts.safe) || (events.infection.chance > 0 && !events.infection.safe));
+    const birthReady = !deathRisk && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
     return Object.assign({}, flow, {
       satisfactionDelta, healthDelta, satisfactionAfter, healthAfter,
-      events: eventInfoFor(state, flow),
+      events,
       birthReady,
       birthsPossible: birthReady && flow.housing.free > 0,
       healthCollapse: healthAfter <= 0,
@@ -2182,14 +2194,14 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
-    RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+    RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
     MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
     tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,
     computeFlow, forecast, resolveRound, describeRound, describePlacementFailure, describeSelection, describePlacement,
-    balanceText, signed, plural, costText, generateTerrain,
+    balanceText, signed, costText, generateTerrain,
   };
 });

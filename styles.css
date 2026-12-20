@@ -137,6 +137,8 @@ button { font-family: inherit; }
 .res-chip.is-danger { border-color: rgba(255, 120, 120, 0.65); background: linear-gradient(160deg, rgba(255, 96, 96, 0.16), rgba(255, 96, 96, 0.04)); }
 .res-chip.is-danger .res-val { color: #ffb3b3; }
 .res-chip.is-warn { border-color: rgba(255, 186, 96, 0.45); }
+.res-chip.is-good { border-color: rgba(141, 226, 141, 0.55); background: linear-gradient(160deg, rgba(96, 220, 130, 0.14), rgba(96, 220, 130, 0.03)); }
+.res-chip.is-good .res-val { color: #b9f5c5; }
 
 .stock-strip {
   display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
@@ -190,6 +192,7 @@ button { font-family: inherit; }
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 #map { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; outline: none; }
+#map:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
 .map-tag {
   position: absolute; top: 10px; display: inline-flex; align-items: center; gap: 6px;
   padding: 4px 9px; border-radius: 8px; pointer-events: none;
@@ -635,7 +638,7 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
   .map-tag-left { left: 6px; } .map-tag-right { right: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
 /* ---------------------------------------------------------------------------

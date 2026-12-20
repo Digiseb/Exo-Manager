@@ -345,7 +345,7 @@
         </div>
         <div class="board-stage" id="board-stage">
           <div class="canvas-shell" id="canvas-shell">
-            <canvas id="map" width="960" height="720" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows"></canvas>
+            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows"></canvas>
             <div class="map-tag map-tag-left"><span class="live-dot"></span><span id="sector-label" data-i18n="Sector 7G · Surface">Sector 7G · Surface</span></div>
             <div class="map-tag map-tag-right" id="tile-readout">Field —</div>
           </div>
@@ -402,7 +402,7 @@
               <span class="eyebrow" id="mission-eyebrow">Mission 1 · Tutorial</span>
               <h2 id="mission-name">Landing</h2>
             </div>
-            <span class="goal-medal"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><b><span id="goal-current">3</span>/<span id="goal-target">8</span></b></span>
+            <span class="goal-medal"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><b><span id="goal-current">–</span>/<span id="goal-target">–</span></b></span>
           </div>
           <p class="mission-intro" id="mission-intro"></p>
           <div class="goal-row">
@@ -412,7 +412,7 @@
           <div class="bar goal-bar"><span id="goal-fill"></span></div>
           <div class="tutorial-box" id="tutorial-box">
             <div class="tutorial-head">
-              <span class="tutorial-count" id="tutorial-count">Step 1 / 12</span>
+              <span class="tutorial-count" id="tutorial-count">Step – / –</span>
               <button class="link-btn" id="tutorial-toggle" type="button" aria-expanded="false" data-i18n="Show all steps">Show all steps</button>
             </div>
             <div class="helper-row">
@@ -488,7 +488,7 @@
       <div class="build-cards" id="build-cards" aria-live="polite"></div>
       <div class="round-col">
         <button id="next-round" class="next-btn" type="button"><span class="next-label" data-i18n="Next round">Next round</span><kbd>N</kbd></button>
-        <p class="round-sub" id="round-sub">Round 1 · Goal: 8 inhabitants</p>
+        <p class="round-sub" id="round-sub">Round – · Goal: – inhabitants</p>
         <p class="round-copy" data-i18n="© 2026 Digiseb · GPLv3 License">© 2026 Digiseb · GPLv3 License</p>
       </div>
     </footer>

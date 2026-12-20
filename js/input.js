@@ -19,6 +19,8 @@
     const hotkeys = options.hotkeys || {};
     const nextRoundKey = (options.nextRoundKey || '').toLowerCase();
     let lastHover = null;
+    let touchClearTimer = 0;
+    let cursor = null; // Tastatur-Cursor auf der Karte: { x, y }
 
     function interactive() { return Boolean(options.canInteract && options.canInteract()); }
 
@@ -40,16 +42,61 @@
     }
 
     function onPointerMove(e) { if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY); }
+    function clearTouchTimer() { if (touchClearTimer) { window.clearTimeout(touchClearTimer); touchClearTimer = 0; } }
     function onPointerDown(e) {
       if (e.button !== undefined && e.button !== 0) return;
       const tile = options.toTile(e.clientX, e.clientY);
       if (!tile) return;
-      if (e.pointerType === 'touch') { lastHover = tile; options.onHoverChange(tile); }
+      if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
+      if (e.pointerType === 'touch') { clearTouchTimer(); lastHover = tile; options.onHoverChange(tile); }
       else updateHover(e.clientX, e.clientY);
       if (interactive()) options.onTileClick(tile);
-      if (e.pointerType === 'touch') { e.preventDefault(); window.setTimeout(clearHover, 220); }
+      if (e.pointerType === 'touch') e.preventDefault();
     }
-    function onPointerLeave(e) { if (e.pointerType !== 'touch') clearHover(); }
+    // Touch-Hover erst nach dem Loslassen des Fingers löschen, nicht schon während des Haltens.
+    function onPointerUp(e) {
+      if (e.pointerType !== 'touch') return;
+      clearTouchTimer();
+      touchClearTimer = window.setTimeout(function () { touchClearTimer = 0; if (!cursor) clearHover(); }, 220);
+    }
+    function onPointerCancel(e) {
+      if (e.pointerType === 'touch') clearTouchTimer();
+      clearHover();
+    }
+    function onPointerLeave(e) {
+      if (e.pointerType !== 'touch' && !cursor) clearHover();
+    }
+
+    // Tastaturbedienung der Karte: Pfeiltasten bewegen den Cursor, Eingabe/Leertaste wirkt auf das Feld.
+    function mapSize() { return options.mapSize ? options.mapSize() : { cols: 16, rows: 12 }; }
+    function ensureCursor() {
+      if (cursor) return cursor;
+      const size = mapSize();
+      const start = options.getCursorStart ? options.getCursorStart() : null;
+      cursor = start ? { x: start.x, y: start.y } : { x: Math.floor(size.cols / 2), y: Math.floor(size.rows / 2) };
+      return cursor;
+    }
+    function setCursorTile(c) {
+      if (!c) return;
+      if (lastHover && lastHover.x === c.x && lastHover.y === c.y) return;
+      lastHover = { x: c.x, y: c.y };
+      options.onHoverChange(lastHover);
+    }
+    function onCanvasFocus() {
+      if (!interactive()) return;
+      // Nur bei Fokus per Tastatur (Tab) den Cursor setzen, nicht bei einem Mausklick.
+      if (!(canvas.matches && canvas.matches(':focus-visible'))) return;
+      const size = mapSize();
+      const c = ensureCursor();
+      c.x = Math.max(0, Math.min(size.cols - 1, c.x));
+      c.y = Math.max(0, Math.min(size.rows - 1, c.y));
+      setCursorTile(c);
+    }
+    function onCanvasBlur() {
+      if (!cursor) return;
+      cursor = null;
+      clearHover();
+    }
     function onContextMenu(e) { e.preventDefault(); }
 
     function onCardsClick(e) {
@@ -71,7 +118,29 @@
     }
     function onKeyDown(e) {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target)) return;
+      if (e.repeat) return;
       if (e.key === 'Escape') { if (interactive()) options.onSelectTool(null); return; }
+      if (e.target === canvas) {
+        const size = mapSize();
+        let dx = 0, dy = 0;
+        if (e.key === 'ArrowLeft') dx = -1;
+        else if (e.key === 'ArrowRight') dx = 1;
+        else if (e.key === 'ArrowUp') dy = -1;
+        else if (e.key === 'ArrowDown') dy = 1;
+        if (dx || dy) {
+          e.preventDefault();
+          const c = ensureCursor();
+          c.x = Math.max(0, Math.min(size.cols - 1, c.x + dx));
+          c.y = Math.max(0, Math.min(size.rows - 1, c.y + dy));
+          setCursorTile(c);
+          return;
+        }
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (interactive()) { const c = ensureCursor(); options.onTileClick({ x: c.x, y: c.y }); }
+          return;
+        }
+      }
       if (Object.prototype.hasOwnProperty.call(hotkeys, e.key)) { if (interactive()) { e.preventDefault(); toggleTool(hotkeys[e.key]); } return; }
       if (nextRoundKey && e.key.toLowerCase() === nextRoundKey) { if (interactive()) { e.preventDefault(); options.onNextRound(); } }
     }
@@ -79,7 +148,10 @@
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointerleave', onPointerLeave);
-    canvas.addEventListener('pointercancel', clearHover);
+    canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerCancel);
+    canvas.addEventListener('focus', onCanvasFocus);
+    canvas.addEventListener('blur', onCanvasBlur);
     canvas.addEventListener('contextmenu', onContextMenu);
     if (cardsContainer) cardsContainer.addEventListener('click', onCardsClick);
     if (categoryContainer) categoryContainer.addEventListener('click', onCategoryClick);
@@ -95,8 +167,12 @@
         canvas.removeEventListener('pointermove', onPointerMove);
         canvas.removeEventListener('pointerdown', onPointerDown);
         canvas.removeEventListener('pointerleave', onPointerLeave);
-        canvas.removeEventListener('pointercancel', clearHover);
+        canvas.removeEventListener('pointerup', onPointerUp);
+        canvas.removeEventListener('pointercancel', onPointerCancel);
+        canvas.removeEventListener('focus', onCanvasFocus);
+        canvas.removeEventListener('blur', onCanvasBlur);
         canvas.removeEventListener('contextmenu', onContextMenu);
+        clearTouchTimer();
         if (cardsContainer) cardsContainer.removeEventListener('click', onCardsClick);
         if (categoryContainer) categoryContainer.removeEventListener('click', onCategoryClick);
         if (nextBtn) nextBtn.removeEventListener('click', onNextRoundClick);

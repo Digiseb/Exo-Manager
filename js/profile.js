@@ -302,17 +302,21 @@
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
+  // Prüft einen Spielstand, ohne ihn zu verändern. Die Migration läuft auf einer Kopie.
   function isValidState(state) {
     const L = logic();
     if (!state || typeof state !== 'object') return false;
     if (!Array.isArray(state.terrain) || state.terrain.length !== ((L && L.COLS * L.ROWS) || 192)) return false;
     if (!Array.isArray(state.buildings) || !state.networks || typeof state.networks !== 'object') return false;
-    if (L && typeof L.migrateState === 'function') L.migrateState(state);
-    if (!Array.isArray(state.networks.link) || !Array.isArray(state.networks.fence)) return false;
-    if (!state.resources || typeof state.resources !== 'object' || !state.population || typeof state.population !== 'object') return false;
-    if (!Array.isArray(state.population.children)) return false;
-    if (typeof state.phase !== 'string' || typeof state.round !== 'number') return false;
-    if (state.phase !== 'playing') return false;
+    let probe;
+    try { probe = clone(state); } catch (error) { return false; }
+    if (L && typeof L.migrateState === 'function') L.migrateState(probe);
+    if (!probe.networks || typeof probe.networks !== 'object') return false;
+    if (!Array.isArray(probe.networks.link) || !Array.isArray(probe.networks.fence)) return false;
+    if (!probe.resources || typeof probe.resources !== 'object' || !probe.population || typeof probe.population !== 'object') return false;
+    if (!Array.isArray(probe.population.children)) return false;
+    if (typeof probe.phase !== 'string' || typeof probe.round !== 'number') return false;
+    if (probe.phase !== 'playing') return false;
     return true;
   }
 
@@ -357,7 +361,7 @@
     const record = makeRecord(state, 's' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
     const saves = listSaves();
     saves.unshift(record);
-    writeJson(savesKey(key), saves.slice(0, MAX_SAVES));
+    if (!writeJson(savesKey(key), saves.slice(0, MAX_SAVES))) return null;
     return record;
   }
 
@@ -380,7 +384,7 @@
     const key = getSessionKey();
     if (!key || !isValidState(state)) return null;
     const record = makeRecord(state, 'auto');
-    writeJson(autoKey(key), record);
+    if (!writeJson(autoKey(key), record)) return null;
     return record;
   }
 

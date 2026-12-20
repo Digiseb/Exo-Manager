@@ -1853,6 +1853,9 @@
     const own = new Set();
     const full = connectList || list;
     for (let i = 0; i < full.length; i += 1) own.add(key(full[i].x, full[i].y));
+    // Gebäude sind Teil der Mauer: Der Zaun wird bis zu einem angrenzenden Gebäude gezogen.
+    const buildings = (state.buildings) || [];
+    for (let i = 0; i < buildings.length; i += 1) own.add(key(buildings[i].x, buildings[i].y));
     const segs = [];
     for (let i = 0; i < list.length; i += 1) {
       const t = list[i];
@@ -2215,14 +2218,16 @@
     /**
      * Zeichnet eine vollständige Szene.
      * view = { hover: {x,y}|null, selectedTool: string|null, hoverValid: boolean, now: number }
-     * Gibt true zurück, solange noch Platzierungsanimationen laufen.
+     * Gibt { fast, ambient } zurück: fast = Platzierungs- oder Startanimation läuft,
+     * ambient = langsame Dauer-Animation (Windrad, Lichter) soll weiterlaufen.
      */
     function render(state, view) {
-      if (!state) return false;
+      if (!state) return { fast: false, ambient: false };
       activeTheme = themeForState(state);
       syncDpr();
-      if (typeof document === 'undefined') return false;
+      if (typeof document === 'undefined') return { fast: false, ambient: false };
       if (terrainDirty || !terrainLayer) buildTerrainLayer(state);
+      const reducedMotion = prefersReducedMotion();
 
       const now = view && typeof view.now === 'number' ? view.now : (typeof performance !== 'undefined' ? performance.now() : 0);
       const hover = view ? view.hover : null;
@@ -2280,7 +2285,7 @@
         const accent = TOOL_COLORS[b.type] || '#ffffff';
 
         let t = 1;
-        if (b.builtAt > 0) {
+        if (b.builtAt > 0 && !reducedMotion) {
           t = clamp((now - b.builtAt) / POP_MS, 0, 1);
           if (t < 1) animating = true;
         }
@@ -2326,7 +2331,7 @@
 
       // Startanimation: Landekapsel über allem anderen
       const landing = view ? view.landing : null;
-      if (landing) {
+      if (landing && !reducedMotion) {
         const lt = clamp((now - landing.start) / LANDING_MS, 0, 1);
         if (lt < 1) {
           drawLanding(ctx, landing, now);
@@ -2334,11 +2339,11 @@
         }
       }
 
-      // Sanfte Dauer-Animation weiterlaufen lassen (nicht bei reduzierter Bewegung).
-      if (ambient && !prefersReducedMotion()) animating = true;
+      // Sanfte Dauer-Animation läuft nur ohne reduzierte Bewegung.
+      const ambientOn = ambient && !reducedMotion;
 
       ctx.globalAlpha = 1;
-      return animating;
+      return { fast: animating, ambient: ambientOn };
     }
 
     function getTileAtPoint(clientX, clientY) {
