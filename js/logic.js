@@ -34,6 +34,7 @@
   const FENCE_PROTECT = 5;
   const BASE_BIRTH_RATE = 0.06;
   const WASTE_NOTICE = 80;
+  const WASTE_LIMIT = 100;
   // Belegung: 80–100 % der Wohnkapazität gelten als optimal. Darüber ist Überbelegung.
   const OPTIMAL_OCCUPANCY_MIN = 0.8;
 
@@ -45,7 +46,7 @@
 
   const RESOURCE_NAMES = Object.freeze({
     oxygen: 'Oxygen', food: 'Food', water: 'Water', energy: 'Energy', medicine: 'Medicine',
-    ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater',
+    ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater', waste: 'Waste',
   });
 
   const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater', pond: 'Pond' });
@@ -87,9 +88,10 @@
     wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'wellPump', accent: '#4fb8e8', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.' }),
     pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
     treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, treat: { powered: 120, unpowered: 60 }, recycle: { powered: 80, unpowered: 40 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 120 wastewater → 80 water', upkeep: '6 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
+    recycler: Object.freeze({ id: 'recycler', category: 'industrie', name: 'Recycling Station', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, wasteTreat: { powered: 60, unpowered: 30 }, wastePerMetal: { powered: 30, unpowered: 60 }, icon: 'recycler', accent: '#8de28d', card: 'Cleans 60 waste → 2 metal', upkeep: '6 energy', summary: 'Recycles waste and recovers metal. Keeps hygiene high.' }),
   });
 
-  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment']);
+  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
   // Jedes Verarbeitungsgebäude (Schmelze, Halbleiterwerk, Wasserwerk) schafft bis zu
   // 5 Durchläufe pro Runde – also die Zulieferung von bis zu 5 Quellen.
   const RUNS_PER_PROCESSOR = 5;
@@ -134,6 +136,7 @@
     wellPump: Object.freeze({ terrain: ['basalt', 'regolith', 'sand'], connect: true, waterRole: 'source', needsWaterSource: 'well' }),
     pondPump: Object.freeze({ terrain: ['pond'], connect: true, waterRole: 'source', needsWaterSource: 'pond' }),
     treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
+    recycler: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
   });
 
   // ---------------------------------------------------------------------------
@@ -153,6 +156,7 @@
     { id: 'focus', title: 'Pick a focus (e.g. Supply).', hint: 'Focuses tell the colony what matters most next.' },
     { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
     { id: 'treatment', title: 'Build a Wastewater Plant.', hint: 'Only on rock. It cleans wastewater and returns water to the supply.' },
+    { id: 'recycler', title: 'Build a Recycling Station.', hint: 'It recycles waste, recovers metal and keeps hygiene high. Needs energy and a connection.' },
     { id: 'target', title: 'Reach 60 residents.', hint: 'Build more habitats and greenhouses. Children grow up after 3 rounds and then start families.' },
   ]);
 
@@ -531,7 +535,7 @@
       base: { x: BASE_TILE.x, y: BASE_TILE.y },
       round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null,
       population: { adults: level.startAdults, children: level.startChildren.slice() },
-      resources: Object.assign({}, level.start),
+      resources: Object.assign({ waste: 0 }, level.start),
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
       focus: 'balanced', tutorialStep: 0, log: [],
     };
@@ -640,6 +644,7 @@
       case 'focus': return state.focus !== 'balanced';
       case 'clinic': return c.clinic >= 1;
       case 'treatment': return c.treatment >= 1;
+      case 'recycler': return c.recycler >= 1;
       case 'target': return pop.total >= getLevel(state).target;
       default: return false;
     }
@@ -1104,48 +1109,61 @@
     let energyDemand = 0;
     // Arbeitskräfte: Jede betriebsbereite Anlage braucht ihre Arbeiter. Reichen die
     // Erwachsenen nicht, bleiben die zuletzt gebauten Anlagen unbesetzt und stehen still.
-    const work = { adults: pop.adults, jobs: 0, staffedJobs: 0, idleAdults: pop.adults, unstaffedIds: [], staffedIds: [], shortage: false };
-    let workersLeft = pop.adults;
+    const work = { adults: pop.adults, jobs: 0, staffedJobs: 0, idleAdults: 0, efficiency: 1, productivity: 100, shortage: false };
+    let energyHome = 0, energyVar = 0;
     for (let i = 0; i < state.buildings.length; i += 1) {
       const b = state.buildings[i];
       if (!status[b.id].operational) continue;
       const d = BUILDINGS[b.type];
-      const need = d.workers || 0;
-      work.jobs += need;
-      if (need > 0) {
-        if (workersLeft < need) { work.unstaffedIds.push(b.id); continue; }
-        workersLeft -= need;
-        work.staffedJobs += need;
-      }
-      work.staffedIds.push(b.id);
+      work.jobs += d.workers || 0;
       on[b.type] += 1;
-      if (d.energyGen) energyGeneration += d.energyGen;
+      if (d.energyGen) { if (b.type === 'home') energyHome += d.energyGen; else energyVar += d.energyGen; }
       if (d.energyUse) energyDemand += d.energyUse;
     }
-    work.idleAdults = workersLeft;
-    work.shortage = work.unstaffedIds.length > 0;
+    // Arbeitskräfte verteilen sich auf alle Arbeitsplätze. Sind es weniger Erwachsene
+    // als Arbeitsplätze, sinkt die Produktivität aller Anlagen anteilig.
+    work.efficiency = work.jobs > 0 ? Math.min(1, pop.adults / work.jobs) : 1;
+    work.productivity = Math.round(work.efficiency * 100);
+    work.shortage = work.jobs > pop.adults;
+    work.staffedJobs = Math.min(work.jobs, pop.adults);
+    work.idleAdults = Math.max(0, pop.adults - work.jobs);
+    const eff = work.efficiency;
+    const scale = (value) => Math.floor(value * eff + 1e-9);
     // Windräder liefern nur auf Planeten mit Atmosphäre Strom.
     const windIdle = state.atmosphere === false ? on.wind : 0;
-    if (windIdle > 0) energyGeneration -= windIdle * BUILDINGS.wind.energyGen;
+    if (windIdle > 0) energyVar -= windIdle * BUILDINGS.wind.energyGen;
+    energyGeneration = BASE_ENERGY + energyHome + scale(energyVar);
     const powerShortage = r.energy + energyGeneration < energyDemand;
     const mode = powerShortage ? 'unpowered' : 'powered';
 
+    // Müll: entsteht durch Menschen und laufende Anlagen. Die Recycling-Station
+    // verwertet ihn und gewinnt Metall zurück. Zu viel Müll senkt die Hygiene.
+    const rc = BUILDINGS.recycler;
+    const nonHomeOperational = ORDER.reduce((n, t) => n + (t === 'home' ? 0 : on[t]), 0);
+    const wasteProduced = Math.ceil(pop.total * 0.5) + Math.ceil(nonHomeOperational * 0.5);
+    const wasteCap = scale(on.recycler * rc.wasteTreat[mode]);
+    const wasteTreated = Math.min(r.waste + wasteProduced, wasteCap);
+    const wasteAfter = r.waste + wasteProduced - wasteTreated;
+    const recycledMetal = wasteTreated > 0 ? Math.floor(wasteTreated / rc.wastePerMetal[mode]) : 0;
+    const wasteOver = Math.max(0, wasteAfter - WASTE_LIMIT);
+    const wastePenalty = Math.min(40, Math.ceil(wasteOver / 10));
+
     // Rohstoffe fördern und verarbeiten (nur betriebsbereite Anlagen)
-    const oreMined = industry(on.mine * BUILDINGS.mine.ore[mode], focus);
-    const siliconMined = industry(on.siliconMine * BUILDINGS.siliconMine.silicon[mode], focus);
-    const iceMined = industry(on.iceDrill * BUILDINGS.iceDrill.ice[mode], focus);
+    const oreMined = industry(scale(on.mine * BUILDINGS.mine.ore[mode]), focus);
+    const siliconMined = industry(scale(on.siliconMine * BUILDINGS.siliconMine.silicon[mode]), focus);
+    const iceMined = industry(scale(on.iceDrill * BUILDINGS.iceDrill.ice[mode]), focus);
 
     const sm = BUILDINGS.smelter;
     const smIn = sm.inputPer[mode], smOut = sm.outputPer[mode];
     // Jede Schmelze schafft bis zu RUNS_PER_PROCESSOR Durchläufe pro Runde.
-    const smelterRuns = Math.min(on.smelter * RUNS_PER_PROCESSOR, Math.floor((r.ore + oreMined) / smIn));
+    const smelterRuns = Math.min(scale(on.smelter * RUNS_PER_PROCESSOR), Math.floor((r.ore + oreMined) / smIn));
     const oreUsed = smelterRuns * smIn;
     const metalProduced = industry(smelterRuns * smOut, focus);
 
     // Wartung: betriebsbereite Gebäude zahlen alle zwei Runden 1 Metall (versetzt nach
     // Runde und ID). Reicht das Metall nicht, werden die übrigen Gebäude diese Runde
     // nicht gewartet und verschleißen; der Schaden steigt mit jeder verpassten Wartung.
-    let metalLeft = r.metal + metalProduced;
+    let metalLeft = r.metal + metalProduced + recycledMetal;
     const maintenance = { due: 0, paid: 0, paidMetal: 0, unpaid: [], dueIds: [], unpaidIds: [] };
     for (let i = 0; i < state.buildings.length; i += 1) {
       const b = state.buildings[i];
@@ -1166,15 +1184,15 @@
 
     const fb = BUILDINGS.fab;
     const fabIn = fb.inputPer[mode], fabOut = fb.outputPer[mode];
-    const fabRuns = Math.min(on.fab * RUNS_PER_PROCESSOR, Math.floor((r.silicon + siliconMined) / fabIn));
+    const fabRuns = Math.min(scale(on.fab * RUNS_PER_PROCESSOR), Math.floor((r.silicon + siliconMined) / fabIn));
     const siliconUsed = fabRuns * fabIn;
     const chipsProduced = industry(fabRuns * fabOut, focus);
 
     // Abwasser reinigen (nur der Bestand vom Rundenanfang)
     const tr = BUILDINGS.treatment;
-    const treatCap = on.treatment * tr.treat[mode];
+    const treatCap = scale(on.treatment * tr.treat[mode]);
     const treated = Math.min(r.wastewater, treatCap);
-    const recycleCap = on.treatment * tr.recycle[mode];
+    const recycleCap = scale(on.treatment * tr.recycle[mode]);
     const recycledWater = treated <= 0 ? 0 : (treated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(treated * 0.6)));
 
     // Wasserwerk
@@ -1185,9 +1203,10 @@
     const wpIn = wp.inputPer[mode], wpOut = wp.outputPer[mode];
     const waterSource = planetWater(getPlanet(state.planetId));
     const pumpSources = on.wellPump + on.pondPump;
+    const wpCap = scale(on.waterPlant * RUNS_PER_PROCESSOR);
     const waterPlantRuns = waterSource === 'ice'
-      ? Math.min(on.waterPlant * RUNS_PER_PROCESSOR, Math.floor((r.ice + iceMined) / wpIn))
-      : Math.min(on.waterPlant * RUNS_PER_PROCESSOR, pumpSources);
+      ? Math.min(wpCap, Math.floor((r.ice + iceMined) / wpIn))
+      : Math.min(wpCap, pumpSources);
     const iceUsed = waterSource === 'ice' ? waterPlantRuns * wpIn : 0;
     const waterFromIce = waterSource === 'ice' ? waterPlantRuns * wpOut : 0;
     const waterFromPumps = waterSource === 'ice' ? 0 : waterPlantRuns * wpOut;
@@ -1209,7 +1228,8 @@
     const overcrowded = housingExcess > 0;
     const optimalOccupancy = !overcrowded && housingUsed >= Math.ceil(servedCapacity * OPTIMAL_OCCUPANCY_MIN);
     const freeUsable = Math.max(0, servedCapacity - housingUsed);
-    const hygiene = overcrowded ? clamp(100 - Math.round(overcrowdRatio * 160) - 15, 0, 100) : 100;
+    const hygieneOvercrowd = overcrowded ? Math.round(overcrowdRatio * 160) + 15 : 0;
+    const hygiene = clamp(100 - hygieneOvercrowd - wastePenalty, 0, 100);
     const needPeople = pop.adults * 2 + pop.children * 1;
     const needPeopleServed = Math.ceil(needPeople * connectedShare);
     const cutOffHomes = net.cutOffCount;
@@ -1233,9 +1253,9 @@
     const wastewaterProduced = waterPeople + waterHomes;
     const wastewaterAfter = r.wastewater - treated + wastewaterProduced;
 
-    const ghFood = fundedGH * BUILDINGS.greenhouse.food[mode];
-    const ghOxygen = fundedGH * BUILDINGS.greenhouse.oxygen[mode];
-    const oxygenProduction = on.oxygen * BUILDINGS.oxygen.oxygen[mode] + ghOxygen + supplyBonus.oxygen;
+    const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
+    const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
+    const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
     const oxygenConsumption = pop.total * 1 + counts.home * BUILDINGS.home.oxygenUse;
     const oxygenNet = oxygenProduction - oxygenConsumption;
     const oxygenRaw = r.oxygen + oxygenNet;
@@ -1247,8 +1267,8 @@
     const foodRaw = r.food + foodNet;
     const foodAfter = Math.max(0, foodRaw);
 
-    const medicineProduced = fundedClinics * BUILDINGS.clinic.medicine;
-    const healthFromClinics = fundedClinics * BUILDINGS.clinic.healthBonus[mode];
+    const medicineProduced = scale(fundedClinics * BUILDINGS.clinic.medicine);
+    const healthFromClinics = scale(fundedClinics * BUILDINGS.clinic.healthBonus[mode]);
     const energyStockAfter = powerShortage ? 0 : r.energy + energyGeneration - energyDemand;
     const waterShortagePeople = waterPeople < needPeopleServed || cutOffHomes > 0;
 
@@ -1269,12 +1289,14 @@
         peopleWater: waterPeople, run: waterPlantRuns, fundedGH, fundedClinics, cutOffHomes,
       },
       wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater },
+      waste: { before: r.waste, produced: wasteProduced, capacity: wasteCap, treated: wasteTreated, after: wasteAfter, net: wasteAfter - r.waste, metal: recycledMetal, limit: WASTE_LIMIT, hygienePenalty: wastePenalty, over: wasteOver },
+      hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
       medicine: { produced: medicineProduced, clinics: fundedClinics },
       healthFromClinics,
       ore: { mined: oreMined, used: oreUsed, net: oreMined - oreUsed, after: r.ore + oreMined - oreUsed },
       silicon: { mined: siliconMined, used: siliconUsed, net: siliconMined - siliconUsed, after: r.silicon + siliconMined - siliconUsed },
       ice: { mined: iceMined, used: iceUsed, net: iceMined - iceUsed, after: r.ice + iceMined - iceUsed },
-      metal: { produced: metalProduced, after: metalLeft },
+      metal: { produced: metalProduced, recycled: recycledMetal, after: metalLeft },
       maintenance: { due: maintenance.due, paid: maintenance.paid, paidMetal: maintenance.paidMetal, unpaid: maintenance.unpaid, dueIds: maintenance.dueIds, unpaidIds: maintenance.unpaidIds },
       chips: { produced: chipsProduced, after: r.chips + chipsProduced },
       work,
@@ -1315,6 +1337,8 @@
     if (flow.network.cutOffCount > 0) d -= 2;
     // Schlechte Hygiene durch Überbelegung belastet die Gesundheit.
     if (flow.housing.overcrowded) d -= Math.min(25, 8 + Math.ceil(flow.housing.overcrowdRatio * 40));
+    // Zu viel Müll belastet die Gesundheit zusätzlich.
+    if (flow.waste && flow.waste.hygienePenalty > 0) d -= Math.min(4, Math.floor(flow.waste.hygienePenalty / 10));
     if (focus.healthBonus) d += focus.healthBonus;
     return clamp(d, -45, 45);
   }
@@ -1341,13 +1365,14 @@
     const available = state.resources.medicine + flow.medicine.produced;
     const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
     // Überbelegung bedeutet schlechte Hygiene und erhöht die Ansteckungsgefahr deutlich.
-    const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0);
+    const wasteHygieneRisk = Math.min(0.15, (flow.waste ? flow.waste.hygienePenalty : 0) * 0.004);
+    const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0) + wasteHygieneRisk;
     const wasteRisk = Math.min(0.25, Math.max(0, flow.wastewater.after - WASTE_NOTICE) / 500);
     const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
     return {
       scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
       beasts: { chance: scripted ? (scripted === 'beasts' && animals ? 1 : 0) : beastsChance, strength, enclosed, safe: !animals || enclosed, animals },
-      infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed, hygieneRisk, hygiene: flow.housing.hygiene },
+      infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed, hygieneRisk, hygiene: flow.housing.hygiene, wasteHygieneRisk },
       windfall: { chance: scripted ? 0 : level.windfallChance },
       wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
       wasteRisk,
@@ -1413,7 +1438,7 @@
     // Arbeitswerte nach Produktion und Verbrauch
     let oxygen = flow.oxygen.after, food = flow.food.after, water = flow.water.after, energy = flow.energy.stockAfter;
     let medicine = before.medicine + flow.medicine.produced;
-    let metal = Math.max(0, before.metal + flow.metal.produced - flow.maintenance.paidMetal);
+    let metal = Math.max(0, before.metal + flow.metal.produced + flow.metal.recycled - flow.maintenance.paidMetal);
     let chips = before.chips + flow.chips.produced;
     let satisfactionDelta = satisfactionDeltaFor(flow, focus);
     let healthDelta = healthDeltaFor(flow, focus);
@@ -1522,7 +1547,7 @@
     state.resources = {
       oxygen, food, water, energy, medicine,
       ore: flow.ore.after, silicon: flow.silicon.after, ice: flow.ice.after, metal, chips,
-      wastewater: flow.wastewater.after,
+      wastewater: flow.wastewater.after, waste: flow.waste.after,
     };
     state.population = pop;
     state.satisfaction = satisfaction;
@@ -1546,7 +1571,7 @@
       satisfactionDelta, healthDelta, satisfactionBefore: satBefore, healthBefore,
       satisfactionAfter: satisfaction, healthAfter: health,
       capacity: flow.housing.servedCapacity, housing: flow.housing, focus: focus.id, phase: state.phase, levelTarget: level.target,
-      work: Object.assign({}, flow.work, { unstaffed: flow.work.unstaffedIds.map(function (id) { const bb = state.buildings.filter(function (x) { return x.id === id; })[0]; return bb ? bb.type : null; }).filter(Boolean) }),
+      work: flow.work, waste: flow.waste, hygiene: flow.hygiene,
       roundsCompleted: state.roundsCompleted,
       maintenance: { paidMetal: flow.maintenance.paidMetal, paid: flow.maintenance.paid, due: flow.maintenance.due, decayed: decayed, ruined: ruined },
     };
@@ -1693,13 +1718,16 @@
         detail: tr('{excess} people have no proper housing. Build habitats: overcrowding causes dissatisfaction, illness and infections.', { excess: result.housing.excess }) + extra,
       };
     }
-    if (result.work && result.work.unstaffed && result.work.unstaffed.length > 0) {
-      const names = [];
-      result.work.unstaffed.forEach((type) => { const n = tr(BUILDINGS[type].name); if (names.indexOf(n) === -1) names.push(n); });
-      const count = result.work.unstaffed.length;
+    if (result.waste && result.waste.hygienePenalty > 0) {
       return {
-        tone: 'warn', text: tr(count === 1 ? '1 building has no workers!' : '{count} buildings have no workers!', { count }),
-        detail: tr('Not enough adults for all jobs. {names} are idle. Build habitats so more colonists move in.', { names: names.join(', ') }) + extra,
+        tone: 'bad', text: tr('Too much waste – hygiene is suffering!'),
+        detail: tr('Waste stock {after} · Build a recycling station to keep the colony clean.', { after: result.waste.after }) + extra,
+      };
+    }
+    if (result.work && result.work.shortage) {
+      return {
+        tone: 'warn', text: tr('Understaffed – facilities run at {percent} % output!', { percent: result.work.productivity }),
+        detail: tr('{adults} adults cover {jobs} jobs. Build habitats so more colonists move in.', { adults: result.work.adults, jobs: result.work.jobs }) + extra,
       };
     }
 
@@ -1837,8 +1865,10 @@
     const f = forecast(state);
     const st = (f.network.status && f.network.status[b.id]) || { connected: false, operational: false };
     const connected = Boolean(st.connected);
-    const staffed = !f.work || f.work.staffedIds.indexOf(b.id) !== -1;
-    const running = Boolean(st.operational) && staffed;
+    const staffed = !(f.work && f.work.shortage && (def.workers || 0) > 0);
+    const running = Boolean(st.operational);
+    const eff = def.workers ? (f.work ? f.work.efficiency : 1) : 1;
+    const sf = (v) => (eff >= 1 ? v : Math.floor(v * eff + 1e-9));
     const exhausted = Boolean(st.exhausted);
     const condition = conditionOf(b);
     const ruin = condition <= 0;
@@ -1858,7 +1888,7 @@
     }
     const calm = running && !f.oxygen.shortage && !f.food.shortage && !f.water.shortagePeople && !f.powerShortage;
     const notes = [];
-    if (st.operational && !staffed) notes.push(tr('Not enough workers: this building is not producing.'));
+    if (st.operational && !staffed) notes.push(tr('Understaffed: running at {percent} % output.', { percent: f.work.productivity }));
     let waterOk = true; // false, wenn dieses Gebäude kein Wasser bekommt und deshalb stillsteht
 
     // Ohne Anschluss: „—“. Angeschlossen, aber ohne Versorgung: „±0“ mit Hinweis.
@@ -1872,16 +1902,16 @@
 
     // Erzeugung je Runde: tatsächliche Werte (bei Energiemangel mit halber Kraft)
     if (def.energyGen) {
-      const gen = (b.type === 'wind' && state.atmosphere === false) ? 0 : def.energyGen;
+      const gen = (b.type === 'wind' && state.atmosphere === false) ? 0 : sf(def.energyGen);
       addOut('i-energy', 'Energy', gen > 0, '+' + gen);
     }
     if (def.oxygen) {
-      const n = modeValue(def.oxygen, mode);
+      const n = sf(modeValue(def.oxygen, mode));
       const funded = def.food ? rank < f.water.fundedGH : true;
       if (def.food || n > 0) addOut('i-oxygen', 'Oxygen', funded && n > 0, '+' + n);
     }
     if (def.food) {
-      const n = modeValue(def.food, mode);
+      const n = sf(modeValue(def.food, mode));
       const funded = rank < f.water.fundedGH;
       waterOk = funded;
       addOut('i-food', 'Food', funded && n > 0, '+' + n);
@@ -1891,12 +1921,13 @@
       const n = modeValue(def.outputPer, mode);
       // Dieses Wasserwerk bekommt bis zu RUNS_PER_PROCESSOR Durchläufe (nach Baureihenfolge).
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.waterPlantRuns - rank * RUNS_PER_PROCESSOR));
-      addOut('i-water', 'Water', runs > 0 && n > 0, '+' + (runs * n));
+      const g = sf(runs * n);
+      addOut('i-water', 'Water', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('No water source or not enough ice: this building is not producing.'));
     }
     if (def.feeds === 'water') {
       // Pumpen liefern Rohwasser für ein Wasserwerk. Jede Pumpe zählt als ein Durchlauf.
-      const n = modeValue(BUILDINGS.waterPlant.outputPer, mode);
+      const n = sf(modeValue(BUILDINGS.waterPlant.outputPer, mode));
       const active = rank < f.raw.waterPlantRuns;
       addOut('i-water', 'Water', active && n > 0, '+' + n);
       if (running && !active) notes.push(tr('No free capacity in a Water Plant. Build a Water Plant.'));
@@ -1904,41 +1935,52 @@
     if (def.medicine) {
       const funded = rank < f.water.fundedClinics;
       waterOk = funded;
-      addOut('i-med', 'Medicine', funded, '+' + def.medicine);
+      const g = sf(def.medicine);
+      addOut('i-med', 'Medicine', funded && g > 0, '+' + g);
       if (running && !funded) notes.push(tr('Not enough water: this building is not producing.'));
     }
-    if (def.ore) { const n = modeValue(def.ore, mode); addOut('i-ore', 'Ore', n > 0, '+' + n); }
-    if (def.silicon) { const n = modeValue(def.silicon, mode); addOut('i-silicon', 'Silicon', n > 0, '+' + n); }
-    if (def.ice) { const n = modeValue(def.ice, mode); addOut('i-ice', 'Ice', n > 0, '+' + n); }
+    if (def.ore) { const n = sf(modeValue(def.ore, mode)); addOut('i-ore', 'Ore', n > 0, '+' + n); }
+    if (def.silicon) { const n = sf(modeValue(def.silicon, mode)); addOut('i-silicon', 'Silicon', n > 0, '+' + n); }
+    if (def.ice) { const n = sf(modeValue(def.ice, mode)); addOut('i-ice', 'Ice', n > 0, '+' + n); }
     if (def.output === 'metal') {
       const n = modeValue(def.outputPer, mode);
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.smelterRuns - rank * RUNS_PER_PROCESSOR));
-      addOut('i-metal', 'Metal', runs > 0 && n > 0, '+' + (runs * n));
+      const g = sf(runs * n);
+      addOut('i-metal', 'Metal', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('Not enough ore: this building is not producing.'));
     }
     if (def.output === 'chips') {
       const n = modeValue(def.outputPer, mode);
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.fabRuns - rank * RUNS_PER_PROCESSOR));
-      addOut('i-chips', 'Semiconductors', runs > 0 && n > 0, '+' + (runs * n));
+      const g = sf(runs * n);
+      addOut('i-chips', 'Semiconductors', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('Not enough silicon: this building is not producing.'));
     }
     if (def.treat) {
-      const cap = modeValue(def.treat, mode);
+      const cap = sf(modeValue(def.treat, mode));
       const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
       addOut('i-wastewater', 'Wastewater', cleaned > 0, tr('{n} cleaned', { n: cleaned }));
       if (running && cleaned <= 0) notes.push(tr('No wastewater to clean.'));
     }
     if (def.recycle) {
-      const cap = modeValue(def.treat, mode);
+      const cap = sf(modeValue(def.treat, mode));
       const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
       const rec = cleaned <= 0 ? 0 : (cleaned >= cap ? modeValue(def.recycle, mode) : Math.floor(cleaned * 0.6));
       addOut('i-water', 'Water', rec > 0, '+' + rec);
     }
+    if (def.wasteTreat) {
+      const cap = sf(modeValue(def.wasteTreat, mode));
+      const cleaned = Math.max(0, Math.min(cap, f.waste.treated - rank * cap));
+      addOut('i-recycle', 'Waste', cleaned > 0, tr('{n} cleaned', { n: cleaned }));
+      const rec = cleaned <= 0 ? 0 : Math.floor(cleaned / modeValue(def.wastePerMetal, mode));
+      addOut('i-metal', 'Metal', rec > 0, '+' + rec);
+      if (running && cleaned <= 0) notes.push(tr('No waste to recycle.'));
+    }
     if (def.housing) addOut('i-home', 'Housing', true, '+' + def.housing);
     if (def.satisfaction) addOut('i-satisfaction', 'Satisfaction', calm, '+' + def.satisfaction);
     if (def.healthBonus) {
-      const n = modeValue(def.healthBonus, mode);
-      addOut('i-health', 'Health', rank < f.water.fundedClinics && n > 0, '+' + n);
+      const g = sf(modeValue(def.healthBonus, mode));
+      addOut('i-health', 'Health', rank < f.water.fundedClinics && g > 0, '+' + g);
     }
 
     // Verbrauch je Runde
@@ -2078,7 +2120,7 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE, OPTIMAL_OCCUPANCY_MIN,
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,

@@ -23,7 +23,7 @@
     home: 'b-home', oxygen: 'b-oxygen', greenhouse: 'b-greenhouse', clinic: 'b-clinic', solar: 'i-solar', wind: 'i-wind',
     mine: 'i-pick', siliconMine: 'i-silicon', iceDrill: 'i-drill', smelter: 'i-flame', fab: 'b-fab', waterPlant: 'i-water',
     wellPump: 'i-pipe', pondPump: 'i-water',
-    treatment: 'b-treatment', fence: 'b-fence', link: 'i-cable',
+    treatment: 'b-treatment', recycler: 'i-recycle', fence: 'b-fence', link: 'i-cable',
   };
   const TONE_ICONS = { info: 'i-info', good: 'i-good', warn: 'i-warn', bad: 'i-bad' };
   const HOTKEY_LABELS = ['1', '2', '3', '4', '5'];
@@ -1420,14 +1420,19 @@
     setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
 
     // Lager (inklusive Medikamente)
-    ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater'].forEach(function (key) {
+    ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste'].forEach(function (key) {
       $( 'stock-' + key).textContent = r[key];
     });
     const medChip = $('stock-chip-medicine');
     if (medChip) medChip.classList.toggle('is-warn', !ev.infection.safe && ev.infection.chance >= 0.2);
     const wasteChip = $('stock-chip-wastewater');
     wasteChip.classList.toggle('is-danger', r.wastewater > L.WASTE_NOTICE * 1.5);
-    wasteChip.classList.toggle('tone-warn', r.wastewater > 20 && r.wastewater <= 30);
+    wasteChip.classList.toggle('tone-warn', r.wastewater > L.WASTE_NOTICE && r.wastewater <= L.WASTE_NOTICE * 1.5);
+    const garbageChip = $('stock-chip-waste');
+    if (garbageChip) {
+      garbageChip.classList.toggle('is-danger', r.waste > L.WASTE_LIMIT * 2);
+      garbageChip.classList.toggle('tone-warn', r.waste > L.WASTE_LIMIT && r.waste <= L.WASTE_LIMIT * 2);
+    }
 
     // Ressourcen-Flash nach Änderungen
     ['oxygen', 'food', 'water', 'energy'].forEach(function (key) {
@@ -1563,11 +1568,15 @@
     if (f.ore.mined > 0 || f.ore.used > 0 || r.ore > 0) matRows.push(flowRow('i-ore', tr('Ore'), '+' + f.ore.mined + ' / −' + f.ore.used, signed(f.ore.net), netClass(f.ore.net), false));
     if (f.silicon.mined > 0 || f.silicon.used > 0 || r.silicon > 0) matRows.push(flowRow('i-silicon', tr('Silicon'), '+' + f.silicon.mined + ' / −' + f.silicon.used, signed(f.silicon.net), netClass(f.silicon.net), false));
     if (f.ice.mined > 0 || f.ice.used > 0 || r.ice > 0) matRows.push(flowRow('i-ice', tr('Ice'), '+' + f.ice.mined + ' / −' + f.ice.used, signed(f.ice.net), netClass(f.ice.net), false));
-    if (f.metal.produced > 0 || r.metal > 0) matRows.push(flowRow('i-metal', tr('Metal'), tr('+{n} smelted', { n: f.metal.produced }), '+' + f.metal.produced, 'pos', false));
+    if (f.metal.produced > 0 || (f.metal.recycled || 0) > 0 || r.metal > 0) matRows.push(flowRow('i-metal', tr('Metal'), tr('+{n} smelted', { n: f.metal.produced }) + ((f.metal.recycled || 0) > 0 ? ' · ' + tr('+{m} recycled', { m: f.metal.recycled }) : ''), '+' + (f.metal.produced + (f.metal.recycled || 0)), 'pos', false));
     if (f.chips.produced > 0 || r.chips > 0) matRows.push(flowRow('i-chips', tr('Semiconductors'), tr('+{n} manufactured', { n: f.chips.produced }), '+' + f.chips.produced, 'pos', false));
     if (f.wastewater.produced > 0 || f.wastewater.treated > 0 || r.wastewater > 0) {
       const wClass = f.wastewater.after > L.WASTE_NOTICE * 1.5 ? 'neg' : f.wastewater.after > L.WASTE_NOTICE ? 'warn' : '';
       matRows.push(flowRow('i-wastewater', tr('Wastewater'), '+' + f.wastewater.produced + ' / −' + f.wastewater.treated, signed(f.wastewater.net), wClass, f.wastewater.after > L.WASTE_NOTICE));
+    }
+    if (f.waste.produced > 0 || f.waste.treated > 0 || r.waste > 0) {
+      const gClass = f.waste.after > L.WASTE_LIMIT * 2 ? 'neg' : f.waste.after > L.WASTE_LIMIT ? 'warn' : '';
+      matRows.push(flowRow('i-recycle', tr('Waste'), '+' + f.waste.produced + ' / −' + f.waste.treated, signed(f.waste.net), gClass, f.waste.after > L.WASTE_LIMIT));
     }
     if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
     el.flowList.innerHTML = rows.join('');
@@ -1602,6 +1611,15 @@
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg></span>' +
       '<span class="threat-main"><b>' + escapeHtml(tr('Wastewater · {chance} extra risk', { chance: pct(ev.wasteRisk || 0) })) + '</b><small>' + escapeHtml(wLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(wLevel === 'danger' ? tr('overflowing') : wLevel === 'warn' ? tr('watch') : tr('under control')) + '</span></div>');
+    const g = f.waste;
+    const gLevel = g.after > L.WASTE_LIMIT * 2 ? 'danger' : g.hygienePenalty > 0 ? 'warn' : 'safe';
+    const gLabel = g.hygienePenalty > 0
+      ? tr('Too much waste lowers hygiene: −{penalty} % hygiene, higher infection risk.', { penalty: g.hygienePenalty })
+      : tr('Waste is under control – hygiene is fine.');
+    threats.push('<div class="threat-row ' + gLevel + '">' +
+      '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg></span>' +
+      '<span class="threat-main"><b>' + escapeHtml(tr('Waste · {after} stock', { after: g.after })) + '</b><small>' + escapeHtml(gLabel) + '</small></span>' +
+      '<span class="threat-pill">' + escapeHtml(gLevel === 'danger' ? tr('overflowing') : gLevel === 'warn' ? tr('watch') : tr('under control')) + '</span></div>');
     const oc = f.housing;
     const ocTone = oc.overcrowded ? 'danger' : (oc.optimal ? 'safe' : 'warn');
     const ocPill = oc.overcrowded ? tr('Overcrowded') : (oc.optimal ? tr('Optimal') : tr('ok'));

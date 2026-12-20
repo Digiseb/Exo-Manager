@@ -1386,6 +1386,30 @@
     ctx.save(); ctx.shadowColor = '#6fe0c0'; ctx.shadowBlur = 7; ctx.fillStyle = '#aef7e2'; ctx.beginPath(); ctx.arc(cx + 22, cy + 16, 2.2, 0, TAU); ctx.fill(); ctx.restore();
   }
 
+  function drawRecycler(ctx, cx, cy) {
+    shadow(ctx, cx, cy + 21, 27, 6, 0.4);
+    // Halle
+    const g = ctx.createLinearGradient(cx - 22, cy - 10, cx + 22, cy + 17);
+    g.addColorStop(0, '#3f6b55'); g.addColorStop(1, '#1f3d33');
+    ctx.fillStyle = g; rr(ctx, cx - 22, cy - 10, 44, 27, 6); ctx.fill();
+    ctx.strokeStyle = 'rgba(12, 34, 26, 0.7)'; ctx.lineWidth = 1.2; rr(ctx, cx - 22, cy - 10, 44, 27, 6); ctx.stroke();
+    // Dach
+    ctx.fillStyle = '#2c5a49'; rr(ctx, cx - 25, cy - 17, 50, 9, 4); ctx.fill();
+    ctx.fillStyle = '#9fe8b4'; rr(ctx, cx - 16, cy - 14.5, 32, 4, 2); ctx.fill();
+    // Tore
+    ctx.fillStyle = '#183029'; rr(ctx, cx - 16, cy + 2, 13, 15, 3); ctx.fill(); rr(ctx, cx + 3, cy + 2, 13, 15, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(141, 226, 141, 0.35)'; rr(ctx, cx - 14, cy + 4, 9, 4, 1.5); ctx.fill(); rr(ctx, cx + 5, cy + 4, 9, 4, 1.5); ctx.fill();
+    // Recycling-Pfeile über dem Dach
+    ctx.save(); ctx.strokeStyle = '#d9ffe6'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, cy - 25, 6.5, -2.5, -0.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 6.5, cy - 25); ctx.lineTo(cx + 6.5, cy - 29.5); ctx.lineTo(cx + 2.5, cy - 27.2); ctx.closePath(); ctx.fillStyle = '#d9ffe6'; ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy - 25, 6.5, 0.64, 2.74); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - 6.5, cy - 25); ctx.lineTo(cx - 6.5, cy - 20.5); ctx.lineTo(cx - 2.5, cy - 22.8); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // Grüne Kontrollleuchte
+    ctx.save(); ctx.shadowColor = '#8de28d'; ctx.shadowBlur = 7; ctx.fillStyle = '#b9f7c6'; ctx.beginPath(); ctx.arc(cx + 19, cy + 14, 2.2, 0, TAU); ctx.fill(); ctx.restore();
+  }
+
   function drawClinic(ctx, cx, cy) {
     shadow(ctx, cx, cy + 21, 26, 6, 0.38);
     const g = ctx.createLinearGradient(cx - 21, cy - 12, cx + 21, cy + 17);
@@ -1706,6 +1730,7 @@
     else if (type === 'wellPump') drawWellPump(ctx, cx, cy, anim);
     else if (type === 'pondPump') drawPondPump(ctx, cx, cy, anim);
     else if (type === 'treatment') drawTreatment(ctx, cx, cy);
+    else if (type === 'recycler') drawRecycler(ctx, cx, cy);
     else if (type === 'clinic') drawClinic(ctx, cx, cy);
     if (type !== 'fence' && type !== 'pondPump') drawPlanetDressing(ctx, cx, cy);
   }
