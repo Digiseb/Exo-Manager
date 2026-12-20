@@ -10,6 +10,11 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.11.0] – 2026-12-20
+
+### Geändert
+- Die Startseite hat jetzt einen direkten Verweis auf die Spielanleitung: den Knopf „Spielanleitung lesen“ unter den drei Spieloptionen. Er öffnet die Anleitung in der gewählten Sprache, ohne dass ein Spiel gestartet werden muss.
+
 ## [1.10.0] – 2026-12-20
 
 ### Sparsamer mit Serveranfragen

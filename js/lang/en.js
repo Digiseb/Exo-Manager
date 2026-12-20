@@ -709,5 +709,6 @@
     "Back": "Back",
     "Go to map": "Go to map",
     "Focus the map with the cursor": "Focus the map with the cursor",
+"Read the game guide": "Read the game guide",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

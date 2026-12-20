@@ -710,5 +710,6 @@
     "Back": "Retour",
     "Go to map": "Aller à la carte",
     "Focus the map with the cursor": "Donner le focus à la carte avec le curseur",
+"Read the game guide": "Lire le guide du jeu",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

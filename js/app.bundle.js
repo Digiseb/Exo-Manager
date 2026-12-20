@@ -1,4 +1,4 @@
-/* Exo-Manager 1.10.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.11.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -860,6 +860,7 @@
     "Back": "Back",
     "Go to map": "Go to map",
     "Focus the map with the cursor": "Focus the map with the cursor",
+"Read the game guide": "Read the game guide",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -1576,6 +1577,7 @@
     "Back": "Zurück",
     "Go to map": "Zur Karte",
     "Focus the map with the cursor": "Die Karte mit dem Cursor fokussieren",
+"Read the game guide": "Spielanleitung lesen",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -2292,6 +2294,7 @@
     "Back": "Retour",
     "Go to map": "Aller à la carte",
     "Focus the map with the cursor": "Donner le focus à la carte avec le curseur",
+"Read the game guide": "Lire le guide du jeu",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -3008,6 +3011,7 @@
     "Back": "Volver",
     "Go to map": "Ir al mapa",
     "Focus the map with the cursor": "Enfocar el mapa con el cursor",
+"Read the game guide": "Leer la guía del juego",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -8489,7 +8493,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.10.0';
+  const APP_VERSION = '1.11.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -10967,6 +10971,8 @@
 
     // Spielanleitung: Knopf im Header öffnet das Overlay, Esc oder Klick daneben schließt es.
     if (el.openGuide) el.openGuide.addEventListener('click', openGuide);
+    const homeGuide = $('home-guide');
+    if (homeGuide) homeGuide.addEventListener('click', openGuide);
     if (el.guideClose) el.guideClose.addEventListener('click', closeGuide);
     if (el.guideOverlay) {
       el.guideOverlay.addEventListener('click', function (e) { if (e.target === el.guideOverlay) closeGuide(); });
