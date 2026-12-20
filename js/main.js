@@ -17,6 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
+  const APP_VERSION = '1.5.2';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -2426,6 +2427,8 @@
       profile = P.saveProfile(profile);
     }
     T.apply(document);
+    const appVersionEl = $('app-version');
+    if (appVersionEl) appVersionEl.textContent = APP_VERSION;
 
     // Sitzungslink (#mp=CODE:TOKEN) übernehmen, bevor die Startseite aufgebaut wird.
     MP.captureSessionLink();

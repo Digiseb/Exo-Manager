@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.5.2] – 2026-12-20
+
+### Geändert
+
+- Copyright-Hinweis aus der Bauleiste im Spiel entfernt.
+- Der Footer der Startseite zeigt jetzt „Exo-Manager (1.5.2) von Digiseb ist Open-Source-Software.“ mit GPLv3- und GitHub-Link; die Versionsnummer kommt aus der Spielkonstante.
+
 ## [1.5.1] – 2026-12-20
 
 ### Behoben
