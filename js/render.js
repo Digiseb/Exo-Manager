@@ -102,7 +102,7 @@
 
   // Sanfte Dauer-Animationen: langsam drehendes Windrad, wechselnde Fensterlichter,
   // kurzes Glimmen an Minen und Bohrturm. Nur betriebsbereite Gebäude bewegen sich.
-  const AMBIENT_TYPES = ['wind', 'home', 'mine', 'siliconMine', 'iceDrill'];
+  const AMBIENT_TYPES = ['wind', 'home', 'mine', 'siliconMine', 'iceDrill', 'wellPump', 'pondPump'];
   function prefersReducedMotion() {
     return Boolean(typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
@@ -145,10 +145,65 @@
     crater: { top: [86, 96, 86], bottom: [52, 62, 56], light: [154, 168, 152], dark: [22, 30, 28] },
   };
 
+  // Vulkanplanet (Erebus-9): dunkles Gestein mit warmen Rosttönen.
+  const VOLCANO_PALETTE = {
+    basalt: { top: [64, 50, 56], bottom: [34, 26, 32], light: [134, 104, 104], dark: [16, 10, 14] },
+    regolith: { top: [98, 70, 66], bottom: [58, 42, 44], light: [158, 118, 104], dark: [34, 22, 26] },
+    sand: { top: [148, 92, 70], bottom: [92, 58, 50], light: [208, 142, 106], dark: [60, 34, 32] },
+    crater: { top: [86, 66, 70], bottom: [48, 38, 44], light: [148, 124, 124], dark: [22, 16, 22] },
+  };
+
+  // Eiswelt (Nyx-4): kalte Blautöne, heller gefrorener Staub.
+  const ICE_PALETTE = {
+    basalt: { top: [74, 92, 116], bottom: [42, 54, 74], light: [156, 180, 208], dark: [20, 28, 42] },
+    regolith: { top: [116, 134, 154], bottom: [70, 86, 106], light: [190, 210, 228], dark: [40, 52, 68] },
+    sand: { top: [158, 180, 200], bottom: [100, 122, 144], light: [224, 240, 252], dark: [64, 82, 102] },
+    crater: { top: [92, 108, 128], bottom: [56, 70, 90], light: [166, 186, 206], dark: [26, 36, 52] },
+  };
+
   function paletteFor(state) {
     const logic = root && root.Exo && root.Exo.logic;
     const planet = logic && typeof logic.getPlanet === 'function' ? logic.getPlanet(state.planetId) : null;
-    return planet && planet.biome === 'green' ? GREEN_PALETTE : PALETTE;
+    if (!planet) return PALETTE;
+    if (planet.biome === 'green') return GREEN_PALETTE;
+    if (planet.water === 'well') return VOLCANO_PALETTE;
+    if (planet.water === 'ice' && planet.atmosphere === false) return ICE_PALETTE;
+    return PALETTE;
+  }
+
+  // Stil je Planet (Habitat): Farben für Hülle, Zierrat, Lichter und Zaun.
+  const THEMES = {
+    kepler: {
+      key: 'kepler', accent: '#ffb454', accentDark: '#9a642b', glow: '#ffc36d', winWarm: [255, 210, 122],
+      wall1: '#f6e6c8', wall2: '#c4a173', wall3: '#745a40', rim: '#4d3d2e',
+      postLight: '#f4bd6c', postDark: '#9a642b', blade1: '#f4f8ff', blade2: '#d6e3f5',
+      solarTop: '#3f7fc0', solarBottom: '#122d55', solarEdge: 'rgba(155, 222, 255, 0.85)',
+    },
+    gaia: {
+      key: 'gaia', accent: '#8de28d', accentDark: '#3f7a4a', glow: '#b9ffcb', winWarm: [255, 226, 150],
+      wall1: '#f3f1d8', wall2: '#b9b98a', wall3: '#5f6b47', rim: '#3d4a2e',
+      postLight: '#c79a5c', postDark: '#6e4a28', blade1: '#f2f7ec', blade2: '#cfe4c4',
+      solarTop: '#3b6f5c', solarBottom: '#12332c', solarEdge: 'rgba(170, 240, 200, 0.85)',
+    },
+    nyx: {
+      key: 'ice', accent: '#8fd8ff', accentDark: '#3f6f96', glow: '#c9f1ff', winWarm: [176, 232, 255],
+      wall1: '#f4fbff', wall2: '#b7d3e8', wall3: '#56789a', rim: '#2f4a66',
+      postLight: '#e6f6ff', postDark: '#6f97b8', blade1: '#f6fdff', blade2: '#cfeaff',
+      solarTop: '#4f86b8', solarBottom: '#122c4a', solarEdge: 'rgba(200, 240, 255, 0.9)',
+    },
+    erebus: {
+      key: 'volcano', accent: '#ff7a45', accentDark: '#5e2b22', glow: '#ffb36b', winWarm: [255, 160, 90],
+      wall1: '#a08d88', wall2: '#6d585a', wall3: '#32272d', rim: '#1f181d',
+      postLight: '#b08578', postDark: '#5a3a34', blade1: '#e9dfe0', blade2: '#a6979a',
+      solarTop: '#6a4550', solarBottom: '#241722', solarEdge: 'rgba(255, 190, 150, 0.8)',
+    },
+  };
+  let activeTheme = THEMES.kepler;
+
+  function themeForState(state) {
+    const logic = root && root.Exo && root.Exo.logic;
+    const planet = logic && typeof logic.getPlanet === 'function' ? logic.getPlanet(state && state.planetId) : null;
+    return (planet && THEMES[planet.id]) || THEMES.kepler;
   }
 
   function drawCrack(ctx, rng, px, py) {
@@ -283,7 +338,37 @@
       ctx.fill();
     }
 
-    if (tile.kind === 'sand') {
+    if (tile.kind === 'pond') {
+      // Teich: klares Wasser mit Wellen und Lichtreflex
+      const wg = ctx.createLinearGradient(px, py, px + CELL, py + CELL);
+      wg.addColorStop(0, '#4a9db4');
+      wg.addColorStop(1, '#164760');
+      ctx.fillStyle = wg;
+      ctx.fillRect(px, py, CELL, CELL);
+      ctx.strokeStyle = 'rgba(206, 244, 252, 0.34)';
+      ctx.lineWidth = 1.5;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 3; i += 1) {
+        const wy = py + 14 + i * 15 + rng() * 4;
+        ctx.beginPath();
+        ctx.moveTo(px + 8, wy);
+        ctx.quadraticCurveTo(px + 20, wy - 4, px + 32, wy);
+        ctx.quadraticCurveTo(px + 44, wy + 4, px + 54, wy);
+        ctx.stroke();
+      }
+      ctx.fillStyle = 'rgba(220, 250, 255, 0.2)';
+      ctx.beginPath();
+      ctx.ellipse(px + 18, py + 16, 9, 4, -0.4, 0, TAU);
+      ctx.fill();
+      // Schilf am Uferrand
+      ctx.strokeStyle = 'rgba(60, 110, 70, 0.75)';
+      ctx.lineWidth = 1.4;
+      const rx = px + (rng() < 0.5 ? 7 : CELL - 8);
+      ctx.beginPath();
+      ctx.moveTo(rx, py + CELL - 6); ctx.lineTo(rx - 2, py + CELL - 17);
+      ctx.moveTo(rx + 3, py + CELL - 6); ctx.lineTo(rx + 4, py + CELL - 15);
+      ctx.stroke();
+    } else if (tile.kind === 'sand') {
       // Dünenlinien
       for (let i = 0; i < 2; i += 1) {
         const baseY = py + 12 + rng() * (CELL - 24);
@@ -522,6 +607,7 @@
   }
 
   function drawHome(ctx, cx, cy, anim) {
+    const th = activeTheme || THEMES.kepler;
     shadow(ctx, cx, cy + 21, 26, 7, 0.4);
 
     // Solarflügel links und rechts
@@ -570,9 +656,9 @@
     ctx.lineTo(cx + 16, cy + 17);
     ctx.closePath();
     const dg = ctx.createLinearGradient(cx - 14, cy - 18, cx + 14, cy + 18);
-    dg.addColorStop(0, '#f6e6c8');
-    dg.addColorStop(0.5, '#c4a173');
-    dg.addColorStop(1, '#745a40');
+    dg.addColorStop(0, th.wall1);
+    dg.addColorStop(0.5, th.wall2);
+    dg.addColorStop(1, th.wall3);
     ctx.fillStyle = dg;
     ctx.fill();
 
@@ -600,7 +686,7 @@
     // Ohne Anschluss bleiben die Fenster dunkel.
     const litL = anim ? (anim.on ? windowLight(anim.now, anim.seed, 0, 11) : 0.16) : 1;
     const litR = anim ? (anim.on ? windowLight(anim.now, anim.seed, 4.6, 13) : 0.16) : 1;
-    const winDark = [27, 42, 61], winWarm = [255, 210, 122];
+    const winDark = [27, 42, 61], winWarm = th.winWarm || [255, 210, 122];
     ctx.save();
     const litMax = Math.max(litL, litR);
     ctx.shadowColor = 'rgba(255, 190, 90, ' + (0.75 * litMax).toFixed(3) + ')';
@@ -626,12 +712,77 @@
     ctx.fill();
 
     // Sockelring
-    ctx.fillStyle = '#4d3d2e';
+    ctx.fillStyle = th.rim;
     rr(ctx, cx - 19, cy + 15.5, 38, 5.5, 2.7);
     ctx.fill();
-    ctx.fillStyle = 'rgba(255, 220, 170, 0.25)';
+    ctx.fillStyle = hexToRgba(th.accent, 0.28);
     rr(ctx, cx - 17, cy + 16, 34, 1.4, 0.7);
     ctx.fill();
+
+    // Stil je Planet: Eisdom mit Schnee und Eiszapfen, grüner Dom mit Ranken,
+    // Vulkan-Dom mit glühenden Adern.
+    if (th.key === 'ice') {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 11, cy - 10);
+      ctx.quadraticCurveTo(cx - 6, cy - 19.5, cx, cy - 20);
+      ctx.quadraticCurveTo(cx + 7, cy - 19.5, cx + 11, cy - 9.5);
+      ctx.quadraticCurveTo(cx + 5, cy - 13.5, cx, cy - 13.5);
+      ctx.quadraticCurveTo(cx - 5, cy - 13.5, cx - 11, cy - 10);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = 'rgba(190, 232, 255, 0.92)';
+      const icicles = [[-13, cy - 4, 5], [-17, cy + 2, 4], [14, cy - 5, 5], [17.5, cy + 1.5, 4]];
+      for (let i = 0; i < icicles.length; i += 1) {
+        const ic = icicles[i];
+        ctx.beginPath();
+        ctx.moveTo(ic[0] - 1.6, ic[1]);
+        ctx.lineTo(ic[0] + 1.6, ic[1]);
+        ctx.lineTo(ic[0], ic[1] + ic[2]);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (th.key === 'gaia') {
+      ctx.strokeStyle = '#4f9d5c';
+      ctx.lineWidth = 1.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 13, cy + 14);
+      ctx.quadraticCurveTo(cx - 17, cy + 4, cx - 12, cy - 8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + 13, cy + 14);
+      ctx.quadraticCurveTo(cx + 18, cy + 6, cx + 14, cy - 4);
+      ctx.stroke();
+      drawLeaf(ctx, cx - 15.5, cy + 4, 4.2, 2.2, -0.6, '#7fe08e');
+      drawLeaf(ctx, cx - 14, cy - 3, 3.8, 2, -0.9, '#9ff0a2');
+      drawLeaf(ctx, cx + 16, cy + 6, 4.2, 2.2, 0.55, '#7fe08e');
+      drawLeaf(ctx, cx + 15.5, cy, 3.6, 2, 0.85, '#bdf7b0');
+      ctx.fillStyle = '#ffe08a';
+      ctx.beginPath();
+      ctx.arc(cx - 16.5, cy + 10, 1.4, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = '#ff9f8a';
+      ctx.beginPath();
+      ctx.arc(cx + 17.5, cy + 11, 1.4, 0, TAU);
+      ctx.fill();
+    } else if (th.key === 'volcano') {
+      ctx.save();
+      ctx.shadowColor = th.glow;
+      ctx.shadowBlur = 6;
+      ctx.strokeStyle = 'rgba(255, 140, 70, 0.88)';
+      ctx.lineWidth = 1.3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx - 9, cy - 12);
+      ctx.lineTo(cx - 5, cy - 7);
+      ctx.lineTo(cx - 8, cy - 3);
+      ctx.moveTo(cx + 6, cy - 14);
+      ctx.lineTo(cx + 9, cy - 9);
+      ctx.lineTo(cx + 6, cy - 5);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // Antenne mit Leuchtpunkt
     ctx.strokeStyle = '#cbd7e8';
@@ -641,9 +792,9 @@
     ctx.lineTo(cx + 13, cy - 22);
     ctx.stroke();
     ctx.save();
-    ctx.shadowColor = '#ffb454';
+    ctx.shadowColor = th.glow;
     ctx.shadowBlur = 7;
-    ctx.fillStyle = '#ffc36d';
+    ctx.fillStyle = th.glow;
     ctx.beginPath();
     ctx.arc(cx + 13, cy - 22, 2, 0, TAU);
     ctx.fill();
@@ -897,12 +1048,13 @@
     ctx.ellipse(cx, cy + 18, 27, 11, 0, 0, TAU);
     ctx.fill();
 
+    const th = activeTheme || THEMES.kepler;
     ctx.fillStyle = '#121a28';
     ctx.beginPath();
     ctx.ellipse(cx, cy + 16, 25, 10, 0, 0, TAU);
     ctx.fill();
     ctx.save();
-    ctx.strokeStyle = 'rgba(255, 180, 84, 0.72)';
+    ctx.strokeStyle = hexToRgba(th.accent, 0.72);
     ctx.lineWidth = 1.4;
     ctx.setLineDash([4, 3]);
     ctx.beginPath();
@@ -912,6 +1064,7 @@
   }
 
   function drawBase(ctx, cx, cy, now) {
+    const th = activeTheme || THEMES.kepler;
     const pulse = 0.5 + 0.5 * Math.sin(now / 520);
     drawPad(ctx, cx, cy);
 
@@ -923,9 +1076,9 @@
 
     // Leuchtfeuer auf der Spitze
     ctx.save();
-    ctx.shadowColor = '#ffb454';
+    ctx.shadowColor = th.glow;
     ctx.shadowBlur = 6 + pulse * 6;
-    ctx.fillStyle = 'rgba(255, 196, 109, ' + (0.7 + pulse * 0.3) + ')';
+    ctx.fillStyle = hexToRgba(th.glow, 0.7 + pulse * 0.3);
     ctx.beginPath();
     ctx.arc(cx, cy + ROCKET_REST_Y - 37.5, 2.2, 0, TAU);
     ctx.fill();
@@ -936,35 +1089,36 @@
     ctx.fillStyle = 'rgba(8, 13, 22, 0.78)';
     rr(ctx, cx - 19, cy + 24.5, 38, 11, 5.5);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 185, 96, 0.45)';
+    ctx.strokeStyle = hexToRgba(th.accent, 0.45);
     ctx.lineWidth = 0.8;
     rr(ctx, cx - 19, cy + 24.5, 38, 11, 5.5);
     ctx.stroke();
     ctx.font = '800 8px ' + FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffd28e';
+    ctx.fillStyle = th.glow;
     ctx.fillText(tr('BASE'), cx, cy + 30.4);
     ctx.restore();
   }
 
   function drawSolar(ctx, cx, cy) {
+    const th = activeTheme || THEMES.kepler;
     shadow(ctx, cx, cy + 20, 26, 6, 0.4);
     for (let side = -1; side <= 1; side += 2) {
       ctx.save();
       ctx.translate(cx + side * 12, cy - 1);
       ctx.rotate(-0.24);
       const g = ctx.createLinearGradient(-11, -15, 11, 11);
-      g.addColorStop(0, '#3f7fc0');
-      g.addColorStop(1, '#122d55');
+      g.addColorStop(0, th.solarTop);
+      g.addColorStop(1, th.solarBottom);
       ctx.fillStyle = g;
       rr(ctx, -11, -15, 22, 27, 3);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(155, 222, 255, 0.85)';
+      ctx.strokeStyle = th.solarEdge;
       ctx.lineWidth = 1.2;
       rr(ctx, -11, -15, 22, 27, 3);
       ctx.stroke();
-      ctx.strokeStyle = 'rgba(155, 222, 255, 0.5)';
+      ctx.strokeStyle = th.solarEdge;
       ctx.lineWidth = 0.8;
       ctx.beginPath();
       for (let i = -5.5; i <= 5.5; i += 5.5) { ctx.moveTo(i, -13); ctx.lineTo(i, 10); }
@@ -981,25 +1135,26 @@
     ctx.moveTo(cx - 9, cy + 9); ctx.lineTo(cx - 9, cy + 17);
     ctx.moveTo(cx + 9, cy + 9); ctx.lineTo(cx + 9, cy + 17);
     ctx.stroke();
-    ctx.fillStyle = '#31445c';
+    ctx.fillStyle = th.rim;
     rr(ctx, cx - 22, cy + 15, 44, 5, 2.5);
     ctx.fill();
     ctx.save();
-    ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 8; ctx.fillStyle = '#ffe39a';
+    ctx.shadowColor = th.glow; ctx.shadowBlur = 8; ctx.fillStyle = th.glow;
     ctx.beginPath(); ctx.arc(cx - 22, cy - 20, 3.4, 0, TAU); ctx.fill();
     ctx.restore();
   }
 
   function drawWind(ctx, cx, cy, anim) {
+    const th = activeTheme || THEMES.kepler;
     shadow(ctx, cx, cy + 21, 19, 5, 0.36);
     // Langsame Drehung (etwa eine Umdrehung in 10 Sekunden), je Windrad versetzt.
     // Ohne Anschluss steht das Rad still.
     const angle = anim ? (anim.on ? (anim.now / 1000) * 0.6 + (anim.seed || 0) * 1.3 : 0.5 + (anim.seed || 0) * 1.3) : 0.45;
-    ctx.fillStyle = '#2d4158';
+    ctx.fillStyle = th.rim;
     rr(ctx, cx - 17, cy + 14, 34, 7, 3);
     ctx.fill();
     const tg = ctx.createLinearGradient(cx - 4, cy, cx + 4, cy);
-    tg.addColorStop(0, '#f0f6ff'); tg.addColorStop(1, '#8296b0');
+    tg.addColorStop(0, th.blade1); tg.addColorStop(1, th.blade2);
     ctx.fillStyle = tg;
     ctx.beginPath(); ctx.moveTo(cx - 2.2, cy + 16); ctx.lineTo(cx - 1.4, cy - 9); ctx.lineTo(cx + 1.4, cy - 9); ctx.lineTo(cx + 2.2, cy + 16); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(20, 34, 52, 0.5)'; ctx.lineWidth = 1; ctx.stroke();
@@ -1008,36 +1163,37 @@
     for (let i = 0; i < 3; i += 1) {
       ctx.save();
       ctx.rotate(i * (TAU / 3) + 0.45 + angle);
-      ctx.fillStyle = i === 0 ? '#f4f8ff' : '#d6e3f5';
+      ctx.fillStyle = i === 0 ? th.blade1 : th.blade2;
       ctx.beginPath(); ctx.moveTo(0, -2); ctx.quadraticCurveTo(5, -10, 2.2, -17); ctx.quadraticCurveTo(-1.6, -10, -2.4, -2); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(35, 52, 76, 0.45)'; ctx.lineWidth = 0.9; ctx.stroke();
       ctx.restore();
     }
-    ctx.shadowColor = '#ffb454'; ctx.shadowBlur = 7;
-    ctx.fillStyle = '#ffc46e'; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, TAU); ctx.fill();
+    ctx.shadowColor = th.glow; ctx.shadowBlur = 7;
+    ctx.fillStyle = th.accent; ctx.beginPath(); ctx.arc(0, 0, 3.4, 0, TAU); ctx.fill();
     ctx.restore();
-    ctx.strokeStyle = 'rgba(240, 247, 255, 0.6)'; ctx.lineWidth = 1.1;
+    ctx.strokeStyle = hexToRgba(th.blade1, 0.6); ctx.lineWidth = 1.1;
     ctx.beginPath(); ctx.arc(cx, cy - 10, 9, -2.4, -1.3); ctx.stroke();
   }
 
   function drawFence(ctx, cx, cy) {
+    const th = activeTheme || THEMES.kepler;
     shadow(ctx, cx, cy + 18, 27, 5, 0.34);
-    ctx.strokeStyle = '#8a6a45'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.strokeStyle = th.postDark; ctx.lineWidth = 3; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(cx - 26, cy + 2); ctx.lineTo(cx + 26, cy + 2); ctx.moveTo(cx - 26, cy + 10); ctx.lineTo(cx + 26, cy + 10); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255, 208, 130, 0.55)'; ctx.lineWidth = 1.0;
+    ctx.strokeStyle = hexToRgba(th.postLight, 0.55); ctx.lineWidth = 1.0;
     ctx.beginPath(); ctx.moveTo(cx - 25, cy + 1); ctx.lineTo(cx + 25, cy + 1); ctx.stroke();
     const posts = [-20, 0, 20];
     for (let i = 0; i < posts.length; i += 1) {
       const px = cx + posts[i];
       const pg = ctx.createLinearGradient(px - 3, 0, px + 3, 0);
-      pg.addColorStop(0, '#f4bd6c'); pg.addColorStop(1, '#9a642b');
+      pg.addColorStop(0, th.postLight); pg.addColorStop(1, th.postDark);
       ctx.fillStyle = pg;
       ctx.beginPath(); ctx.moveTo(px - 3.2, cy + 17); ctx.lineTo(px - 3.2, cy - 7); ctx.lineTo(px, cy - 12); ctx.lineTo(px + 3.2, cy - 7); ctx.lineTo(px + 3.2, cy + 17); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(40, 26, 12, 0.55)'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = i === 1 ? '#ffdf9a' : '#ff9b5e';
+      ctx.fillStyle = i === 1 ? th.glow : th.accent;
       ctx.beginPath(); ctx.arc(px, cy - 8, 1.7, 0, TAU); ctx.fill();
     }
-    ctx.strokeStyle = 'rgba(255, 179, 84, 0.55)'; ctx.lineWidth = 2.2;
+    ctx.strokeStyle = hexToRgba(th.accent, 0.55); ctx.lineWidth = 2.2;
     ctx.beginPath(); ctx.moveTo(cx - 20, cy + 14); ctx.lineTo(cx - 10, cy + 2); ctx.moveTo(cx, cy + 15); ctx.lineTo(cx + 10, cy + 2); ctx.stroke();
   }
 
@@ -1252,6 +1408,244 @@
     ctx.fillStyle = '#ff9f8a'; rr(ctx, cx + 12, cy + 11, 6, 6, 1.6); ctx.fill(); ctx.fillStyle = '#fff'; rr(ctx, cx + 13.4, cy + 9.6, 3.2, 2, 0.8); ctx.fill();
   }
 
+  // Tiefbrunnenpumpe (Planeten mit Atmosphäre, trockener Boden): holt Wasser aus der Tiefe.
+  function drawWellPump(ctx, cx, cy, anim) {
+    const th = activeTheme || THEMES.kepler;
+    shadow(ctx, cx, cy + 20, 25, 6, 0.4);
+    // Sockel
+    ctx.fillStyle = th.rim;
+    rr(ctx, cx - 22, cy + 12, 44, 9, 3.5);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.12)';
+    rr(ctx, cx - 20, cy + 13, 40, 1.6, 0.8);
+    ctx.fill();
+    // Brunnenloch und Steigrohr
+    ctx.fillStyle = '#0c1520';
+    ctx.beginPath();
+    ctx.ellipse(cx - 12, cy + 11, 7, 3, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 12, cy + 10);
+    ctx.lineTo(cx - 12, cy - 6);
+    ctx.quadraticCurveTo(cx - 12, cy - 14, cx - 2, cy - 14);
+    ctx.lineTo(cx + 4, cy - 14);
+    ctx.stroke();
+    // Pumpenbock
+    ctx.strokeStyle = th.accentDark;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy + 12);
+    ctx.lineTo(cx - 2, cy - 22);
+    ctx.lineTo(cx - 2, cy + 12);
+    ctx.stroke();
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(cx - 18, cy + 4);
+    ctx.lineTo(cx - 2, cy - 4);
+    ctx.moveTo(cx - 10, cy - 9);
+    ctx.lineTo(cx + 6, cy - 9);
+    ctx.stroke();
+    // Wassertank
+    const g = ctx.createLinearGradient(cx + 2, cy - 20, cx + 20, cy + 12);
+    g.addColorStop(0, '#c3edff');
+    g.addColorStop(0.45, th.accent);
+    g.addColorStop(1, '#17405e');
+    ctx.fillStyle = g;
+    rr(ctx, cx + 2, cy - 19, 18, 31, 7);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(205, 240, 255, 0.75)';
+    ctx.lineWidth = 1.2;
+    rr(ctx, cx + 2, cy - 19, 18, 31, 7);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+    rr(ctx, cx + 4.5, cy - 16, 3.2, 11, 1.6);
+    ctx.fill();
+    // Wassertropfen am Tank
+    ctx.save();
+    ctx.shadowColor = th.glow;
+    ctx.shadowBlur = 7;
+    ctx.fillStyle = '#f1fbff';
+    ctx.beginPath();
+    ctx.moveTo(cx + 11, cy - 9);
+    ctx.bezierCurveTo(cx + 14, cy - 4, cx + 15.5, cy - 1.5, cx + 15.5, cy + 0.5);
+    ctx.arc(cx + 11, cy + 0.5, 4.5, 0, Math.PI);
+    ctx.bezierCurveTo(cx + 6.5, cy - 1.5, cx + 8, cy - 4, cx + 11, cy - 9);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    // Sanftes Statuslicht
+    const pulse = anim && anim.on ? 0.55 + 0.45 * Math.sin((anim.now / 1000 + (anim.seed || 0) * 1.3) * 1.6) : 0.4;
+    ctx.save();
+    ctx.shadowColor = th.glow;
+    ctx.shadowBlur = 8;
+    ctx.fillStyle = th.glow;
+    ctx.globalAlpha = 0.5 + 0.5 * pulse;
+    ctx.beginPath();
+    ctx.arc(cx + 20, cy - 22, 2, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Teichpumpe (grüner Planet): steht auf einem Teichfeld und pumpt Oberflächenwasser.
+  function drawPondPump(ctx, cx, cy, anim) {
+    const th = activeTheme || THEMES.kepler;
+    // Wellen um die Pumpe
+    ctx.save();
+    ctx.strokeStyle = 'rgba(200, 240, 250, 0.55)';
+    ctx.lineWidth = 1.4;
+    for (let i = 0; i < 2; i += 1) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 14, 26 - i * 7, 7 - i * 2, 0, 0, TAU);
+      ctx.stroke();
+    }
+    ctx.restore();
+    shadow(ctx, cx, cy + 15, 20, 5, 0.3);
+    // Schwimmplattform
+    ctx.fillStyle = '#14324a';
+    rr(ctx, cx - 22, cy + 8, 44, 9, 4);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(150, 220, 240, 0.3)';
+    rr(ctx, cx - 20, cy + 9, 40, 1.6, 0.8);
+    ctx.fill();
+    // Saugrohr ins Wasser
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 3.4;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 14, cy + 10);
+    ctx.lineTo(cx - 14, cy + 17);
+    ctx.stroke();
+    // Pumpenhaus
+    const g = ctx.createLinearGradient(cx - 16, cy - 14, cx + 16, cy + 10);
+    g.addColorStop(0, th.wall1);
+    g.addColorStop(0.55, th.wall2);
+    g.addColorStop(1, th.wall3);
+    ctx.fillStyle = g;
+    rr(ctx, cx - 15, cy - 11, 30, 21, 6);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(16, 34, 48, 0.6)';
+    ctx.lineWidth = 1.2;
+    rr(ctx, cx - 15, cy - 11, 30, 21, 6);
+    ctx.stroke();
+    // Dach
+    ctx.fillStyle = th.accentDark;
+    rr(ctx, cx - 18, cy - 16, 36, 7, 3);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+    rr(ctx, cx - 15, cy - 15, 30, 1.6, 0.8);
+    ctx.fill();
+    // Auslaufrohr nach rechts
+    ctx.strokeStyle = th.accent;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx + 15, cy - 1);
+    ctx.lineTo(cx + 24, cy - 1);
+    ctx.lineTo(cx + 24, cy + 6);
+    ctx.stroke();
+    // Schaufelrad im Wasser (langsame Drehung)
+    const spin = anim && anim.on ? (anim.now / 1000) * 0.9 : 0.6;
+    ctx.save();
+    ctx.translate(cx - 2, cy + 15);
+    ctx.rotate(spin);
+    ctx.strokeStyle = 'rgba(220, 248, 255, 0.82)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(-6, 0);
+    ctx.lineTo(6, 0);
+    ctx.moveTo(0, -3.4);
+    ctx.lineTo(0, 3.4);
+    ctx.stroke();
+    ctx.restore();
+    // Tropfen am Auslauf und Statuslicht
+    ctx.save();
+    ctx.shadowColor = th.glow;
+    ctx.shadowBlur = 6;
+    ctx.fillStyle = '#eafaff';
+    ctx.beginPath();
+    ctx.arc(cx + 24, cy + 10, 2, 0, TAU);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx - 20, cy + 12, 1.6, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // Kleine Gelände-Details am Fuß jedes Gebäudes, passend zum Planeten.
+  function drawPlanetDressing(ctx, cx, cy) {
+    const th = activeTheme;
+    if (!th) return;
+    if (th.key === 'ice') {
+      ctx.fillStyle = 'rgba(236, 248, 255, 0.88)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 17, cy + 18.5, 10, 3.6, -0.12, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + 16, cy + 19.5, 8, 3.2, 0.1, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(190, 232, 255, 0.9)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 24, cy + 15); ctx.lineTo(cx - 21, cy + 15); ctx.lineTo(cx - 22.5, cy + 21);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx + 22, cy + 15); ctx.lineTo(cx + 25, cy + 15); ctx.lineTo(cx + 23.5, cy + 20.5);
+      ctx.closePath();
+      ctx.fill();
+    } else if (th.key === 'gaia') {
+      const tufts = [[-23, 17], [21, 18], [-15, 20], [24, 12]];
+      ctx.strokeStyle = '#3f8f55';
+      ctx.lineWidth = 1.2;
+      ctx.lineCap = 'round';
+      for (let i = 0; i < tufts.length; i += 1) {
+        const tx = cx + tufts[i][0], ty = cy + tufts[i][1];
+        ctx.beginPath();
+        ctx.moveTo(tx, ty); ctx.lineTo(tx - 2, ty - 4.5);
+        ctx.moveTo(tx, ty); ctx.lineTo(tx + 1.2, ty - 5);
+        ctx.moveTo(tx, ty); ctx.lineTo(tx + 3, ty - 3.2);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#ffe08a';
+      ctx.beginPath();
+      ctx.arc(cx - 20, cy + 14.5, 1.5, 0, TAU);
+      ctx.fill();
+      ctx.fillStyle = '#ff9f8a';
+      ctx.beginPath();
+      ctx.arc(cx + 22.5, cy + 15.5, 1.4, 0, TAU);
+      ctx.fill();
+    } else if (th.key === 'volcano') {
+      ctx.fillStyle = 'rgba(26, 18, 24, 0.75)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 19, cy + 19, 8, 3, 0.2, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + 18, cy + 18.5, 7, 2.8, -0.15, 0, TAU);
+      ctx.fill();
+      ctx.save();
+      ctx.shadowColor = '#ff8a3d';
+      ctx.shadowBlur = 6;
+      ctx.fillStyle = 'rgba(255, 150, 80, 0.85)';
+      ctx.beginPath();
+      ctx.arc(cx - 23, cy + 16, 1.4, 0, TAU);
+      ctx.arc(cx + 23, cy + 15.5, 1.3, 0, TAU);
+      ctx.fill();
+      ctx.restore();
+    } else {
+      // Kepler: warmer Staubsaum am Boden
+      ctx.fillStyle = 'rgba(255, 196, 130, 0.22)';
+      ctx.beginPath();
+      ctx.ellipse(cx - 15, cy + 19.5, 9, 2.8, 0.05, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(cx + 16, cy + 19.8, 7, 2.4, -0.05, 0, TAU);
+      ctx.fill();
+    }
+  }
+
   // Multiplayer: Kolonie eines anderen Spielers (Basis, Gebäude in Spielerfarbe).
   function drawForeignColony(ctx, other, now) {
     if (!other || !other.base) return;
@@ -1309,8 +1703,11 @@
     else if (type === 'smelter') drawSmelter(ctx, cx, cy);
     else if (type === 'fab') drawFab(ctx, cx, cy);
     else if (type === 'waterPlant') drawWaterPlant(ctx, cx, cy);
+    else if (type === 'wellPump') drawWellPump(ctx, cx, cy, anim);
+    else if (type === 'pondPump') drawPondPump(ctx, cx, cy, anim);
     else if (type === 'treatment') drawTreatment(ctx, cx, cy);
     else if (type === 'clinic') drawClinic(ctx, cx, cy);
+    if (type !== 'fence' && type !== 'pondPump') drawPlanetDressing(ctx, cx, cy);
   }
 
   // Anschlussfelder: Jedes Feld traegt Weg, Rohr und Kabel. Die Leitungen laufen von
@@ -1783,6 +2180,7 @@
      */
     function render(state, view) {
       if (!state) return false;
+      activeTheme = themeForState(state);
       syncDpr();
       if (typeof document === 'undefined') return false;
       if (terrainDirty || !terrainLayer) buildTerrainLayer(state);

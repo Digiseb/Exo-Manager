@@ -46,7 +46,7 @@
     ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater',
   });
 
-  const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater' });
+  const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater', pond: 'Pond' });
   const DEPOSIT_NAMES = Object.freeze({ ore: 'ore deposit', silicon: 'silicon deposit', ice: 'ice deposit' });
   const DIRS = Object.freeze([{ dx: 1, dy: 0 }, { dx: -1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 0, dy: -1 }]);
 
@@ -82,10 +82,12 @@
     smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal', upkeep: '4 ore + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building.' }),
     fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 2, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor', upkeep: '3 silicon + 2 energy', summary: 'Makes semiconductors for power, water and medicine.' }),
     waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 6, unpowered: 3 }, icon: 'waterPlant', accent: '#63c7ff', card: '2 ice → 6 water', upkeep: '2 ice + 2 energy', summary: 'Turns ice into drinking water.' }),
+    wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, water: { powered: 5, unpowered: 3 }, icon: 'wellPump', accent: '#4fb8e8', card: '+5 water per round', upkeep: '2 energy', summary: 'Pumps liquid water up from deep underground.' }),
+    pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 2, water: { powered: 5, unpowered: 3 }, icon: 'pondPump', accent: '#63d0ff', card: '+5 water per round', upkeep: '2 energy', summary: 'Draws liquid water from a pond.' }),
     treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 2, treat: { powered: 30, unpowered: 15 }, recycle: { powered: 18, unpowered: 9 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 30 wastewater → 18 water', upkeep: '2 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
   });
 
-  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'treatment']);
+  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment']);
   const ENERGY_USERS = Object.freeze(ORDER.filter((id) => BUILDINGS[id].energyUse));
 
   // Anschluss: Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam.
@@ -120,10 +122,12 @@
     wind: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, needsAtmosphere: true }),
     mine: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ore' }),
     siliconMine: Object.freeze({ terrain: ['sand', 'regolith'], connect: true, deposit: 'silicon' }),
-    iceDrill: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ice' }),
+    iceDrill: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ice', needsWaterSource: 'ice' }),
     smelter: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
     fab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
-    waterPlant: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'source' }),
+    waterPlant: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'source', needsWaterSource: 'ice' }),
+    wellPump: Object.freeze({ terrain: ['basalt', 'regolith', 'sand'], connect: true, waterRole: 'source', needsWaterSource: 'well' }),
+    pondPump: Object.freeze({ terrain: ['pond'], connect: true, waterRole: 'source', needsWaterSource: 'pond' }),
     treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
   });
 
@@ -137,7 +141,7 @@
     { id: 'power', title: 'Build a Solar Array or a Wind Turbine.', hint: 'Both supply energy. Wind turbines only run on planets with an atmosphere. Otherwise you need solar arrays.' },
     { id: 'metal', title: 'Build an Ore Mine and a Smelter.', hint: 'The mine needs an ore deposit (orange chunks). The smelter turns ore into metal.' },
     { id: 'chips', title: 'Build a Silicon Quarry and a Semiconductor Plant.', hint: 'The quarry needs a silicon deposit (bright crystals). Semiconductors are used in many facilities.' },
-    { id: 'water', title: 'Build an Ice Extractor and a Water Plant.', hint: 'The ice extractor needs an ice deposit (blue shards). The water plant must be connected to the base.' },
+    { id: 'water', title: 'Get water for the colony.', hint: 'On planets with no or very thin air, build an Ice Extractor and a Water Plant. On other planets, build a Deep Well Pump, or a Pond Pump on a pond tile. All must be connected to the base.' },
     { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
     { id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
     { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections. A closed fence around the base and all buildings keeps the animals out.' },
@@ -202,33 +206,40 @@
   ]);
 
   // Wählbare Planeten. Die Atmosphäre entscheidet, ob Windräder laufen.
+  // water: woher das Wasser kommt – 'ice' (Eis, das geschmolzen wird), 'well'
+  // (flüssiges Wasser tief im Boden) oder 'pond' (Teiche an der Oberfläche).
   // Kraterzahl und Vorkommen verändern die Geländeerzeugung.
   const PLANETS = Object.freeze([
     Object.freeze({
-      id: 'kepler', name: 'Kepler-442 b', tag: 'Thin atmosphere', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'thin atmosphere',
+      id: 'kepler', name: 'Kepler-442 b', tag: 'Thin atmosphere', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'thin atmosphere', water: 'ice',
       color: '#ffb454',
-      description: 'Temperate world with a thin oxygen atmosphere. Wind turbines run and animals live here, so a fence must surround the colony. Balanced deposits, 5–7 craters.',
+      description: 'Temperate world with a thin oxygen atmosphere. The air is too thin for liquid water: ice lies on the ground, and an Ice Extractor and a Water Plant turn it into drinking water. Wind turbines run and animals live here, so a fence must surround the colony. Balanced deposits, 5–7 craters.',
       craterBase: 5, deposits: Object.freeze({ ore: 12, silicon: 9, ice: 9 }),
     }),
     Object.freeze({
-      id: 'gaia', name: 'Gaia-7', tag: 'Earth-like', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'breathable atmosphere',
+      id: 'gaia', name: 'Gaia-7', tag: 'Earth-like', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'breathable atmosphere', water: 'pond',
       color: '#7ddc8a', biome: 'green',
-      description: 'Green, Earth-like world with a breathable atmosphere and a mild climate. Wind turbines run and animals live here, so a fence must surround the colony. Fewer craters (3–6) and slightly richer deposits.',
-      craterBase: 3, deposits: Object.freeze({ ore: 12, silicon: 10, ice: 10 }),
+      description: 'Green, Earth-like world with a breathable atmosphere and a mild climate. Water is liquid: ponds cover parts of the land, and a Pond Pump on a pond tile supplies the colony. Wind turbines run and animals live here, so a fence must surround the colony. Fewer craters (3–6) and slightly richer deposits.',
+      craterBase: 3, deposits: Object.freeze({ ore: 12, silicon: 10 }),
     }),
     Object.freeze({
-      id: 'erebus', name: 'Erebus-9', tag: 'Dense atmosphere', atmosphere: true, oxygen: false, animals: false, atmosphereText: 'dense atmosphere',
+      id: 'erebus', name: 'Erebus-9', tag: 'Dense atmosphere', atmosphere: true, oxygen: false, animals: false, atmosphereText: 'dense atmosphere', water: 'well',
       color: '#ff8a5c',
-      description: 'Volcanic world with a dense, oxygen-free atmosphere. Wind turbines run, but there are no animals and no fence is needed. Many craters (8–10), but rich ore deposits (+4 ore).',
-      craterBase: 8, deposits: Object.freeze({ ore: 15, silicon: 9, ice: 9 }),
+      description: 'Volcanic world with a dense, oxygen-free atmosphere. The ground is dry: a Deep Well Pump brings liquid water up from deep underground. Wind turbines run, but there are no animals and no fence is needed. Many craters (8–10), but rich ore deposits (+4 ore).',
+      craterBase: 8, deposits: Object.freeze({ ore: 15, silicon: 9 }),
     }),
     Object.freeze({
-      id: 'nyx', name: 'Nyx-4', tag: 'No atmosphere', atmosphere: false, oxygen: false, animals: false, atmosphereText: 'no atmosphere – no wind turbines',
+      id: 'nyx', name: 'Nyx-4', tag: 'No atmosphere', atmosphere: false, oxygen: false, animals: false, atmosphereText: 'no atmosphere – no wind turbines', water: 'ice',
       color: '#8fb7ff',
-      description: 'Airless world: wind turbines are locked, only solar arrays supply power. No animals live here, so no fence is needed. Lots of sand and rich silicon deposits (+4 silicon).',
+      description: 'Airless world: wind turbines are locked, only solar arrays supply power. There is no liquid water: ice lies on the ground, and an Ice Extractor and a Water Plant turn it into drinking water. No animals live here, so no fence is needed. Lots of sand and rich silicon deposits (+4 silicon).',
       craterBase: 5, deposits: Object.freeze({ ore: 12, silicon: 12, ice: 9 }),
     }),
   ]);
+
+  // Woher das Wasser auf einem Planeten kommt: 'ice', 'well' oder 'pond'.
+  function planetWater(planet) {
+    return (planet && planet.water) || 'ice';
+  }
 
   // Freies Spiel: immer verfügbar, kein Tutorial, kein Ende am Ziel.
   const SANDBOX_LEVEL = Object.freeze({
@@ -324,7 +335,8 @@
       const spec = forced[key];
       const tile = tiles[y * COLS + x];
       if (spec.kind) tile.kind = spec.kind;
-      if (spec.deposit) tile.deposit = spec.deposit;
+      // Eis gibt es nur auf Planeten, auf denen Wasser gefroren ist.
+      if (spec.deposit && (spec.deposit !== 'ice' || planetWater(planet) === 'ice')) tile.deposit = spec.deposit;
       if (spec.kind) tile.variant = hash2(x + 3, y + 5, (seed ^ 0x7777) >>> 0);
     });
 
@@ -340,7 +352,7 @@
     const targets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
     const nearWanted = Object.assign({ ore: 1, silicon: 1, ice: 1 }, (planet && planet.nearDeposits) || {});
     const depositSeed = (seed ^ 0x0d0e5a11) >>> 0;
-    const depositTypes = ['ore', 'silicon', 'ice'];
+    const depositTypes = planetWater(planet) === 'ice' ? ['ore', 'silicon', 'ice'] : ['ore', 'silicon'];
     const marked = [];
     const distBase = (x, y) => Math.abs(x - BASE_TILE.x) + Math.abs(y - BASE_TILE.y);
     const markDeposit = (x, y, tile, type) => {
@@ -351,7 +363,7 @@
     const isFreeTile = (x, y) => {
       const tile = tiles[y * COLS + x];
       const key = tileKey(x, y);
-      if (tile.deposit || tile.kind === 'crater') return false;
+      if (tile.deposit || tile.kind === 'crater' || tile.kind === 'pond') return false;
       if (key === tileKey(BASE_TILE.x, BASE_TILE.y)) return false;
       if (startCoords[key] && !forcedBase[key]) return false;
       return true;
@@ -456,6 +468,40 @@
         for (let i = 0; i < rest.length && need() > 0; i += 1) placeAt(rest[i].x, rest[i].y, rest[i].fits === 0);
       }
     });
+
+    // Teiche auf grünen Planeten: kleine Wasserflächen, an denen eine Pond Pump steht.
+    if (planetWater(planet) === 'pond') {
+      const pondRng = mulberry32((seed ^ 0x70ad5eed) >>> 0);
+      const pondTiles = [];
+      const pondDirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      let clusters = 0, guardPond = 0;
+      while (clusters < 4 && guardPond < 80) {
+        guardPond += 1;
+        let px = Math.floor(pondRng() * COLS), py = Math.floor(pondRng() * ROWS);
+        const key0 = tileKey(px, py);
+        const cell0 = tiles[py * COLS + px];
+        if (!cell0 || cell0.deposit || cell0.kind === 'crater' || cell0.kind === 'pond') continue;
+        if (key0 === tileKey(BASE_TILE.x, BASE_TILE.y) || startCoords[key0] || distBase(px, py) <= 1) continue;
+        if (pondTiles.some((t) => Math.max(Math.abs(t.x - px), Math.abs(t.y - py)) < 3)) continue;
+        const size = 2 + Math.floor(pondRng() * 3);
+        let placedCount = 0;
+        for (let i = 0; i < size; i += 1) {
+          if (!inBounds(px, py)) break;
+          const key = tileKey(px, py);
+          const t = tiles[py * COLS + px];
+          const blocked = !t || t.deposit || t.kind === 'crater' || t.kind === 'pond' || startCoords[key] || key === tileKey(BASE_TILE.x, BASE_TILE.y) || distBase(px, py) <= 1;
+          if (!blocked) {
+            t.kind = 'pond';
+            t.variant = hash2(px + 3, py + 5, (seed ^ 0x7777) >>> 0);
+            pondTiles.push({ x: px, y: py });
+            placedCount += 1;
+          }
+          const d = pondDirs[Math.floor(pondRng() * 4)];
+          px += d[0]; py += d[1];
+        }
+        if (placedCount > 0) clusters += 1;
+      }
+    }
     return tiles;
   }
 
@@ -484,11 +530,23 @@
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
       focus: 'balanced', tutorialStep: 0, log: [],
     };
+    // Wasserquelle des Planeten: Auf flüssigen Planeten ersetzen Pumpen den Eis-Zweig
+    // (Ice Extractor + Water Plant) aus den vorbereiteten Missionen.
+    const waterSource = planetWater(planet);
     (level.startBuildings || []).forEach((b) => {
       if (b.type === 'fence') return;
-      state.buildings.push({ id: state.nextBuildingId, type: b.type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
+      let type = b.type;
+      if (type === 'iceDrill' && waterSource !== 'ice') type = waterSource === 'pond' ? 'pondPump' : 'wellPump';
+      if (type === 'waterPlant' && waterSource !== 'ice') return;
+      if (type === 'pondPump') {
+        const t = state.terrain[b.y * COLS + b.x];
+        if (t) { t.kind = 'pond'; t.deposit = null; }
+      }
+      state.buildings.push({ id: state.nextBuildingId, type: type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
       state.nextBuildingId += 1;
     });
+    // Ohne Eis auf dem Planeten startet das Lager ohne Eisbestand.
+    if (waterSource !== 'ice') state.resources.ice = 0;
     // Vorbereitete Missionen mit Zaun: Auf Planeten mit Tieren umgibt ein geschlossener
     // Zaun die Startgebäude. Ohne Tiere wird kein Zaun gebraucht.
     if (planet.animals !== false && (level.startBuildings || []).some((b) => b.type === 'fence')) buildStartFence(state);
@@ -571,7 +629,7 @@
       case 'power': return c.solar + c.wind >= 1;
       case 'metal': return c.mine >= 1 && c.smelter >= 1;
       case 'chips': return c.siliconMine >= 1 && c.fab >= 1;
-      case 'water': return c.iceDrill >= 1 && c.waterPlant >= 1;
+      case 'water': return (c.iceDrill >= 1 && c.waterPlant >= 1) || (c.wellPump + c.pondPump) >= 1;
       case 'food': return c.greenhouse >= 1;
       case 'oxygen': return c.oxygen >= 1;
       case 'fence': return ((state.networks && state.networks.fence) || []).length >= 1;
@@ -620,6 +678,14 @@
   function isUtility(type) { return Object.prototype.hasOwnProperty.call(UTILITIES, type); }
   function isNetTool(type) { return isUtility(type) || type === 'fence'; }
   function toolDef(type) { return BUILDINGS[type] || UTILITIES[type] || (type === 'fence' ? FENCE : null); }
+  // Welche Gebäude gibt es auf welchem Planeten? Der Wasser-Zweig hängt vom Planeten ab.
+  function toolAvailable(state, type) {
+    const source = planetWater(getPlanet(state && state.planetId));
+    if (type === 'iceDrill' || type === 'waterPlant') return source === 'ice';
+    if (type === 'wellPump') return source === 'well';
+    if (type === 'pondPump') return source === 'pond';
+    return true;
+  }
 
   function utilityAt(state, x, y) {
     const list = (state.networks && state.networks.link) || [];
@@ -760,7 +826,7 @@
       const passable = (x, y) => {
         if (!inBounds(x, y) || isBaseTile(state, x, y)) return false;
         const tile = tileAt(state, x, y);
-        if (tile.kind === 'crater') return false;
+        if (tile.kind === 'crater' || tile.kind === 'pond') return false;
         if (avoidDeposits && tile.deposit) return false;
         return true;
       };
@@ -899,6 +965,7 @@
           if (!inBounds(x, y) || isBaseTile(state, x, y)) return false;
           const tile = tileAt(state, x, y);
           if (!allowCraters && tile.kind === 'crater') return false;
+          if (tile.kind === 'pond') return false;
           if (avoidDeposits && tile.deposit) return false;
           return true;
         };
@@ -964,11 +1031,12 @@
     if (type === 'link' && utilityAt(state, x, y)) return { ok: false, reason: 'utility' };
     const tile = tileAt(state, x, y);
     if (isNet) {
-      if (tile.kind === 'crater') return { ok: false, reason: 'terrain', terrain: tile.kind, network: true };
+      if (tile.kind === 'crater' || tile.kind === 'pond') return { ok: false, reason: 'terrain', terrain: tile.kind, network: true };
     } else {
       const rule = BUILDING_RULES[type];
       if (tile.kind === 'crater' || rule.terrain.indexOf(tile.kind) === -1) return { ok: false, reason: 'terrain', terrain: tile.kind, allowed: rule.terrain };
       if (rule.needsAtmosphere && state.atmosphere === false) return { ok: false, reason: 'atmosphere' };
+      if (rule.needsWaterSource && planetWater(getPlanet(state.planetId)) !== rule.needsWaterSource) return { ok: false, reason: 'waterSource', waterSource: rule.needsWaterSource };
       if (rule.deposit && tile.deposit !== rule.deposit) return { ok: false, reason: 'deposit', deposit: rule.deposit, found: tile.deposit || null };
     }
     const missing = missingCosts(state, type);
@@ -1096,9 +1164,11 @@
     const waterPlantRuns = Math.min(on.waterPlant, Math.floor((r.ice + iceMined) / wpIn));
     const iceUsed = waterPlantRuns * wpIn;
     const waterFromIce = waterPlantRuns * wpOut;
+    // Pumpen: tiefes Grundwasser oder Teichwasser auf Planeten mit Atmosphäre.
+    const waterFromPumps = on.wellPump * BUILDINGS.wellPump.water[mode] + on.pondPump * BUILDINGS.pondPump.water[mode];
 
     const supplyBonus = focus.supply || { food: 0, water: 0, oxygen: 0 };
-    const waterProduction = waterFromIce + recycledWater + supplyBonus.water;
+    const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
     let waterRemaining = r.water + waterProduction;
 
     // Wasserzuteilung: Menschen zuerst, dann Wohnungen, Gewächshäuser, Kliniken.
@@ -1158,7 +1228,7 @@
       oxygen: { production: oxygenProduction, consumption: oxygenConsumption, net: oxygenNet, raw: oxygenRaw, after: oxygenAfter, shortage: oxygenRaw <= 0 },
       food: { production: foodProduction, consumption: foodConsumption, net: foodNet, raw: foodRaw, after: foodAfter, shortage: foodRaw <= 0 },
       water: {
-        fromIce: waterFromIce, recycled: recycledWater, supplyBonus: supplyBonus.water, production: waterProduction,
+        fromIce: waterFromIce, fromPumps: waterFromPumps, recycled: recycledWater, supplyBonus: supplyBonus.water, production: waterProduction,
         available: r.water + waterProduction, used: waterUsed, totalNeed: needPeople + needHomes + needGH + needClinics,
         needPeople, needPeopleServed, after: waterAfter, net: waterAfter - r.water, shortagePeople: waterShortagePeople,
         greenhouseWaterMet: fundedGH === on.greenhouse, clinicsWaterMet: fundedClinics === on.clinic,
@@ -1563,7 +1633,7 @@
       return { tone: 'bad', text: tr('Power shortage – many facilities only run at half power!'), detail: tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra };
     }
     if (result.waterShortage) {
-      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build an ice extractor, a water plant or a wastewater plant.', { balance }) + extra };
+      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build a water source or a wastewater plant.', { balance }) + extra };
     }
     if (result.foodShortage) {
       return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +6 food per round.', { balance }) + extra };
@@ -1628,6 +1698,12 @@
     if (check.reason === 'atmosphere') {
       return { tone: 'warn', text: tr('Wind turbines need an atmosphere.'), detail: (state && state.atmosphere === false ? tr('This planet has no atmosphere. ') : '') + tr('Build solar arrays for power instead.') };
     }
+    if (check.reason === 'waterSource') {
+      let detail = tr('Water on this planet comes from deep wells. Build a Deep Well Pump.');
+      if (check.waterSource === 'pond') detail = tr('On this planet water comes from ponds. Build a Pond Pump on a pond tile.');
+      else if (check.waterSource === 'ice') detail = tr('This planet has liquid water. Build a pump instead: Deep Well Pump or Pond Pump.');
+      return { tone: 'warn', text: tr('{name} cannot be built on this planet.', { name }), detail: detail + ' ' + tr('Look for the water buildings in the Industry category.') };
+    }
     if (check.reason === 'deposit') {
       const need = depositPhrase(check.deposit);
       const found = check.found
@@ -1636,7 +1712,13 @@
       return { tone: 'warn', text: tr('{name} needs {need}.', { name, need }), detail: found + ' ' + tr('Look for a tile with the matching symbol on the map.') };
     }
     if (check.reason === 'terrain') {
-      if (isNet) return { tone: 'warn', text: tr('{name} cannot be placed in a crater.', { name }), detail: tr('Craters are locked. Choose a tile of rock, gravel or sand.') };
+      if (isNet) {
+        if (check.terrain === 'pond') return { tone: 'warn', text: tr('{name} cannot cross a pond.', { name }), detail: tr('Route the connection around the pond over rock, gravel or sand.') };
+        return { tone: 'warn', text: tr('{name} cannot be placed in a crater.', { name }), detail: tr('Craters are locked. Choose a tile of rock, gravel or sand.') };
+      }
+      if (check.terrain === 'pond') {
+        return { tone: 'warn', text: tr('{name} cannot be built on a pond.', { name }), detail: tr('Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.') };
+      }
       if (check.terrain === 'crater') {
         return { tone: 'warn', text: tr('{name} cannot be built in a crater.', { name }), detail: tr('Craters are locked for all structures. Allowed here: {allowed}.', { allowed: terrainList(check.allowed) }) };
       }
@@ -1664,7 +1746,7 @@
     const rule = BUILDING_RULES[type];
     const missing = missingCosts(state, type);
     if (missing) return describePlacementFailure({ ok: false, reason: 'cost', missing }, state, type);
-    let detail = tr('Only on {terrain}, not in a crater.', { terrain: terrainList(rule.terrain) });
+    let detail = type === 'pondPump' ? tr('Only on a pond tile, not on land.') : tr('Only on {terrain}, not in a crater.', { terrain: terrainList(rule.terrain) });
     if (rule.deposit) detail += ' ' + tr('Needs {deposit}.', { deposit: depositPhrase(rule.deposit) });
     if (rule.needsAtmosphere && state && state.atmosphere === false) detail += ' ' + tr('This planet has no atmosphere – wind turbines are locked.');
     detail += ' ' + (rule.connect ? tr('Needs a connection to the base. Directly next to the base or next to a connected building it needs no line.') : tr('No connection needed.'));
@@ -1744,6 +1826,10 @@
       const active = rank < f.raw.waterPlantRuns;
       addOut('i-water', 'Water', active && n > 0, '+' + n);
       if (running && !active) notes.push(tr('Not enough ice: this building is not producing.'));
+    }
+    if (def.water) {
+      const n = modeValue(def.water, mode);
+      addOut('i-water', 'Water', n > 0, '+' + n);
     }
     if (def.medicine) {
       const funded = rank < f.water.fundedClinics;
@@ -1896,7 +1982,7 @@
       return { tone: 'warn', text: tr('{name} built – but oxygen is running out!', { name }), detail: tr('Forecast: oxygen falls to 0 next round. Build an oxygen habitat.') };
     }
     if (f.water.shortagePeople) {
-      return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build an ice extractor, a water plant or a wastewater plant.') };
+      return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build a water source or a wastewater plant.') };
     }
     if (f.food.shortage) {
       return { tone: 'warn', text: tr('{name} built – but there is not enough food!', { name }), detail: tr('Forecast: food shortage. A greenhouse supplies +6 food per round.') };
@@ -1913,6 +1999,7 @@
   return {
     COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
+    planetWater, toolAvailable,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
     MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,

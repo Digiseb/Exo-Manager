@@ -22,6 +22,7 @@
   const ICONS = {
     home: 'b-home', oxygen: 'b-oxygen', greenhouse: 'b-greenhouse', clinic: 'b-clinic', solar: 'i-solar', wind: 'i-wind',
     mine: 'i-pick', siliconMine: 'i-silicon', iceDrill: 'i-drill', smelter: 'i-flame', fab: 'b-fab', waterPlant: 'i-water',
+    wellPump: 'i-pipe', pondPump: 'i-water',
     treatment: 'b-treatment', fence: 'b-fence', link: 'i-cable',
   };
   const TONE_ICONS = { info: 'i-info', good: 'i-good', warn: 'i-warn', bad: 'i-bad' };
@@ -268,7 +269,10 @@
   }
 
   function renderBuildCards() {
-    const tools = L.TOOL_ORDER.filter(function (id) { return L.toolDef(id).category === activeCategory; });
+    // Pro Planet nur die passenden Wasser-Gebäude zeigen (Eis, Tiefbrunnen oder Teich).
+    const tools = L.TOOL_ORDER.filter(function (id) {
+      return L.toolDef(id).category === activeCategory && L.toolAvailable(state, id);
+    });
     Object.keys(hotkeyMap).forEach(function (key) { delete hotkeyMap[key]; });
     tools.forEach(function (id, index) { hotkeyMap[HOTKEY_LABELS[index]] = id; });
 
