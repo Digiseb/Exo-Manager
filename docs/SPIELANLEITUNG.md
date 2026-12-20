@@ -196,11 +196,11 @@ Regeln im Multiplayer:
 - `js/logic.js` enthält Regeln und Berechnungen und läuft auch in Node (für Server und Tests).
 - `js/render.js` zeichnet die Karte. Langsame Animationen laufen über einen Timer statt über jeden Frame.
 - `js/main.js` verbindet Oberfläche, Eingabe, Spielstand und Multiplayer.
-- `server.js` nutzt nur Node-Bordmittel (`http`, `fs`, `path`, `crypto`) und liefert Sicherheits-Header inklusive Content-Security-Policy. Er ist für lokales Spielen und Tests gedacht.
+- `server.js` nutzt nur Node-Bordmittel (`http`, `fs`, `path`, `crypto`, `zlib`) und liefert Sicherheits-Header inklusive Content-Security-Policy. Er ist für lokales Spielen und Tests gedacht.
 - `worker.js` bringt dasselbe Spiel und dieselbe Multiplayer-API auf Freebuff Sites (Cloudflare Worker). Räume liegen dort in der D1-Datenbank `DB`.
 - Multiplayer-Endpunkte: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nachrichten für Live-Aktualisierung laufen über Server-Sent Events (Stream), das Token geht im `Authorization`-Header mit.
 - Speicherort der lokalen Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
-- `scripts/build.js` bündelt die Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js`. Die Sprachpakete in `js/lang/` werden nicht mitgebündelt, sondern beim Start und beim Sprachwechsel einzeln nachgeladen. Nach jeder Änderung an Skripten oder Texten `node scripts/build.js` ausführen.
+- `scripts/build.js` bündelt die Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen; Zeichenketten, Template-Strings, reguläre Ausdrücke und Zeilenumbrüche bleiben unverändert. Die Sprachpakete in `js/lang/` werden nicht mitgebündelt, sondern beim Start und beim Sprachwechsel einzeln nachgeladen. Nach jeder Änderung an Skripten oder Texten `node scripts/build.js` ausführen.
 - Die Anleitung im Spiel und der Startseiten-Knopf „Spielanleitung lesen“ (zwischen Sprachauswahl und Spieloptionen) laden die Markdown-Dateien aus `docs/` (auf der Website unter `/docs/`); ein kleiner Renderer in `js/main.js` wandelt sie in sicheres HTML um.
 - Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
 

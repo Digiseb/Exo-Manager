@@ -17,6 +17,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const zlib = require('zlib');
 const L = require('./js/logic.js');
 
 const ROOT = __dirname;
@@ -758,6 +759,30 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8',
 };
 
+function pickEncoding(req) {
+  const header = String(req.headers['accept-encoding'] || '').toLowerCase();
+  if (!header) return '';
+  const weights = {};
+  header.split(',').forEach(function (part) {
+    const pieces = part.trim().split(';');
+    const name = pieces[0].trim();
+    if (!name) return;
+    let q = 1;
+    for (let i = 1; i < pieces.length; i += 1) {
+      const m = /^\s*q\s*=\s*([0-9.]+)\s*$/.exec(pieces[i]);
+      if (m) q = Number(m[1]);
+    }
+    if (!(name in weights)) weights[name] = q;
+  });
+  if (weights.br > 0) return 'br';
+  if (weights.gzip > 0) return 'gzip';
+  return '';
+}
+
+// Textdateien werden komprimiert ausgeliefert (Brotli, sonst gzip), wenn der
+// Browser es annimmt. Bilder bleiben unverändert. Der Inhalt bleibt gleich.
+const COMPRESSIBLE = /^(\.html|\.js|\.css|\.json|\.svg|\.txt|\.md)$/;
+
 function serveStatic(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, withSecurity({})); res.end(); return; }
   const rel = pathname === '/' ? '/index.html' : pathname;
@@ -774,10 +799,28 @@ function serveStatic(req, res, pathname) {
       res.end('Not found');
       return;
     }
-    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(200, withSecurity({ 'Content-Type': type, 'Cache-Control': 'no-cache' }));
+    const ext = path.extname(file).toLowerCase();
+    const type = MIME[ext] || 'application/octet-stream';
+    const compressible = COMPRESSIBLE.test(ext);
+    const encoding = compressible && st.size >= 256 ? pickEncoding(req) : '';
+    const headers = { 'Content-Type': type, 'Cache-Control': 'no-cache' };
+    if (compressible) headers['Vary'] = 'Accept-Encoding';
+    if (encoding) headers['Content-Encoding'] = encoding;
+    res.writeHead(200, withSecurity(headers));
     if (req.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(file).pipe(res);
+    const stream = fs.createReadStream(file);
+    stream.on('error', function () { res.destroy(); });
+    if (encoding === 'br') {
+      const br = zlib.createBrotliCompress({ params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+      br.on('error', function () { res.destroy(); });
+      stream.pipe(br).pipe(res);
+    } else if (encoding === 'gzip') {
+      const gz = zlib.createGzip();
+      gz.on('error', function () { res.destroy(); });
+      stream.pipe(gz).pipe(res);
+    } else {
+      stream.pipe(res);
+    }
   });
 }
 

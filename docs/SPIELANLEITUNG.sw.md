@@ -196,7 +196,7 @@ Sheria kwa wachezaji wengi:
 - `js/logic.js` ina sheria na hesabu na pia hufanya kazi kwenye Node (kwa seva na majaribio).
 - `js/render.js` huchora ramani. Michoro ya polepole huendeshwa kwa kipima muda badala ya kila fremu.
 - `js/main.js` huunganisha kiolesura, ingizo, hali ya mchezo na wachezaji wengi.
-- `server.js` hutumia tu vitu vya asili vya Node (`http`, `fs`, `path`, `crypto`) na hutoa vichwa vya usalama ikiwemo Content Security Policy. Imekusudiwa kwa mchezo wa kienyeji na majaribio.
+- `server.js` hutumia tu vitu vya asili vya Node (`http`, `fs`, `path`, `crypto`, `zlib`) na hutoa vichwa vya usalama ikiwemo Content Security Policy. Imekusudiwa kwa mchezo wa kienyeji na majaribio.
 - `worker.js` huleta mchezo huo huo na API hiyo hiyo ya wachezaji wengi kwenye Freebuff Sites (Cloudflare Worker). Vyumba huhifadhiwa hapo kwenye hifadhidata ya D1 `DB`.
 - Ncha za wachezaji wengi: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ujumbe wa masasisho ya moja kwa moja huendeshwa kwa Server-Sent Events (mtiririko), tokeni huenda kwenye kichwa cha `Authorization`.
 - Mahali pa kuhifadhi data ya wachezaji wengi kienyeji: `data/multiplayer.json` (inabadilishwa kwa `EXO_DATA_DIR`).

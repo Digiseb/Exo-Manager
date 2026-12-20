@@ -196,7 +196,7 @@
 - `js/logic.js`-এ নিয়ম ও হিসাব থাকে এবং এটি Node-এও চলে (সার্ভার ও পরীক্ষার জন্য)।
 - `js/render.js` মানচিত্র আঁকে। ধীর অ্যানিমেশন প্রতি ফ্রেমে নয়, একটি টাইমারের মাধ্যমে চলে।
 - `js/main.js` ইন্টারফেস, ইনপুট, খেলার অবস্থা ও বহুখেলোয়াড়কে যুক্ত করে।
-- `server.js` শুধু Node-এর অন্তর্নির্মিত (`http`, `fs`, `path`, `crypto`) ব্যবহার করে এবং Content Security Policyসহ নিরাপত্তা হেডার দেয়। এটি স্থানীয় খেলা ও পরীক্ষার জন্য।
+- `server.js` শুধু Node-এর অন্তর্নির্মিত (`http`, `fs`, `path`, `crypto`, `zlib`) ব্যবহার করে এবং Content Security Policyসহ নিরাপত্তা হেডার দেয়। এটি স্থানীয় খেলা ও পরীক্ষার জন্য।
 - `worker.js` একই খেলা ও একই বহুখেলোয়াড় API Freebuff Sites-এ (Cloudflare Worker) নিয়ে যায়। রুমগুলো সেখানে `DB` নামের D1 ডেটাবেসে রাখা হয়।
 - বহুখেলোয়াড়ের এন্ডপয়েন্ট: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`। সরাসরি হালনাগাদের বার্তা আসে Server-Sent Events (stream) দিয়ে, টোকেন যায় `Authorization` হেডারে।
 - স্থানীয় বহুখেলোয়াড় তথ্যের সংরক্ষণস্থান: `data/multiplayer.json` (`EXO_DATA_DIR` দিয়ে বদলানো যায়)।

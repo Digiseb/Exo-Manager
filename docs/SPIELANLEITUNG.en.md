@@ -196,11 +196,11 @@ Rules in multiplayer:
 - `js/logic.js` contains rules and calculations and also runs in Node (for server and tests).
 - `js/render.js` draws the map. Slow animations run via a timer instead of every frame.
 - `js/main.js` connects interface, input, game state and multiplayer.
-- `server.js` uses only Node built-ins (`http`, `fs`, `path`, `crypto`) and delivers security headers including Content Security Policy. It is intended for local play and tests.
+- `server.js` uses only Node built-ins (`http`, `fs`, `path`, `crypto`, `zlib`) and delivers security headers including Content Security Policy. It is intended for local play and tests.
 - `worker.js` brings the same game and the same multiplayer API to Freebuff Sites (Cloudflare Worker). Rooms are stored there in the D1 database `DB`.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Messages for live updates run via Server-Sent Events (stream), the token goes in the `Authorization` header.
 - Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
-- `scripts/build.js` bundles the scripts from `js/` into `js/app.bundle.js` without dependencies. The language packs in `js/lang/` are not bundled; they are loaded one at a time at start and when the language changes. Run `node scripts/build.js` after every change to scripts or texts.
+- `scripts/build.js` bundles the scripts from `js/` into `js/app.bundle.js` without dependencies and removes comments, indentation and blank lines; strings, template strings, regular expressions and line breaks stay unchanged. The language packs in `js/lang/` are not bundled; they are loaded one at a time at start and when the language changes. Run `node scripts/build.js` after every change to scripts or texts.
 - The in-game guide and the start screen button "Read the game guide" (between the language choice and the play options) load the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
 - Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
 

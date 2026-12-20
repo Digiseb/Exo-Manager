@@ -196,7 +196,7 @@ Lawa ena multiplayer:
 - `js/logic.js` e tiko na lawa kei na wiliwili ka cakacaka tale ga ena Node (vei na server kei na test).
 - `js/render.js` e droini na mapa. Na animation malumalumu e cakacaka ena timer ka sega ena frame kece.
 - `js/main.js` e sema na interface, input, ituvaki ni qito kei na multiplayer.
-- `server.js` e vakayagataka walega na Node built-ins (`http`, `fs`, `path`, `crypto`) ka solia na headers ni taqomaki kei na Content Security Policy. E baleta na qito ena kena yaga kei na test.
+- `server.js` e vakayagataka walega na Node built-ins (`http`, `fs`, `path`, `crypto`, `zlib`) ka solia na headers ni taqomaki kei na Content Security Policy. E baleta na qito ena kena yaga kei na test.
 - `worker.js` e kauta mai na qito vata ga kei na multiplayer API vata ga ki na Freebuff Sites (Cloudflare Worker). Na rumu era maroroi e kea ena D1 database `DB`.
 - Na endpoint ni multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Na itukutuku ni veivakavoui ena gauna sara ga e lako ena Server-Sent Events (stream), na token e lako ena `Authorization` header.
 - Na vanua ni maroroi ni itukutuku ni multiplayer ena kena yaga: `data/multiplayer.json` (veisautaki ena `EXO_DATA_DIR`).

@@ -196,7 +196,7 @@
 - `js/logic.js` में नियम और गणनाएँ हैं और यह Node में भी चलता है (सर्वर और परीक्षणों के लिए).
 - `js/render.js` नक्शा बनाता है. धीमे एनिमेशन हर फ़्रेम के बजाय टाइमर से चलते हैं.
 - `js/main.js` इंटरफ़ेस, इनपुट, खेल की स्थिति और मल्टीप्लेयर को जोड़ता है.
-- `server.js` केवल Node के अंतर्निहित मॉड्यूल (`http`, `fs`, `path`, `crypto`) का उपयोग करता है और Content Security Policy सहित सुरक्षा हेडर देता है. यह स्थानीय खेल और परीक्षणों के लिए है.
+- `server.js` केवल Node के अंतर्निहित मॉड्यूल (`http`, `fs`, `path`, `crypto`, `zlib`) का उपयोग करता है और Content Security Policy सहित सुरक्षा हेडर देता है. यह स्थानीय खेल और परीक्षणों के लिए है.
 - `worker.js` वही खेल और वही मल्टीप्लेयर API Freebuff Sites (Cloudflare Worker) पर लाता है. कमरे वहाँ D1 डेटाबेस `DB` में रखे जाते हैं.
 - मल्टीप्लेयर एंडपॉइंट: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. लाइव अपडेट के संदेश Server-Sent Events (स्ट्रीम) से चलते हैं, टोकन `Authorization` हेडर में जाता है.
 - स्थानीय मल्टीप्लेयर डेटा की जगह: `data/multiplayer.json` (`EXO_DATA_DIR` से बदली जा सकती है).

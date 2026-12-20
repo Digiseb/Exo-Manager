@@ -196,7 +196,7 @@
 - `js/logic.js` ደንቦችንና ስሌቶችን ይይዛል በNode ውስጥም ይሰራል (ለአገልጋይና ለሙከራዎች)።
 - `js/render.js` ካርታውን ይስላል። ዝግተኛ እንቅስቃሴዎች በየክፈፉ ሳይሆን በጊዜ ቆጣሪ ይሰራሉ።
 - `js/main.js` በይነገጹን፣ ግብዓትን፣ የጨዋታ ሁኔታንና ብዙ ተጫዋችን ያገናኛል።
-- `server.js` የNode አብሮ የተሰሩ ክፍሎችን (`http`፣ `fs`፣ `path`፣ `crypto`) ብቻ ይጠቀማል እና የደህንነት አርዕስቶችን Content Security Policy ጨምሮ ያቀርባል። ለአካባቢ ጨዋታና ለሙከራዎች የተዘጋጀ ነው።
+- `server.js` የNode አብሮ የተሰሩ ክፍሎችን (`http`፣ `fs`፣ `path`፣ `crypto`, `zlib`) ብቻ ይጠቀማል እና የደህንነት አርዕስቶችን Content Security Policy ጨምሮ ያቀርባል። ለአካባቢ ጨዋታና ለሙከራዎች የተዘጋጀ ነው።
 - `worker.js` ተመሳሳዩን ጨዋታና ተመሳሳዩን የብዙ ተጫዋች API ወደ Freebuff Sites (Cloudflare Worker) ያመጣል። ክፍሎች እዚያ በD1 ውሂብ ጎታ `DB` ውስጥ ይቀመጣሉ።
 - የብዙ ተጫዋች መጨረሻ ነጥቦች፦ `/api/mp/ping`፣ `/api/mp/rooms`፣ `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`። ለቀጥታ ዝማኔ የሚያገለግሉ መልዕክቶች በServer-Sent Events (stream) ይላካሉ፣ ቶከኑ በ`Authorization` አርዕስት ይሄዳል።
 - የአካባቢ የብዙ ተጫዋች ውሂብ ማከማቻ፦ `data/multiplayer.json` (በ`EXO_DATA_DIR` ሊቀየር ይችላል)።

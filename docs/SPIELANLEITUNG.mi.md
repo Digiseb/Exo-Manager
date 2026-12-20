@@ -196,7 +196,7 @@ Ngā ture i te tākaro takitini:
 - Kei `js/logic.js` ngā ture me ngā tātaitanga, ā, ka rere hoki i Node (mō te tūmau me ngā whakamātautau).
 - Ka tā `js/render.js` i te mahere. Ka rere ngā hākoritanga pōturi mā tētahi taima, kaua ia anga.
 - Ka hono `js/main.js` i te atanga, te whakauru, te āhua kēmu me te tākaro takitini.
-- Ka whakamahi `server.js` i ngā mea o Node anake (`http`, `fs`, `path`, `crypto`), ā, ka tuku pane haumaru tae noa ki te Content Security Policy. Mō te tākaro ā-rohe me ngā whakamātautau.
+- Ka whakamahi `server.js` i ngā mea o Node anake (`http`, `fs`, `path`, `crypto`, `zlib`), ā, ka tuku pane haumaru tae noa ki te Content Security Policy. Mō te tākaro ā-rohe me ngā whakamātautau.
 - Ka kawe `worker.js` i te kēmu kotahi me te API tākaro takitini kotahi ki Freebuff Sites (Cloudflare Worker). Ka rongoatia ngā rūma ki te pātengi raraunga D1 `DB`.
 - Ngā pito tākaro takitini: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ka rere ngā karere mō ngā whakahou ora mā Server-Sent Events (stream), ka haere te tohu ki te pane `Authorization`.
 - Te wāhi rongoa mō ngā raraunga tākaro takitini ā-rohe: `data/multiplayer.json` (ka taea te huri mā `EXO_DATA_DIR`).

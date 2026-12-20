@@ -196,7 +196,7 @@ Règles du multijoueur :
 - `js/logic.js` contient les règles et les calculs et fonctionne aussi dans Node (pour le serveur et les tests).
 - `js/render.js` dessine la carte. Les animations lentes passent par une minuterie au lieu de chaque image.
 - `js/main.js` relie l'interface, l'entrée, la partie et le multijoueur.
-- `server.js` n'utilise que les modules intégrés de Node (`http`, `fs`, `path`, `crypto`) et fournit des en-têtes de sécurité dont la Content Security Policy. Il est prévu pour le jeu local et les tests.
+- `server.js` n'utilise que les modules intégrés de Node (`http`, `fs`, `path`, `crypto`, `zlib`) et fournit des en-têtes de sécurité dont la Content Security Policy. Il est prévu pour le jeu local et les tests.
 - `worker.js` apporte le même jeu et la même API multijoueur sur Freebuff Sites (Cloudflare Worker). Les salons y sont stockés dans la base D1 `DB`.
 - Points de terminaison multijoueur : `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Les messages pour la mise à jour en direct passent par Server-Sent Events (flux), le jeton part dans l'en-tête `Authorization`.
 - Emplacement des données multijoueur locales : `data/multiplayer.json` (modifiable via `EXO_DATA_DIR`).

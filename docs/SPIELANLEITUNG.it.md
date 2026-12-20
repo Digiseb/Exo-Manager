@@ -196,7 +196,7 @@ Regole nel multigiocatore:
 - `js/logic.js` contiene regole e calcoli e funziona anche in Node (per server e test).
 - `js/render.js` disegna la mappa. Le animazioni lente usano un timer invece di ogni fotogramma.
 - `js/main.js` collega interfaccia, input, stato di gioco e multigiocatore.
-- `server.js` usa solo moduli interni di Node (`http`, `fs`, `path`, `crypto`) e invia intestazioni di sicurezza tra cui la Content Security Policy. È pensato per il gioco locale e i test.
+- `server.js` usa solo moduli interni di Node (`http`, `fs`, `path`, `crypto`, `zlib`) e invia intestazioni di sicurezza tra cui la Content Security Policy. È pensato per il gioco locale e i test.
 - `worker.js` porta lo stesso gioco e la stessa API multigiocatore su Freebuff Sites (Cloudflare Worker). Le stanze sono salvate lì nel database D1 `DB`.
 - Endpoint multigiocatore: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. I messaggi per gli aggiornamenti in tempo reale passano via Server-Sent Events (stream), il token va nell'intestazione `Authorization`.
 - Posizione dei dati multigiocatore locali: `data/multiplayer.json` (modificabile con `EXO_DATA_DIR`).

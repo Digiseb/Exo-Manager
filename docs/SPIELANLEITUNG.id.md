@@ -196,7 +196,7 @@ Aturan di multipemain:
 - `js/logic.js` berisi aturan dan perhitungan dan juga berjalan di Node (untuk server dan pengujian).
 - `js/render.js` menggambar peta. Animasi lambat berjalan lewat timer, bukan setiap frame.
 - `js/main.js` menghubungkan antarmuka, masukan, kondisi permainan, dan multipemain.
-- `server.js` hanya memakai bawaan Node (`http`, `fs`, `path`, `crypto`) dan mengirim header keamanan termasuk Content Security Policy. Ditujukan untuk permainan lokal dan pengujian.
+- `server.js` hanya memakai bawaan Node (`http`, `fs`, `path`, `crypto`, `zlib`) dan mengirim header keamanan termasuk Content Security Policy. Ditujukan untuk permainan lokal dan pengujian.
 - `worker.js` membawa permainan yang sama dan API multipemain yang sama ke Freebuff Sites (Cloudflare Worker). Ruang disimpan di sana di basis data D1 `DB`.
 - Titik akhir multipemain: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Pesan untuk pembaruan langsung berjalan lewat Server-Sent Events (stream), token dikirim di header `Authorization`.
 - Lokasi penyimpanan data multipemain lokal: `data/multiplayer.json` (bisa diubah lewat `EXO_DATA_DIR`).

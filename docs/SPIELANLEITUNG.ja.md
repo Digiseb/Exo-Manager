@@ -196,7 +196,7 @@
 - `js/logic.js` にはルールと計算があり、Node でも動きます（サーバーとテスト用）.
 - `js/render.js` がマップを描きます. 遅いアニメーションは毎フレームではなくタイマーで動きます.
 - `js/main.js` が画面・入力・ゲーム状態・マルチプレイをつなぎます.
-- `server.js` は Node の組み込み機能（`http`、`fs`、`path`、`crypto`）だけを使い、Content Security Policy を含むセキュリティヘッダーを返します. ローカルプレイとテスト用です.
+- `server.js` は Node の組み込み機能（`http`、`fs`、`path`、`crypto`, `zlib`）だけを使い、Content Security Policy を含むセキュリティヘッダーを返します. ローカルプレイとテスト用です.
 - `worker.js` は同じゲームと同じマルチプレイ API を Freebuff Sites（Cloudflare Worker）に載せます. ルームは D1 データベース `DB` に保存されます.
 - マルチプレイのエンドポイント: `/api/mp/ping`、`/api/mp/rooms`、`/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. リアルタイム更新のメッセージは Server-Sent Events（ストリーム）で流れ、トークンは `Authorization` ヘッダーに入ります.
 - ローカルマルチプレイデータの保存場所: `data/multiplayer.json`（`EXO_DATA_DIR` で変更可能）.

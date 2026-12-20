@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.21.0] – 2026-12-20
+
+### Geändert
+- `scripts/build.js` entfernt beim Bündeln Kommentare, Einrückung und Leerzeilen. Zeichenketten, Template-Strings, reguläre Ausdrücke und Zeilenumbrüche bleiben unverändert. Das Bundle schrumpft von 400 KB auf 337 KB roh und von 101 KB auf 84 KB mit gzip; ein kurzer Lizenzhinweis bleibt erhalten.
+- `server.js` liefert Textdateien (HTML, JS, CSS, JSON, SVG, Text, Markdown) mit Brotli oder gzip aus, wenn der Browser es annimmt. Bilder bleiben unkomprimiert. Der Inhalt ist nach dem Dekodieren Byte für Byte gleich; der Header `Vary: Accept-Encoding` ist gesetzt.
+- README und Anleitungen nennen das Node-Modul `zlib` für die Kompression.
+
 ## [1.20.1] – 2026-12-20
 
 ### Geändert

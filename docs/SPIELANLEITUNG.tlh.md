@@ -196,7 +196,7 @@ Multiplayer rules:
 - `js/logic.js` rules calculations je ghaj 'ej NodeDaq lo' je (server tests jeD).
 - `js/render.js` map ghun. Slow animations frame HochDaqbe' timer lo'.
 - `js/main.js` interface, input, game state multiplayer je rar.
-- `server.js` Node built-ins (`http`, `fs`, `path`, `crypto`) neH lo' 'ej security headers Content Security Policy je nob. local play tests jeD.
+- `server.js` Node built-ins (`http`, `fs`, `path`, `crypto`, `zlib`) neH lo' 'ej security headers Content Security Policy je nob. local play tests jeD.
 - `worker.js` game rur multiplayer API rur je Freebuff Sites (Cloudflare Worker) qem. Rooms D1 database `DB`Daq pol.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. live update messages Server-Sent Events (stream) lo'; token `Authorization` headerDaq 'el.
 - local multiplayer data pol: `data/multiplayer.json` (`EXO_DATA_DIR` lo' 'ej choHlaH).

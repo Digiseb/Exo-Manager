@@ -196,7 +196,7 @@ Ol lo long multiplayer:
 - `js/logic.js` i gat ol lo na ol kalkulesen na i ran tu long Node (bilong seva na ol test).
 - `js/render.js` i droim map. Ol slo animesen i ran long wanpela taema, no long olgeta frem.
 - `js/main.js` i joinim interface, input, stet bilong gem na multiplayer.
-- `server.js` i yusim tasol ol Node built-in (`http`, `fs`, `path`, `crypto`) na i givim ol security header, olsem Content Security Policy. Em i bilong lokal plei na ol test.
+- `server.js` i yusim tasol ol Node built-in (`http`, `fs`, `path`, `crypto`, `zlib`) na i givim ol security header, olsem Content Security Policy. Em i bilong lokal plei na ol test.
 - `worker.js` i bringim wankis gem na wankis multiplayer API long Freebuff Sites (Cloudflare Worker). Ol rum i stap long D1 detabes `DB`.
 - Ol endpoint bilong multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ol meseg bilong live apdet i ran long Server-Sent Events (stream), token i go long `Authorization` header.
 - Ples bilong data bilong lokal multiplayer: `data/multiplayer.json` (yu inap senisim long `EXO_DATA_DIR`).

@@ -196,7 +196,7 @@
 - `js/logic.js` 包含规则和计算，也可以在 Node 中运行（用于服务器和测试）。
 - `js/render.js` 绘制地图。缓慢的动画通过定时器运行，而不是每一帧都运行。
 - `js/main.js` 连接界面、输入、游戏状态和多人游戏。
-- `server.js` 只使用 Node 内置模块（`http`、`fs`、`path`、`crypto`），并发送包括内容安全策略在内的安全响应头。它用于本地游玩和测试。
+- `server.js` 只使用 Node 内置模块（`http`、`fs`、`path`、`crypto`, `zlib`），并发送包括内容安全策略在内的安全响应头。它用于本地游玩和测试。
 - `worker.js` 把相同的游戏和相同的多人游戏 API 带到 Freebuff Sites（Cloudflare Worker）。房间存储在那里的 D1 数据库 `DB` 中。
 - 多人游戏端点：`/api/mp/ping`、`/api/mp/rooms`、`/api/mp/rooms/<CODE>/join|start|action|leave|state|events`。实时更新消息通过服务器发送事件（stream）传输，令牌放在 `Authorization` 请求头中。
 - 本地多人游戏数据的存储位置：`data/multiplayer.json`（可通过 `EXO_DATA_DIR` 更改）。

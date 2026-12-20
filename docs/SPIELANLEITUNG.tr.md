@@ -196,7 +196,7 @@ Hayvan olan gezegenlerde hayvanlar saldırabilir. Kapalı bir çit onları uzak 
 - `js/logic.js` kuralları ve hesaplamaları içerir ve Node'da da çalışır (sunucu ve testler için).
 - `js/render.js` haritayı çizer. Yavaş animasyonlar her karede değil bir zamanlayıcıyla çalışır.
 - `js/main.js` arayüzü, girişi, oyun durumunu ve çok oyunculu modu birbirine bağlar.
-- `server.js` yalnızca Node'un yerleşik modüllerini (`http`, `fs`, `path`, `crypto`) kullanır ve Content Security Policy dahil güvenlik başlıkları gönderir. Yerel oyun ve testler için tasarlanmıştır.
+- `server.js` yalnızca Node'un yerleşik modüllerini (`http`, `fs`, `path`, `crypto`, `zlib`) kullanır ve Content Security Policy dahil güvenlik başlıkları gönderir. Yerel oyun ve testler için tasarlanmıştır.
 - `worker.js` aynı oyunu ve aynı çok oyunculu API'yi Freebuff Sites'a (Cloudflare Worker) taşır. Odalar orada `DB` D1 veritabanında saklanır.
 - Çok oyunculu uç noktaları: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Canlı güncelleme iletileri Server-Sent Events (akış) ile çalışır, token `Authorization` başlığında gider.
 - Yerel çok oyunculu verilerin saklama yeri: `data/multiplayer.json` (`EXO_DATA_DIR` ile değiştirilebilir).

@@ -10,9 +10,9 @@
 
 Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten gegeneinander spielen.
 
-Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
+Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.20.1`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.21.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -90,7 +90,7 @@ LICENSE                 GNU GPL v3
 
 ### Server und Einstellungen
 
-`server.js` nutzt nur die Node-Module `http`, `fs`, `path` und `crypto`.
+`server.js` nutzt nur die Node-Module `http`, `fs`, `path`, `crypto` und `zlib` und liefert Textdateien mit Brotli oder gzip aus, wenn der Browser es annimmt.
 
 | Umgebungsvariable | Standard | Bedeutung |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 ### Entwicklung
 
-- Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js`. Die Sprachdateien in `js/lang/` bleiben einzeln und werden bei Bedarf nachgeladen. Nach Änderungen an JavaScript-Dateien das Build-Skript ausführen; Sprachdateien brauchen keinen Build. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
+- Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js` und entfernt Kommentare, Einrückung und Leerzeilen; Zeichenketten, Template-Strings, reguläre Ausdrücke und Zeilenumbrüche bleiben unverändert. Die Sprachdateien in `js/lang/` bleiben einzeln und werden bei Bedarf nachgeladen. Nach Änderungen an JavaScript-Dateien das Build-Skript ausführen; Sprachdateien brauchen keinen Build. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
 - Texte mit Zahlen können statt eines Textes ein Pluralobjekt `{ one, few, many, other, … }` sein. `js/i18n.js` wählt die Form mit `Intl.PluralRules` nach der Zahl in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
@@ -121,7 +121,7 @@ Die Website läuft auf Freebuff Sites:
 - Einstieg: `worker.js` (Cloudflare Worker, ESM)
 - Speicher: D1-Datenbank mit dem Binding `DB` (Tabelle `rooms` wird beim ersten Aufruf angelegt)
 
-Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt Skripte und Sprachdateien zu `js/app.bundle.js`) und dann die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
+Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt die Skripte aus `js/` zu `js/app.bundle.js`, die Sprachdateien bleiben einzeln) und dann die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
@@ -159,9 +159,9 @@ Exo-Manager steht unter der GNU General Public License, Version 3 (`GPL-3.0-only
 
 Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can compete on a shared planet.
 
-The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages. Each language pack is loaded separately at start or when the language changes.
+The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.20.1`
+- **Version:** see [`VERSION`](VERSION) – currently `1.21.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -239,7 +239,7 @@ LICENSE                 GNU GPL v3
 
 ### Server and settings
 
-`server.js` uses only the Node modules `http`, `fs`, `path` and `crypto`.
+`server.js` uses only the Node modules `http`, `fs`, `path`, `crypto` and `zlib` and serves text files with Brotli or gzip when the browser accepts it.
 
 | Environment variable | Default | Meaning |
 | --- | --- | --- |
@@ -252,7 +252,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 
 ### Development
 
-- No package manager, but one build step: `node scripts/build.js` bundles the browser scripts from `js/` into `js/app.bundle.js` without dependencies. The language files in `js/lang/` stay separate and are loaded on demand. Run the build script after changes to JavaScript files; language files need no build. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
+- No package manager, but one build step: `node scripts/build.js` bundles the browser scripts from `js/` into `js/app.bundle.js` without dependencies and removes comments, indentation and blank lines; strings, template strings, regular expressions and line breaks stay unchanged. The language files in `js/lang/` stay separate and are loaded on demand. Run the build script after changes to JavaScript files; language files need no build. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
 - All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
 - Texts with numbers can be a plural object `{ one, few, many, other, … }` instead of a string. `js/i18n.js` picks the form with `Intl.PluralRules` from the number in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Do not include external libraries, CDNs, fonts or images.
@@ -270,7 +270,7 @@ The website runs on Freebuff Sites:
 - Entry point: `worker.js` (Cloudflare Worker, ESM)
 - Storage: D1 database with the binding `DB` (table `rooms` is created on the first request)
 
-For a new deployment, first run `node scripts/build.js` (bundles scripts and language files into `js/app.bundle.js`) and then copy the public files into the unversioned folder `site-assets/`:
+For a new deployment, first run `node scripts/build.js` (bundles the scripts from `js/` into `js/app.bundle.js`; the language files stay separate) and then copy the public files into the unversioned folder `site-assets/`:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs images site-assets/

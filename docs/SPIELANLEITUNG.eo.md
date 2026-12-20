@@ -196,7 +196,7 @@ Reguloj en plurludado:
 - `js/logic.js` enhavas regulojn kaj kalkulojn kaj ankaŭ funkcias en Node (por servilo kaj testoj).
 - `js/render.js` desegnas la mapon. Malrapidaj animacioj funkcias per tempigilo anstataŭ ĉiu kadro.
 - `js/main.js` ligas interfacon, enigon, ludstaton kaj plurludadon.
-- `server.js` uzas nur Node-enkonstruaĵojn (`http`, `fs`, `path`, `crypto`) kaj liveras sekurecajn kapojn inkluzive de Content Security Policy. Ĝi estas destinita por loka ludo kaj testoj.
+- `server.js` uzas nur Node-enkonstruaĵojn (`http`, `fs`, `path`, `crypto`, `zlib`) kaj liveras sekurecajn kapojn inkluzive de Content Security Policy. Ĝi estas destinita por loka ludo kaj testoj.
 - `worker.js` alportas la saman ludon kaj la saman plurludan API al Freebuff Sites (Cloudflare Worker). Ĉambroj estas konservataj tie en la D1-datumbazo `DB`.
 - Plurludaj finpunktoj: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Mesaĝoj por vivaj ĝisdatigoj funkcias per Server-Sent Events (fluo), la ĵetono iras en la `Authorization`-kapo.
 - Konservoloko de lokaj plurludaj datumoj: `data/multiplayer.json` (ŝanĝebla per `EXO_DATA_DIR`).

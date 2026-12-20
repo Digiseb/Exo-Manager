@@ -196,7 +196,7 @@ Dokoki a wasa tare:
 - `js/logic.js` yana ɗauke da dokoki da lissafi kuma yana aiki a Node (don uwar garken da gwaje-gwaje).
 - `js/render.js` yana zana taswirar. Motsi a hankali suna tafiya ta mai ƙidayar lokaci maimakon kowane firam.
 - `js/main.js` yana haɗa dubawa, shigarwa, yanayin wasa da wasa tare.
-- `server.js` yana amfani da kayan Node na asali kawai (`http`, `fs`, `path`, `crypto`) kuma yana bayar da kanun tsaro ciki har da Content Security Policy. An yi shi don wasa a gida da gwaje-gwaje.
+- `server.js` yana amfani da kayan Node na asali kawai (`http`, `fs`, `path`, `crypto`, `zlib`) kuma yana bayar da kanun tsaro ciki har da Content Security Policy. An yi shi don wasa a gida da gwaje-gwaje.
 - `worker.js` yana kawo wannan wasan da wannan API na wasa tare zuwa Freebuff Sites (Cloudflare Worker). Ana adana dakuna a can a cikin bayanan D1 `DB`.
 - Hanyoyin wasa tare: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Saƙonnin sabuntawa kai tsaye suna tafiya ta Server-Sent Events (stream), ana sanya token a kan `Authorization`.
 - Wurin adana bayanan wasa tare a gida: `data/multiplayer.json` (ana iya canza shi da `EXO_DATA_DIR`).

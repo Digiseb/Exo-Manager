@@ -196,7 +196,7 @@ Tulafono i le multiplayer:
 - `js/logic.js` o lo'o i ai tulafono ma fa'atatauga ma e tamo'e foi i Node (mo server ma su'ega).
 - `js/render.js` e tusi le fa'afanua. O animation lemu e tamo'e e ala i se timer nai lo fa'avaa uma.
 - `js/main.js` e feso'ota'i ai le fale fa'atonu, fa'atonuga, tulaga ta'aloga ma le multiplayer.
-- `server.js` e fa'aaoga na'o mea i totonu o Node (`http`, `fs`, `path`, `crypto`) ma tu'uina atu ai ulu puipuiga e aofia ai le Content Security Policy. E mo le ta'aloga i totonu o le masini ma su'ega.
+- `server.js` e fa'aaoga na'o mea i totonu o Node (`http`, `fs`, `path`, `crypto`, `zlib`) ma tu'uina atu ai ulu puipuiga e aofia ai le Content Security Policy. E mo le ta'aloga i totonu o le masini ma su'ega.
 - `worker.js` e aumaia le ta'aloga lava lea ma le API multiplayer lava lea i Freebuff Sites (Cloudflare Worker). O potu e teuina iina i le D1 database `DB`.
 - Fa'ailoga multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. O savali mo fa'afouga ola e tamo'e e ala i Server-Sent Events (stream), o le token e alu i le `Authorization` header.
 - Nofoaga teu o fa'amaumauga multiplayer i totonu o le masini: `data/multiplayer.json` (e mafai ona suia e ala i `EXO_DATA_DIR`).

@@ -196,7 +196,7 @@ Regulae in ludo multorum:
 - `js/logic.js` regulas et calculationes continet et in Node quoque currit (pro servo et probationibus).
 - `js/render.js` tabulam pingit. Animationes lentae per temporis mensuram, non per quamque imaginem, currunt.
 - `js/main.js` interfaciem, initum, statum ludi et ludum multorum conectit.
-- `server.js` tantum elementis Node internis utitur (`http`, `fs`, `path`, `crypto`) et capita securitatis tradit, inter quae Content Security Policy. Ad ludum localem et probationes destinatur.
+- `server.js` tantum elementis Node internis utitur (`http`, `fs`, `path`, `crypto`, `zlib`) et capita securitatis tradit, inter quae Content Security Policy. Ad ludum localem et probationes destinatur.
 - `worker.js` eundem ludum et eandem API ludi multorum ad Freebuff Sites (Cloudflare Worker) affert. Conclavia ibi in datorum basi D1 `DB` servantur.
 - Terminationes ludi multorum: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nuntii pro renovationibus vivis per Server-Sent Events (stream) currunt, tessera in capite `Authorization` it.
 - Locus repositorii datorum ludi multorum localis: `data/multiplayer.json` (mutabilis per `EXO_DATA_DIR`).
