@@ -127,51 +127,92 @@
     },
     // Live-Hinweis: Der Server schickt "change", sobald sich im Raum etwas ändert.
     // Das Token geht im Authorization-Header mit, nicht in der URL (Logs, Verlauf).
-    subscribe: function (code, token, onChange) {
+    // onState('live' | 'down') meldet, ob die Live-Verbindung gerade steht.
+    // Ein kurzer Abbruch wird mit wachsendem Abstand erneut versucht (Backoff);
+    // eine gesunde, lange Verbindung wird sofort wieder aufgebaut.
+    subscribe: function (code, token, onChange, onState) {
       if (typeof fetch !== 'function' || typeof AbortController === 'undefined') return function () {};
-      const ctrl = new AbortController();
+      const MIN_DELAY = 1500, MAX_DELAY = 20000, HEALTHY_MS = 4000;
       let stopped = false;
+      let ctrl = null;
       let retryTimer = 0;
-      function connect() {
+      let quickFails = 0;
+      let pauseUntil = 0;
+      function report(state) {
+        if (typeof onState !== 'function') return;
+        try { onState(state); } catch (error) { /* Zuhörer ignorieren */ }
+      }
+      function schedule(delay) {
         if (stopped) return;
-        fetch(roomPath(code, 'events'), {
-          method: 'GET',
-          headers: { Accept: 'text/event-stream', Authorization: 'Bearer ' + token },
-          cache: 'no-store',
-          signal: ctrl.signal,
-        }).then(function (res) {
-          if (!res.ok || !res.body || typeof res.body.getReader !== 'function') throw new Error('stream');
+        if (retryTimer) clearTimeout(retryTimer);
+        retryTimer = setTimeout(connect, Math.max(0, delay));
+      }
+      async function connect() {
+        retryTimer = 0;
+        if (stopped) return;
+        const now = Date.now();
+        if (now < pauseUntil) { report('down'); schedule(pauseUntil - now); return; }
+        ctrl = new AbortController();
+        const openedAt = Date.now();
+        let opened = false;
+        try {
+          const res = await fetch(roomPath(code, 'events'), {
+            method: 'GET',
+            headers: { Accept: 'text/event-stream', Authorization: 'Bearer ' + token },
+            cache: 'no-store',
+            signal: ctrl.signal,
+          });
+          const type = res.headers ? String(res.headers.get('content-type') || '') : '';
+          if (!res.ok || !res.body || typeof res.body.getReader !== 'function' || type.indexOf('text/event-stream') === -1 || stopped) throw new Error('stream');
+          opened = true;
+          report('live');
           const reader = res.body.getReader();
           const decoder = typeof TextDecoder !== 'undefined' ? new TextDecoder() : null;
           let buffer = '';
-          function pump() {
-            return reader.read().then(function (part) {
-              if (part.done) throw new Error('end');
-              if (!decoder) return pump();
-              buffer += decoder.decode(part.value, { stream: true });
-              let idx;
-              while ((idx = buffer.indexOf('\n\n')) !== -1) {
-                const block = buffer.slice(0, idx);
-                buffer = buffer.slice(idx + 2);
-                const data = block.split('\n').filter(function (line) { return line.indexOf('data:') === 0; })
-                  .map(function (line) { return line.slice(5).trim(); }).join('\n');
-                if (data === 'change') {
-                  try { onChange(); } catch (error) { /* Zuhörer ignorieren */ }
-                }
+          while (!stopped) {
+            const part = await reader.read();
+            if (part.done) break;
+            if (!decoder) continue;
+            buffer += decoder.decode(part.value, { stream: true });
+            let idx;
+            while ((idx = buffer.indexOf('\n\n')) !== -1) {
+              const block = buffer.slice(0, idx);
+              buffer = buffer.slice(idx + 2);
+              const data = block.split('\n').filter(function (line) { return line.indexOf('data:') === 0; })
+                .map(function (line) { return line.slice(5).trim(); }).join('\n');
+              if (data === 'change') {
+                try { onChange(); } catch (error) { /* Zuhörer ignorieren */ }
               }
-              return pump();
-            });
+            }
           }
-          return pump();
-        }).catch(function () {
-          if (!stopped) retryTimer = setTimeout(connect, 2000);
-        });
+        } catch (error) { /* Verbindung weg oder abgelehnt */ }
+        if (stopped) return;
+        if (ctrl) { try { ctrl.abort(); } catch (error) { /* egal */ } ctrl = null; }
+        const lived = Date.now() - openedAt;
+        if (opened && lived >= HEALTHY_MS) {
+          // Der Server beendet die Verbindung nach kurzer Pause selbst (z. B. Verbindungswechsel).
+          quickFails = 0;
+          report('down');
+          schedule(200 + Math.random() * 300);
+          return;
+        }
+        // Sehr kurze Verbindung: sanft warten. Nach drei Fehlern in Folge pausiert der Versuch.
+        quickFails += 1;
+        report('down');
+        if (quickFails >= 3) {
+          quickFails = 0;
+          pauseUntil = Date.now() + 60000;
+          schedule(60000);
+          return;
+        }
+        const base = Math.min(MAX_DELAY, MIN_DELAY * Math.pow(2, quickFails - 1));
+        schedule(Math.round(base * (0.8 + Math.random() * 0.4)));
       }
       connect();
       return function () {
         stopped = true;
         if (retryTimer) clearTimeout(retryTimer);
-        try { ctrl.abort(); } catch (error) { /* egal */ }
+        if (ctrl) { try { ctrl.abort(); } catch (error) { /* egal */ } ctrl = null; }
       };
     },
   };

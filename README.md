@@ -10,7 +10,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.9.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.10.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -114,7 +114,7 @@ Die Website läuft auf Freebuff Sites:
 - Einstieg: `worker.js` (Cloudflare Worker, ESM)
 - Speicher: D1-Datenbank mit dem Binding `DB` (Tabelle `rooms` wird beim ersten Aufruf angelegt)
 
-Für eine neue Veröffentlichung zuerst die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
+Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt Skripte und Sprachdateien zu `js/app.bundle.js`) und dann die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs site-assets/
@@ -154,7 +154,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.9.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.10.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** English, Deutsch, Français, Español
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -213,6 +213,8 @@ js/logic.js             Game logic, rules, rounds, forecast
 js/render.js            Drawing the map and buildings on canvas
 js/input.js             Mouse, touch and keyboard
 js/main.js              Connects logic, drawing, interface and multiplayer
+js/app.bundle.js        Bundled browser scripts (built by scripts/build.js)
+scripts/build.js        Bundles scripts and language files into js/app.bundle.js
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
 js/i18n.js              Language switching
@@ -258,7 +260,7 @@ The website runs on Freebuff Sites:
 - Entry point: `worker.js` (Cloudflare Worker, ESM)
 - Storage: D1 database with the binding `DB` (table `rooms` is created on the first request)
 
-For a new deployment, first copy the public files into the unversioned folder `site-assets/`:
+For a new deployment, first run `node scripts/build.js` (bundles scripts and language files into `js/app.bundle.js`) and then copy the public files into the unversioned folder `site-assets/`:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs site-assets/

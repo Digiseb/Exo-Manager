@@ -10,6 +10,19 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.10.0] – 2026-12-20
+
+### Sparsamer mit Serveranfragen
+- Mehrspieler: Die Live-Verbindung liefert Änderungen jetzt in Echtzeit (auch auf der veröffentlichten Website). Solange sie steht, fragt der Client den Spielstand nur noch alle 30 Sekunden zur Sicherheit ab. Ohne Live-Verbindung fragt er alle 4 Sekunden.
+- Bricht die Live-Verbindung ab, verbindet der Client mit wachsendem Abstand neu (1,5 bis 20 Sekunden) statt alle 2 Sekunden. Nach drei sehr kurzen Fehlschlägen pausiert er 60 Sekunden und nutzt nur die Abfrage. Auch das Wiederaufnehmen einer Sitzung wartet mit wachsendem Abstand.
+- Ist der Tab im Hintergrund oder der Mehrspieler-Bildschirm nicht sichtbar, pausieren Live-Verbindung und Abfragen. Beim Zurückkehren wird sofort abgeglichen.
+- Die offene Live-Verbindung hält den Spieler anwesend, damit niemand fälschlich als offline gilt.
+
+### Weniger Dateien und besseres Caching
+- Skripte und Sprachdateien werden zu einer Datei gebündelt: `js/app.bundle.js`. Ein Seitenaufruf lädt jetzt nur noch HTML, CSS und dieses eine Skript (3 Dateien statt 14).
+- Der Worker setzt Cache-Header: HTML wird kurz geprüft, versionierte Skripte, CSS und Anleitung (`?v=Versionsnummer`) werden ein Jahr unveränderlich im Browser gehalten, die Anleitung sonst einen Tag.
+- Die Spielanleitung wird nur noch einmal pro Version geladen und danach aus dem Browser-Cache gelesen.
+
 ## [1.9.0] – 2026-12-20
 
 ### Barrierefreiheit

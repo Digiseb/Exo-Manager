@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.9.0';
+  const APP_VERSION = '1.10.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -685,7 +685,7 @@
     }
     const request = ++guideRequest;
     el.guideBody.innerHTML = '<p>' + escapeHtml(tr('Loading guide…')) + '</p>';
-    fetch(guideFile(lang)).then(function (res) {
+    fetch(guideFile(lang) + '?v=' + encodeURIComponent(APP_VERSION)).then(function (res) {
       if (!res.ok) throw new Error('http ' + res.status);
       return res.text();
     }).then(function (text) {
@@ -989,36 +989,89 @@
     return null;
   }
 
+  // Abstände für den Spielstand-Abgleich: Steht die Live-Verbindung, liefert
+  // sie Änderungen sofort; dann genügt eine seltene Sicherheitsabfrage.
+  // Ohne Live-Verbindung wird häufiger gefragt. Im Hintergrund wird pausiert.
+  const MP_POLL_LIVE_MS = 30000;
+  const MP_POLL_DOWN_MS = 4000;
+
+  function mpVisible() {
+    if (!mp || document.hidden) return false;
+    if (mp.inGame) return Boolean(el.app && !el.app.hidden);
+    return Boolean(el.startScreen && !el.startScreen.hidden && startView === 'mp');
+  }
+
   function mpDetachStream() {
     if (!mp) return;
     if (mp.stopStream) { try { mp.stopStream(); } catch (error) { /* egal */ } mp.stopStream = null; }
-    if (mp.timer) { window.clearInterval(mp.timer); mp.timer = null; }
+    if (mp.timer) { window.clearTimeout(mp.timer); mp.timer = null; }
+  }
+
+  function mpScheduleSync() {
+    if (!mp) return;
+    if (mp.timer) { window.clearTimeout(mp.timer); mp.timer = null; }
+    if (!mpVisible()) return;
+    const delay = mp.live ? MP_POLL_LIVE_MS : MP_POLL_DOWN_MS;
+    mp.timer = window.setTimeout(function () {
+      if (!mp) return;
+      mp.timer = null;
+      if (!mpVisible()) return;
+      mpSyncNow();
+    }, delay);
   }
 
   function mpStartSync() {
     if (!mp) return;
-    mp.stopStream = MP.subscribe(mp.code, mp.token, function () { mpSyncNow(); });
-    mp.timer = window.setInterval(function () { mpSyncNow(); }, 2500);
+    if (!mpVisible()) { mpDetachStream(); mp.live = false; return; }
+    if (!mp.stopStream) {
+      mp.stopStream = MP.subscribe(mp.code, mp.token, function () { mpSyncNow(); }, function (state) {
+        if (!mp) return;
+        const wasLive = mp.live;
+        mp.live = state === 'live';
+        mpScheduleSync();
+        if (mp.live && !wasLive && Date.now() - mp.lastSyncAt > 1500) mpSyncNow();
+      });
+    }
+    mpScheduleSync();
+  }
+
+  function mpKickSync() {
+    if (!mp) return;
+    if (!mpVisible()) { mpDetachStream(); mp.live = false; return; }
+    if (!mp.stopStream) mpStartSync();
+    else mpScheduleSync();
+  }
+
+  function mpAfterSync(session) {
+    if (mp !== session) return;
+    if (session.pendingSync) { session.pendingSync = false; mpSyncNow(); return; }
+    mpScheduleSync();
   }
 
   function mpSyncNow() {
-    if (!mp || mp.pollBusy) return;
+    if (!mp) return;
+    if (!mpVisible()) { mpScheduleSync(); return; }
+    if (mp.pollBusy) { mp.pendingSync = true; return; }
     mp.pollBusy = true;
+    mp.pendingSync = false;
     const session = mp;
     MP.sync(session.code, session.token).then(function (res) {
       session.pollBusy = false;
       if (mp !== session) return;
+      session.lastSyncAt = Date.now();
       if (!res.ok) {
-        if (res.error === 'noroom' || res.error === 'token') mpSessionLost(res.error);
+        if (res.error === 'noroom' || res.error === 'token') { mpSessionLost(res.error); return; }
+        mpAfterSync(session);
         return;
       }
       mpHandleView(res);
-    }, function () { session.pollBusy = false; });
+      mpAfterSync(session);
+    }, function () { session.pollBusy = false; mpAfterSync(session); });
   }
 
   function mpNewSession(code, token, view) {
     if (mp) mpDetachStream();
-    mp = { code: code, token: token, view: null, inGame: false, terrainSig: '', pollBusy: false, stopStream: null, timer: null, rankingShown: false, lastRound: 0 };
+    mp = { code: code, token: token, view: null, inGame: false, terrainSig: '', pollBusy: false, pendingSync: false, lastSyncAt: 0, live: false, stopStream: null, timer: null, rankingShown: false, lastRound: 0 };
     MP.setSession(code, token);
     mpStartSync();
     if (view) mpHandleView(view);
@@ -1049,6 +1102,20 @@
     if (error === 'noroom' || error === 'token') setMpError('mp-error', mpErrorText(error));
   }
 
+  let mpResumeTimer = 0;
+  let mpResumeAttempt = 0;
+
+  function mpResumeRetry() {
+    if (mpResumeTimer) { window.clearTimeout(mpResumeTimer); mpResumeTimer = 0; }
+    const delay = Math.min(30000, 2500 * Math.pow(2, Math.min(mpResumeAttempt, 4)));
+    mpResumeAttempt += 1;
+    mpResumeTimer = window.setTimeout(function () {
+      mpResumeTimer = 0;
+      if (document.hidden) return;
+      mpResumeSession();
+    }, delay);
+  }
+
   function mpResumeSession() {
     const session = MP.getSession();
     if (!session || mp) return;
@@ -1056,18 +1123,20 @@
       if (mp) return;
       if (!res.ok) {
         if (res.error === 'noroom' || res.error === 'token') {
+          mpResumeAttempt = 0;
           MP.clearSession();
           startView = 'mp';
           renderStart();
           setMpError('mp-error', mpErrorText(res.error));
           return;
         }
-        // Netzwerkfehler: Sitzung behalten und bald erneut versuchen.
-        window.setTimeout(mpResumeSession, 2500);
+        // Netzwerkfehler: Sitzung behalten und mit wachsendem Abstand erneut versuchen.
+        mpResumeRetry();
         return;
       }
+      mpResumeAttempt = 0;
       mpNewSession(session.code, session.token, res);
-    }, function () { window.setTimeout(mpResumeSession, 2500); });
+    }, function () { mpResumeRetry(); });
   }
 
   function mpCopyLink(btn) {
@@ -1233,6 +1302,7 @@
     const others = view.players.filter(function (p) { return !p.isYou && p.active; }).map(function (p) { return p.name; });
     setHint('info', tr('Multiplayer on {planet}: round {round} of {total}.', { planet: view.room.planetName, round: view.room.round, total: view.room.roundsTotal }), others.length ? tr('Other players: {names}. Build, trade and be ready when you are done.', { names: others.join(', ') }) : '');
     if (view.room.status === 'ended') showMpRanking();
+    mpKickSync();
   }
 
   function applyMpState(view) {
@@ -1505,6 +1575,7 @@
       renderCampaignList();
     }
     if (user && startView === 'saves') renderResumeList();
+    mpKickSync();
   }
 
   function openStartView(view, panel) {
@@ -2555,6 +2626,15 @@
     showStart();
     // Laufende Multiplayer-Sitzung (z. B. nach Neuladen) wieder aufnehmen.
     mpResumeSession();
+    // Im Hintergrund keine Abfragen; beim Zurückkehren sofort abgleichen.
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        if (mp) { mpDetachStream(); mp.live = false; }
+        return;
+      }
+      if (mp) mpStartSync();
+      else mpResumeSession();
+    });
     fitCanvas();
   }
 

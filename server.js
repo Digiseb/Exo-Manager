@@ -672,8 +672,12 @@ function handleEvents(req, res, room, player) {
   const ping = setInterval(function () {
     try { res.write(': ping\n\n'); } catch (error) { /* egal */ }
   }, 20000);
+  // Die offene Live-Verbindung hält den Spieler anwesend, auch wenn der Client
+  // nur noch selten den Spielstand abfragt.
+  const touch = setInterval(function () { player.lastSeen = Date.now(); }, 5000);
   req.on('close', function () {
     clearInterval(ping);
+    clearInterval(touch);
     const set = streams.get(room.code);
     if (set) {
       set.delete(res);

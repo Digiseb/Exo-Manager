@@ -649,6 +649,90 @@ async function readBody(request) {
   } catch (error) { return null; }
 }
 
+// Live-Verbindung für einen Raum: hält eine einzelne SSE-Anfrage offen und
+// beobachtet die Raum-Version in der Datenbank. So bekommen alle Spieler
+// Änderungen in Echtzeit, ohne dass der Client ständig neu verbinden muss.
+const WATCH_POLL_MS = 1000;
+const WATCH_MAX_MS = 20000;
+const WATCH_TOUCH_MS = 5000;
+
+async function watchRoom(env, request, code) {
+  await ensureSchema(env);
+  const auth = String(request.headers.get('authorization') || '');
+  const bearer = /^Bearer\s+/i.test(auth) ? auth.replace(/^Bearer\s+/i, '').trim() : '';
+  const token = bearer || String(request.headers.get('x-mp-token') || '');
+  const first = await env.DB.prepare('SELECT data, version FROM rooms WHERE code = ?').bind(code).first();
+  if (!first) return sendJson(200, { ok: false, error: 'noroom' });
+  let room = JSON.parse(first.data);
+  let player = findPlayer(room, token);
+  if (!player) return sendJson(200, { ok: false, error: 'token' });
+
+  const encoder = new TextEncoder();
+  let closed = false;
+  let timer = 0;
+  let version = first.version;
+  let lastTouch = player.lastSeen || 0;
+  const started = Date.now();
+
+  const stream = new ReadableStream({
+    start(controller) {
+      function finish() {
+        if (closed) return;
+        closed = true;
+        if (timer) { clearTimeout(timer); timer = 0; }
+        try { controller.close(); } catch (error) { /* schon zu */ }
+      }
+      function send(text) {
+        if (closed) return;
+        try { controller.enqueue(encoder.encode(text)); } catch (error) { finish(); }
+      }
+      async function tick() {
+        timer = 0;
+        if (closed) return;
+        if (Date.now() - started >= WATCH_MAX_MS) {
+          // Sanfter Abschluss: Der Client verbindet sich danach sofort neu.
+          send('event: bye\ndata: bye\n\n');
+          finish();
+          return;
+        }
+        try {
+          const row = await env.DB.prepare('SELECT data, version FROM rooms WHERE code = ?').bind(code).first();
+          if (!row) { finish(); return; }
+          if (row.version !== version) {
+            version = row.version;
+            room = JSON.parse(row.data);
+            player = findPlayer(room, token);
+            if (!player) { finish(); return; }
+            lastTouch = player.lastSeen || lastTouch;
+            send('data: change\n\n');
+          } else if (Date.now() - lastTouch >= WATCH_TOUCH_MS) {
+            // Anwesenheit auffrischen, ohne die Raum-Version zu erhöhen
+            // (sonst würden sich die Spieler gegenseitig Änderungen melden).
+            const fresh = JSON.parse(row.data);
+            const me = findPlayer(fresh, token);
+            if (!me) { finish(); return; }
+            lastTouch = Date.now();
+            me.lastSeen = lastTouch;
+            await env.DB.prepare('UPDATE rooms SET data = ? WHERE code = ? AND version = ?')
+              .bind(JSON.stringify(fresh), code, row.version).run();
+          }
+        } catch (error) { finish(); return; }
+        if (!closed) timer = setTimeout(tick, WATCH_POLL_MS);
+      }
+      if (request.signal) {
+        try { request.signal.addEventListener('abort', finish); } catch (error) { /* egal */ }
+      }
+      send('retry: 2000\n\ndata: change\n\n');
+      timer = setTimeout(tick, WATCH_POLL_MS);
+    },
+    cancel() {
+      closed = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+    },
+  });
+  return { stream: stream, headers: { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform' } };
+}
+
 async function handleApi(request, env, pathname) {
   if (pathname === '/api/mp/ping' && request.method === 'GET') {
     await ensureSchema(env);
@@ -663,6 +747,7 @@ async function handleApi(request, env, pathname) {
   const m = /^\/api\/mp\/rooms\/([A-Z2-9]{5})\/(join|start|action|leave|state|events)$/.exec(pathname);
   if (!m) return sendJson(404, { ok: false, error: 'notfound' });
   const code = m[1], what = m[2];
+  if (what === 'events' && request.method === 'GET') return watchRoom(env, request, code);
   return runRoom(env, code, async function (room) {
     if (!room) return sendJson(200, { ok: false, error: 'noroom' });
     sweepRoom(room);
@@ -691,9 +776,6 @@ async function handleApi(request, env, pathname) {
     if (what === 'state' && request.method === 'GET') {
       return sendJson(200, Object.assign({ ok: true, you: { id: player.id, name: player.name, color: player.color, ready: player.ready, active: player.active, eliminated: !!player.eliminated, isHost: player.id === room.hostId } }, roomView(room, player)));
     }
-    if (what === 'events' && request.method === 'GET') {
-      return { sse: 'retry: 2000\n\ndata: change\n\n' };
-    }
     if (what === 'start' && request.method === 'POST') {
       return sendJson(200, startRoom(room, player));
     }
@@ -715,6 +797,15 @@ function plainError(status, text) {
   return new Response(text, { status: status, headers: securityHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }) });
 }
 
+function assetCacheControl(pathname, versioned) {
+  if (pathname === '/' || pathname === '/index.html' || pathname.slice(-5) === '.html') return 'no-cache';
+  if (versioned && (pathname.indexOf('/js/') === 0 || pathname === '/styles.css' || pathname.indexOf('/docs/') === 0)) {
+    return 'public, max-age=31536000, immutable';
+  }
+  if (pathname.indexOf('/docs/') === 0) return 'public, max-age=86400';
+  return 'public, max-age=3600';
+}
+
 export default {
   async fetch(request, env) {
     let pathname;
@@ -726,8 +817,8 @@ export default {
     if (pathname.indexOf('/api/mp/') === 0) {
       try {
         const out = await handleApi(request, env, pathname);
-        if (out && out.sse !== undefined) {
-          return new Response(out.sse, { status: 200, headers: securityHeaders({ 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-cache, no-transform' }) });
+        if (out && out.stream) {
+          return new Response(out.stream, { status: 200, headers: securityHeaders(out.headers || {}) });
         }
         return new Response(JSON.stringify(out.json), { status: out.status, headers: securityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }) });
       } catch (error) {
@@ -754,6 +845,11 @@ export default {
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('Referrer-Policy', 'no-referrer');
     headers.set('Content-Security-Policy', CSP);
+    // Selten geänderte Dateien lange im Browser halten. HTML bleibt kurz
+    // geprüft; Skripte, CSS und Anleitung tragen eine Versionsnummer (?v=).
+    let versioned = false;
+    try { versioned = new URL(request.url).searchParams.has('v'); } catch (error) { versioned = false; }
+    headers.set('Cache-Control', assetCacheControl(pathname, versioned));
     return new Response(assetRes.body, { status: assetRes.status, statusText: assetRes.statusText, headers: headers });
   },
 };
