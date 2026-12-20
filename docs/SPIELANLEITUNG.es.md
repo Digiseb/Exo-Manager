@@ -1,6 +1,6 @@
 # Exo-Manager – Guía del juego y documentación
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · **Español**
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · **Español** · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md)
 
 Esta guía describe cómo se juega a Exo-Manager, qué reglas se aplican y cómo está organizada la interfaz.
 
@@ -21,7 +21,7 @@ Una misión se gana en cuanto se alcanza la población objetivo. Se pierde cuand
 
 ## 2. Pantalla de inicio
 
-La pantalla de inicio empieza con un pequeño «Bienvenido». Después eliges tu idioma con los cuatro botones de idioma (English, Deutsch, Français, Español). Si el navegador no indica ningún idioma compatible, English queda seleccionado por defecto.
+La pantalla de inicio empieza con un pequeño «Bienvenido». Después eliges tu idioma con los once botones de idioma (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon). En árabe, la interfaz se muestra de derecha a izquierda. Si el navegador no indica ningún idioma compatible, English queda seleccionado por defecto.
 
 Luego eliges una de las tres opciones:
 
@@ -36,7 +36,7 @@ Más información:
 - **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales y el consumo, y en multijugador también el número de rondas; la campaña tiene valores fijos.
 - **Guía en la página de inicio:** el botón «Leer la guía del juego» bajo las tres opciones de juego abre la guía en el idioma elegido sin iniciar una partida.
 - **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
-- **Idioma:** la pantalla de inicio muestra cuatro botones de idioma. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
+- **Idioma:** la pantalla de inicio muestra once botones de idioma; en árabe, la interfaz se muestra de derecha a izquierda. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
 
 ## 3. Los planetas
 

@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.13.0] – 2026-12-20
+
+### Neu
+- Sieben weitere Sprachen: Türkçe, العربية, Русский, 中文, 日本語, Esperanto und Klingon (romanisiertes tlhIngan Hol).
+- Jede neue Sprache hat ein vollständiges Sprachpaket (703 Texte) und eine eigene Spielanleitung in `docs/`.
+- Arabisch zeigt die Oberfläche von rechts nach links; die Sprachknöpfe decken jetzt elf Sprachen ab, ebenso die Sprachauswahl im Spiel.
+
 ## [1.12.0] – 2026-12-20
 
 ### Geändert

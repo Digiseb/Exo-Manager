@@ -73,7 +73,7 @@
   // Benutzerkonten
   // ---------------------------------------------------------------------------
 
-  const LANGUAGES = ['en', 'de', 'fr', 'es'];
+  const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh'];
 
   function cleanUsername(value) { return cleanText(value, 64); }
   function isValidUsername(name) {

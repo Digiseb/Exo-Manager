@@ -17,9 +17,16 @@
     Object.freeze({ id: 'de', label: 'Deutsch' }),
     Object.freeze({ id: 'fr', label: 'Français' }),
     Object.freeze({ id: 'es', label: 'Español' }),
+    Object.freeze({ id: 'tr', label: 'Türkçe' }),
+    Object.freeze({ id: 'ar', label: 'العربية', rtl: true }),
+    Object.freeze({ id: 'ru', label: 'Русский' }),
+    Object.freeze({ id: 'zh', label: '中文' }),
+    Object.freeze({ id: 'ja', label: '日本語' }),
+    Object.freeze({ id: 'eo', label: 'Esperanto' }),
+    Object.freeze({ id: 'tlh', label: 'Klingon' }),
   ]);
   const STORAGE_KEY = 'exo.lang.v1';
-  const packs = { en: {}, de: {}, fr: {}, es: {} };
+  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {} };
   let current = 'en';
   const listeners = [];
 
@@ -65,6 +72,12 @@
 
   function getLanguage() { return current; }
 
+  function isRtl(lang) {
+    const id = normalizeLanguage(lang === undefined ? current : lang);
+    for (let i = 0; i < LANGS.length; i += 1) if (LANGS[i].id === id && LANGS[i].rtl) return true;
+    return false;
+  }
+
   function setLanguage(lang) {
     const next = normalizeLanguage(lang);
     current = next;
@@ -108,7 +121,10 @@
   function apply(rootEl) {
     const doc = rootEl || (typeof document !== 'undefined' ? document : null);
     if (!doc || !doc.querySelectorAll) return;
-    if (doc.documentElement) doc.documentElement.lang = current;
+    if (doc.documentElement) {
+      doc.documentElement.lang = current;
+      doc.documentElement.dir = isRtl(current) ? 'rtl' : 'ltr';
+    }
     const list = function (selector) { return Array.prototype.slice.call(doc.querySelectorAll(selector)); };
     list('[data-i18n]').forEach(function (node) { node.textContent = t(node.getAttribute('data-i18n')); });
     [['data-i18n-placeholder', 'placeholder'], ['data-i18n-title', 'title'], ['data-i18n-aria-label', 'aria-label'], ['data-i18n-content', 'content']].forEach(function (pair) {
@@ -119,7 +135,7 @@
   function formatWhen(ts) {
     const date = new Date(ts || Date.now());
     try {
-      return new Intl.DateTimeFormat(current === 'en' ? 'en-GB' : current, {
+      return new Intl.DateTimeFormat((current === 'en' || current === 'tlh') ? 'en-GB' : current, {
         day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
       }).format(date);
     } catch (error) {
@@ -128,7 +144,7 @@
   }
 
   function formatNumber(n) {
-    try { return new Intl.NumberFormat(current === 'en' ? 'en-GB' : current).format(n); } catch (error) { return String(n); }
+    try { return new Intl.NumberFormat((current === 'en' || current === 'tlh') ? 'en-GB' : current).format(n); } catch (error) { return String(n); }
   }
 
   function onChange(fn) { if (typeof fn === 'function') listeners.push(fn); }
@@ -141,7 +157,7 @@
   }
 
   return {
-    LANGS, STORAGE_KEY, add, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel,
+    LANGS, STORAGE_KEY, add, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
     t, has, apply, formatWhen, formatNumber, onChange, coverage,
   };
 });

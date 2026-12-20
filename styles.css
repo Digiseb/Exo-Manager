@@ -19,7 +19,7 @@
   --red: #ff7b7b;
   --violet: #b7a6ff;
   --teal: #6fe0c0;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Noto Sans", "Noto Sans Arabic", "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Yu Gothic", sans-serif;
   --radius: 16px;
   color-scheme: dark;
 }
@@ -852,6 +852,7 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .home-option-txt b { font-size: 16px; font-weight: 850; color: #fff; }
 .home-option-txt small { font-size: 11.5px; line-height: 1.4; color: var(--muted-2); }
 .home-option-arrow { color: var(--amber-2); font-weight: 900; font-size: 16px; margin-top: auto; }
+[dir="rtl"] .home-option-arrow { transform: scaleX(-1); }
 .start-subview { width: 100%; max-width: 1180px; margin-left: auto; margin-right: auto; }
 .start-saves-panel { max-width: 860px; }
 .start-back {
