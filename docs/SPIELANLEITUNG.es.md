@@ -53,8 +53,8 @@ Tipos de terreno: **roca**, **regolito**, **arena**, **cráter** y, en Gaia-7, *
 - **Ratón o dedo:** en la barra de construcción elige una categoría, luego pulsa una tarjeta de construcción y después una casilla del mapa. Al pulsar un edificio existente se abre la información del edificio.
 - **Cancelar:** `Esc` o otro clic en la misma tarjeta de construcción.
 - **Atajos:** `1` a `6` seleccionan las tarjetas de construcción de la categoría abierta. `N` inicia la siguiente ronda.
-- **Mapa con teclado:** con `Tab` enfoca el mapa, mueve el cursor con las flechas y con `Intro` o `Espacio` construye o selecciona la casilla.
-- **Lector de pantalla y foco:** con `Tab` llegas a todos los botones, campos y al mapa; el primer foco es «Ir al contenido principal». Contornos de foco visibles muestran la posición actual. Las barras de progreso, los mensajes de estado y la casilla bajo el cursor del mapa están etiquetados para lectores de pantalla. El planeta y las categorías de construcción se cambian con las flechas.
+- **Mapa con teclado:** con `Tab` enfoca el mapa, mueve el cursor con las flechas y con `Intro` o `Espacio` construye o selecciona la casilla. Con `M` o el botón «Ir al mapa» vuelves al mapa desde cualquier lugar.
+- **Lector de pantalla y foco:** con `Tab` llegas a todos los botones, campos y al mapa; el primer foco es «Ir al contenido principal». Contornos de foco visibles muestran la posición actual. Las barras de progreso, los mensajes de estado y la casilla bajo el cursor del mapa están etiquetados para lectores de pantalla. Al enfocar el mapa y en cada movimiento del cursor, la casilla se lee mediante un aviso propio. El planeta y las categorías de construcción se cambian con las flechas.
 - **Móvil:** en pantallas estrechas la barra de construcción está directamente debajo del mapa; el balance y la barra lateral van después. Los textos y botones son más grandes para mejor legibilidad y uso con el dedo.
 - Los atajos solo funcionan durante una partida en curso y no mientras escribes en un campo de texto.
 

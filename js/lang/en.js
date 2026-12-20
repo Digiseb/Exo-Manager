@@ -605,7 +605,7 @@
     "GPLv3 License": "GPLv3 License",
     "GitHub repository": "GitHub repository",
     "Skip to main content": "Skip to main content",
-    "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.": "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.",
+    "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.": "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.",
     "Amount": "Amount",
     "Open the game guide": "Open the game guide",
     "Guide": "Guide",
@@ -707,5 +707,7 @@
     "Sign in or create an account": "Sign in or create an account",
     "An account keeps your progress and saved games on this device.": "An account keeps your progress and saved games on this device.",
     "Back": "Back",
+    "Go to map": "Go to map",
+    "Focus the map with the cursor": "Focus the map with the cursor",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

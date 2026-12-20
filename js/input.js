@@ -18,9 +18,11 @@
     const categoryContainer = options.categoryContainer;
     const hotkeys = options.hotkeys || {};
     const nextRoundKey = (options.nextRoundKey || '').toLowerCase();
+    const mapFocusKey = (options.mapFocusKey || '').toLowerCase();
     let lastHover = null;
     let touchClearTimer = 0;
     let cursor = null; // Tastatur-Cursor auf der Karte: { x, y }
+    let pointerFocus = false; // Mausklick auf die Karte soll keinen Tastatur-Cursor setzen.
 
     function interactive() { return Boolean(options.canInteract && options.canInteract()); }
 
@@ -45,6 +47,8 @@
     function clearTouchTimer() { if (touchClearTimer) { window.clearTimeout(touchClearTimer); touchClearTimer = 0; } }
     function onPointerDown(e) {
       if (e.button !== undefined && e.button !== 0) return;
+      pointerFocus = true;
+      window.setTimeout(function () { pointerFocus = false; }, 0);
       const tile = options.toTile(e.clientX, e.clientY);
       if (!tile) return;
       if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
@@ -84,8 +88,8 @@
     }
     function onCanvasFocus() {
       if (!interactive()) return;
-      // Nur bei Fokus per Tastatur (Tab) den Cursor setzen, nicht bei einem Mausklick.
-      if (!(canvas.matches && canvas.matches(':focus-visible'))) return;
+      // Cursor nur bei Tastatur, Screenreader oder „Zur Karte“ setzen, nicht bei einem Mausklick auf die Karte.
+      if (pointerFocus) return;
       const size = mapSize();
       const c = ensureCursor();
       c.x = Math.max(0, Math.min(size.cols - 1, c.x));
@@ -142,7 +146,8 @@
         }
       }
       if (Object.prototype.hasOwnProperty.call(hotkeys, e.key)) { if (interactive()) { e.preventDefault(); toggleTool(hotkeys[e.key]); } return; }
-      if (nextRoundKey && e.key.toLowerCase() === nextRoundKey) { if (interactive()) { e.preventDefault(); options.onNextRound(); } }
+      if (nextRoundKey && e.key.toLowerCase() === nextRoundKey) { if (interactive()) { e.preventDefault(); options.onNextRound(); } return; }
+      if (mapFocusKey && e.key.toLowerCase() === mapFocusKey) { if (interactive() && options.onFocusMap) { e.preventDefault(); options.onFocusMap(); } return; }
     }
 
     canvas.addEventListener('pointermove', onPointerMove);

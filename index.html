@@ -314,7 +314,7 @@
       </section>
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
-      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.8.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
+      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.9.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
     </main>
   </div>
 
@@ -378,15 +378,20 @@
             <span><i class="dot d-silicon"></i><span data-i18n="Silicon">Silicon</span></span>
             <span><i class="dot d-ice"></i><span data-i18n="Ice">Ice</span></span>
           </div>
+          <button class="map-jump-btn" id="to-map" type="button" aria-keyshortcuts="M" title="Focus the map with the cursor" data-i18n-title="Focus the map with the cursor">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg>
+            <span data-i18n="Go to map">Go to map</span><kbd aria-hidden="true">M</kbd>
+          </button>
         </div>
         <div class="board-stage" id="board-stage">
           <div class="canvas-shell" id="canvas-shell">
-            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows" aria-describedby="map-help"></canvas>
+            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows" aria-describedby="map-help" aria-keyshortcuts="M"></canvas>
             <div class="map-tag map-tag-left"><span class="live-dot"></span><span id="sector-label" data-i18n="Sector 7G · Surface">Sector 7G · Surface</span></div>
             <div class="map-tag map-tag-right" id="tile-readout" role="status" aria-live="off" aria-atomic="true">Field —</div>
           </div>
         </div>
-        <p class="sr-only" id="map-help" data-i18n="Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.">Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.</p>
+        <p class="sr-only" id="map-help" data-i18n="Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.">Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.</p>
+        <p class="sr-only" id="map-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="hint-bar" id="hint-bar" data-tone="info" role="status" aria-live="polite">
           <span class="hint-icon"><svg class="icon" viewBox="0 0 24 24"><use id="hint-icon" href="#i-info"/></svg></span>
           <p class="hint-copy"><strong id="hint-text">Welcome, colony leader.</strong><span id="hint-detail"></span></p>

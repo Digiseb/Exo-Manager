@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.8.0';
+  const APP_VERSION = '1.9.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -45,6 +45,7 @@
   let helperStep = ''; // merkt den letzten Tutorial-Schritt für die Sprechblasen-Animation
   let profile = P.loadProfile();
   let pendingAccount = null; // neues Konto, dessen Code gerade angezeigt wird
+  let mapAnnouncerTimer = 0; // kurze Verzögerung, damit Screenreader die Kartenansage sicher lesen
   let startView = 'home'; // Startseite: 'home' | 'new' | 'saves' | 'mp' | 'auth'
   let authIntent = 'new'; // nach der Anmeldung: 'new' (neues Spiel) oder 'saves' (weiterspielen)
   let mp = null; // laufende Multiplayer-Sitzung: { code, token, view, inGame, ... }
@@ -2000,21 +2001,48 @@
     updateReadout();
   }
 
+  // Screenreader-Ansage: Der sichtbare Feldtext bleibt stumm. Eine eigene Live-Region liest ihn nur,
+  // während die Karte den Fokus hat. Kurze Pausen verhindern, dass schnelle Pfeiltasten alles vorlesen.
+  function announceMap(text, force) {
+    if (!el.mapAnnouncer || !state) return;
+    if (document.activeElement !== el.canvas) return;
+    if (!force && el.mapAnnouncer.textContent === text) return;
+    window.clearTimeout(mapAnnouncerTimer);
+    el.mapAnnouncer.textContent = '';
+    mapAnnouncerTimer = window.setTimeout(function () {
+      if (document.activeElement === el.canvas && state) el.mapAnnouncer.textContent = text;
+    }, 60);
+  }
+
+  function setReadout(text) {
+    if (el.readout) el.readout.textContent = text;
+    if (document.activeElement === el.canvas) announceMap(text, false);
+  }
+
+  function focusMap() {
+    if (!state || state.phase !== 'playing' || !el.canvas || !el.startScreen.hidden) return;
+    if (el.guideOverlay && !el.guideOverlay.hidden) return;
+    const alreadyFocused = document.activeElement === el.canvas;
+    if (el.canvas.focus) el.canvas.focus({ preventScroll: false });
+    if (el.canvas.scrollIntoView) el.canvas.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (alreadyFocused && el.readout) announceMap(el.readout.textContent, true);
+  }
+
   function updateReadout() {
     if (!el.readout) return;
-    if (!hover || !state) { el.readout.textContent = tr('Field —'); return; }
+    if (!hover || !state) { setReadout(tr('Field —')); return; }
     const coord = L.coordLabel(hover.x, hover.y);
-    if (L.isBaseTile(state, hover.x, hover.y)) { el.readout.textContent = tr('Field {coord} · Base camp', { coord: coord }); return; }
-    if (L.isForeignTile(state, hover.x, hover.y)) { el.readout.textContent = tr('Field {coord} · occupied by another player', { coord: coord }); return; }
+    if (L.isBaseTile(state, hover.x, hover.y)) { setReadout(tr('Field {coord} · Base camp', { coord: coord })); return; }
+    if (L.isForeignTile(state, hover.x, hover.y)) { setReadout(tr('Field {coord} · occupied by another player', { coord: coord })); return; }
     const b = L.buildingAt(state, hover.x, hover.y);
-    if (b) { el.readout.textContent = tr('Field {coord} · {name}', { coord: coord, name: tr(L.BUILDINGS[b.type].name) }); return; }
+    if (b) { setReadout(tr('Field {coord} · {name}', { coord: coord, name: tr(L.BUILDINGS[b.type].name) })); return; }
     const tile = L.tileAt(state, hover.x, hover.y);
     const netsHere = [];
     if (L.utilityAt(state, hover.x, hover.y)) netsHere.push(tr(L.UTILITIES.link.name));
     if (L.fenceAt(state, hover.x, hover.y)) netsHere.push(tr(L.FENCE.name));
     let text = tr('Field {coord} · {rest}', { coord: coord, rest: (netsHere.length ? netsHere.join(' + ') + ' · ' : '') + tr(L.terrainName(tile ? tile.kind : 'regolith')) });
     if (tile && tile.deposit) text += ' · ' + tr(L.DEPOSIT_NAMES[tile.deposit]);
-    el.readout.textContent = text;
+    setReadout(text);
   }
 
   // ---------------------------------------------------------------------------
@@ -2096,6 +2124,7 @@
     el.stage = $('board-stage');
     el.canvas = $('map');
     el.readout = $('tile-readout');
+    el.mapAnnouncer = $('map-announcer');
     el.overlay = $('end-overlay');
     el.dialog = el.overlay.querySelector('.end-dialog');
     el.openGuide = $('open-guide');
@@ -2266,9 +2295,22 @@
         if (next) next.focus();
       });
     }
+    if ($('to-map')) $('to-map').addEventListener('click', focusMap);
     if (el.canvas && el.readout) {
-      el.canvas.addEventListener('focus', function () { el.readout.setAttribute('aria-live', 'polite'); });
-      el.canvas.addEventListener('blur', function () { el.readout.setAttribute('aria-live', 'off'); });
+      el.canvas.addEventListener('focus', function () {
+        // Erste Kachel nach dem Fokus sicher ansagen, auch wenn der Cursor schon auf ihr stand.
+        window.clearTimeout(mapAnnouncerTimer);
+        if (el.mapAnnouncer) el.mapAnnouncer.textContent = '';
+        mapAnnouncerTimer = window.setTimeout(function () {
+          if (document.activeElement === el.canvas && state && el.readout && el.mapAnnouncer && !el.mapAnnouncer.textContent) {
+            el.mapAnnouncer.textContent = el.readout.textContent;
+          }
+        }, 180);
+      });
+      el.canvas.addEventListener('blur', function () {
+        window.clearTimeout(mapAnnouncerTimer);
+        if (el.mapAnnouncer) el.mapAnnouncer.textContent = '';
+      });
     }
 
     el.planetCards.addEventListener('click', function (e) {
@@ -2443,6 +2485,8 @@
       onTileClick: handlePlace,
       onNextRound: handleNextRound,
       onRestart: restartCurrent,
+      mapFocusKey: 'm',
+      onFocusMap: focusMap,
     });
 
     window.addEventListener('resize', function () { fitCanvas(); scheduleDraw(); });

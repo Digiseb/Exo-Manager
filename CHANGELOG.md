@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.9.0] – 2026-12-20
+
+### Barrierefreiheit
+- Neuer Knopf „Zur Karte“ über der Karte und Taste `M`: setzt den Fokus direkt auf die Karte und den Tastatur-Cursor. Das hilft nach der Gebäudeauswahl, ohne langes Durchtabben zurückzukommen.
+- Eigene Screenreader-Ansage für die Karte: Das erste Feld unter dem Cursor und jede Cursor-Bewegung werden zuverlässig angesagt. Die sichtbare Feldanzeige bleibt dabei stumm, damit nichts doppelt vorgelesen wird.
+- Kartenfokus per Tastatur, Screenreader oder Knopf setzt den Cursor jetzt auch dann, wenn der Browser keinen Fokusrahmen per Tastatur erkennt. Ein Mausklick auf die Karte ändert daran nichts.
+
 ## [1.8.0] – 2026-12-20
 
 ### Geändert

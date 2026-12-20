@@ -186,6 +186,19 @@ button { font-family: inherit; }
 .d-basalt { background: #3e465b; } .d-regolith { background: #6f6266; } .d-sand { background: #a5765a; } .d-crater { background: #6a7186; }
 .d-ore { background: #f0a35e; } .d-silicon { background: #e4edff; } .d-ice { background: #7fe0ff; }
 .terrain-legend .legend-sep { padding-left: 8px; border-left: 1px solid rgba(148, 170, 204, 0.22); color: var(--muted-2); font-weight: 650; }
+.map-jump-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 34px; padding: 5px 9px;
+  border-radius: 9px; cursor: pointer; font: inherit; font-size: 11px; font-weight: 750; white-space: nowrap;
+  color: #ffe3b8; background: rgba(255, 180, 84, 0.1); border: 1px solid rgba(255, 190, 110, 0.4);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.map-jump-btn:hover { color: #fff; border-color: rgba(255, 200, 120, 0.75); background: rgba(255, 180, 84, 0.2); }
+.map-jump-btn .icon { width: 14px; height: 14px; }
+.map-jump-btn kbd {
+  display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 4px; font: inherit; font-size: 9px; font-weight: 800; color: #3d2408;
+  background: #ffd68a; border: 1px solid rgba(70, 38, 8, 0.25);
+}
 .board-stage { min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .canvas-shell {
   position: relative; flex: 0 1 auto; width: 100%; max-width: 100%; aspect-ratio: 4 / 3; height: auto;

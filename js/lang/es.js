@@ -606,7 +606,7 @@
     "GPLv3 License": "Licencia GPLv3",
     "GitHub repository": "Repositorio de GitHub",
     "Skip to main content": "Ir al contenido principal",
-    "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.": "Mapa: usa las flechas para mover el cursor. Pulsa Intro o Espacio para construir o seleccionar una casilla.",
+    "Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.": "Mapa: mueve el cursor con las flechas. Con Intro o Espacio construyes o seleccionas la casilla. Con M o el botón «Ir al mapa» vuelves al mapa.",
     "Amount": "Cantidad",
     "Open the game guide": "Abrir la guía del juego",
     "Guide": "Guía",
@@ -708,5 +708,7 @@
     "Sign in or create an account": "Inicia sesión o crea una cuenta",
     "An account keeps your progress and saved games on this device.": "Una cuenta guarda tu progreso y tus partidas guardadas en este dispositivo.",
     "Back": "Volver",
+    "Go to map": "Ir al mapa",
+    "Focus the map with the cursor": "Enfocar el mapa con el cursor",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -53,8 +53,8 @@ Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **po
 - **Mouse or finger:** in the build bar choose a category, then click a build card, then click a tile on the map. Clicking an existing building opens the building info.
 - **Cancel:** `Esc` or another click on the same build card.
 - **Hotkeys:** `1` to `6` select the build cards of the open category. `N` starts the next round.
-- **Map by keyboard:** press `Tab` to focus the map, use the arrow keys to move the cursor, and `Enter` or `Space` to build on or select the tile.
-- **Screen reader and focus:** `Tab` reaches all buttons, fields and the map; the first focus is "Skip to main content". Visible focus outlines show the current position. Progress bars, status messages and the field under the map cursor are labelled for screen readers. Planet and building categories can be changed with the arrow keys.
+- **Map by keyboard:** press `Tab` to focus the map, use the arrow keys to move the cursor, and `Enter` or `Space` to build on or select the tile. Press `M` or use the "Go to map" button to jump back to the map from anywhere.
+- **Screen reader and focus:** `Tab` reaches all buttons, fields and the map; the first focus is "Skip to main content". Visible focus outlines show the current position. Progress bars, status messages and the field under the map cursor are labelled for screen readers. When the map receives focus and on every cursor move, the tile is read through a separate announcement. Planet and building categories can be changed with the arrow keys.
 - **Mobile:** on narrow screens the build bar sits directly below the map; balance and sidebar follow below. Text and buttons are larger for better readability and touch control.
 - Hotkeys work only during a running game and not while you type in an input field.
 

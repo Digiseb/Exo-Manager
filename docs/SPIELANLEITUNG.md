@@ -53,8 +53,8 @@ Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teic
 - **Maus oder Finger:** In der Bauleiste eine Kategorie wählen, dann eine Baukarte anklicken, dann ein Feld auf der Karte anklicken. Ein Klick auf ein bestehendes Gebäude öffnet die Gebäudeinfo.
 - **Abbrechen:** `Esc` oder erneuter Klick auf dieselbe Baukarte.
 - **Tastenkürzel:** `1` bis `6` wählen die Baukarten der geöffneten Kategorie. `N` startet die nächste Runde.
-- **Karte per Tastatur:** Mit `Tab` die Karte fokussieren, mit den Pfeiltasten den Cursor bewegen, mit `Eingabe` oder `Leertaste` auf dem Feld bauen oder auswählen.
-- **Screenreader und Fokus:** Mit `Tab` erreichst du alle Knöpfe, Felder und die Karte; der erste Fokus ist „Zum Hauptinhalt springen“. Sichtbare Fokusrahmen zeigen die aktuelle Position. Fortschrittsbalken, Statusmeldungen und das Feld unter dem Karten-Cursor sind für Screenreader ausgezeichnet. Planet und Baukategorien lassen sich mit den Pfeiltasten wechseln.
+- **Karte per Tastatur:** Mit `Tab` die Karte fokussieren, mit den Pfeiltasten den Cursor bewegen, mit `Eingabe` oder `Leertaste` auf dem Feld bauen oder auswählen. Mit `M` oder dem Knopf „Zur Karte“ springst du von überall zurück zur Karte.
+- **Screenreader und Fokus:** Mit `Tab` erreichst du alle Knöpfe, Felder und die Karte; der erste Fokus ist „Zum Hauptinhalt springen“. Sichtbare Fokusrahmen zeigen die aktuelle Position. Fortschrittsbalken, Statusmeldungen und das Feld unter dem Karten-Cursor sind für Screenreader ausgezeichnet. Beim Fokus auf die Karte und bei jeder Cursor-Bewegung wird das Feld über eine eigene Ansage vorgelesen. Planet und Baukategorien lassen sich mit den Pfeiltasten wechseln.
 - **Mobil:** Auf schmalen Bildschirmen steht die Bauleiste direkt unter der Karte; Bilanz und Seitenleiste folgen darunter. Schriften und Schaltflächen sind größer für bessere Lesbarkeit und Bedienung mit dem Finger.
 - Die Tastenkürzel wirken nur im laufenden Spiel und nicht, während du in einem Eingabefeld tippst.
 
