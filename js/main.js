@@ -27,7 +27,7 @@
     treatment: 'b-treatment', recycler: 'i-recycle', fence: 'b-fence', link: 'i-cable',
   };
   const TONE_ICONS = { info: 'i-info', good: 'i-good', warn: 'i-warn', bad: 'i-bad' };
-  const HOTKEY_LABELS = ['1', '2', '3', '4', '5'];
+  const HOTKEY_LABELS = ['1', '2', '3', '4', '5', '6'];
 
   const el = {};
   let state = null;
@@ -293,19 +293,20 @@
       return L.toolDef(id).category === activeCategory && L.toolAvailable(state, id);
     });
     Object.keys(hotkeyMap).forEach(function (key) { delete hotkeyMap[key]; });
-    tools.forEach(function (id, index) { hotkeyMap[HOTKEY_LABELS[index]] = id; });
+    tools.forEach(function (id, index) { if (HOTKEY_LABELS[index]) hotkeyMap[HOTKEY_LABELS[index]] = id; });
 
     el.buildCards.innerHTML = tools.map(function (id, index) {
       const def = L.toolDef(id);
       const locked = state && L.missingCosts(state, id);
       const selected = selectedTool === id;
+      const hotkey = HOTKEY_LABELS[index] || '';
       const keep = L.isNetTool(id)
         ? tr('Ongoing: {upkeep}', { upkeep: tr(def.upkeep) })
         : tr('{connection} · Ongoing: {upkeep}', { connection: connectionLabel(id), upkeep: tr(def.upkeep) });
       return '<button type="button" class="build-card' + (selected ? ' is-selected' : '') + (locked ? ' is-locked' : '') + '" data-tool="' + id + '" style="--tone:' + def.accent + '" aria-pressed="' + selected + '" title="' + escapeHtml(tr(def.summary)) + '">' +
         '<span class="bc-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#' + ICONS[def.icon] + '"/></svg></span>' +
         '<span class="bc-body">' +
-          '<span class="bc-head"><span class="bc-name">' + escapeHtml(tr(def.name)) + '</span><kbd>' + HOTKEY_LABELS[index] + '</kbd></span>' +
+          '<span class="bc-head"><span class="bc-name">' + escapeHtml(tr(def.name)) + '</span>' + (hotkey ? '<kbd>' + hotkey + '</kbd>' : '') + '</span>' +
           '<span class="bc-cost">' + escapeHtml(costString(def)) + '</span>' +
           '<span class="bc-effect">' + escapeHtml(tr(def.card)) + '</span>' +
           '<span class="bc-upkeep">' + escapeHtml(keep) + '</span>' +

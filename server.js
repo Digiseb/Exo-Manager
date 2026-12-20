@@ -38,7 +38,8 @@ const BASE_SLOTS = {
 };
 const MAX_ROOMS = 60;
 const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
-const OFFLINE_MS = 15000;
+const OFFLINE_MS = Math.max(500, Number(process.env.EXO_OFFLINE_MS) || 15000);
+const OFFLINE_SWEEP_MS = Math.max(200, Math.min(5000, Math.floor(OFFLINE_MS / 3)));
 
 // Sicherheits-Header für alle Antworten. Das JSON-LD im HTML ist per Hash erlaubt.
 const CSP = "default-src 'self'; script-src 'self' 'sha256-SUqoiDnp3ALuwwzz4HgDvMNH5GckBMAxTil8D7ROSqI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
@@ -419,13 +420,25 @@ function endRoom(room) {
   broadcast(room.code);
 }
 
+// Ein Spieler, der den Browser geschlossen hat, meldet sich nicht mehr. Nach
+// OFFLINE_MS gilt er für den Rundenfortschritt als bereit, damit die Runde nicht hängt.
+function playerReady(p, now) {
+  return p.ready || (now - (p.lastSeen || 0) > OFFLINE_MS);
+}
+
 function maybeAdvance(room) {
-  if (room.status !== 'playing') return;
+  if (room.status !== 'playing') return false;
   const need = room.players.filter(function (p) { return p.active && !p.eliminated && p.state; });
-  if (!need.length) { endRoom(room); return; }
-  const allReady = need.every(function (p) { return p.ready; });
-  if (!allReady) return;
+  if (!need.length) { endRoom(room); return false; }
+  const now = Date.now();
+  // Ohne einen anwesenden Spieler läuft keine Runde weiter (sonst zählt die Runde
+  // weiter, während alle den Browser geschlossen haben).
+  const anyOnline = need.some(function (p) { return (now - (p.lastSeen || 0)) <= OFFLINE_MS; });
+  if (!anyOnline) return false;
+  const allReady = need.every(function (p) { return playerReady(p, now); });
+  if (!allReady) return false;
   advanceRound(room);
+  return true;
 }
 
 function advanceRound(room) {
@@ -532,7 +545,9 @@ function handleAction(room, player, action) {
   }
 
   if (type === 'focus') {
-    const res = L.setFocus(player.state, String(action.focus || ''));
+    const focusId = String(action.focus || '');
+    if (L.FOCUS_ORDER.indexOf(focusId) === -1) return { ok: false, error: 'focus', view: roomView(room, player) };
+    const res = L.setFocus(player.state, focusId);
     if (!res.ok) return { ok: false, error: 'focus', view: roomView(room, player) };
     saveDb();
     broadcast(room.code);
@@ -781,6 +796,21 @@ const server = http.createServer(function (req, res) {
   }
   serveStatic(req, res, pathname);
 });
+
+// Regelmäßig prüfen: Sind alle übrigen Spieler bereit und nur noch Offline-Spieler
+// übrig, läuft die Runde weiter.
+setInterval(function () {
+  const now = Date.now();
+  Object.keys(db.rooms).forEach(function (code) {
+    const room = db.rooms[code];
+    if (!room || room.status !== 'playing' || !Array.isArray(room.players)) return;
+    const waiting = room.players.some(function (p) {
+      return p.active && !p.eliminated && p.state && !p.ready && (now - (p.lastSeen || 0) > OFFLINE_MS);
+    });
+    if (!waiting) return;
+    if (maybeAdvance(room)) { saveDb(); broadcast(room.code); }
+  });
+}, OFFLINE_SWEEP_MS);
 
 loadDb();
 server.listen(PORT, HOST, function () {

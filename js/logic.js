@@ -373,7 +373,7 @@
       const key = tileKey(x, y);
       if (tile.deposit || tile.kind === 'crater' || tile.kind === 'pond') return false;
       if (key === tileKey(BASE_TILE.x, BASE_TILE.y)) return false;
-      if (startCoords[key] && !forcedBase[key]) return false;
+      if (startCoords[key] || forcedBase[key]) return false;
       return true;
     };
     const spacingOk = (x, y, minDist) => marked.every((mk) => Math.max(Math.abs(mk.x - x), Math.abs(mk.y - y)) >= minDist);
@@ -489,7 +489,7 @@
         const key0 = tileKey(px, py);
         const cell0 = tiles[py * COLS + px];
         if (!cell0 || cell0.deposit || cell0.kind === 'crater' || cell0.kind === 'pond') continue;
-        if (key0 === tileKey(BASE_TILE.x, BASE_TILE.y) || startCoords[key0] || distBase(px, py) <= 1) continue;
+        if (key0 === tileKey(BASE_TILE.x, BASE_TILE.y) || startCoords[key0] || forcedBase[key0] || distBase(px, py) <= 1) continue;
         if (pondTiles.some((t) => Math.max(Math.abs(t.x - px), Math.abs(t.y - py)) < 3)) continue;
         const size = 2 + Math.floor(pondRng() * 3);
         let placedCount = 0;
@@ -497,7 +497,7 @@
           if (!inBounds(px, py)) break;
           const key = tileKey(px, py);
           const t = tiles[py * COLS + px];
-          const blocked = !t || t.deposit || t.kind === 'crater' || t.kind === 'pond' || startCoords[key] || key === tileKey(BASE_TILE.x, BASE_TILE.y) || distBase(px, py) <= 1;
+          const blocked = !t || t.deposit || t.kind === 'crater' || t.kind === 'pond' || startCoords[key] || forcedBase[key] || key === tileKey(BASE_TILE.x, BASE_TILE.y) || distBase(px, py) <= 1;
           if (!blocked) {
             t.kind = 'pond';
             t.variant = hash2(px + 3, py + 5, (seed ^ 0x7777) >>> 0);
@@ -684,7 +684,12 @@
   // Anschluss: Felder mit Weg, Kabel und Rohr. Ein Feld trägt alle drei gemeinsam.
   function isUtility(type) { return Object.prototype.hasOwnProperty.call(UTILITIES, type); }
   function isNetTool(type) { return isUtility(type) || type === 'fence'; }
-  function toolDef(type) { return BUILDINGS[type] || UTILITIES[type] || (type === 'fence' ? FENCE : null); }
+  function toolDef(type) {
+    if (typeof type !== 'string') return null;
+    if (Object.prototype.hasOwnProperty.call(BUILDINGS, type)) return BUILDINGS[type];
+    if (Object.prototype.hasOwnProperty.call(UTILITIES, type)) return UTILITIES[type];
+    return type === 'fence' ? FENCE : null;
+  }
   // Welche Gebäude gibt es auf welchem Planeten? Der Wasser-Zweig hängt vom Planeten ab.
   function toolAvailable(state, type) {
     const source = planetWater(getPlanet(state && state.planetId));
@@ -979,6 +984,7 @@
     const num = (v, lo, hi, fallback) => (typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : fallback);
     state.round = Math.floor(num(state.round, 1, 1e6, 1));
     state.roundsCompleted = Math.floor(num(state.roundsCompleted, 0, 1e6, Math.max(0, state.round - 1)));
+    if (!Object.prototype.hasOwnProperty.call(FOCUSES, state.focus)) state.focus = 'balanced';
     state.satisfaction = num(state.satisfaction, 0, 100, 50);
     state.health = num(state.health, 0, 100, 50);
     if (state.resources && typeof state.resources === 'object') {
@@ -1109,9 +1115,12 @@
     if (type === 'link' && utilityAt(state, x, y)) return { ok: false, reason: 'utility' };
     const tile = tileAt(state, x, y);
     if (isNet) {
-      if (tile.kind === 'crater' || tile.kind === 'pond') return { ok: false, reason: 'terrain', terrain: tile.kind, network: true };
+      // Ein Zaun auf einem Gebäude ist erlaubt – auch auf einer Teichpumpe im Teich.
+      const onBuilding = type === 'fence' && Boolean(buildingAt(state, x, y));
+      if (!onBuilding && (tile.kind === 'crater' || tile.kind === 'pond')) return { ok: false, reason: 'terrain', terrain: tile.kind, network: true };
     } else {
-      const rule = BUILDING_RULES[type];
+      const rule = Object.prototype.hasOwnProperty.call(BUILDING_RULES, type) ? BUILDING_RULES[type] : null;
+      if (!rule) return { ok: false, reason: 'unknown' };
       if (tile.kind === 'crater' || rule.terrain.indexOf(tile.kind) === -1) return { ok: false, reason: 'terrain', terrain: tile.kind, allowed: rule.terrain };
       if (rule.needsAtmosphere && state.atmosphere === false) return { ok: false, reason: 'atmosphere' };
       if (rule.needsWaterSource && planetWater(getPlanet(state.planetId)) !== rule.needsWaterSource) return { ok: false, reason: 'waterSource', waterSource: rule.needsWaterSource };
@@ -1146,7 +1155,7 @@
   }
 
   function setFocus(state, focusId) {
-    if (state.phase !== 'playing' || !FOCUSES[focusId]) return { ok: false, focus: state.focus };
+    if (state.phase !== 'playing' || typeof focusId !== 'string' || !Object.prototype.hasOwnProperty.call(FOCUSES, focusId)) return { ok: false, focus: state.focus };
     state.focus = focusId;
     syncTutorial(state);
     return { ok: true, focus: focusId };
@@ -1288,7 +1297,11 @@
     // Trinkwasser erreicht nur Bewohner in Wohnhabitäten, die über Weg und Rohr angeschlossen sind.
     const capacity = BASE_CAPACITY + counts.home * BUILDINGS.home.housing;
     const servedCapacity = BASE_CAPACITY + on.home * BUILDINGS.home.housing;
-    const connectedShare = capacity > 0 ? Math.min(1, servedCapacity / capacity) : 1;
+    const cutOffHomes = net.cutOffCount;
+    // Trinkwasser richtet sich nach den Personen in versorgten Wohnhabitäten, nicht
+    // nach der Wohnfläche: Ein abgeschnittenes Habitat senkt den Bedarf der übrigen nicht.
+    const servedPeople = Math.min(pop.total, servedCapacity);
+    const connectedShare = pop.total > 0 ? servedPeople / pop.total : 1;
     // Belegung: Wohnkapazität gegen tatsächliche Bevölkerung.
     // 80–100 % gelten als optimal, darüber ist Überbelegung (schlechte Hygiene).
     const housingUsed = pop.total;
@@ -1301,7 +1314,6 @@
     const hygiene = clamp(100 - hygieneOvercrowd - wastePenalty, 0, 100);
     const needPeople = pop.adults * 2 + pop.children * 1;
     const needPeopleServed = Math.ceil(needPeople * connectedShare);
-    const cutOffHomes = net.cutOffCount;
     const needHomes = on.home;
     const ghWaterPer = BUILDINGS.greenhouse.waterUse[mode];
     const clinicWaterPer = BUILDINGS.clinic.waterUse[mode];
@@ -1995,13 +2007,13 @@
       const n = modeValue(def.outputPer, mode);
       // Dieses Wasserwerk bekommt bis zu RUNS_PER_PROCESSOR Durchläufe (nach Baureihenfolge).
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.waterPlantRuns - rank * RUNS_PER_PROCESSOR));
-      const g = sf(runs * n);
+      const g = runs * n;
       addOut('i-water', 'Water', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('No water source or not enough ice: this building is not producing.'));
     }
     if (def.feeds === 'water') {
       // Pumpen liefern Rohwasser für ein Wasserwerk. Jede Pumpe zählt als ein Durchlauf.
-      const n = sf(modeValue(BUILDINGS.waterPlant.outputPer, mode));
+      const n = modeValue(BUILDINGS.waterPlant.outputPer, mode);
       const active = rank < f.raw.waterPlantRuns;
       addOut('i-water', 'Water', active && n > 0, '+' + n);
       if (running && !active) notes.push(tr('No free capacity in a Water Plant. Build a Water Plant.'));
@@ -2019,31 +2031,31 @@
     if (def.output === 'metal') {
       const n = modeValue(def.outputPer, mode);
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.smelterRuns - rank * RUNS_PER_PROCESSOR));
-      const g = sf(runs * n);
+      const g = runs * n;
       addOut('i-metal', 'Metal', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('Not enough ore: this building is not producing.'));
     }
     if (def.output === 'chips') {
       const n = modeValue(def.outputPer, mode);
       const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.fabRuns - rank * RUNS_PER_PROCESSOR));
-      const g = sf(runs * n);
+      const g = runs * n;
       addOut('i-chips', 'Semiconductors', runs > 0 && g > 0, '+' + g);
       if (running && runs <= 0) notes.push(tr('Not enough silicon: this building is not producing.'));
     }
     if (def.treat) {
-      const cap = sf(modeValue(def.treat, mode));
+      const cap = modeValue(def.treat, mode);
       const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
       addOut('i-wastewater', 'Wastewater', cleaned > 0, tr('{n} cleaned', { n: cleaned }));
       if (running && cleaned <= 0) notes.push(tr('No wastewater to clean.'));
     }
     if (def.recycle) {
-      const cap = sf(modeValue(def.treat, mode));
+      const cap = modeValue(def.treat, mode);
       const cleaned = Math.max(0, Math.min(cap, f.wastewater.treated - rank * cap));
       const rec = cleaned <= 0 ? 0 : (cleaned >= cap ? modeValue(def.recycle, mode) : Math.floor(cleaned * 0.6));
       addOut('i-water', 'Water', rec > 0, '+' + rec);
     }
     if (def.wasteTreat) {
-      const cap = sf(modeValue(def.wasteTreat, mode));
+      const cap = modeValue(def.wasteTreat, mode);
       const cleaned = Math.max(0, Math.min(cap, f.waste.treated - rank * cap));
       addOut('i-recycle', 'Waste', cleaned > 0, tr('{n} cleaned', { n: cleaned }));
       const rec = cleaned <= 0 ? 0 : Math.floor(cleaned / modeValue(def.wastePerMetal, mode));
