@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
  * Exo-Manager – Spielserver (Node.js, ohne zusätzliche Pakete)
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  *
  * Liefert die statischen Dateien des Spiels und die Multiplayer-API unter /api/mp/*.
  * Mehrere Spieler landen auf demselben Planeten, bauen um Platz und Vorkommen

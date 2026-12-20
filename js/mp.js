@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Multiplayer-Client
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Spricht mit dem Spielserver (server.js) über /api/mp/*.
  * Ohne Server (z. B. auf GitHub Pages) meldet available() false.
  */

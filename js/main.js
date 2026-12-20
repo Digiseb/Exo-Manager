@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Steuerung
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Verbindet Spiellogik, Zeichnen, Eingabe und Oberfläche.
  */
 (function () {

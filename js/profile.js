@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Benutzerkonten, Profil und Speicherstände
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Jeder Spieler hat einen Benutzernamen und einen Code (Passwort).
  * Profil, freigeschaltete Missionen und gespeicherte Spiele gelten je Konto.
  * Nutzt localStorage; ohne Speicher (z. B. in Node) bleibt alles im Arbeitsspeicher.

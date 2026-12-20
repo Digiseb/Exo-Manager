@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Eingabe
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Maus, Touch und Tastatur werden hier auf Callbacks abgebildet.
  * Die Spiellogik wird in main.js aufgerufen.
  */

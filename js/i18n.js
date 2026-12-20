@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Sprachen (i18n)
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Englisch ist die Basissprache: Alle Texte im Code stehen auf Englisch.
  * Weitere Sprachen liegen in js/lang/<code>.js und werden über add() ergänzt.
  */

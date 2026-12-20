@@ -1,4 +1,6 @@
-/* Exo-Manager – Oberfläche */
+/* Exo-Manager – Oberfläche
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
+ */
 :root {
   --bg: #060a13;
   --panel: rgba(15, 23, 39, 0.86);

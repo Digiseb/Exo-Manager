@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – English base catalogue (reference for all translations)
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  */
 (function (root) {
   'use strict';
@@ -596,8 +597,8 @@
     "Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.": "Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.",
     "Only on a pond tile, not on land.": "Only on a pond tile, not on land.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager is open source software.",
-    "MIT License": "MIT License",
-    "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
+    "GPLv3 License": "GPLv3 License",
+    "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · GPLv3 License",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Draws liquid water from a pond. A Water Plant turns it into drinking water.",

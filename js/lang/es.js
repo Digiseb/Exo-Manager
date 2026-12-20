@@ -1,6 +1,7 @@
 /*
  * Exo-Manager – Paquete de idioma español
  * Keys are the English base texts from js/lang/en.js.
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  */
 (function (root) {
   'use strict';
@@ -597,8 +598,8 @@
     "Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.": "Solo una bomba de estanque puede estar en una casilla de estanque. Elige una casilla de roca, gravilla o arena.",
     "Only on a pond tile, not on land.": "Solo en una casilla de estanque, no en tierra firme.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager es software libre.",
-    "MIT License": "Licencia MIT",
-    "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
+    "GPLv3 License": "Licencia GPLv3",
+    "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · Licencia GPLv3",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Convierte hielo, agua de pozo o agua de estanque en agua potable. Hasta 5 pasadas por ronda.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Bombe agua líquida desde las profundidades. Una planta de agua la convierte en agua potable.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Extrae agua líquida de un estanque. Una planta de agua la convierte en agua potable.",

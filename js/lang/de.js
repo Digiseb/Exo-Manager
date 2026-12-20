@@ -1,6 +1,7 @@
 /*
  * Exo-Manager – Deutsch language pack
  * Keys are the English base texts from js/lang/en.js.
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  */
 (function (root) {
   'use strict';
@@ -597,8 +598,8 @@
     "Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.": "Nur eine Teichpumpe darf auf einem Teichfeld stehen. Wähle ein Feld aus Gestein, Geröll oder Sand.",
     "Only on a pond tile, not on land.": "Nur auf einem Teichfeld, nicht auf dem Land.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager ist Open-Source-Software.",
-    "MIT License": "MIT-Lizenz",
-    "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
+    "GPLv3 License": "GPLv3-Lizenz",
+    "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · GPLv3-Lizenz",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Macht aus Eis, Brunnenwasser oder Teichwasser Trinkwasser. Bis zu 5 Durchläufe pro Runde.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pumpt flüssiges Wasser aus der Tiefe nach oben. Ein Wasserwerk macht daraus Trinkwasser.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Fördert flüssiges Wasser aus einem Teich. Ein Wasserwerk macht daraus Trinkwasser.",

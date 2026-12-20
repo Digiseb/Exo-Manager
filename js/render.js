@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Zeichnen
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Alles, was auf dem Canvas passiert: Gelände, Basis, Habitate, Vorschau.
  * Kennt keine Spiellogik-Regeln; der Zustand kommt von außen.
  */

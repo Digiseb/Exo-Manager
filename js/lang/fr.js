@@ -1,6 +1,7 @@
 /*
  * Exo-Manager – Pack de langue français
  * Keys are the English base texts from js/lang/en.js.
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  */
 (function (root) {
   'use strict';
@@ -597,8 +598,8 @@
     "Only a Pond Pump can stand on a pond tile. Choose a tile of rock, gravel or sand.": "Seule une pompe d'étang peut se placer sur une case d'étang. Choisis une case de roche, de gravier ou de sable.",
     "Only on a pond tile, not on land.": "Uniquement sur une case d'étang, pas sur la terre ferme.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager est un logiciel libre.",
-    "MIT License": "Licence MIT",
-    "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
+    "GPLv3 License": "Licence GPLv3",
+    "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · Licence GPLv3",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Transforme la glace, l’eau de puits ou l’eau d’étang en eau potable. Jusqu’à 5 passes par manche.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pompe l’eau liquide du sous-sol profond. Une usine à eau en fait de l’eau potable.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Puise l’eau liquide d’un étang. Une usine à eau en fait de l’eau potable.",

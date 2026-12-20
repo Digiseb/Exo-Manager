@@ -1,5 +1,6 @@
 /*
  * Exo-Manager – Spiellogik (Ausbau v2)
+ * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  * Level, Tutorial, Bevölkerung, Rohstoffketten, Ereignisse und Runden.
  * Kein DOM, kein Canvas. Läuft im Browser und in Node.
  */
