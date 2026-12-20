@@ -1295,14 +1295,17 @@
           if (anchors.has(key(nx, ny))) passes.push([x0, y0, nx * CELL + CELL / 2, ny * CELL + CELL / 2]);
         }
       }
-      // Gebäude direkt nebeneinander (und Gebäude direkt an der Basis) sind
+      // Gebäude direkt nebeneinander (und Gebäude direkt an der Rakete) sind
       // automatisch verbunden: Die Leitungen laufen über die gemeinsame Kante.
+      // Zur Rakete in alle vier Richtungen, denn die Rakete steht nicht in der
+      // Gebäudeliste und wird deshalb hier eigens behandelt.
       for (let i = 0; i < state.buildings.length; i += 1) {
         const b = state.buildings[i];
         for (let d = 0; d < SIDES.length; d += 1) {
           const nx = b.x + SIDES[d][0], ny = b.y + SIDES[d][1];
           if (!anchors.has(key(nx, ny))) continue;
-          if (!(ny > b.y || (ny === b.y && nx > b.x))) continue;
+          const otherIsBase = nx === state.base.x && ny === state.base.y;
+          if (!otherIsBase && !(ny > b.y || (ny === b.y && nx > b.x))) continue;
           passes.push([
             b.x * CELL + CELL / 2 + off[0], b.y * CELL + CELL / 2 + off[1],
             nx * CELL + CELL / 2 + off[0], ny * CELL + CELL / 2 + off[1],
