@@ -78,16 +78,19 @@
     wind: Object.freeze({ id: 'wind', category: 'energie', name: 'Wind Turbine', cost: { metal: 5, chips: 1 }, workers: 1, energyGen: 5, icon: 'wind', accent: '#9bd8ff', card: '+5 energy per round', upkeep: 'No upkeep', summary: 'Cheap in semiconductors, delivers slightly less power than solar.' }),
     mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 2, ore: { powered: 4, unpowered: 2 }, icon: 'mine', accent: '#f0b27a', card: '+4 ore per round', upkeep: '2 energy', summary: 'Extracts ore for the smelter.' }),
     siliconMine: Object.freeze({ id: 'siliconMine', category: 'rohstoffe', name: 'Silicon Quarry', cost: { metal: 6 }, workers: 2, energyUse: 2, silicon: { powered: 3, unpowered: 2 }, icon: 'siliconMine', accent: '#b9c7ff', card: '+3 silicon per round', upkeep: '2 energy', summary: 'Yields silicon for the semiconductor plant.' }),
-    iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 2, ice: { powered: 4, unpowered: 2 }, icon: 'iceDrill', accent: '#aee9ff', card: '+4 ice per round', upkeep: '2 energy', summary: 'Drills water ice for the water plant.' }),
-    smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal', upkeep: '4 ore + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building.' }),
-    fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 2, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor', upkeep: '3 silicon + 2 energy', summary: 'Makes semiconductors for power, water and medicine.' }),
-    waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 6, unpowered: 3 }, icon: 'waterPlant', accent: '#63c7ff', card: '2 ice → 6 water', upkeep: '2 ice + 2 energy', summary: 'Turns ice into drinking water.' }),
-    wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, water: { powered: 5, unpowered: 3 }, icon: 'wellPump', accent: '#4fb8e8', card: '+5 water per round', upkeep: '2 energy', summary: 'Pumps liquid water up from deep underground.' }),
-    pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 2, water: { powered: 5, unpowered: 3 }, icon: 'pondPump', accent: '#63d0ff', card: '+5 water per round', upkeep: '2 energy', summary: 'Draws liquid water from a pond.' }),
+    iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 2, ice: { powered: 2, unpowered: 1 }, icon: 'iceDrill', accent: '#aee9ff', card: '+2 ice per round', upkeep: '2 energy', summary: 'Drills water ice for the water plant.' }),
+    smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal · up to 5 runs', upkeep: '4 ore per run + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building. Up to 5 runs per round.' }),
+    fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 2, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor · up to 5 runs', upkeep: '3 silicon per run + 2 energy', summary: 'Makes semiconductors for power, water and medicine. Up to 5 runs per round.' }),
+    waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 6, unpowered: 3 }, icon: 'waterPlant', accent: '#63c7ff', card: '+6 water per run · up to 5 runs', upkeep: 'input per run + 2 energy', summary: 'Turns ice, well water or pond water into drinking water. Up to 5 runs per round.' }),
+    wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 5 }, workers: 2, energyUse: 2, feeds: 'water', icon: 'wellPump', accent: '#4fb8e8', card: '+6 water per round (through a Water Plant)', upkeep: '2 energy', summary: 'Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.' }),
+    pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 2, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+6 water per round (through a Water Plant)', upkeep: '2 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
     treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 2, treat: { powered: 30, unpowered: 15 }, recycle: { powered: 18, unpowered: 9 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 30 wastewater → 18 water', upkeep: '2 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
   });
 
   const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment']);
+  // Jedes Verarbeitungsgebäude (Schmelze, Halbleiterwerk, Wasserwerk) schafft bis zu
+  // 5 Durchläufe pro Runde – also die Zulieferung von bis zu 5 Quellen.
+  const RUNS_PER_PROCESSOR = 5;
   const ENERGY_USERS = Object.freeze(ORDER.filter((id) => BUILDINGS[id].energyUse));
 
   // Anschluss: Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam.
@@ -125,7 +128,7 @@
     iceDrill: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, deposit: 'ice', needsWaterSource: 'ice' }),
     smelter: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
     fab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
-    waterPlant: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'source', needsWaterSource: 'ice' }),
+    waterPlant: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true, waterRole: 'source' }),
     wellPump: Object.freeze({ terrain: ['basalt', 'regolith', 'sand'], connect: true, waterRole: 'source', needsWaterSource: 'well' }),
     pondPump: Object.freeze({ terrain: ['pond'], connect: true, waterRole: 'source', needsWaterSource: 'pond' }),
     treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
@@ -141,7 +144,7 @@
     { id: 'power', title: 'Build a Solar Array or a Wind Turbine.', hint: 'Both supply energy. Wind turbines only run on planets with an atmosphere. Otherwise you need solar arrays.' },
     { id: 'metal', title: 'Build an Ore Mine and a Smelter.', hint: 'The mine needs an ore deposit (orange chunks). The smelter turns ore into metal.' },
     { id: 'chips', title: 'Build a Silicon Quarry and a Semiconductor Plant.', hint: 'The quarry needs a silicon deposit (bright crystals). Semiconductors are used in many facilities.' },
-    { id: 'water', title: 'Get water for the colony.', hint: 'On planets with no or very thin air, build an Ice Extractor and a Water Plant. On other planets, build a Deep Well Pump, or a Pond Pump on a pond tile. All must be connected to the base.' },
+    { id: 'water', title: 'Get water for the colony.', hint: 'On planets with no or very thin air, build an Ice Extractor and a Water Plant. On other planets, build a Deep Well Pump or a Pond Pump on a pond tile, and a Water Plant. One Water Plant processes up to five sources. All must be connected to the base.' },
     { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
     { id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
     { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections. A closed fence around the base and all buildings keeps the animals out.' },
@@ -219,13 +222,13 @@
     Object.freeze({
       id: 'gaia', name: 'Gaia-7', tag: 'Earth-like', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'breathable atmosphere', water: 'pond',
       color: '#7ddc8a', biome: 'green',
-      description: 'Green, Earth-like world with a breathable atmosphere and a mild climate. Water is liquid: ponds cover parts of the land, and a Pond Pump on a pond tile supplies the colony. Wind turbines run and animals live here, so a fence must surround the colony. Fewer craters (3–6) and slightly richer deposits.',
+      description: 'Green, Earth-like world with a breathable atmosphere and a mild climate. Water is liquid: ponds cover parts of the land. A Pond Pump draws water from a pond, and a Water Plant turns it into drinking water. Wind turbines run and animals live here, so a fence must surround the colony. Fewer craters (3–6) and slightly richer deposits.',
       craterBase: 3, deposits: Object.freeze({ ore: 12, silicon: 10 }),
     }),
     Object.freeze({
       id: 'erebus', name: 'Erebus-9', tag: 'Dense atmosphere', atmosphere: true, oxygen: false, animals: false, atmosphereText: 'dense atmosphere', water: 'well',
       color: '#ff8a5c',
-      description: 'Volcanic world with a dense, oxygen-free atmosphere. The ground is dry: a Deep Well Pump brings liquid water up from deep underground. Wind turbines run, but there are no animals and no fence is needed. Many craters (8–10), but rich ore deposits (+4 ore).',
+      description: 'Volcanic world with a dense, oxygen-free atmosphere. The ground is dry: a Deep Well Pump brings liquid water up from deep underground, and a Water Plant turns it into drinking water. Wind turbines run, but there are no animals and no fence is needed. Many craters (8–10), but rich ore deposits (+4 ore).',
       craterBase: 8, deposits: Object.freeze({ ore: 15, silicon: 9 }),
     }),
     Object.freeze({
@@ -537,7 +540,6 @@
       if (b.type === 'fence') return;
       let type = b.type;
       if (type === 'iceDrill' && waterSource !== 'ice') type = waterSource === 'pond' ? 'pondPump' : 'wellPump';
-      if (type === 'waterPlant' && waterSource !== 'ice') return;
       if (type === 'pondPump') {
         const t = state.terrain[b.y * COLS + b.x];
         if (t) { t.kind = 'pond'; t.deposit = null; }
@@ -629,7 +631,7 @@
       case 'power': return c.solar + c.wind >= 1;
       case 'metal': return c.mine >= 1 && c.smelter >= 1;
       case 'chips': return c.siliconMine >= 1 && c.fab >= 1;
-      case 'water': return (c.iceDrill >= 1 && c.waterPlant >= 1) || (c.wellPump + c.pondPump) >= 1;
+      case 'water': return (c.iceDrill >= 1 || c.wellPump >= 1 || c.pondPump >= 1) && c.waterPlant >= 1;
       case 'food': return c.greenhouse >= 1;
       case 'oxygen': return c.oxygen >= 1;
       case 'fence': return ((state.networks && state.networks.fence) || []).length >= 1;
@@ -681,7 +683,7 @@
   // Welche Gebäude gibt es auf welchem Planeten? Der Wasser-Zweig hängt vom Planeten ab.
   function toolAvailable(state, type) {
     const source = planetWater(getPlanet(state && state.planetId));
-    if (type === 'iceDrill' || type === 'waterPlant') return source === 'ice';
+    if (type === 'iceDrill') return source === 'ice';
     if (type === 'wellPump') return source === 'well';
     if (type === 'pondPump') return source === 'pond';
     return true;
@@ -1119,7 +1121,8 @@
 
     const sm = BUILDINGS.smelter;
     const smIn = sm.inputPer[mode], smOut = sm.outputPer[mode];
-    const smelterRuns = Math.min(on.smelter, Math.floor((r.ore + oreMined) / smIn));
+    // Jede Schmelze schafft bis zu RUNS_PER_PROCESSOR Durchläufe pro Runde.
+    const smelterRuns = Math.min(on.smelter * RUNS_PER_PROCESSOR, Math.floor((r.ore + oreMined) / smIn));
     const oreUsed = smelterRuns * smIn;
     const metalProduced = industry(smelterRuns * smOut, focus);
 
@@ -1147,7 +1150,7 @@
 
     const fb = BUILDINGS.fab;
     const fabIn = fb.inputPer[mode], fabOut = fb.outputPer[mode];
-    const fabRuns = Math.min(on.fab, Math.floor((r.silicon + siliconMined) / fabIn));
+    const fabRuns = Math.min(on.fab * RUNS_PER_PROCESSOR, Math.floor((r.silicon + siliconMined) / fabIn));
     const siliconUsed = fabRuns * fabIn;
     const chipsProduced = industry(fabRuns * fabOut, focus);
 
@@ -1159,13 +1162,19 @@
     const recycledWater = treated <= 0 ? 0 : (treated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(treated * 0.6)));
 
     // Wasserwerk
+    // Wasserwerk: bis zu RUNS_PER_PROCESSOR Durchläufe pro Runde. Auf Eisplaneten
+    // verarbeitet es Eis (2 Eis je Durchlauf), auf Planeten mit Atmosphäre liefert
+    // jede Pumpe (Tiefbrunnen oder Teich) einen Durchlauf Rohwasser.
     const wp = BUILDINGS.waterPlant;
     const wpIn = wp.inputPer[mode], wpOut = wp.outputPer[mode];
-    const waterPlantRuns = Math.min(on.waterPlant, Math.floor((r.ice + iceMined) / wpIn));
-    const iceUsed = waterPlantRuns * wpIn;
-    const waterFromIce = waterPlantRuns * wpOut;
-    // Pumpen: tiefes Grundwasser oder Teichwasser auf Planeten mit Atmosphäre.
-    const waterFromPumps = on.wellPump * BUILDINGS.wellPump.water[mode] + on.pondPump * BUILDINGS.pondPump.water[mode];
+    const waterSource = planetWater(getPlanet(state.planetId));
+    const pumpSources = on.wellPump + on.pondPump;
+    const waterPlantRuns = waterSource === 'ice'
+      ? Math.min(on.waterPlant * RUNS_PER_PROCESSOR, Math.floor((r.ice + iceMined) / wpIn))
+      : Math.min(on.waterPlant * RUNS_PER_PROCESSOR, pumpSources);
+    const iceUsed = waterSource === 'ice' ? waterPlantRuns * wpIn : 0;
+    const waterFromIce = waterSource === 'ice' ? waterPlantRuns * wpOut : 0;
+    const waterFromPumps = waterSource === 'ice' ? 0 : waterPlantRuns * wpOut;
 
     const supplyBonus = focus.supply || { food: 0, water: 0, oxygen: 0 };
     const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
@@ -1633,7 +1642,7 @@
       return { tone: 'bad', text: tr('Power shortage – many facilities only run at half power!'), detail: tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra };
     }
     if (result.waterShortage) {
-      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build a water source or a wastewater plant.', { balance }) + extra };
+      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build a water source with a water plant, or a wastewater plant.', { balance }) + extra };
     }
     if (result.foodShortage) {
       return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +6 food per round.', { balance }) + extra };
@@ -1823,13 +1832,17 @@
     }
     if (def.output === 'water') {
       const n = modeValue(def.outputPer, mode);
+      // Dieses Wasserwerk bekommt bis zu RUNS_PER_PROCESSOR Durchläufe (nach Baureihenfolge).
+      const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.waterPlantRuns - rank * RUNS_PER_PROCESSOR));
+      addOut('i-water', 'Water', runs > 0 && n > 0, '+' + (runs * n));
+      if (running && runs <= 0) notes.push(tr('No water source or not enough ice: this building is not producing.'));
+    }
+    if (def.feeds === 'water') {
+      // Pumpen liefern Rohwasser für ein Wasserwerk. Jede Pumpe zählt als ein Durchlauf.
+      const n = modeValue(BUILDINGS.waterPlant.outputPer, mode);
       const active = rank < f.raw.waterPlantRuns;
       addOut('i-water', 'Water', active && n > 0, '+' + n);
-      if (running && !active) notes.push(tr('Not enough ice: this building is not producing.'));
-    }
-    if (def.water) {
-      const n = modeValue(def.water, mode);
-      addOut('i-water', 'Water', n > 0, '+' + n);
+      if (running && !active) notes.push(tr('No free capacity in a Water Plant. Build a Water Plant.'));
     }
     if (def.medicine) {
       const funded = rank < f.water.fundedClinics;
@@ -1842,15 +1855,15 @@
     if (def.ice) { const n = modeValue(def.ice, mode); addOut('i-ice', 'Ice', n > 0, '+' + n); }
     if (def.output === 'metal') {
       const n = modeValue(def.outputPer, mode);
-      const active = rank < f.raw.smelterRuns;
-      addOut('i-metal', 'Metal', active && n > 0, '+' + n);
-      if (running && !active) notes.push(tr('Not enough ore: this building is not producing.'));
+      const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.smelterRuns - rank * RUNS_PER_PROCESSOR));
+      addOut('i-metal', 'Metal', runs > 0 && n > 0, '+' + (runs * n));
+      if (running && runs <= 0) notes.push(tr('Not enough ore: this building is not producing.'));
     }
     if (def.output === 'chips') {
       const n = modeValue(def.outputPer, mode);
-      const active = rank < f.raw.fabRuns;
-      addOut('i-chips', 'Semiconductors', active && n > 0, '+' + n);
-      if (running && !active) notes.push(tr('Not enough silicon: this building is not producing.'));
+      const runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.fabRuns - rank * RUNS_PER_PROCESSOR));
+      addOut('i-chips', 'Semiconductors', runs > 0 && n > 0, '+' + (runs * n));
+      if (running && runs <= 0) notes.push(tr('Not enough silicon: this building is not producing.'));
     }
     if (def.treat) {
       const cap = modeValue(def.treat, mode);
@@ -1875,7 +1888,18 @@
     if (def.energyUse) addCost('i-energy', 'Energy', def.energyUse);
     if (def.waterUse) addCost('i-water', 'Water', waterOk ? modeValue(def.waterUse, mode) : 0);
     if (def.oxygenUse) addCost('i-oxygen', 'Oxygen', def.oxygenUse);
-    if (def.input && def.inputPer) addCost(INPUT_ICONS[def.input] || 'i-ore', RESOURCE_NAMES[def.input], modeValue(def.inputPer, mode));
+    if (def.input && def.inputPer) {
+      // Auf Planeten mit Atmosphäre verarbeitet das Wasserwerk Pumpenwasser, kein Eis.
+      const icePlanet = planetWater(getPlanet(state.planetId)) === 'ice';
+      if (!(def.id === 'waterPlant' && !icePlanet)) {
+        // Verbrauch = alle Durchläufe dieses Gebäudes in dieser Runde.
+        let runs = 1;
+        if (def.output === 'metal') runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.smelterRuns - rank * RUNS_PER_PROCESSOR));
+        else if (def.output === 'chips') runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.fabRuns - rank * RUNS_PER_PROCESSOR));
+        else if (def.id === 'waterPlant') runs = Math.max(0, Math.min(RUNS_PER_PROCESSOR, f.raw.waterPlantRuns - rank * RUNS_PER_PROCESSOR));
+        addCost(INPUT_ICONS[def.input] || 'i-ore', RESOURCE_NAMES[def.input], runs * modeValue(def.inputPer, mode));
+      }
+    }
     // Wartung: 1 Metall alle 2 Runden, versetzt. Eine Ruine braucht keine Wartung.
     const dueNow = maintenanceDue(state, b);
     const maintMetal = MAINTENANCE.cost.metal;
@@ -1982,7 +2006,7 @@
       return { tone: 'warn', text: tr('{name} built – but oxygen is running out!', { name }), detail: tr('Forecast: oxygen falls to 0 next round. Build an oxygen habitat.') };
     }
     if (f.water.shortagePeople) {
-      return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build a water source or a wastewater plant.') };
+      return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build a water source with a water plant, or a wastewater plant.') };
     }
     if (f.food.shortage) {
       return { tone: 'warn', text: tr('{name} built – but there is not enough food!', { name }), detail: tr('Forecast: food shortage. A greenhouse supplies +6 food per round.') };
@@ -1999,7 +2023,7 @@
   return {
     COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
-    planetWater, toolAvailable,
+    planetWater, toolAvailable, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
     MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
