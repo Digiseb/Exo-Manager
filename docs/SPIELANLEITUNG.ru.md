@@ -1,6 +1,6 @@
 # Exo-Manager – Руководство по игре и документация
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · **Русский** · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · **Русский** · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 Это руководство описывает, как играть в Exo-Manager, какие правила действуют и как устроен интерфейс.
 
@@ -21,7 +21,7 @@
 
 ## 2. Стартовая страница
 
-Стартовая страница начинается с небольшого «Добро пожаловать». Затем выберите язык с помощью пятнадцати языковых кнопок (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). Для арабского языка интерфейс переключается на направление справа налево. Если браузер не сообщает поддерживаемый язык, по умолчанию выбран English.
+Стартовая страница начинается с небольшого «Добро пожаловать». Затем выберите язык с помощью двадцати шести языковых кнопок (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Для арабского языка интерфейс переключается на направление справа налево. Если браузер не сообщает поддерживаемый язык, по умолчанию выбран English.
 
 Затем выберите один из трёх вариантов:
 
@@ -36,7 +36,7 @@
 - **Режим игры:** в свободной игре и мультиплеере вы выбираете Быстрый, Стандартный или Сложный. Режим определяет стартовые ресурсы и расход, а в мультиплеере также число раундов; в кампании значения фиксированные.
 - **Руководство на стартовой странице:** кнопка «Читать игровое руководство» под тремя игровыми опциями открывает руководство на выбранном языке, не запуская игру.
 - **Руководство в игре:** кнопка «Руководство» вверху шапки открывает игровое руководство на выбранном языке, не выходя из игры. Закройте его кнопкой «Закрыть», клавишей `Esc` или щелчком рядом.
-- **Язык:** на стартовой странице показаны пятнадцать языковых кнопок. В игре язык меняется вверху справа. «Назад» возвращает из любого подокна на стартовую страницу.
+- **Язык:** на стартовой странице показаны двадцать шесть языковых кнопок. В игре язык меняется вверху справа. «Назад» возвращает из любого подокна на стартовую страницу.
 
 ## 3. Планеты
 

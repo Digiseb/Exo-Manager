@@ -1,6 +1,6 @@
 # Exo-Manager – دليل اللعبة والوثائق
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · **العربية** · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · **العربية** · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 يشرح هذا الدليل كيف تلعب Exo-Manager، وما القواعد المعمول بها، وكيف تُنظَّم الواجهة.
 
@@ -21,7 +21,7 @@
 
 ## 2. صفحة البداية
 
-تفتح صفحة البداية بعبارة «مرحبًا» صغيرة. ثم اختر لغتك عبر خمسة عشر زر لغة (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). إذا لم يبلّغ المتصفح عن لغة مدعومة، تُختار English افتراضيًا. مع العربية تعمل الواجهة من اليمين إلى اليسار.
+تفتح صفحة البداية بعبارة «مرحبًا» صغيرة. ثم اختر لغتك عبر ستة وعشرون زر لغة (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). إذا لم يبلّغ المتصفح عن لغة مدعومة، تُختار English افتراضيًا. مع العربية تعمل الواجهة من اليمين إلى اليسار.
 
 ثم اختر أحد ثلاثة خيارات:
 
@@ -36,7 +36,7 @@
 - **وضع اللعبة:** في اللعب الحر واللعب الجماعي تختار سريع أو قياسي أو صعب. يحدد الوضع موارد البداية والاستهلاك، وفي اللعب الجماعي أيضًا عدد الأدوار؛ أما الحملة فلها قيم ثابتة.
 - **الدليل على صفحة البداية:** زر «اقرأ دليل اللعبة» تحت خيارات اللعب الثلاثة يفتح الدليل باللغة المختارة دون بدء لعبة.
 - **الدليل في اللعبة:** زر «الدليل» أعلى الترويسة يفتح دليل اللعبة باللغة المختارة دون مغادرة اللعبة. أغلقه بـ «إغلاق» أو `Esc` أو بنقرة بجواره.
-- **اللغة:** تعرض صفحة البداية خمسة عشر زر لغة. في اللعبة تغيّر اللغة أعلى اليسار (أو أعلى اليمين في الواجهة العربية). زر «رجوع» يعيدك من أي نافذة فرعية إلى صفحة البداية.
+- **اللغة:** تعرض صفحة البداية ستة وعشرون زر لغة. في اللعبة تغيّر اللغة أعلى اليسار (أو أعلى اليمين في الواجهة العربية). زر «رجوع» يعيدك من أي نافذة فرعية إلى صفحة البداية.
 
 ## 3. الكواكب
 

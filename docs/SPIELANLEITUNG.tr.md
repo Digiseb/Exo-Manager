@@ -1,6 +1,6 @@
 # Exo-Manager – Oyun Rehberi ve Belgeler
 
-**Türkçe** · [Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+**Türkçe** · [Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 Bu rehber Exo-Manager'ı nasıl oynayacağını, hangi kuralların geçerli olduğunu ve arayüzün nasıl düzenlendiğini anlatır.
 
@@ -21,7 +21,7 @@ Bir görev, hedef nüfusa ulaşıldığında kazanılır. Hiç sakin kalmadığ�
 
 ## 2. Başlangıç ekranı
 
-Başlangıç ekranı küçük bir „Hoş geldin“ ile açılır. Ardından dilini on beş dil düğmesiyle seç (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). Tarayıcı desteklenen bir dil bildirmezse varsayılan olarak English seçilidir.
+Başlangıç ekranı küçük bir „Hoş geldin“ ile açılır. Ardından dilini yirmi altı dil düğmesiyle seç (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Tarayıcı desteklenen bir dil bildirmezse varsayılan olarak English seçilidir.
 
 Ardından üç seçenekten birini seç:
 
@@ -36,7 +36,7 @@ Daha fazla bilgi:
 - **Oyun modu:** serbest oyunda ve çok oyunculu modda Hızlı, Standart veya Zor seçersin. Mod başlangıç kaynaklarını ve tüketimi, çok oyunculu modda ayrıca tur sayısını belirler; kampanyanın sabit değerleri vardır.
 - **Başlangıç sayfasında rehber:** üç oyun seçeneğinin altındaki „Oyun rehberini oku“ düğmesi rehberi seçilen dilde açar ve bir oyun başlatmaz.
 - **Oyunda rehber:** üst çubuktaki „Rehber“ düğmesi oyun rehberini seçilen dilde açar ve oyundan çıkmaz. „Kapat“, `Esc` veya yanına tıklayarak kapat.
-- **Dil:** başlangıç ekranı on beş dil düğmesi gösterir. Oyunda dili sağ üstte değiştirirsin. „Geri“ seni her alt pencereden başlangıç ekranına götürür.
+- **Dil:** başlangıç ekranı yirmi altı dil düğmesi gösterir. Oyunda dili sağ üstte değiştirirsin. „Geri“ seni her alt pencereden başlangıç ekranına götürür.
 
 ## 3. Gezegenler
 

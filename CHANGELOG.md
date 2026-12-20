@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.15.0] – 2026-12-20
+
+### Neu
+- Elf weitere Sprachen: Kiswahili, हिन्दी (Hindi), Hausa, አማርኛ (Amharisch), Português, Tok Pisin, Vosa Vakaviti (Fidschianisch), Gagana Samoa, Te Reo Māori, Bahasa Indonesia und বাংলা (Bengalisch).
+- Jede neue Sprache hat ein vollständiges Sprachpaket (703 Texte) und eine eigene Spielanleitung in `docs/`.
+- Startseite, Sprachauswahl im Spiel und die Sprachwechsel-Zeilen der Anleitungen umfassen jetzt 26 Sprachen.
+
 ## [1.14.0] – 2026-12-20
 
 ### Neu

@@ -1,6 +1,6 @@
 # Exo-Manager – Spielanleitung und Dokumentation
 
-**Deutsch** · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+**Deutsch** · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 Diese Anleitung beschreibt, wie du Exo-Manager spielst, welche Regeln gelten und wie die Oberfläche aufgebaut ist.
 
@@ -21,7 +21,7 @@ Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist ver
 
 ## 2. Startseite
 
-Auf der Startseite begrüßt dich zuerst ein kleines „Welcome“. Danach wählst du deine Sprache über die fünfzehn Sprachknöpfe (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). Bei Arabisch läuft die Oberfläche von rechts nach links. Ist die Browsersprache nicht unterstützt, ist English vorausgewählt.
+Auf der Startseite begrüßt dich zuerst ein kleines „Welcome“. Danach wählst du deine Sprache über die sechsundzwanzig Sprachknöpfe (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Bei Arabisch läuft die Oberfläche von rechts nach links. Ist die Browsersprache nicht unterstützt, ist English vorausgewählt.
 
 Danach wählst du einen von drei Wegen:
 
@@ -36,7 +36,7 @@ Weitere Hinweise:
 - **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
 - **Anleitung auf der Startseite:** Der Knopf „Spielanleitung lesen“ unter den drei Spieloptionen öffnet die Anleitung in der gewählten Sprache, ohne ein Spiel zu starten.
 - **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
-- **Sprache:** Die Startseite zeigt fünfzehn Sprachknöpfe; bei Arabisch läuft die Oberfläche von rechts nach links. Im Spiel wechselst du die Sprache oben rechts. Mit „Zurück“ kommst du von jedem Unterfenster zur Startseite.
+- **Sprache:** Die Startseite zeigt sechsundzwanzig Sprachknöpfe; bei Arabisch läuft die Oberfläche von rechts nach links. Im Spiel wechselst du die Sprache oben rechts. Mit „Zurück“ kommst du von jedem Unterfenster zur Startseite.
 
 ## 3. Die Planeten
 

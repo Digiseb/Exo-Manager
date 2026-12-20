@@ -1,6 +1,6 @@
 # Exo-Manager – Οδηγός παιχνιδιού και τεκμηρίωση
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · **Ελληνικά** · [Latina](SPIELANLEITUNG.la.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · **Ελληνικά** · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 Αυτός ο οδηγός περιγράφει πώς παίζεις το Exo-Manager, ποιοι κανόνες ισχύουν και πώς είναι οργανωμένη η διεπαφή.
 
@@ -21,7 +21,7 @@
 
 ## 2. Αρχική σελίδα
 
-Η αρχική σελίδα ανοίγει με ένα μικρό «Καλώς ήρθες». Μετά διάλεξε τη γλώσσα σου με τα δεκαπέντε κουμπιά γλώσσας (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). Με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Αν ο περιηγητής δεν αναφέρει καμία υποστηριζόμενη γλώσσα, επιλέγεται από προεπιλογή τα αγγλικά.
+Η αρχική σελίδα ανοίγει με ένα μικρό «Καλώς ήρθες». Μετά διάλεξε τη γλώσσα σου με τα είκοσι έξι κουμπιά γλώσσας (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Αν ο περιηγητής δεν αναφέρει καμία υποστηριζόμενη γλώσσα, επιλέγεται από προεπιλογή τα αγγλικά.
 
 Μετά διάλεξε μία από τρεις επιλογές:
 
@@ -36,7 +36,7 @@
 - **Λειτουργία παιχνιδιού:** στο ελεύθερο παιχνίδι και στον πολυπαίκτη διαλέγεις Γρήγορο, Κανονικό ή Δύσκολο. Η λειτουργία ορίζει τους αρχικούς πόρους και την κατανάλωση, και στον πολυπαίκτη και τον αριθμό γύρων· η εκστρατεία έχει σταθερές τιμές.
 - **Οδηγός στην αρχική σελίδα:** το κουμπί «Διάβασε τον οδηγό παιχνιδιού» κάτω από τις τρεις επιλογές παιχνιδιού ανοίγει τον οδηγό στην επιλεγμένη γλώσσα χωρίς να ξεκινήσει παιχνίδι.
 - **Οδηγός στο παιχνίδι:** το κουμπί «Οδηγός» πάνω στην κεφαλίδα ανοίγει τον οδηγό παιχνιδιού στην επιλεγμένη γλώσσα χωρίς να φύγεις από το παιχνίδι. Κλείσε τον με «Κλείσιμο», `Esc` ή ένα κλικ δίπλα.
-- **Γλώσσα:** η αρχική σελίδα δείχνει δεκαπέντε κουμπιά γλώσσας· με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Στο παιχνίδι αλλάζεις γλώσσα πάνω δεξιά. Το «Πίσω» σε επιστρέφει από κάθε υποπαράθυρο στην αρχική σελίδα.
+- **Γλώσσα:** η αρχική σελίδα δείχνει είκοσι έξι κουμπιά γλώσσας· με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Στο παιχνίδι αλλάζεις γλώσσα πάνω δεξιά. Το «Πίσω» σε επιστρέφει από κάθε υποπαράθυρο στην αρχική σελίδα.
 
 ## 3. Οι πλανήτες
 

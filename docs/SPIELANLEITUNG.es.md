@@ -1,6 +1,6 @@
 # Exo-Manager – Guía del juego y documentación
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · **Español** · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · **Español** · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 Esta guía describe cómo se juega a Exo-Manager, qué reglas se aplican y cómo está organizada la interfaz.
 
@@ -21,7 +21,7 @@ Una misión se gana en cuanto se alcanza la población objetivo. Se pierde cuand
 
 ## 2. Pantalla de inicio
 
-La pantalla de inicio empieza con un pequeño «Bienvenido». Después eliges tu idioma con los quince botones de idioma (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina). En árabe, la interfaz se muestra de derecha a izquierda. Si el navegador no indica ningún idioma compatible, English queda seleccionado por defecto.
+La pantalla de inicio empieza con un pequeño «Bienvenido». Después eliges tu idioma con los veintiséis botones de idioma (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). En árabe, la interfaz se muestra de derecha a izquierda. Si el navegador no indica ningún idioma compatible, English queda seleccionado por defecto.
 
 Luego eliges una de las tres opciones:
 
@@ -36,7 +36,7 @@ Más información:
 - **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales y el consumo, y en multijugador también el número de rondas; la campaña tiene valores fijos.
 - **Guía en la página de inicio:** el botón «Leer la guía del juego» bajo las tres opciones de juego abre la guía en el idioma elegido sin iniciar una partida.
 - **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
-- **Idioma:** la pantalla de inicio muestra quince botones de idioma; en árabe, la interfaz se muestra de derecha a izquierda. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
+- **Idioma:** la pantalla de inicio muestra veintiséis botones de idioma; en árabe, la interfaz se muestra de derecha a izquierda. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
 
 ## 3. Los planetas
 

@@ -12,9 +12,9 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.14.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.15.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
-- **Sprachen:** English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina
+- **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
 - **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) ([English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md))
@@ -55,7 +55,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Politik mit sechs Optionen für die Kolonie (darunter Familie und Geschlechtertrennung).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
-- Fünfzehn Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift), Tastaturbedienung und reduzierte Bewegung.
+- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift), Tastaturbedienung und reduzierte Bewegung.
 
 Die vollständige Anleitung steht in [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) (Deutsch) sowie auf [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md) und [Español](docs/SPIELANLEITUNG.es.md).
 
@@ -101,7 +101,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 ### Entwicklung
 
 - Kein Build-Schritt, kein Paketmanager. Änderungen an HTML, CSS oder JS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
-- Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, `de.js`, `fr.js`, `es.js`, `tr.js`, `ar.js`, `ru.js`, `zh.js`, `ja.js`, `eo.js`, `tlh.js`, `it.js`, `uk.js`, `el.js` und `la.js` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen fünfzehn Paketen gleich sein.
+- Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
@@ -156,7 +156,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.14.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.15.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** English, Deutsch, Français, Español
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -199,7 +199,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Politics with six colony options (including family and gender segregation).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
-- Fifteen languages (Arabic with right-to-left layout, Klingon in romanized form), keyboard control and reduced motion.
+- 26 languages (Arabic with right-to-left layout, Klingon in romanized form), keyboard control and reduced motion.
 
 The full guide is available in [English](docs/SPIELANLEITUNG.en.md), [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md) and [Español](docs/SPIELANLEITUNG.es.md).
 
@@ -247,7 +247,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 ### Development
 
 - No build step, no package manager. Changes to HTML, CSS or JS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
-- All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, `de.js`, `fr.js`, `es.js`, `tr.js`, `ar.js`, `ru.js`, `zh.js`, `ja.js`, `eo.js`, `tlh.js`, `it.js`, `uk.js`, `el.js` and `la.js` only the translations. The placeholders `{name}` must be the same in all fifteen packs.
+- All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
 - Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.

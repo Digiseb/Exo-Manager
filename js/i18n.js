@@ -28,9 +28,20 @@
     Object.freeze({ id: 'uk', label: 'Українська' }),
     Object.freeze({ id: 'el', label: 'Ελληνικά' }),
     Object.freeze({ id: 'la', label: 'Latina' }),
+    Object.freeze({ id: 'sw', label: 'Kiswahili' }),
+    Object.freeze({ id: 'hi', label: 'हिन्दी' }),
+    Object.freeze({ id: 'ha', label: 'Hausa' }),
+    Object.freeze({ id: 'am', label: 'አማርኛ' }),
+    Object.freeze({ id: 'pt', label: 'Português' }),
+    Object.freeze({ id: 'tpi', label: 'Tok Pisin' }),
+    Object.freeze({ id: 'fj', label: 'Vosa Vakaviti' }),
+    Object.freeze({ id: 'sm', label: 'Gagana Samoa' }),
+    Object.freeze({ id: 'mi', label: 'Te Reo Māori' }),
+    Object.freeze({ id: 'id', label: 'Bahasa Indonesia' }),
+    Object.freeze({ id: 'bn', label: 'বাংলা' }),
   ]);
   const STORAGE_KEY = 'exo.lang.v1';
-  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {} };
+  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {} };
   let current = 'en';
   const listeners = [];
 

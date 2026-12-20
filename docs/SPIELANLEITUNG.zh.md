@@ -1,6 +1,6 @@
 # Exo-Manager – 游戏指南与文档
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · **中文** · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md)
+[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · **中文** · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
 
 本指南介绍如何游玩 Exo-Manager、适用哪些规则以及界面是如何组织的。
 
@@ -21,7 +21,7 @@
 
 ## 2. 开始页
 
-开始页首先显示一个小小的“欢迎”。然后通过语言按钮选择你的语言，共有十五个：English、Deutsch、Français、Español、Türkçe、العربية、Русский、中文、日本語、Esperanto、Klingon、Italiano、Українська、Ελληνικά、Latina。如果浏览器没有报告受支持的语言，则默认选择 English。
+开始页首先显示一个小小的“欢迎”。然后通过语言按钮选择你的语言，共有二十六个：English、Deutsch、Français、Español、Türkçe、العربية、Русский、中文、日本語、Esperanto、Klingon、Italiano、Українська、Ελληνικά、Latina、Kiswahili、हिन्दी、Hausa、አማርኛ、Português、Tok Pisin、Vosa Vakaviti、Gagana Samoa、Te Reo Māori、Bahasa Indonesia、বাংলা。如果浏览器没有报告受支持的语言，则默认选择 English。
 
 然后选择三种方式之一：
 
@@ -36,7 +36,7 @@
 - **游戏模式：** 在自由模式和多人游戏中，你可以选择快速、标准或困难。模式决定初始资源和消耗，在多人游戏中也决定回合数；战役使用固定数值。
 - **开始页上的指南：** 三个游戏选项下方的“阅读游戏指南”按钮会在不开始游戏的情况下，以所选语言打开指南。
 - **游戏中的指南：** 页眉顶部的“指南”按钮会在不离开游戏的情况下，以所选语言打开游戏指南。用“关闭”、`Esc` 或点击旁边即可关闭。
-- **语言：** 开始页显示十五个语言按钮。在游戏中，你可以在右上角切换语言。“返回”会从任何子窗口回到开始页。
+- **语言：** 开始页显示二十六个语言按钮。在游戏中，你可以在右上角切换语言。“返回”会从任何子窗口回到开始页。
 
 ## 3. 星球
 
