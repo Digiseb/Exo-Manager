@@ -156,7 +156,6 @@
     "+25 % material yield": "+25 % de rendement matériel",
     "+3 housing · +5 energy · +2 satisfaction": "+3 logement · +5 énergie · +2 satisfaction",
     "+3 silicon per round": "+3 silicium par tour",
-    "+4 ore per round": "+4 minerai par tour",
     "+5 energy per round": "+5 énergie par tour",
     "+50 % births · +1 satisfaction": "+50 % de naissances · +1 satisfaction",
     "+6 energy per round": "+6 énergie par tour",
@@ -637,5 +636,6 @@
     "input per run + 2 energy": "matière par passe + 2 énergie",
     "+10 water per run · up to 5 runs": "+10 eau par passe · jusqu’à 5 passes",
     "+10 water per round (through a Water Plant)": "+10 eau par manche (via une usine à eau)",
+    "+6 ore per round": "+6 minerai par tour",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

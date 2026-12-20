@@ -151,7 +151,6 @@
     "+25 % material yield": "+25 % material yield",
     "+3 housing · +5 energy · +2 satisfaction": "+3 housing · +5 energy · +2 satisfaction",
     "+3 silicon per round": "+3 silicon per round",
-    "+4 ore per round": "+4 ore per round",
     "+5 energy per round": "+5 energy per round",
     "+50 % births · +1 satisfaction": "+50 % births · +1 satisfaction",
     "+6 energy per round": "+6 energy per round",
@@ -636,5 +635,6 @@
     "input per run + 2 energy": "input per run + 2 energy",
     "+10 water per run · up to 5 runs": "+10 water per run · up to 5 runs",
     "+10 water per round (through a Water Plant)": "+10 water per round (through a Water Plant)",
+    "+6 ore per round": "+6 ore per round",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

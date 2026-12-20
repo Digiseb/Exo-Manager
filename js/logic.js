@@ -76,7 +76,7 @@
     clinic: Object.freeze({ id: 'clinic', category: 'basis', name: 'Clinic & Lab', cost: { metal: 8, chips: 2 }, workers: 2, energyUse: 2, waterUse: { powered: 2, unpowered: 2 }, medicine: 1, healthBonus: { powered: 3, unpowered: 0 }, icon: 'clinic', accent: '#7de3c3', card: '+1 medicine · +3 health', upkeep: '2 water + 2 energy', summary: 'Produces medicine and raises health. Protects against infections.' }),
     solar: Object.freeze({ id: 'solar', category: 'energie', name: 'Solar Array', cost: { metal: 4, chips: 2 }, workers: 1, energyGen: 6, icon: 'solar', accent: '#ffd166', card: '+6 energy per round', upkeep: 'No upkeep', summary: 'Reliable power with no running costs.' }),
     wind: Object.freeze({ id: 'wind', category: 'energie', name: 'Wind Turbine', cost: { metal: 5, chips: 1 }, workers: 1, energyGen: 5, icon: 'wind', accent: '#9bd8ff', card: '+5 energy per round', upkeep: 'No upkeep', summary: 'Cheap in semiconductors, delivers slightly less power than solar.' }),
-    mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 2, ore: { powered: 4, unpowered: 2 }, icon: 'mine', accent: '#f0b27a', card: '+4 ore per round', upkeep: '2 energy', summary: 'Extracts ore for the smelter.' }),
+    mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 2, ore: { powered: 6, unpowered: 3 }, icon: 'mine', accent: '#f0b27a', card: '+6 ore per round', upkeep: '2 energy', summary: 'Extracts ore for the smelter.' }),
     siliconMine: Object.freeze({ id: 'siliconMine', category: 'rohstoffe', name: 'Silicon Quarry', cost: { metal: 6 }, workers: 2, energyUse: 2, silicon: { powered: 3, unpowered: 2 }, icon: 'siliconMine', accent: '#b9c7ff', card: '+3 silicon per round', upkeep: '2 energy', summary: 'Yields silicon for the semiconductor plant.' }),
     iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 2, ice: { powered: 2, unpowered: 1 }, icon: 'iceDrill', accent: '#aee9ff', card: '+2 ice per round', upkeep: '2 energy', summary: 'Drills water ice for the water plant.' }),
     smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal · up to 5 runs', upkeep: '4 ore per run + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building. Up to 5 runs per round.' }),
@@ -634,7 +634,7 @@
       case 'water': return (c.iceDrill >= 1 || c.wellPump >= 1 || c.pondPump >= 1) && c.waterPlant >= 1;
       case 'food': return c.greenhouse >= 1;
       case 'oxygen': return c.oxygen >= 1;
-      case 'fence': return ((state.networks && state.networks.fence) || []).length >= 1;
+      case 'fence': return !animalsOn(state) || ((state.networks && state.networks.fence) || []).length >= 1;
       case 'focus': return state.focus !== 'balanced';
       case 'clinic': return c.clinic >= 1;
       case 'treatment': return c.treatment >= 1;
