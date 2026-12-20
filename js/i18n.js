@@ -42,6 +42,8 @@
   ]);
   const STORAGE_KEY = 'exo.lang.v1';
   const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {} };
+  const loaded = {}; // Sprachen, deren Paket bereits geladen wurde
+  const pending = {}; // laufende Ladevorgänge je Sprache
   let current = 'en';
   const listeners = [];
 
@@ -81,8 +83,39 @@
       Object.keys(pack).forEach(function (key) {
         if (typeof pack[key] === 'string') packs[id][key] = pack[key];
       });
+      loaded[id] = true;
     }
     return id;
+  }
+
+  function isLoaded(lang) {
+    const id = normalizeLanguage(lang);
+    return Boolean(loaded[id]);
+  }
+
+  // Lädt das Sprachpaket als eigenes Skript (js/lang/<code>.js) nur bei Bedarf.
+  // Liefert ein Promise, das true (geladen) oder false (Fehler) ergibt.
+  function load(lang, version) {
+    const id = normalizeLanguage(lang);
+    if (loaded[id]) return Promise.resolve(true);
+    if (pending[id]) return pending[id];
+    const doc = root && root.document;
+    if (!doc || typeof Promise === 'undefined') return Promise.resolve(false);
+    pending[id] = new Promise(function (resolve) {
+      const script = doc.createElement('script');
+      script.src = 'js/lang/' + id + '.js' + (version ? '?v=' + encodeURIComponent(version) : '');
+      script.async = true;
+      script.onload = function () {
+        delete pending[id];
+        resolve(Boolean(loaded[id]));
+      };
+      script.onerror = function () {
+        delete pending[id];
+        resolve(false);
+      };
+      (doc.head || doc.documentElement).appendChild(script);
+    });
+    return pending[id];
   }
 
   function getLanguage() { return current; }
@@ -172,7 +205,7 @@
   }
 
   return {
-    LANGS, STORAGE_KEY, add, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
+    LANGS, STORAGE_KEY, add, isLoaded, load, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
     t, has, apply, formatWhen, formatNumber, onChange, coverage,
   };
 });

@@ -4,7 +4,7 @@
 
 Diese Anleitung beschreibt, wie du Exo-Manager spielst, welche Regeln gelten und wie die Oberfläche aufgebaut ist.
 
-![Titelbild: Eine Nachtkolonie auf Kepler-442 b](../images/titelbild.png)
+![Titelbild: Eine Nachtkolonie auf Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Ziel des Spiels
 
@@ -200,7 +200,7 @@ Regeln im Multiplayer:
 - `worker.js` bringt dasselbe Spiel und dieselbe Multiplayer-API auf Freebuff Sites (Cloudflare Worker). Räume liegen dort in der D1-Datenbank `DB`.
 - Multiplayer-Endpunkte: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nachrichten für Live-Aktualisierung laufen über Server-Sent Events (Stream), das Token geht im `Authorization`-Header mit.
 - Speicherort der lokalen Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
-- `scripts/build.js` bündelt die Skripte und alle Sprachdateien aus `js/` und `js/lang/` ohne Abhängigkeiten zu `js/app.bundle.js`. Nach jeder Änderung an Skripten oder Texten `node scripts/build.js` ausführen.
+- `scripts/build.js` bündelt die Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js`. Die Sprachpakete in `js/lang/` werden nicht mitgebündelt, sondern beim Start und beim Sprachwechsel einzeln nachgeladen. Nach jeder Änderung an Skripten oder Texten `node scripts/build.js` ausführen.
 - Die Anleitung im Spiel und der Startseiten-Knopf „Spielanleitung lesen“ (zwischen Sprachauswahl und Spieloptionen) laden die Markdown-Dateien aus `docs/` (auf der Website unter `/docs/`); ein kleiner Renderer in `js/main.js` wandelt sie in sicheres HTML um.
 - Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
 

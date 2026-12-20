@@ -4,7 +4,7 @@
 
 Bu rehber Exo-Manager'ı nasıl oynayacağını, hangi kuralların geçerli olduğunu ve arayüzün nasıl düzenlendiğini anlatır.
 
-![Başlık görseli: Kepler-442 b üzerinde bir gece kolonisi](../images/titelbild.png)
+![Başlık görseli: Kepler-442 b üzerinde bir gece kolonisi](../images/titelbild.jpg)
 
 ## 1. Oyunun amacı
 
@@ -200,7 +200,7 @@ Hayvan olan gezegenlerde hayvanlar saldırabilir. Kapalı bir çit onları uzak 
 - `worker.js` aynı oyunu ve aynı çok oyunculu API'yi Freebuff Sites'a (Cloudflare Worker) taşır. Odalar orada `DB` D1 veritabanında saklanır.
 - Çok oyunculu uç noktaları: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Canlı güncelleme iletileri Server-Sent Events (akış) ile çalışır, token `Authorization` başlığında gider.
 - Yerel çok oyunculu verilerin saklama yeri: `data/multiplayer.json` (`EXO_DATA_DIR` ile değiştirilebilir).
-- `scripts/build.js` betikleri ve `js/` ile `js/lang/` içindeki tüm dil dosyalarını bağımlılık olmadan `js/app.bundle.js` içinde birleştirir. Betik veya metin değişikliklerinden sonra `node scripts/build.js` çalıştır.
+- `scripts/build.js` betikleri `js/` klasöründen bağımlılık olmadan `js/app.bundle.js` içinde birleştirir. `js/lang/` içindeki dil paketleri birleştirilmez; başlangıçta ve dil değiştiğinde tek tek yüklenir. Betik veya metin değişikliklerinden sonra `node scripts/build.js` çalıştır.
 - Oyundaki rehber ve başlangıç sayfasındaki „Oyun rehberini oku“ düğmesi (dil seçimi ile oyun seçenekleri arasında) Markdown dosyalarını `docs/` klasöründen yükler (web sitesinde `/docs/` altında); `js/main.js` içindeki küçük bir işleyici onları güvenli HTML'e çevirir.
 - Sürümleme: `VERSION`, `CHANGELOG.md` ve Git etiketleri `vMAJOR.MINOR.PATCH` (README'ye bak).
 

@@ -4,7 +4,7 @@
 
 Ce guide décrit comment jouer à Exo-Manager, quelles règles s'appliquent et comment l'interface est organisée.
 
-![Image de titre : une colonie nocturne sur Kepler-442 b](../images/titelbild.png)
+![Image de titre : une colonie nocturne sur Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. But du jeu
 
@@ -200,7 +200,7 @@ Règles du multijoueur :
 - `worker.js` apporte le même jeu et la même API multijoueur sur Freebuff Sites (Cloudflare Worker). Les salons y sont stockés dans la base D1 `DB`.
 - Points de terminaison multijoueur : `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Les messages pour la mise à jour en direct passent par Server-Sent Events (flux), le jeton part dans l'en-tête `Authorization`.
 - Emplacement des données multijoueur locales : `data/multiplayer.json` (modifiable via `EXO_DATA_DIR`).
-- `scripts/build.js` regroupe les scripts et tous les fichiers de langue de `js/` et `js/lang/` en `js/app.bundle.js`, sans dépendances. Après chaque modification des scripts ou des textes, exécuter `node scripts/build.js`.
+- `scripts/build.js` regroupe les scripts de `js/` en `js/app.bundle.js`, sans dépendances. Les paquets de langue de `js/lang/` ne sont pas regroupés ; ils sont chargés un par un au démarrage et lors du changement de langue. Après chaque modification des scripts ou des textes, exécuter `node scripts/build.js`.
 - Le guide dans le jeu et le bouton « Lire le guide du jeu » sur la page d'accueil (entre le choix de la langue et les options de jeu) chargent les fichiers Markdown de `docs/` (sur le site sous `/docs/`) ; un petit moteur de rendu dans `js/main.js` les transforme en HTML sûr.
 - Versionnage : `VERSION`, `CHANGELOG.md` et étiquettes Git `vMAJOR.MINOR.PATCH` (voir README).
 

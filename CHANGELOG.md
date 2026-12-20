@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.19.0] – 2026-12-20
+
+### Geändert
+- Kleinere Startladung: `js/app.bundle.js` enthält nur noch die Spiele-Skripte. Die 26 Sprachpakete werden nicht mehr mitgebündelt, sondern beim Start und beim Sprachwechsel einzeln als `js/lang/<code>.js` nachgeladen.
+- Das Titelbild ist jetzt `images/titelbild.jpg` mit 1200×675 Pixeln und 177 KB statt `images/titelbild.png` mit 1672×941 Pixeln und 2,1 MB. README, alle 26 Anleitungen und das Prüfskript verweisen darauf.
+- README und Abschnitt 14 aller 26 Anleitungen beschreiben das Nachladen der Sprachpakete.
+
 ## [1.18.0] – 2026-12-20
 
 ### Neu

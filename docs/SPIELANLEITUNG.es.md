@@ -4,7 +4,7 @@
 
 Esta guía describe cómo se juega a Exo-Manager, qué reglas se aplican y cómo está organizada la interfaz.
 
-![Imagen de portada: una colonia nocturna en Kepler-442 b](../images/titelbild.png)
+![Imagen de portada: una colonia nocturna en Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Objetivo del juego
 
@@ -200,7 +200,7 @@ Reglas en multijugador:
 - `worker.js` lleva el mismo juego y la misma API multijugador a Freebuff Sites (Cloudflare Worker). Las salas se guardan allí en la base de datos D1 `DB`.
 - Endpoints multijugador: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Los mensajes para actualización en vivo van por Server-Sent Events (flujo), el token viaja en la cabecera `Authorization`.
 - Ubicación de los datos multijugador locales: `data/multiplayer.json` (modificable con `EXO_DATA_DIR`).
-- `scripts/build.js` agrupa los scripts y todos los archivos de idioma de `js/` y `js/lang/` en `js/app.bundle.js` sin dependencias. Después de cada cambio en scripts o textos, ejecuta `node scripts/build.js`.
+- `scripts/build.js` agrupa los scripts de `js/` en `js/app.bundle.js` sin dependencias. Los paquetes de idioma de `js/lang/` no se agrupan; se cargan uno a uno al inicio y al cambiar de idioma. Después de cada cambio en scripts o textos, ejecuta `node scripts/build.js`.
 - La guía en el juego y el botón «Leer la guía del juego» en la página de inicio (entre la elección de idioma y las opciones de juego) cargan los archivos Markdown de `docs/` (en la web bajo `/docs/`); un pequeño renderizador en `js/main.js` los convierte en HTML seguro.
 - Versionado: `VERSION`, `CHANGELOG.md` y etiquetas Git `vMAJOR.MINOR.PATCH` (ver README).
 

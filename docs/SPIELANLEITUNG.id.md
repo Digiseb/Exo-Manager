@@ -4,7 +4,7 @@
 
 Panduan ini menjelaskan cara bermain Exo-Manager, aturan yang berlaku, dan cara antarmuka disusun.
 
-![Gambar sampul: Koloni malam di Kepler-442 b](../images/titelbild.png)
+![Gambar sampul: Koloni malam di Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Tujuan permainan
 
@@ -200,7 +200,7 @@ Aturan di multipemain:
 - `worker.js` membawa permainan yang sama dan API multipemain yang sama ke Freebuff Sites (Cloudflare Worker). Ruang disimpan di sana di basis data D1 `DB`.
 - Titik akhir multipemain: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Pesan untuk pembaruan langsung berjalan lewat Server-Sent Events (stream), token dikirim di header `Authorization`.
 - Lokasi penyimpanan data multipemain lokal: `data/multiplayer.json` (bisa diubah lewat `EXO_DATA_DIR`).
-- `scripts/build.js` menggabungkan skrip dan semua berkas bahasa dari `js/` dan `js/lang/` menjadi `js/app.bundle.js` tanpa dependensi. Setelah setiap perubahan pada skrip atau teks, jalankan `node scripts/build.js`.
+- `scripts/build.js` menggabungkan skrip dari `js/` menjadi `js/app.bundle.js` tanpa dependensi. Berkas bahasa di `js/lang/` tidak ikut digabungkan, melainkan dimuat satu per satu saat mulai dan saat bahasa diganti. Setelah setiap perubahan pada skrip atau teks, jalankan `node scripts/build.js`.
 - Panduan di dalam permainan dan tombol "Baca panduan permainan" di halaman awal (di antara pilihan bahasa dan opsi bermain) memuat berkas Markdown dari `docs/` (di situs web di bawah `/docs/`); perender kecil di `js/main.js` mengubahnya menjadi HTML yang aman.
 - Versi: `VERSION`, `CHANGELOG.md`, dan tag Git `vMAJOR.MINOR.PATCH` (lihat README).
 

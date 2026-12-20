@@ -2,10 +2,11 @@
  * Exo-Manager – Build-Skript (keine Abhängigkeiten)
  * Copyright (C) 2026 Digiseb · License: GNU GPL v3 (SPDX-License-Identifier: GPL-3.0-only)
  *
- * Fasst die Browser-Skripte und Sprachdateien zu einer Datei zusammen:
- *   js/app.bundle.js
- * Die Quelldateien in js/ und js/lang/ bleiben unverändert die Grundlage.
- * Nach jeder Änderung an Skripten oder Texten: node scripts/build.js
+ * Fasst die Browser-Skripte zu einer Datei zusammen: js/app.bundle.js
+ * Die Sprachpakete in js/lang/ werden NICHT eingebunden; sie werden vom Spiel
+ * bei Bedarf einzeln über js/lang/<code>.js nachgeladen.
+ * Die Quelldateien in js/ bleiben unverändert die Grundlage.
+ * Nach jeder Änderung an Skripten: node scripts/build.js
  */
 'use strict';
 
@@ -15,32 +16,6 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SOURCES = [
   'js/i18n.js',
-  'js/lang/en.js',
-  'js/lang/de.js',
-  'js/lang/fr.js',
-  'js/lang/es.js',
-  'js/lang/tr.js',
-  'js/lang/ar.js',
-  'js/lang/ru.js',
-  'js/lang/zh.js',
-  'js/lang/ja.js',
-  'js/lang/eo.js',
-  'js/lang/tlh.js',
-  'js/lang/it.js',
-  'js/lang/uk.js',
-  'js/lang/el.js',
-  'js/lang/la.js',
-  'js/lang/sw.js',
-  'js/lang/hi.js',
-  'js/lang/ha.js',
-  'js/lang/am.js',
-  'js/lang/pt.js',
-  'js/lang/tpi.js',
-  'js/lang/fj.js',
-  'js/lang/sm.js',
-  'js/lang/mi.js',
-  'js/lang/id.js',
-  'js/lang/bn.js',
   'js/logic.js',
   'js/render.js',
   'js/input.js',

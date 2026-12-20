@@ -4,7 +4,7 @@
 
 O lenei ta'iala e fa'amatala pe fa'apefea ona ta'alo Exo-Manager, po'o a tulafono e fa'atino ma le fa'atulagaina o le fale fa'atonu.
 
-![Ata fa'avae: se koloni i le po i Kepler-442 b](../images/titelbild.png)
+![Ata fa'avae: se koloni i le po i Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Sini o le ta'aloga
 
@@ -200,7 +200,7 @@ Tulafono i le multiplayer:
 - `worker.js` e aumaia le ta'aloga lava lea ma le API multiplayer lava lea i Freebuff Sites (Cloudflare Worker). O potu e teuina iina i le D1 database `DB`.
 - Fa'ailoga multiplayer: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. O savali mo fa'afouga ola e tamo'e e ala i Server-Sent Events (stream), o le token e alu i le `Authorization` header.
 - Nofoaga teu o fa'amaumauga multiplayer i totonu o le masini: `data/multiplayer.json` (e mafai ona suia e ala i `EXO_DATA_DIR`).
-- O `scripts/build.js` e fa'amaopoopo ai polokalame uma ma faila gagana mai `js/` ma `js/lang/` i le `js/app.bundle.js` e aunoa ma ni mea fa'alagolago. A uma se suiga i polokalame po'o tusitusiga, tamo'e le `node scripts/build.js`.
+- O le `scripts/build.js` e fa'amaopoopo ai polokalame mai `js/` i le `js/app.bundle.js` e aunoa ma ni mea fa'alagolago. E le'o fa'atasi fa'aputuga faila gagana i `js/lang/`; e uta ta'itasi pe a amata le ta'aloga ma pe a suia le gagana. A uma se suiga i polokalame po'o tusitusiga, tamo'e le `node scripts/build.js`.
 - O le ta'iala i totonu o le ta'aloga ma le fa'amau „Faitau le ta'iala o le ta'aloga“ i le itulau amata (i le va o le filifiliga o le gagana ma avanoa e tolu) e uta ai faila Markdown mai `docs/` (i le upega tafa'ilagi i lalo o `/docs/`); o se tama'i renderer i `js/main.js` e liu ai i HTML saogalemu.
 - Fa'ailoga fa'asologa: `VERSION`, `CHANGELOG.md` ma Git tags `vMAJOR.MINOR.PATCH` (va'ai README).
 

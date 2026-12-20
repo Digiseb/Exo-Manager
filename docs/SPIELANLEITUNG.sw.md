@@ -4,7 +4,7 @@
 
 Mwongozo huu unaeleza jinsi ya kucheza Exo-Manager, ni sheria gani zinatumika na jinsi kiolesura kimepangwa.
 
-![Picha ya kichwa: Koloni ya usiku kwenye Kepler-442 b](../images/titelbild.png)
+![Picha ya kichwa: Koloni ya usiku kwenye Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Lengo la mchezo
 
@@ -200,7 +200,7 @@ Sheria kwa wachezaji wengi:
 - `worker.js` huleta mchezo huo huo na API hiyo hiyo ya wachezaji wengi kwenye Freebuff Sites (Cloudflare Worker). Vyumba huhifadhiwa hapo kwenye hifadhidata ya D1 `DB`.
 - Ncha za wachezaji wengi: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Ujumbe wa masasisho ya moja kwa moja huendeshwa kwa Server-Sent Events (mtiririko), tokeni huenda kwenye kichwa cha `Authorization`.
 - Mahali pa kuhifadhi data ya wachezaji wengi kienyeji: `data/multiplayer.json` (inabadilishwa kwa `EXO_DATA_DIR`).
-- `scripts/build.js` hukusanya skripti na faili zote za lugha kutoka `js/` na `js/lang/` bila vitegemezi kwenye `js/app.bundle.js`. Baada ya kila mabadiliko ya skripti au maandishi endesha `node scripts/build.js`.
+- `scripts/build.js` hukusanya skripti kutoka `js/` bila vitegemezi kwenye `js/app.bundle.js`. Pakiti za lugha katika `js/lang/` hazijumuishwi kwenye kundi, bali hupakiwa moja baada ya nyingine wakati wa kuanza na wakati wa kubadilisha lugha. Baada ya kila mabadiliko ya skripti au maandishi endesha `node scripts/build.js`.
 - Mwongozo wa ndani ya mchezo na kitufe kwenye ukurasa wa kwanza «Soma mwongozo wa mchezo» (kati ya uchaguzi wa lugha na chaguo za mchezo) hupakia faili za Markdown kutoka `docs/` (kwenye tovuti chini ya `/docs/`); kichoraji kidogo kwenye `js/main.js` hubadilisha kuwa HTML salama.
 - Utoaji wa matoleo: `VERSION`, `CHANGELOG.md` na lebo za Git `vMAJOR.MINOR.PATCH` (angalia README).
 

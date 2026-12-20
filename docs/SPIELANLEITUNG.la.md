@@ -4,7 +4,7 @@
 
 Hic dux describit quomodo Exo-Manager ludas, quae regulae valeant et quomodo interfacies disposita sit.
 
-![Imago tituli: Colonia nocturna in Kepler-442 b](../images/titelbild.png)
+![Imago tituli: Colonia nocturna in Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Propositum ludi
 
@@ -200,7 +200,7 @@ Regulae in ludo multorum:
 - `worker.js` eundem ludum et eandem API ludi multorum ad Freebuff Sites (Cloudflare Worker) affert. Conclavia ibi in datorum basi D1 `DB` servantur.
 - Terminationes ludi multorum: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nuntii pro renovationibus vivis per Server-Sent Events (stream) currunt, tessera in capite `Authorization` it.
 - Locus repositorii datorum ludi multorum localis: `data/multiplayer.json` (mutabilis per `EXO_DATA_DIR`).
-- `scripts/build.js` scripta et omnes plicas linguarum ex `js/` et `js/lang/` sine dependentiis in `js/app.bundle.js` colligit. Post quamque mutationem scriptorum vel textuum `node scripts/build.js` exsequere.
+- `scripts/build.js` scripta ex `js/` sine dependentiis in `js/app.bundle.js` colligit. Plicae linguarum in `js/lang/` non in fasciculum coniunguntur, sed initio et lingua mutata singulatim leguntur. Post quamque mutationem scriptorum vel textuum `node scripts/build.js` exsequere.
 - Dux in ludo et bulla in pagina prima «Ducem ludi legere» (inter electionem linguae et optiones ludi) plicas Markdown ex `docs/` legunt (in pagina publica sub `/docs/`); parvum programmatum in `js/main.js` eas in HTML tutum vertit.
 - Versiones: `VERSION`, `CHANGELOG.md` et signa Git `vMAJOR.MINOR.PATCH` (vide README).
 

@@ -4,7 +4,7 @@
 
 Wannan jagora tana bayanin yadda ake wasa Exo-Manager, waɗanne dokoki suke aiki da yadda aka tsara dubawa.
 
-![Hoton taken: Mazauni na dare a Kepler-442 b](../images/titelbild.png)
+![Hoton taken: Mazauni na dare a Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Manufar wasa
 
@@ -200,7 +200,7 @@ Dokoki a wasa tare:
 - `worker.js` yana kawo wannan wasan da wannan API na wasa tare zuwa Freebuff Sites (Cloudflare Worker). Ana adana dakuna a can a cikin bayanan D1 `DB`.
 - Hanyoyin wasa tare: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Saƙonnin sabuntawa kai tsaye suna tafiya ta Server-Sent Events (stream), ana sanya token a kan `Authorization`.
 - Wurin adana bayanan wasa tare a gida: `data/multiplayer.json` (ana iya canza shi da `EXO_DATA_DIR`).
-- `scripts/build.js` yana haɗa rubuce-rubucen (scripts) da duk fayilolin harshe daga `js/` da `js/lang/` ba tare da dogaro ba zuwa `js/app.bundle.js`. Bayan kowane canji a rubuce-rubuce ko matani, gudanar da `node scripts/build.js`.
+- `scripts/build.js` yana haɗa rubuce-rubucen (scripts) daga `js/` ba tare da dogaro ba zuwa `js/app.bundle.js`. Ba a haɗa fayilolin harshe na `js/lang/` cikin bundle ɗin; ana ɗaukar kowane ɗaya daban lokacin farawa da lokacin canza harshe. Bayan kowane canji a rubuce-rubuce ko matani, gudanar da `node scripts/build.js`.
 - Jagorar cikin wasa da maɓallin shafin farko "Karanta jagorar wasa" (tsakanin zaɓin harshe da zaɓuɓɓukan wasa) suna loda fayilolin Markdown daga `docs/` (a shafin yanar gizo a ƙarƙashin `/docs/`); ƙaramin mai zana a `js/main.js` yana mai da su HTML mai aminci.
 - Sarrafa siga: `VERSION`, `CHANGELOG.md` da alamun Git `vMAJOR.MINOR.PATCH` (duba README).
 

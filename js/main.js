@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.18.0';
+  const APP_VERSION = '1.19.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -747,8 +747,19 @@
     guideReturnFocus = null;
   }
 
-  // Sprache wechseln: alle festen Texte und die laufende Oberfläche sofort neu beschriften.
+  // Sprache wechseln: Paket bei Bedarf nachladen, dann alle Texte neu beschriften.
+  let languageRequest = 0;
   function changeLanguage(id) {
+    const target = T.normalizeLanguage(id);
+    const ticket = ++languageRequest;
+    if (T.isLoaded(target)) return applyLanguage(target);
+    T.load(target, APP_VERSION).then(function (ok) {
+      if (ok && ticket === languageRequest) applyLanguage(target);
+    });
+    return target;
+  }
+
+  function applyLanguage(id) {
     const lang = T.setLanguage(id);
     profile.lang = lang;
     profile = P.saveProfile(profile);
@@ -2641,35 +2652,39 @@
       },
     };
 
-    // Sprache aus Profil, Speicher oder Browser übernehmen und feste Texte übersetzen.
+    // Sprache aus Profil, Speicher oder Browser übernehmen, nur dieses Paket laden und feste Texte übersetzen.
     const initialLang = T.normalizeLanguage(profile.lang || T.detectLanguage());
-    T.setLanguage(initialLang);
-    if (profile.lang !== initialLang) {
-      profile.lang = initialLang;
-      profile = P.saveProfile(profile);
-    }
-    T.apply(document);
-    const appVersionEl = $('app-version');
-    if (appVersionEl) appVersionEl.textContent = APP_VERSION;
-
-    // Sitzungslink (#mp=CODE:TOKEN) übernehmen, bevor die Startseite aufgebaut wird.
-    MP.captureSessionLink();
-
-    // startLevel(0) wird nicht mehr automatisch aufgerufen: zuerst die Startseite zeigen.
-    updateBrand();
-    showStart();
-    // Laufende Multiplayer-Sitzung (z. B. nach Neuladen) wieder aufnehmen.
-    mpResumeSession();
-    // Im Hintergrund keine Abfragen; beim Zurückkehren sofort abgleichen.
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) {
-        if (mp) { mpDetachStream(); mp.live = false; }
-        return;
+    const finishInit = function () {
+      T.setLanguage(initialLang);
+      if (profile.lang !== initialLang) {
+        profile.lang = initialLang;
+        profile = P.saveProfile(profile);
       }
-      if (mp) mpStartSync();
-      else mpResumeSession();
-    });
-    fitCanvas();
+      T.apply(document);
+      const appVersionEl = $('app-version');
+      if (appVersionEl) appVersionEl.textContent = APP_VERSION;
+
+      // Sitzungslink (#mp=CODE:TOKEN) übernehmen, bevor die Startseite aufgebaut wird.
+      MP.captureSessionLink();
+
+      // startLevel(0) wird nicht mehr automatisch aufgerufen: zuerst die Startseite zeigen.
+      updateBrand();
+      showStart();
+      // Laufende Multiplayer-Sitzung (z. B. nach Neuladen) wieder aufnehmen.
+      mpResumeSession();
+      // Im Hintergrund keine Abfragen; beim Zurückkehren sofort abgleichen.
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (mp) { mpDetachStream(); mp.live = false; }
+          return;
+        }
+        if (mp) mpStartSync();
+        else mpResumeSession();
+      });
+      fitCanvas();
+    };
+    // Bei Ladefehler startet das Spiel mit den englischen Texten aus dem Code weiter.
+    T.load(initialLang, APP_VERSION).then(finishInit, finishInit);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

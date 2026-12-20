@@ -194,7 +194,7 @@ stats.used = Object.keys(usedKeys).length;
 // 5. Struktur der Anleitungen
 // ---------------------------------------------------------------------------
 
-if (!exists('images/titelbild.png')) fail('guides', 'images/titelbild.png fehlt.');
+if (!exists('images/titelbild.jpg')) fail('guides', 'images/titelbild.jpg fehlt.');
 
 function guidePath(id) {
   return 'docs/SPIELANLEITUNG' + (id === 'de' ? '' : '.' + id) + '.md';
@@ -232,7 +232,7 @@ langIds.forEach(function (id) {
     if (expected.indexOf(name) === -1) fail('guides', rel + ': unbekannter Sprachwechsel-Link ' + name);
   });
 
-  if (text.indexOf('../images/titelbild.png') === -1) fail('guides', rel + ': Titelbild (../images/titelbild.png) fehlt.');
+  if (text.indexOf('../images/titelbild.jpg') === -1) fail('guides', rel + ': Titelbild (../images/titelbild.jpg) fehlt.');
 
   const numbers = [];
   const headingRe = /^## (\d+)\./gm;

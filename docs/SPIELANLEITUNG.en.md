@@ -4,7 +4,7 @@
 
 This guide describes how to play Exo-Manager, which rules apply and how the interface is organised.
 
-![Title image: A night colony on Kepler-442 b](../images/titelbild.png)
+![Title image: A night colony on Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. Goal of the game
 
@@ -200,7 +200,7 @@ Rules in multiplayer:
 - `worker.js` brings the same game and the same multiplayer API to Freebuff Sites (Cloudflare Worker). Rooms are stored there in the D1 database `DB`.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Messages for live updates run via Server-Sent Events (stream), the token goes in the `Authorization` header.
 - Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
-- `scripts/build.js` bundles the scripts and all language files from `js/` and `js/lang/` into `js/app.bundle.js` without dependencies. Run `node scripts/build.js` after every change to scripts or texts.
+- `scripts/build.js` bundles the scripts from `js/` into `js/app.bundle.js` without dependencies. The language packs in `js/lang/` are not bundled; they are loaded one at a time at start and when the language changes. Run `node scripts/build.js` after every change to scripts or texts.
 - The in-game guide and the start screen button "Read the game guide" (between the language choice and the play options) load the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
 - Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
 

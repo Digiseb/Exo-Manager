@@ -4,7 +4,7 @@
 
 يشرح هذا الدليل كيف تلعب Exo-Manager، وما القواعد المعمول بها، وكيف تُنظَّم الواجهة.
 
-![صورة العنوان: مستعمرة ليلية على Kepler-442 b](../images/titelbild.png)
+![صورة العنوان: مستعمرة ليلية على Kepler-442 b](../images/titelbild.jpg)
 
 ## 1. هدف اللعبة
 
@@ -200,7 +200,7 @@
 - ينقل `worker.js` اللعبة نفسها وواجهة اللعب الجماعي نفسها إلى Freebuff Sites (Cloudflare Worker). تُخزَّن الغرف هناك في قاعدة بيانات D1 المسماة `DB`.
 - نقاط نهاية اللعب الجماعي: `/api/mp/ping`، `/api/mp/rooms`، `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. رسائل التحديث الحي تعمل عبر Server-Sent Events (stream)، ويوضع الرمز في ترويسة `Authorization`.
 - مكان تخزين بيانات اللعب الجماعي المحلية: `data/multiplayer.json` (قابل للتغيير عبر `EXO_DATA_DIR`).
-- يجمع `scripts/build.js` النصوص البرمجية وكل ملفات اللغات من `js/` و`js/lang/` في `js/app.bundle.js` دون تبعيات. بعد كل تغيير في النصوص البرمجية أو النصوص، نفّذ `node scripts/build.js`.
+- يجمع `scripts/build.js` النصوص البرمجية من `js/` في `js/app.bundle.js` دون تبعيات. لا تُجمع حزم اللغات في `js/lang/`، بل تُحمَّل واحدة تلو الأخرى عند البدء وعند تغيير اللغة. بعد كل تغيير في النصوص البرمجية أو النصوص، نفّذ `node scripts/build.js`.
 - يحمّل الدليل داخل اللعبة وزر «اقرأ دليل اللعبة» على صفحة البداية (بين اختيار اللغة وخيارات اللعب) ملفات Markdown من `docs/` (على الموقع تحت `/docs/`)؛ ومحرك عرض صغير في `js/main.js` يحوّلها إلى HTML آمن.
 - الإصدارات: `VERSION` و`CHANGELOG.md` ووسوم Git بصيغة `vMAJOR.MINOR.PATCH` (انظر README).
 

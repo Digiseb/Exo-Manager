@@ -4,7 +4,7 @@
 
 このガイドでは、Exo-Manager の遊び方、ルール、画面の構成を説明します。
 
-![タイトル画像: Kepler-442 b の夜のコロニー](../images/titelbild.png)
+![タイトル画像: Kepler-442 b の夜のコロニー](../images/titelbild.jpg)
 
 ## 1. ゲームの目的
 
@@ -200,7 +200,7 @@
 - `worker.js` は同じゲームと同じマルチプレイ API を Freebuff Sites（Cloudflare Worker）に載せます. ルームは D1 データベース `DB` に保存されます.
 - マルチプレイのエンドポイント: `/api/mp/ping`、`/api/mp/rooms`、`/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. リアルタイム更新のメッセージは Server-Sent Events（ストリーム）で流れ、トークンは `Authorization` ヘッダーに入ります.
 - ローカルマルチプレイデータの保存場所: `data/multiplayer.json`（`EXO_DATA_DIR` で変更可能）.
-- `scripts/build.js` は `js/` と `js/lang/` のスクリプトとすべての言語ファイルを依存なしで `js/app.bundle.js` にまとめます. スクリプトやテキストを変更したら毎回 `node scripts/build.js` を実行します.
+- `scripts/build.js` は `js/` のスクリプトを依存なしで `js/app.bundle.js` にまとめます. `js/lang/` の言語パックはまとめられず、起動時と言語の切り替え時に 1 つずつ読み込まれます. スクリプトやテキストを変更したら毎回 `node scripts/build.js` を実行します.
 - ゲーム内ガイドとスタートページの「ゲームガイドを読む」ボタン（言語の選択と遊び方の間）は `docs/`（ウェブサイトでは `/docs/`）の Markdown ファイルを読み込み、`js/main.js` の小さなレンダラーが安全な HTML に変えます.
 - バージョン管理: `VERSION`、`CHANGELOG.md`、Git タグ `vMAJOR.MINOR.PATCH`（README を参照）.
 

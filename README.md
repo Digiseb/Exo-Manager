@@ -1,6 +1,6 @@
 # Exo-Manager
 
-<img src="images/titelbild.png" alt="Titelbild: Eine Nachtkolonie auf Kepler-442 b" width="860">
+<img src="images/titelbild.jpg" alt="Titelbild: Eine Nachtkolonie auf Kepler-442 b" width="860">
 
 **Deutsch** · [English](#english)
 
@@ -10,9 +10,9 @@
 
 Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten gegeneinander spielen.
 
-Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`.
+Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.18.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.19.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -55,7 +55,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Politik mit sechs Optionen für die Kolonie (darunter Familie und Geschlechtertrennung).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
-- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift), Tastaturbedienung und reduzierte Bewegung.
+- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen, Tastaturbedienung und reduzierte Bewegung.
 
 Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
 
@@ -74,14 +74,14 @@ js/main.js              Verbindet Logik, Zeichnen, Oberfläche und Multiplayer
 js/profile.js           Konten, Profil und Speicherstände
 js/mp.js                Multiplayer-Client
 js/i18n.js              Sprachumschaltung
-js/lang/*.js            Sprachpakete (26 Sprachen)
+js/lang/*.js            Sprachpakete (26 Sprachen, werden bei Bedarf einzeln geladen)
 js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
-scripts/build.js        Bündelt Skripte und Sprachdateien zu js/app.bundle.js
+scripts/build.js        Bündelt die Browser-Skripte zu js/app.bundle.js
 scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
 .github/workflows/check.yml  GitHub-Action: führt scripts/check.js bei jedem Push aus
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
 docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
-images/titelbild.png    Titelbild für README und Anleitungen
+images/titelbild.jpg    Titelbild für README und Anleitungen (1200×675, 177 KB)
 README.md               Diese README (Deutsch und English)
 CHANGELOG.md            Änderungsverlauf
 VERSION                 Aktuelle Version
@@ -103,7 +103,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 ### Entwicklung
 
-- Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte und alle Sprachdateien aus `js/` und `js/lang/` ohne Abhängigkeiten zu `js/app.bundle.js`. Nach Änderungen an JavaScript- oder Sprachdateien das Build-Skript ausführen. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
+- Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js`. Die Sprachdateien in `js/lang/` bleiben einzeln und werden bei Bedarf nachgeladen. Nach Änderungen an JavaScript-Dateien das Build-Skript ausführen; Sprachdateien brauchen keinen Build. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
@@ -123,7 +123,7 @@ Die Website läuft auf Freebuff Sites:
 Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt Skripte und Sprachdateien zu `js/app.bundle.js`) und dann die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js docs site-assets/
+rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 ```
 
 Dann `site-manifest.json` mit den Werkzeugen für Freebuff Sites veröffentlichen. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
@@ -158,9 +158,9 @@ Exo-Manager steht unter der GNU General Public License, Version 3 (`GPL-3.0-only
 
 Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can compete on a shared planet.
 
-The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages.
+The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.18.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.19.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -203,7 +203,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Politics with six colony options (including family and gender segregation).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
-- 26 languages (Arabic with right-to-left layout, Klingon in romanized form), keyboard control and reduced motion.
+- 26 languages (Arabic with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes, keyboard control and reduced motion.
 
 The full guide is available in 26 languages in `docs/`; the links are above under "Game guide".
 
@@ -220,16 +220,16 @@ js/render.js            Drawing the map and buildings on canvas
 js/input.js             Mouse, touch and keyboard
 js/main.js              Connects logic, drawing, interface and multiplayer
 js/app.bundle.js        Bundled browser scripts (built by scripts/build.js)
-scripts/build.js        Bundles scripts and language files into js/app.bundle.js
+scripts/build.js        Bundles the browser scripts into js/app.bundle.js
 scripts/check.js        Checks syntax, i18n keys, placeholders and guides
 .github/workflows/check.yml  GitHub Action: runs scripts/check.js on every push
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
 js/i18n.js              Language switching
-js/lang/*.js            Language packs (26 languages)
+js/lang/*.js            Language packs (26 languages, loaded one at a time on demand)
 docs/SPIELANLEITUNG.md  Game guide and documentation (German)
 docs/SPIELANLEITUNG.*.md Game guide in 25 more languages
-images/titelbild.png    Title image for README and guides
+images/titelbild.jpg    Title image for README and guides (1200×675, 177 KB)
 README.md               This README (German and English)
 CHANGELOG.md            Change history
 VERSION                 Current version
@@ -251,7 +251,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 
 ### Development
 
-- No package manager, but one build step: `node scripts/build.js` bundles the browser scripts and all language files from `js/` and `js/lang/` into `js/app.bundle.js` without dependencies. Run the build script after changes to JavaScript or language files. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
+- No package manager, but one build step: `node scripts/build.js` bundles the browser scripts from `js/` into `js/app.bundle.js` without dependencies. The language files in `js/lang/` stay separate and are loaded on demand. Run the build script after changes to JavaScript files; language files need no build. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
 - All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
@@ -271,7 +271,7 @@ The website runs on Freebuff Sites:
 For a new deployment, first run `node scripts/build.js` (bundles scripts and language files into `js/app.bundle.js`) and then copy the public files into the unversioned folder `site-assets/`:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js docs site-assets/
+rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 ```
 
 Then deploy `site-manifest.json` with the Freebuff Sites tools. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
