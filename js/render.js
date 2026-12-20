@@ -1433,6 +1433,28 @@
     ctx.fillStyle = '#ff9f8a'; rr(ctx, cx + 12, cy + 11, 6, 6, 1.6); ctx.fill(); ctx.fillStyle = '#fff'; rr(ctx, cx + 13.4, cy + 9.6, 3.2, 2, 0.8); ctx.fill();
   }
 
+  // Forschungslabor: Kuppel mit Teleskop und lilafarbenen Leuchten.
+  function drawLab(ctx, cx, cy) {
+    shadow(ctx, cx, cy + 21, 26, 6, 0.38);
+    const g = ctx.createLinearGradient(cx - 21, cy - 16, cx + 21, cy + 17);
+    g.addColorStop(0, '#efe9ff'); g.addColorStop(0.6, '#c4b6ee'); g.addColorStop(1, '#7d6bb0');
+    ctx.fillStyle = g; rr(ctx, cx - 21, cy - 6, 42, 23, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(34, 24, 60, 0.6)'; ctx.lineWidth = 1.2; rr(ctx, cx - 21, cy - 6, 42, 23, 7); ctx.stroke();
+    // Kuppel
+    ctx.fillStyle = '#57458f'; ctx.beginPath(); ctx.arc(cx - 3, cy - 4, 15, Math.PI, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(180, 140, 255, 0.75)'; ctx.beginPath(); ctx.arc(cx - 3, cy - 4, 9.5, Math.PI, 0); ctx.closePath(); ctx.fill();
+    // Teleskop
+    ctx.save(); ctx.translate(cx + 14, cy - 12); ctx.rotate(-0.6);
+    ctx.fillStyle = '#e8edf5'; rr(ctx, -3, -15, 6, 20, 3); ctx.fill();
+    ctx.fillStyle = '#ffb454'; rr(ctx, -4, -17, 8, 4, 1.5); ctx.fill();
+    ctx.fillStyle = '#3c2f66'; rr(ctx, -4, 2, 8, 4, 1.5); ctx.fill();
+    ctx.restore();
+    // Tür und Leuchte
+    ctx.fillStyle = '#2d2350'; rr(ctx, cx - 18, cy + 4, 10, 13, 3); ctx.fill();
+    ctx.fillStyle = 'rgba(180, 140, 255, 0.8)'; rr(ctx, cx - 16, cy + 6, 6, 5, 1.5); ctx.fill();
+    ctx.save(); ctx.shadowColor = '#b48cff'; ctx.shadowBlur = 9; ctx.fillStyle = '#e0d2ff'; ctx.beginPath(); ctx.arc(cx + 18, cy + 15, 2.2, 0, TAU); ctx.fill(); ctx.restore();
+  }
+
   // Tiefbrunnenpumpe (Planeten mit Atmosphäre, trockener Boden): holt Wasser aus der Tiefe.
   function drawWellPump(ctx, cx, cy, anim) {
     const th = activeTheme || THEMES.kepler;
@@ -1733,6 +1755,7 @@
     else if (type === 'treatment') drawTreatment(ctx, cx, cy);
     else if (type === 'recycler') drawRecycler(ctx, cx, cy);
     else if (type === 'clinic') drawClinic(ctx, cx, cy);
+    else if (type === 'lab') drawLab(ctx, cx, cy);
     if (type !== 'fence' && type !== 'pondPump') drawPlanetDressing(ctx, cx, cy);
   }
 
@@ -2180,6 +2203,131 @@
   // Renderer-Objekt
   // ---------------------------------------------------------------------------
 
+  // ---------------------------------------------------------------------------
+  // Umgebung (Tageszeit, Wetter), Rover und Partikel – nur Darstellung
+  // ---------------------------------------------------------------------------
+
+  const DAY_MS = 180000;
+  const WEATHER_MS = 45000;
+
+  // Tageszeit und Wetter laufen aus der Zeit und dem Spiel-Seed. Sie sind für alle
+  // Spieler gleich und ändern keine Spielwerte.
+  function environmentFor(state, now) {
+    const seed = state && typeof state.seed === 'number' ? state.seed : 0;
+    const offset = (seed % 997) * 131;
+    const time = (((now + offset) % DAY_MS) + DAY_MS) % DAY_MS;
+    const dayPhase = time / DAY_MS; // 0 = Mittag, 0.5 = Mitternacht
+    const night = clamp((1 - Math.cos(dayPhase * TAU)) / 2, 0, 1);
+    let dayPart = 'night';
+    if (dayPhase >= 0.2 && dayPhase < 0.4) dayPart = 'morning';
+    else if (dayPhase >= 0.4 && dayPhase < 0.62) dayPart = 'day';
+    else if (dayPhase >= 0.62 && dayPhase < 0.8) dayPart = 'evening';
+    const segment = Math.floor((now + offset) / WEATHER_MS);
+    const roll = mulberry32((seed ^ Math.imul(segment + 1, 2654435761)) >>> 0)();
+    const weather = roll < 0.55 ? 'clear' : roll < 0.8 ? 'dust' : 'rain';
+    return { dayPart, weather, night };
+  }
+
+  function drawEnvironment(ctx, env, now) {
+    // Nacht: kühler Schleier, die Karte bleibt gut lesbar.
+    if (env.night > 0.02) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(10,16,44,' + (env.night * 0.28).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+    }
+    if (env.weather === 'clear') return;
+    const t = now / 1000;
+    ctx.save();
+    if (env.weather === 'dust') {
+      ctx.fillStyle = 'rgba(214,170,110,' + (0.05 + env.night * 0.04).toFixed(3) + ')';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = 'rgba(255,224,170,0.35)';
+      for (let i = 0; i < 46; i += 1) {
+        const sx = (i * 137.5 + t * (14 + (i % 5) * 4)) % (W + 40) - 20;
+        const sy = (i * 89.3 + Math.sin(t * 0.7 + i) * 14 + t * 6) % H;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1 + (i % 3) * 0.7, 0, TAU);
+        ctx.fill();
+      }
+    } else {
+      ctx.fillStyle = 'rgba(80,120,170,0.07)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(190,225,255,0.4)';
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < 64; i += 1) {
+        const x = (i * 151.3 + t * 160) % (W + 30) - 15;
+        const y = (i * 67.7 + t * 520) % (H + 30) - 15;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - 3, y + 11);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Angeschlossene Gebäude, die der Rover anfahren kann.
+  function roverStops(state, logic) {
+    if (!state || !Array.isArray(state.buildings) || !logic || typeof logic.analyzeNetworks !== 'function') return [];
+    let net;
+    try { net = logic.analyzeNetworks(state); } catch (error) { return []; }
+    const stops = [];
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!b || (b.x === state.base.x && b.y === state.base.y)) continue;
+      if (typeof logic.isRuin === 'function' && logic.isRuin(b)) continue;
+      const st = net.status ? net.status[b.id] : null;
+      if (st && st.connected) stops.push(b);
+    }
+    return stops;
+  }
+
+  // Kleiner Rover pendelt auf den Verbindungen zwischen Basis und Gebäuden.
+  function drawRover(ctx, state, stops, now) {
+    const slot = Math.floor(now / 16000);
+    const b = stops[slot % stops.length];
+    const cycle = (now % 16000) / 16000;
+    const t = cycle < 0.5 ? cycle * 2 : (1 - cycle) * 2;
+    const x0 = state.base.x * CELL + CELL / 2, y0 = state.base.y * CELL + CELL / 2 + 15;
+    const x1 = b.x * CELL + CELL / 2, y1 = b.y * CELL + CELL / 2 + 15;
+    const dx = x1 - x0, dy = y1 - y0;
+    const lenH = Math.abs(dx), lenV = Math.abs(dy);
+    const d = t * Math.max(1, lenH + lenV);
+    let x, y, angle;
+    if (d <= lenH) {
+      x = x0 + (dx >= 0 ? 1 : -1) * d; y = y0;
+      angle = dx >= 0 ? 0 : Math.PI;
+    } else {
+      x = x1; y = y0 + (dy >= 0 ? 1 : -1) * (d - lenH);
+      angle = dy >= 0 ? Math.PI / 2 : -Math.PI / 2;
+    }
+    if (cycle >= 0.5) angle += Math.PI;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.fillStyle = 'rgba(0,0,0,0.25)';
+    ctx.beginPath();
+    ctx.ellipse(0, 6, 10, 3.5, 0, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#e8edf5';
+    rr(ctx, -9, -6, 18, 10, 3);
+    ctx.fill();
+    ctx.fillStyle = '#ffb454';
+    rr(ctx, -2, -9, 8, 5, 2);
+    ctx.fill();
+    ctx.fillStyle = '#1b2436';
+    ctx.beginPath();
+    ctx.arc(-5, 5, 3, 0, TAU);
+    ctx.arc(5, 5, 3, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = '#5fdcff';
+    ctx.beginPath();
+    ctx.arc(8, -3, 1.6, 0, TAU);
+    ctx.fill();
+    ctx.restore();
+  }
+
   function createRenderer(canvas) {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('Canvas 2D is not supported.');
@@ -2187,6 +2335,50 @@
     let dpr = 1;
     let terrainLayer = null;
     let terrainDirty = true;
+    const particles = [];
+
+    // Kleiner Funkenregen an einem Feld (z. B. nach dem Bau).
+    function burst(tileX, tileY, color, count) {
+      if (prefersReducedMotion() || typeof document === 'undefined') return;
+      const cx = tileX * CELL + CELL / 2, cy = tileY * CELL + CELL / 2;
+      const born = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const total = count || 14;
+      for (let i = 0; i < total; i += 1) {
+        const a = Math.random() * TAU;
+        const speed = 0.03 + Math.random() * 0.1;
+        particles.push({
+          x: cx, y: cy, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 0.06,
+          born: born, life: 520 + Math.random() * 260, size: 2 + Math.random() * 2.4,
+          color: color || '#ffd166', square: i % 2 === 0,
+        });
+      }
+      if (particles.length > 240) particles.splice(0, particles.length - 240);
+    }
+
+    function celebrate() {
+      const colors = ['#ffd166', '#5fdcff', '#8de28d', '#ff9f55', '#b48cff'];
+      for (let i = 0; i < 6; i += 1) burst(2 + i * 2.2, 2 + (i % 3) * 3, colors[i % colors.length], 18);
+    }
+
+    function drawParticles(now) {
+      if (!particles.length) return false;
+      let alive = false;
+      for (let i = particles.length - 1; i >= 0; i -= 1) {
+        const p = particles[i];
+        const age = now - p.born;
+        if (age < 0 || age >= p.life) { if (age >= p.life) particles.splice(i, 1); continue; }
+        alive = true;
+        const t = age / p.life;
+        const x = p.x + p.vx * age, y = p.y + p.vy * age + 0.00018 * age * age;
+        ctx.save();
+        ctx.globalAlpha = (1 - t) * 0.9;
+        ctx.fillStyle = p.color;
+        if (p.square) ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+        else { ctx.beginPath(); ctx.arc(x, y, p.size * 0.6, 0, TAU); ctx.fill(); }
+        ctx.restore();
+      }
+      return alive;
+    }
 
     function syncDpr() {
       // Auf großen Displays ist die Karte per CSS breiter als 960 px. Dann die Zeichenauflösung
@@ -2237,6 +2429,7 @@
       const selectedTool = view ? view.selectedTool : null;
       const hoverValid = Boolean(view && view.hoverValid);
       const selected = view ? view.selected : null;
+      const env = environmentFor(state, now);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
@@ -2326,6 +2519,17 @@
       // Außenmauer am Gebäude sichtbar ist.
       drawFenceOnBuildings(ctx, state);
 
+      // Rover auf den Verbindungen (nur Darstellung, ohne reduzierte Bewegung)
+      const stops = reducedMotion ? [] : roverStops(state, logic);
+      if (stops.length) {
+        drawRover(ctx, state, stops, now);
+        ambient = true;
+      }
+
+      // Wetter und Tageszeit als leichter Schleier über der Karte
+      drawEnvironment(ctx, env, now);
+      if (!reducedMotion && (env.weather !== 'clear' || env.night > 0.02)) ambient = true;
+
       // Ausgewähltes Gebäude mit seinen Verbindungen hervorheben
       if (selected) drawSelection(ctx, state, selected);
 
@@ -2342,11 +2546,14 @@
         }
       }
 
+      // Partikel (Bau-Funken, Konfetti) über allem anderen
+      if (drawParticles(now)) animating = true;
+
       // Sanfte Dauer-Animation läuft nur ohne reduzierte Bewegung.
       const ambientOn = ambient && !reducedMotion;
 
       ctx.globalAlpha = 1;
-      return { fast: animating, ambient: ambientOn };
+      return { fast: animating, ambient: ambientOn, env: env };
     }
 
     function getTileAtPoint(clientX, clientY) {
@@ -2364,6 +2571,8 @@
 
     return {
       render,
+      burst,
+      celebrate,
       invalidateTerrain,
       getTileAtPoint,
       width: W,

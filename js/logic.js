@@ -67,7 +67,7 @@
 
   const RESOURCE_NAMES = Object.freeze({
     oxygen: 'Oxygen', food: 'Food', water: 'Water', energy: 'Energy', medicine: 'Medicine',
-    ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater', waste: 'Waste',
+    ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater', waste: 'Waste', research: 'Research',
   });
 
   const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater', pond: 'Pond' });
@@ -111,9 +111,10 @@
     pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
     treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, treat: { powered: 120, unpowered: 60 }, recycle: { powered: 80, unpowered: 40 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 120 wastewater → 80 water', upkeep: '6 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
     recycler: Object.freeze({ id: 'recycler', category: 'industrie', name: 'Recycling Station', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, wasteTreat: { powered: 60, unpowered: 30 }, wastePerMetal: { powered: 30, unpowered: 60 }, icon: 'recycler', accent: '#8de28d', card: 'Cleans 60 waste → 2 metal', upkeep: '6 energy', summary: 'Recycles waste and recovers metal. Keeps hygiene high.' }),
+    lab: Object.freeze({ id: 'lab', category: 'industrie', name: 'Research Lab', cost: { metal: 10, chips: 4 }, workers: 3, energyUse: 8, research: { powered: 3, unpowered: 1 }, icon: 'lab', accent: '#b48cff', card: '+3 research per round · breakthrough at 10', upkeep: '8 energy', summary: 'Runs experiments and collects research points. Every 10 points trigger a breakthrough: bonus metal, semiconductors, medicine and satisfaction.' }),
   });
 
-  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
+  const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'lab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
   // Jedes Verarbeitungsgebäude (Schmelze, Halbleiterwerk, Wasserwerk) schafft bis zu
   // 5 Durchläufe pro Runde – also die Zulieferung von bis zu 5 Quellen.
   const RUNS_PER_PROCESSOR = 5;
@@ -158,7 +159,29 @@
     pondPump: Object.freeze({ terrain: ['pond'], connect: true, waterRole: 'source', needsWaterSource: 'pond' }),
     treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
     recycler: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
+    lab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
   });
+
+  // Ereigniskarten für Einzelspieler-Runden. Jede Karte bietet zwei Entscheidungen
+  // mit einfachen, immer nicht-tödlichen Folgen.
+  const EVENT_CARDS = Object.freeze([
+    Object.freeze({ id: 'dust', title: 'Meteor dust cloud', text: 'A dust cloud from a distant impact drifts over the colony. It carries valuable particles – and a lot of fine grit.', choices: Object.freeze([
+      Object.freeze({ label: 'Collect the dust', result: 'Meteor dust collected: valuable raw materials for the colony.', effects: Object.freeze({ silicon: 4, metal: 6 }) }),
+      Object.freeze({ label: 'Seal the base and windows', result: 'Base sealed: the settlers stay safe and calm.', effects: Object.freeze({ satisfaction: 3 }) }),
+    ]) }),
+    Object.freeze({ id: 'trader', title: 'Wandering trader', text: 'A trader in a patched-up shuttle drops by and offers a quick deal: water for building material.', choices: Object.freeze([
+      Object.freeze({ label: 'Trade 10 water for 12 metal', result: 'Trade done: fresh metal for the warehouse.', effects: Object.freeze({ water: -10, metal: 12 }) }),
+      Object.freeze({ label: 'Politely decline', result: 'The trader moves on. The settlers appreciate the calm routine.', effects: Object.freeze({ satisfaction: 1 }) }),
+    ]) }),
+    Object.freeze({ id: 'pod', title: 'Drifting supply pod', text: 'An old supply pod drifts into orbit around the planet. It could hold spare parts and medicine.', choices: Object.freeze([
+      Object.freeze({ label: 'Bring the pod down', result: 'Pod recovered: spare parts and medicine for the colony.', effects: Object.freeze({ metal: 8, chips: 2, medicine: 1 }) }),
+      Object.freeze({ label: 'Let it drift on', result: 'The pod drifts away. The settlers keep their focus on the colony.', effects: Object.freeze({ satisfaction: 2 }) }),
+    ]) }),
+    Object.freeze({ id: 'festival', title: 'Colony festival', text: 'The settlers ask for an evening off: music, lights and a shared meal in the landing area.', choices: Object.freeze([
+      Object.freeze({ label: 'Hold a festival (12 food)', result: 'The festival lifts the mood across the whole colony.', effects: Object.freeze({ food: -12, satisfaction: 8 }) }),
+      Object.freeze({ label: 'Keep it small', result: 'A quiet evening – the settlers are content.', effects: Object.freeze({ satisfaction: 2 }) }),
+    ]) }),
+  ]);
 
   // ---------------------------------------------------------------------------
   // Tutorial und Level
@@ -557,7 +580,8 @@
       base: { x: BASE_TILE.x, y: BASE_TILE.y },
       round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
       population: { adults: level.startAdults, children: level.startChildren.slice() },
-      resources: Object.assign({ waste: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
+      resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
+      pendingEvent: null,
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
       focus: 'balanced', tutorialStep: 0, log: [],
     };
@@ -1011,6 +1035,8 @@
     if (!Object.prototype.hasOwnProperty.call(FOCUSES, state.focus)) state.focus = 'balanced';
     state.satisfaction = num(state.satisfaction, 0, 100, 50);
     state.health = num(state.health, 0, 100, 50);
+    if (state.pendingEvent && !eventCardFor(state.pendingEvent.id)) state.pendingEvent = null;
+    if (!Object.prototype.hasOwnProperty.call(state, 'pendingEvent')) state.pendingEvent = null;
     if (state.resources && typeof state.resources === 'object') {
       Object.keys(RESOURCE_NAMES).forEach((key) => { state.resources[key] = num(state.resources[key], 0, 1e9, 0); });
     }
@@ -1377,6 +1403,7 @@
     const foodAfter = Math.max(0, foodRaw);
 
     const medicineProduced = scale(fundedClinics * BUILDINGS.clinic.medicine);
+    const researchProduced = scale(on.lab * BUILDINGS.lab.research[mode]);
     const healthFromClinics = scale(fundedClinics * BUILDINGS.clinic.healthBonus[mode]);
     const energyStockAfter = powerShortage ? 0 : r.energy + energyGeneration - energyDemand;
     const waterShortagePeople = waterPeople < needPeopleServed || cutOffHomes > 0;
@@ -1401,6 +1428,7 @@
       waste: { before: r.waste, produced: wasteProduced, capacity: wasteCap, treated: wasteTreated, after: wasteAfter, net: wasteAfter - r.waste, metal: recycledMetal, limit: WASTE_LIMIT, hygienePenalty: wastePenalty, over: wasteOver },
       hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
       medicine: { produced: medicineProduced, clinics: fundedClinics },
+      research: { produced: researchProduced },
       healthFromClinics,
       ore: { mined: oreMined, used: oreUsed, net: oreMined - oreUsed, after: r.ore + oreMined - oreUsed },
       silicon: { mined: siliconMined, used: siliconUsed, net: siliconMined - siliconUsed, after: r.silicon + siliconMined - siliconUsed },
@@ -1552,7 +1580,16 @@
     let medicine = before.medicine + flow.medicine.produced;
     let metal = Math.max(0, before.metal + flow.metal.produced + flow.metal.recycled - flow.maintenance.paidMetal);
     let chips = before.chips + flow.chips.produced;
-    let satisfactionDelta = satisfactionDeltaFor(flow, focus);
+    // Forschungspunkte: Alle 10 Punkte gibt es einen Durchbruch mit Bonusmaterial.
+    let research = (before.research || 0) + flow.research.produced;
+    const breakthroughs = Math.floor(research / 10);
+    if (breakthroughs > 0) {
+      research -= breakthroughs * 10;
+      metal += breakthroughs * 15;
+      chips += breakthroughs * 3;
+      medicine += breakthroughs * 1;
+    }
+    let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
     let healthDelta = healthDeltaFor(flow, focus);
     const pop = { adults: state.population.adults, children: state.population.children.slice() };
 
@@ -1661,7 +1698,7 @@
     state.resources = {
       oxygen, food, water, energy, medicine,
       ore: flow.ore.after, silicon: flow.silicon.after, ice: flow.ice.after, metal, chips,
-      wastewater: flow.wastewater.after, waste: flow.waste.after,
+      wastewater: flow.wastewater.after, waste: flow.waste.after, research,
     };
     state.population = pop;
     state.satisfaction = satisfaction;
@@ -1686,12 +1723,20 @@
       satisfactionAfter: satisfaction, healthAfter: health,
       capacity: flow.housing.servedCapacity, housing: flow.housing, focus: focus.id, phase: state.phase, levelTarget: level.target,
       work: flow.work, waste: flow.waste, hygiene: flow.hygiene,
-      roundsCompleted: state.roundsCompleted,
+      roundsCompleted: state.roundsCompleted, breakthroughs,
       maintenance: { paidMetal: flow.maintenance.paidMetal, paid: flow.maintenance.paid, due: flow.maintenance.due, decayed: decayed, ruined: ruined },
     };
 
     if (state.phase === 'playing') state.round += 1;
     result.roundAfter = state.round;
+    // Ereigniskarte für die neue Runde ziehen: nur im Einzelspieler und nicht im Tutorial.
+    state.pendingEvent = null;
+    if (state.phase === 'playing' && !state.mp && !level.tutorial && state.round >= 2) {
+      if (nextRandom(state) < 0.32) {
+        const pick = Math.floor(nextRandom(state) * EVENT_CARDS.length) % EVENT_CARDS.length;
+        state.pendingEvent = { id: EVENT_CARDS[pick].id };
+      }
+    }
 
     let msg = describeRound(result);
     if (getLevel(state).tutorial && state.phase === 'playing') {
@@ -1703,6 +1748,35 @@
     if (state.log.length > 5) state.log.shift();
     syncTutorial(state);
     return result;
+  }
+
+  function eventCardFor(id) {
+    for (let i = 0; i < EVENT_CARDS.length; i += 1) if (EVENT_CARDS[i].id === id) return EVENT_CARDS[i];
+    return null;
+  }
+
+  // Wendet die gewählte Ereigniskarte an. Vorräte sinken nie unter 0,
+  // Zufriedenheit und Gesundheit bleiben zwischen 0 und 100.
+  function applyEventChoice(state, choiceIndex) {
+    if (!state || !state.pendingEvent) return null;
+    const card = eventCardFor(state.pendingEvent.id);
+    const choice = card && card.choices[choiceIndex];
+    if (!choice) return null;
+    const deltas = {};
+    Object.keys(choice.effects).forEach(function (key) {
+      const change = choice.effects[key];
+      if (key === 'satisfaction' || key === 'health') {
+        const before = state[key];
+        state[key] = clamp(before + change, 0, 100);
+        deltas[key] = state[key] - before;
+      } else {
+        const before = state.resources[key] || 0;
+        state.resources[key] = Math.max(0, before + change);
+        deltas[key] = state.resources[key] - before;
+      }
+    });
+    state.pendingEvent = null;
+    return { card, choice, deltas };
   }
 
   // ---------------------------------------------------------------------------
@@ -1737,6 +1811,7 @@
     };
     // Verschleiß ohne Ruine hängen wir an jede Rundenmeldung an, damit er nie untergeht.
     if (mnt.decayed.length > 0 && mnt.ruined.length === 0) extras.push(tr('{names}: no metal for maintenance – wearing out', { names: maintenanceNames(mnt.decayed) }));
+    if (result.breakthroughs > 0) extras.push(tr('Research breakthrough ×{count}: bonus metal, semiconductors, medicine and satisfaction.', { count: result.breakthroughs }));
     const extra = extras.length ? ' ' + extras.join(', ') + '.' : '';
 
     if (result.phase === 'lost') {
@@ -2223,6 +2298,7 @@
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
     tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,
     computeFlow, forecast, resolveRound, describeRound, describePlacementFailure, describeSelection, describePlacement,
+    EVENT_CARDS, eventCardFor, applyEventChoice,
     balanceText, signed, costText, generateTerrain,
   };
 });

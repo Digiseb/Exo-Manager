@@ -40,7 +40,7 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb454'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%231b1308'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='9' transform='rotate(-24 32 32)' fill='none' stroke='%231b1308' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=1.23.1">
+  <link rel="stylesheet" href="styles.css?v=1.24.0">
 </head>
 <body>
   <!-- Icon-Sprite: alles aus Canvas-Formen bzw. Inline-SVG, keine externen Assets -->
@@ -93,6 +93,9 @@
       <symbol id="b-standard" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8M12 8v8"/></symbol>
       <symbol id="i-path" viewBox="0 0 24 24"><path d="M3 19c4-1 5-3.5 8-6s6-2.5 10-4"/><path d="M4.5 14.5 7 13M10 11.5l2.4 1.8M15.5 8.6l2.2 2"/><path d="M5 21c3.5-1.2 5.5-2.6 8-4.6s5.5-2.6 8.5-3.4"/></symbol>
       <symbol id="i-cable" viewBox="0 0 24 24"><path d="M3 17c3.5 0 4-7 8-7s4.5 5 8 5c1.2 0 1.8-.8 2-2"/><rect x="2" y="14.8" width="4" height="4.4" rx="1.2" fill="currentColor" stroke="none"/><circle cx="20.5" cy="8" r="1.8" fill="currentColor" stroke="none"/><path d="M13 4.5 10.8 8h2.6L11.4 11"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4v-5Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+      <symbol id="b-lab" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.5L4.5 19a1.6 1.6 0 0 0 1.4 2.4h12.2A1.6 1.6 0 0 0 19.5 19L14 9.5V3"/><path d="M7.5 15h9"/><circle cx="11" cy="18" r="1" fill="currentColor" stroke="none"/><circle cx="14.5" cy="17.4" r="0.8" fill="currentColor" stroke="none"/></symbol>
       <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M3 8h7a4 4 0 0 1 4 4v1a4 4 0 0 0 4 4h3"/><path d="M6 5.5v5M18 14.5v5"/><path d="M3 5.5h4v5H3zM17 14.5h4v5h-4z" fill="currentColor" stroke="none"/><path d="M12.5 6.5c1.3 1.5 2 2.5 2 3.5a2 2 0 0 1-4 0c0-1 .7-2 2-3.5Z" fill="currentColor" stroke="none"/></symbol>
     </defs>
   </svg>
@@ -218,6 +221,7 @@
           </div>
           <div class="home-block home-guide-block">
             <button class="home-guide" id="home-guide" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"/></svg><span class="home-guide-txt" data-i18n="Read the game guide">Read the game guide</span><span class="home-guide-arrow" aria-hidden="true">→</span></button>
+            <button class="home-guide" id="home-stats" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg><span class="home-guide-txt" data-i18n="Achievements &amp; statistics">Achievements &amp; statistics</span><span class="home-guide-arrow" aria-hidden="true">→</span></button>
           </div>
           <div class="home-divider" aria-hidden="true"></div>
           <div class="home-block">
@@ -304,6 +308,14 @@
         <h2 class="start-title" id="start-saves-title"><span data-i18n="Saved games">Saved games</span> <span class="start-sub-note" id="save-count"></span></h2>
         <div class="resume-list" id="resume-list"></div>
       </section>
+      <section class="start-panel start-stats-panel start-subview" id="start-stats-panel" hidden aria-labelledby="start-stats-title">
+        <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
+        <h2 class="start-title" id="start-stats-title" data-i18n="Achievements &amp; statistics">Achievements &amp; statistics</h2>
+        <h3 class="start-sub"><span data-i18n="Statistics">Statistics</span></h3>
+        <div class="stats-grid" id="stats-grid"></div>
+        <h3 class="start-sub"><span data-i18n="Achievements">Achievements</span> <span class="start-sub-note" id="ach-count"></span></h3>
+        <ul class="ach-list" id="ach-list"></ul>
+      </section>
       <section class="start-panel mp-panel start-subview" id="mp-panel" hidden aria-labelledby="mp-title">
         <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
         <h2 class="start-title" id="mp-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="start-sub-note" data-i18n="2–4 players on one planet">2–4 players on one planet</span></h2>
@@ -339,7 +351,7 @@
       </section>
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
-      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.23.1</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
+      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.24.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
     </main>
   </div>
 
@@ -367,6 +379,7 @@
             <span class="sr-only" data-i18n="Language">Language</span>
             <select id="lang-select-game" aria-label="Language" data-i18n-aria-label="Language"></select>
           </label>
+          <button id="sound-toggle" class="mini-btn" type="button" aria-pressed="true" title="Sound on" aria-label="Sound on"><svg class="icon" viewBox="0 0 24 24"><use id="sound-icon" href="#i-sound"/></svg><span id="sound-label">Sound on</span></button>
           <button id="open-guide" class="mini-btn" type="button" title="Open the game guide" data-i18n-title="Open the game guide" aria-label="Open the game guide" data-i18n-aria-label="Open the game guide"><svg class="icon" viewBox="0 0 24 24"><use href="#i-info"/></svg><span data-i18n="Guide">Guide</span></button>
           <button id="save-game" class="mini-btn" type="button" title="Save the current game" data-i18n-title="Save the current game" aria-label="Save the current game" data-i18n-aria-label="Save the current game"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="Save">Save</span></button>
           <button id="to-start" class="mini-btn" type="button" title="Back to the start page (the game is saved automatically)" data-i18n-title="Back to the start page (the game is saved automatically)" aria-label="Back to the start page (the game is saved automatically)" data-i18n-aria-label="Back to the start page (the game is saved automatically)"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-i18n="Start page">Start page</span></button>
@@ -382,6 +395,7 @@
         <span class="stock-chip tone-med" id="stock-chip-medicine"><svg class="icon" viewBox="0 0 24 24"><use href="#i-med"/></svg><span data-i18n="Medicine">Medicine</span> <b id="stock-medicine">0</b></span>
         <span class="stock-chip tone-warn" id="stock-chip-wastewater"><svg class="icon" viewBox="0 0 24 24"><use href="#i-wastewater"/></svg><span data-i18n="Wastewater">Wastewater</span> <b id="stock-wastewater">0</b></span>
         <span class="stock-chip" id="stock-chip-waste"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg><span data-i18n="Waste">Waste</span> <b id="stock-waste">0</b></span>
+        <span class="stock-chip" id="stock-chip-research"><svg class="icon" viewBox="0 0 24 24"><use href="#b-lab"/></svg><span data-i18n="Research">Research</span> <b id="stock-research">0</b></span>
         <span class="stock-note" data-i18n="Building costs stock · Facilities need a connection">Building costs stock · Facilities need a connection</span>
       </div>
     </header>
@@ -412,6 +426,7 @@
           <div class="canvas-shell" id="canvas-shell">
             <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows" aria-describedby="map-help" aria-keyshortcuts="M"></canvas>
             <div class="map-tag map-tag-left"><span class="live-dot"></span><span id="sector-label" data-i18n="Sector 7G · Surface">Sector 7G · Surface</span></div>
+            <div class="map-tag map-tag-weather" id="weather-label"></div>
             <div class="map-tag map-tag-right" id="tile-readout" role="status" aria-live="off" aria-atomic="true">Field —</div>
           </div>
         </div>
@@ -580,6 +595,17 @@
     </div>
   </div>
 
+  <div class="overlay event-overlay" id="event-overlay" hidden>
+    <div class="event-dialog" role="dialog" aria-modal="true" aria-labelledby="event-title">
+      <span class="eyebrow" id="event-eyebrow"></span>
+      <h2 id="event-title">…</h2>
+      <p class="event-text" id="event-text"></p>
+      <div class="event-choices" id="event-choices"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
   <div class="overlay guide-overlay" id="guide-overlay" hidden>
     <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title" tabindex="-1">
       <div class="guide-head">
@@ -590,6 +616,6 @@
     </div>
   </div>
 
-  <script src="js/app.bundle.js?v=1.23.1" defer></script>
+  <script src="js/app.bundle.js?v=1.24.0" defer></script>
 </body>
 </html>

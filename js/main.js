@@ -11,13 +11,14 @@
   const I = window.Exo.input;
   const P = window.Exo.profile;
   const T = window.Exo.i18n;
+  const A = window.Exo.audio || { play: function () {}, setEnabled: function () {}, isEnabled: function () { return true; } };
   const MP = window.Exo.mp || {
     available: function () { return Promise.resolve(false); },
     getSession: function () { return null; }, setSession: function () {}, clearSession: function () {},
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.23.1';
+  const APP_VERSION = '1.24.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -25,10 +26,26 @@
     home: 'b-home', oxygen: 'b-oxygen', greenhouse: 'b-greenhouse', clinic: 'b-clinic', solar: 'i-solar', wind: 'i-wind',
     mine: 'i-pick', siliconMine: 'i-silicon', iceDrill: 'i-drill', smelter: 'i-flame', fab: 'b-fab', waterPlant: 'i-water',
     wellPump: 'i-pipe', pondPump: 'i-water',
-    treatment: 'b-treatment', recycler: 'i-recycle', fence: 'b-fence', link: 'i-cable',
+    treatment: 'b-treatment', recycler: 'i-recycle', lab: 'b-lab', fence: 'b-fence', link: 'i-cable',
   };
   const TONE_ICONS = { info: 'i-info', good: 'i-good', warn: 'i-warn', bad: 'i-bad' };
   const HOTKEY_LABELS = ['1', '2', '3', '4', '5', '6'];
+  const ACHIEVEMENTS = [
+    { id: 'first_build', title: 'First building', desc: 'Build your first building.' },
+    { id: 'ten_buildings', title: 'Master builder', desc: 'Build ten buildings in total.' },
+    { id: 'pop_10', title: 'Growing colony', desc: 'Reach 10 residents in one colony.' },
+    { id: 'round_10', title: 'Steady hand', desc: 'Complete ten rounds.' },
+    { id: 'event_1', title: 'Decision maker', desc: 'Resolve an event card.' },
+    { id: 'mission_1', title: 'Mission accomplished', desc: 'Complete a campaign mission.' },
+    { id: 'all_missions', title: 'Coloniser', desc: 'Complete all campaign missions.' },
+  ];
+  const STAT_DEFS = [
+    { id: 'buildingsBuilt', label: 'Buildings built' },
+    { id: 'roundsPlayed', label: 'Rounds played' },
+    { id: 'eventsResolved', label: 'Event cards resolved' },
+    { id: 'bestPopulation', label: 'Best population' },
+    { id: 'missionsWon', label: 'Campaign missions completed' },
+  ];
 
   const el = {};
   let state = null;
@@ -73,6 +90,87 @@
   // Ein Timer zeichnet sie mehrmals pro Sekunde neu, statt jeden Frame voll zu rendern.
   const AMBIENT_FRAME_MS = 250;
   let ambientTimer = 0;
+  let weatherKey = '';
+  function updateWeatherLabel(env) {
+    if (!el.weatherLabel || !env) return;
+    const key = env.dayPart + '|' + env.weather;
+    if (key === weatherKey) return;
+    weatherKey = key;
+    const days = { morning: 'Morning', day: 'Day', evening: 'Evening', night: 'Night' };
+    const weathers = { clear: 'Clear', dust: 'Dust', rain: 'Rain' };
+    el.weatherLabel.textContent = tr(days[env.dayPart] || 'Day') + ' · ' + tr(weathers[env.weather] || 'Clear');
+  }
+  function updateSoundButton() {
+    const btn = $('sound-toggle');
+    if (!btn) return;
+    const on = A.isEnabled();
+    const label = on ? tr('Sound on') : tr('Sound off');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.title = label;
+    btn.setAttribute('aria-label', label);
+    if ($('sound-label')) $('sound-label').textContent = label;
+    if ($('sound-icon')) $('sound-icon').setAttribute('href', on ? '#i-sound' : '#i-mute');
+  }
+  function toggleSound() {
+    A.setEnabled(!A.isEnabled());
+    profile.sound = A.isEnabled();
+    profile = P.saveProfile(profile);
+    updateSoundButton();
+    if (A.isEnabled()) A.play('click');
+  }
+  function toast(title, text) {
+    if (!el.toastStack) return;
+    const node = document.createElement('div');
+    node.className = 'toast';
+    node.innerHTML = '<b>' + escapeHtml(title) + '</b><span>' + escapeHtml(text) + '</span>';
+    el.toastStack.appendChild(node);
+    window.setTimeout(function () { node.classList.add('is-out'); }, 4200);
+    window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 4800);
+  }
+  function statAdd(key, amount) {
+    if (!profile.stats) profile.stats = {};
+    profile.stats[key] = (profile.stats[key] || 0) + amount;
+  }
+  function statMax(key, value) {
+    if (!profile.stats) profile.stats = {};
+    if ((profile.stats[key] || 0) < value) profile.stats[key] = value;
+  }
+  function unlockAchievement(id) {
+    if (!profile.achievements) profile.achievements = {};
+    if (profile.achievements[id]) return;
+    const def = ACHIEVEMENTS.filter(function (a) { return a.id === id; })[0];
+    if (!def) return;
+    profile.achievements[id] = true;
+    profile = P.saveProfile(profile);
+    toast(tr('Achievement unlocked'), tr(def.title));
+    A.play('achievement');
+  }
+  function checkAchievements() {
+    if (!profile.achievements) profile.achievements = {};
+    const s = profile.stats || {};
+    if ((s.buildingsBuilt || 0) >= 1) unlockAchievement('first_build');
+    if ((s.buildingsBuilt || 0) >= 10) unlockAchievement('ten_buildings');
+    if ((s.bestPopulation || 0) >= 10) unlockAchievement('pop_10');
+    if ((s.roundsPlayed || 0) >= 10) unlockAchievement('round_10');
+    if ((s.eventsResolved || 0) >= 1) unlockAchievement('event_1');
+    if ((s.missionsWon || 0) >= 1) unlockAchievement('mission_1');
+    if (L.LEVELS.every(function (level) { return profile.completed[level.id]; })) unlockAchievement('all_missions');
+    if (P.currentUser()) profile = P.saveProfile(profile);
+  }
+  function renderStats() {
+    if (!el.statsGrid || !el.achList) return;
+    const s = profile.stats || {};
+    el.statsGrid.innerHTML = STAT_DEFS.map(function (def) {
+      return '<div class="stat-cell"><span>' + escapeHtml(tr(def.label)) + '</span><b>' + (s[def.id] || 0) + '</b></div>';
+    }).join('');
+    let unlocked = 0;
+    el.achList.innerHTML = ACHIEVEMENTS.map(function (a) {
+      const done = Boolean(profile.achievements && profile.achievements[a.id]);
+      if (done) unlocked += 1;
+      return '<li class="ach-item' + (done ? ' is-done' : '') + '"><span class="ach-mark">' + (done ? '✓' : '·') + '</span><div><b>' + escapeHtml(tr(a.title)) + '</b><span>' + escapeHtml(tr(a.desc)) + '</span></div></li>';
+    }).join('');
+    if (el.achCount) el.achCount.textContent = unlocked + ' / ' + ACHIEVEMENTS.length;
+  }
   function scheduleAmbient() {
     if (ambientTimer) return;
     ambientTimer = window.setTimeout(function () {
@@ -95,6 +193,7 @@
         selected = { x: sel.x, y: sel.y, type: sel.type, connected: !rule.connect || Boolean(status && status.connected) };
       }
       const out = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing, world: mpActive() && state.mp ? state.mp.world : null });
+      updateWeatherLabel(out && out.env);
       if (out && out.fast) scheduleDraw();
       else if (out && out.ambient) scheduleAmbient();
     });
@@ -385,6 +484,7 @@
     const check = L.canPlace(state, type, tile.x, tile.y);
     if (!check.ok) {
       const hint = L.describePlacementFailure(check, state, type);
+      A.play('error');
       setHint(hint.tone, hint.text, hint.detail);
       if (check.reason === 'cost') { selectedTool = null; renderBuildCards(); refreshHoverValid(); scheduleDraw(); }
       return;
@@ -395,11 +495,14 @@
         if (!mp || !state) return;
         if (!res.ok) {
           const fail = L.describePlacementFailure({ ok: false, reason: res.error || 'place' }, state, type);
+          A.play('error');
           setHint(fail.tone, fail.text, fail.detail);
           return;
         }
         if (L.missingCosts(state, type)) { selectedTool = null; renderBuildCards(); }
         refreshHoverValid();
+        A.play(L.isNetTool(type) ? 'link' : 'place');
+        if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
         const hint = L.describePlacement(type, state);
         setHint(hint.tone, hint.text, hint.detail);
         scheduleDraw();
@@ -411,6 +514,12 @@
     if (L.missingCosts(state, type)) selectedTool = null;
     refreshHoverValid();
     renderBuildCards();
+    A.play(L.isNetTool(type) ? 'link' : 'place');
+    if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
+    if (result.building) {
+      statAdd('buildingsBuilt', 1);
+      checkAchievements();
+    }
     updateUI();
     autoSave();
     const hint = L.describePlacement(type, state);
@@ -443,6 +552,7 @@
 
   function handleNextRound() {
     if (!state || state.phase !== 'playing') return;
+    if (state.pendingEvent) { showEventCard(); return; }
     if (mpActive()) {
       selectedTool = null;
       hoverValid = false;
@@ -462,16 +572,64 @@
     const result = L.resolveRound(state);
     if (!result) return;
     if (state.phase === 'won' && state.mode !== 'sandbox') recordLevelWon();
+    statAdd('roundsPlayed', 1);
+    statMax('bestPopulation', L.getPopulation(state).total);
+    checkAchievements();
     if (state.phase === 'playing') autoSave();
     else P.clearAutosave();
     renderBuildCards();
     updateUI();
     const msg = result.message;
     setHint(msg.tone, msg.text, msg.detail);
+    A.play(state.phase === 'won' ? 'win' : state.phase === 'lost' ? 'lose' : 'round');
+    if (state.phase === 'won' && renderer) renderer.celebrate();
     if (state.phase !== 'playing') {
       showEndOverlay();
       hover = null;
+    } else if (state.pendingEvent) {
+      showEventCard();
     }
+    refreshHoverValid();
+    scheduleDraw();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Ereigniskarten
+  // ---------------------------------------------------------------------------
+
+  function showEventCard() {
+    if (!state || !state.pendingEvent || !el.eventOverlay) return;
+    const card = L.eventCardFor(state.pendingEvent.id);
+    if (!card) { state.pendingEvent = null; return; }
+    el.eventEyebrow.textContent = tr('Event card');
+    el.eventTitle.textContent = tr(card.title);
+    el.eventText.textContent = tr(card.text);
+    el.eventChoices.innerHTML = card.choices.map(function (choice, index) {
+      return '<button type="button" class="event-choice" data-choice="' + index + '"><b>' + escapeHtml(tr(choice.label)) + '</b><span>' + escapeHtml(tr(choice.result)) + '</span></button>';
+    }).join('');
+    el.eventOverlay.hidden = false;
+    const first = el.eventChoices.querySelector('button');
+    if (first) window.setTimeout(function () { first.focus(); }, 40);
+  }
+
+  function chooseEvent(index) {
+    if (!state || !state.pendingEvent) return;
+    const res = L.applyEventChoice(state, index);
+    if (!res) return;
+    if (el.eventOverlay) el.eventOverlay.hidden = true;
+    statAdd('eventsResolved', 1);
+    checkAchievements();
+    autoSave();
+    const parts = [];
+    Object.keys(res.deltas).forEach(function (key) {
+      if (!res.deltas[key]) return;
+      const name = key === 'satisfaction' ? tr('Satisfaction') : key === 'health' ? tr('Health') : tr(L.RESOURCE_NAMES[key] || key);
+      parts.push((res.deltas[key] > 0 ? '+' : '−') + Math.abs(res.deltas[key]) + ' ' + name);
+    });
+    setHint('info', tr(res.card.title), tr(res.choice.result) + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
+    A.play('click');
+    if (renderer) renderer.burst(state.base.x, state.base.y, '#b48cff', 10);
+    updateUI();
     refreshHoverValid();
     scheduleDraw();
   }
@@ -480,6 +638,7 @@
     const level = L.getLevel(state);
     const outcome = P.markLevelWon(profile, level.id);
     if (outcome.newlyCompleted) {
+      statAdd('missionsWon', 1);
       profile = P.saveProfile(profile);
       state.unlockedLevelId = outcome.unlocked || null;
     }
@@ -830,6 +989,8 @@
     prevRes = {};
     el.overlay.hidden = true;
     if (el.guideOverlay) el.guideOverlay.hidden = true;
+    if (el.eventOverlay) el.eventOverlay.hidden = true;
+    weatherKey = '';
     renderBuildingInfo();
     if (renderer) renderer.invalidateTerrain();
     el.tutorialList.hidden = true;
@@ -854,6 +1015,7 @@
     }
     autoSave();
     scheduleDraw();
+    if (state.pendingEvent) window.setTimeout(showEventCard, 80);
   }
 
   // Startanimation: Landekapsel auf der Basis (nur bei neuen Spielen, nicht beim Laden).
@@ -1609,7 +1771,9 @@
     el.startNew.hidden = !(user && startView === 'new');
     el.startSaves.hidden = !(user && startView === 'saves');
     el.mpPanel.hidden = startView !== 'mp';
-    el.startFoot.hidden = startView === 'home' || startView === 'mp';
+    if (el.startStats) el.startStats.hidden = startView !== 'stats';
+    el.startFoot.hidden = startView === 'home' || startView === 'mp' || startView === 'stats';
+    if (startView === 'stats') renderStats();
     renderAuth();
     renderMpStart();
     if (user && startView === 'new') {
@@ -1753,11 +1917,14 @@
     if (state && state.phase === 'playing') autoSave();
     if (renderer && el.startScreen.hidden) renderer.invalidateTerrain();
     el.overlay.hidden = true;
+    if (el.eventOverlay) el.eventOverlay.hidden = true;
     el.app.hidden = true;
     el.startScreen.hidden = false;
     // Ein beendetes Multiplayer-Spiel wird beim Verlassen abgeschlossen.
     if (mp && mp.view && mp.view.room.status === 'ended') mpCloseSession();
     profile = P.loadProfile();
+    A.setEnabled(profile.sound !== false);
+    updateSoundButton();
     pendingAccount = null;
     authIntent = 'new';
     startView = 'home';
@@ -1884,8 +2051,8 @@
     setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
 
     // Lager (inklusive Medikamente)
-    ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste'].forEach(function (key) {
-      $( 'stock-' + key).textContent = r[key];
+    ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste', 'research'].forEach(function (key) {
+      $( 'stock-' + key).textContent = r[key] || 0;
     });
     const medChip = $('stock-chip-medicine');
     if (medChip) medChip.classList.toggle('is-warn', !ev.infection.safe && ev.infection.chance >= 0.2);
@@ -2275,6 +2442,17 @@
     el.startHome = $('start-home');
     el.startNew = $('start-new-panel');
     el.startSaves = $('start-saves-panel');
+    el.startStats = $('start-stats-panel');
+    el.statsGrid = $('stats-grid');
+    el.achList = $('ach-list');
+    el.achCount = $('ach-count');
+    el.eventOverlay = $('event-overlay');
+    el.eventEyebrow = $('event-eyebrow');
+    el.eventTitle = $('event-title');
+    el.eventText = $('event-text');
+    el.eventChoices = $('event-choices');
+    el.toastStack = $('toast-stack');
+    el.weatherLabel = $('weather-label');
     el.langButtons = $('lang-buttons');
     el.startFoot = $('start-foot');
     el.startManager = $('start-manager');
@@ -2360,6 +2538,12 @@
     if ($('home-new')) $('home-new').addEventListener('click', function () { openStartView('new', el.startNew); });
     if ($('home-continue')) $('home-continue').addEventListener('click', function () { openStartView('saves', el.startSaves); });
     if ($('home-mp')) $('home-mp').addEventListener('click', function () { openStartView('mp', el.mpPanel); });
+    if ($('home-stats')) $('home-stats').addEventListener('click', function () { openStartView('stats', el.startStats); });
+    if ($('sound-toggle')) $('sound-toggle').addEventListener('click', toggleSound);
+    if (el.eventChoices) el.eventChoices.addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('[data-choice]') : null;
+      if (btn) chooseEvent(Number(btn.getAttribute('data-choice')));
+    });
     Array.prototype.forEach.call(document.querySelectorAll('[data-start-back]'), function (btn) {
       btn.addEventListener('click', backToStartHome);
     });
@@ -2669,6 +2853,8 @@
       MP.captureSessionLink();
 
       // startLevel(0) wird nicht mehr automatisch aufgerufen: zuerst die Startseite zeigen.
+      A.setEnabled(profile.sound !== false);
+      updateSoundButton();
       updateBrand();
       showStart();
       // Laufende Multiplayer-Sitzung (z. B. nach Neuladen) wieder aufnehmen.

@@ -10,6 +10,23 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.24.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Klänge: Alle Geräusche (Bauen, Fehler, Rundenende, Ereignis, Erfolg, Sieg, Niederlage) werden mit der Web Audio API erzeugt – ohne Dateien und ohne externe Quellen. Der Knopf „Ton an / Ton aus“ oben im Kopfbereich schaltet den Ton um; die Einstellung bleibt im Profil gespeichert.
+- Bau-Funken und Konfetti: Nach jedem Bau und bei einer gewonnenen Mission sprühen kurze Partikel über der Karte.
+- Tageszeit und Wetter auf der Karte: Ein langsamer Tag-Nacht-Wechsel und wechselnder Staub oder Regen ändern nur die Darstellung. Eine kleine Anzeige über der Karte zeigt Tageszeit und Wetter. Reduzierte Bewegung schaltet die Effekte ab.
+- Rover: Ein kleiner Rover pendelt auf den Verbindungen zwischen Basis und angeschlossenen Gebäuden.
+- Ereigniskarten für Einzelspieler: Ab der zweiten Runde kann nach einer Runde eine Karte erscheinen (nicht im Tutorial und nicht im Multiplayer). Zwei Entscheidungen mit nicht-tödlichen Folgen stehen zur Wahl; die Runde lässt sich erst nach der Wahl fortsetzen. Der Stand bleibt im Spielstand erhalten.
+- Forschungslabor: Neues Gebäude in der Kategorie Industrie. Es sammelt Forschungspunkte (+3 pro Runde). Alle 10 Punkte lösen einen Durchbruch mit Bonus an Metall, Halbleitern, Medikamenten und Zufriedenheit aus. Forschungspunkte stehen im Lager.
+- Erfolge und Statistik: Sieben Erfolge (z. B. erstes Gebäude, zehn Gebäude, zehn Runden, Ereigniskarte, Missionen) und fünf Zähler. Erfolge erscheinen als Hinweis im Spiel; auf der Startseite öffnet „Erfolge & Statistik“ die Übersicht.
+
+### Geändert
+
+- README nennt die neuen Funktionen und 17 Gebäude (Deutsch und Englisch).
+- `js/audio.js` ist neu und wird in `js/app.bundle.js` eingebunden.
+
 ## [1.23.1] – 2026-12-20
 
 ### Behoben

@@ -23,6 +23,7 @@ const SOURCES = [
   'js/input.js',
   'js/profile.js',
   'js/mp.js',
+  'js/audio.js',
   'js/main.js',
 ];
 const OUT = 'js/app.bundle.js';

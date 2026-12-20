@@ -236,7 +236,7 @@
   // ---------------------------------------------------------------------------
 
   function defaultProfile() {
-    return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '', gameMode: 'standard' };
+    return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '', gameMode: 'standard', sound: true, achievements: {}, stats: {} };
   }
 
   function normalizeProfile(raw) {
@@ -251,6 +251,16 @@
     base.gameMode = (L && L.GAME_MODES && L.GAME_MODES[raw.gameMode]) ? raw.gameMode : 'standard';
     if (raw.completed && typeof raw.completed === 'object') {
       Object.keys(raw.completed).forEach(function (id) { if (raw.completed[id]) base.completed[id] = true; });
+    }
+    base.sound = raw.sound !== false;
+    if (raw.achievements && typeof raw.achievements === 'object') {
+      Object.keys(raw.achievements).forEach(function (id) { if (raw.achievements[id]) base.achievements[id] = true; });
+    }
+    if (raw.stats && typeof raw.stats === 'object') {
+      Object.keys(raw.stats).forEach(function (id) {
+        const value = raw.stats[id];
+        if (typeof value === 'number' && isFinite(value) && value >= 0) base.stats[id] = Math.floor(value);
+      });
     }
     return base;
   }

@@ -1,4 +1,4 @@
-/* Exo-Manager 1.23.1 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.24.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -281,7 +281,7 @@ const OPTIMAL_OCCUPANCY_MIN = 0.8;
 const MAINTENANCE = Object.freeze({ cost: Object.freeze({ metal: 1 }), interval: 2, baseWear: 20 });
 const RESOURCE_NAMES = Object.freeze({
 oxygen: 'Oxygen', food: 'Food', water: 'Water', energy: 'Energy', medicine: 'Medicine',
-ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater', waste: 'Waste',
+ore: 'Ore', silicon: 'Silicon', ice: 'Ice', metal: 'Metal', chips: 'Semiconductors', wastewater: 'Wastewater', waste: 'Waste', research: 'Research',
 });
 const TERRAIN_NAMES = Object.freeze({ basalt: 'Rock', regolith: 'Gravel', sand: 'Sand', crater: 'Crater', pond: 'Pond' });
 const DEPOSIT_NAMES = Object.freeze({ ore: 'ore deposit', silicon: 'silicon deposit', ice: 'ice deposit' });
@@ -319,8 +319,9 @@ wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Wel
 pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
 treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, treat: { powered: 120, unpowered: 60 }, recycle: { powered: 80, unpowered: 40 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 120 wastewater → 80 water', upkeep: '6 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
 recycler: Object.freeze({ id: 'recycler', category: 'industrie', name: 'Recycling Station', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, wasteTreat: { powered: 60, unpowered: 30 }, wastePerMetal: { powered: 30, unpowered: 60 }, icon: 'recycler', accent: '#8de28d', card: 'Cleans 60 waste → 2 metal', upkeep: '6 energy', summary: 'Recycles waste and recovers metal. Keeps hygiene high.' }),
+lab: Object.freeze({ id: 'lab', category: 'industrie', name: 'Research Lab', cost: { metal: 10, chips: 4 }, workers: 3, energyUse: 8, research: { powered: 3, unpowered: 1 }, icon: 'lab', accent: '#b48cff', card: '+3 research per round · breakthrough at 10', upkeep: '8 energy', summary: 'Runs experiments and collects research points. Every 10 points trigger a breakthrough: bonus metal, semiconductors, medicine and satisfaction.' }),
 });
-const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
+const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'lab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
 const RUNS_PER_PROCESSOR = 5;
 const UTILITIES = Object.freeze({
 link: Object.freeze({ id: 'link', category: 'basis', name: 'Connection', cost: Object.freeze({ metal: 2 }), icon: 'link', accent: '#e8d8b0', card: 'Connects buildings to the base · carries path, power and water', upkeep: 'No upkeep', summary: 'Connects a tile to the base. Each connection tile carries path, power cable and water pipe together. Buildings that stand directly next to each other are connected automatically and pass the connection on.' }),
@@ -349,7 +350,26 @@ wellPump: Object.freeze({ terrain: ['basalt', 'regolith', 'sand'], connect: true
 pondPump: Object.freeze({ terrain: ['pond'], connect: true, waterRole: 'source', needsWaterSource: 'pond' }),
 treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'source' }),
 recycler: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
+lab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
 });
+const EVENT_CARDS = Object.freeze([
+Object.freeze({ id: 'dust', title: 'Meteor dust cloud', text: 'A dust cloud from a distant impact drifts over the colony. It carries valuable particles – and a lot of fine grit.', choices: Object.freeze([
+Object.freeze({ label: 'Collect the dust', result: 'Meteor dust collected: valuable raw materials for the colony.', effects: Object.freeze({ silicon: 4, metal: 6 }) }),
+Object.freeze({ label: 'Seal the base and windows', result: 'Base sealed: the settlers stay safe and calm.', effects: Object.freeze({ satisfaction: 3 }) }),
+]) }),
+Object.freeze({ id: 'trader', title: 'Wandering trader', text: 'A trader in a patched-up shuttle drops by and offers a quick deal: water for building material.', choices: Object.freeze([
+Object.freeze({ label: 'Trade 10 water for 12 metal', result: 'Trade done: fresh metal for the warehouse.', effects: Object.freeze({ water: -10, metal: 12 }) }),
+Object.freeze({ label: 'Politely decline', result: 'The trader moves on. The settlers appreciate the calm routine.', effects: Object.freeze({ satisfaction: 1 }) }),
+]) }),
+Object.freeze({ id: 'pod', title: 'Drifting supply pod', text: 'An old supply pod drifts into orbit around the planet. It could hold spare parts and medicine.', choices: Object.freeze([
+Object.freeze({ label: 'Bring the pod down', result: 'Pod recovered: spare parts and medicine for the colony.', effects: Object.freeze({ metal: 8, chips: 2, medicine: 1 }) }),
+Object.freeze({ label: 'Let it drift on', result: 'The pod drifts away. The settlers keep their focus on the colony.', effects: Object.freeze({ satisfaction: 2 }) }),
+]) }),
+Object.freeze({ id: 'festival', title: 'Colony festival', text: 'The settlers ask for an evening off: music, lights and a shared meal in the landing area.', choices: Object.freeze([
+Object.freeze({ label: 'Hold a festival (12 food)', result: 'The festival lifts the mood across the whole colony.', effects: Object.freeze({ food: -12, satisfaction: 8 }) }),
+Object.freeze({ label: 'Keep it small', result: 'A quiet evening – the settlers are content.', effects: Object.freeze({ satisfaction: 2 }) }),
+]) }),
+]);
 const TUTORIAL_STEPS = Object.freeze([
 { id: 'home', title: 'Build a Habitat.', hint: 'Not in craters or on sand. Right next to the base it is connected automatically.' },
 { id: 'connect', title: 'Connect a building with one click.', hint: 'Buildings directly next to the base or to another connected building need no line. For a gap, pick "Connection" in the "Basics" category and click a tile. Each connection tile carries path, power cable and water pipe together. Buildings directly next to each other share the connection.' },
@@ -697,7 +717,8 @@ networks: { link: [], fence: [] },
 base: { x: BASE_TILE.x, y: BASE_TILE.y },
 round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
 population: { adults: level.startAdults, children: level.startChildren.slice() },
-resources: Object.assign({ waste: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
+resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
+pendingEvent: null,
 satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
 focus: 'balanced', tutorialStep: 0, log: [],
 };
@@ -1085,6 +1106,8 @@ state.roundsCompleted = Math.floor(num(state.roundsCompleted, 0, 1e6, Math.max(0
 if (!Object.prototype.hasOwnProperty.call(FOCUSES, state.focus)) state.focus = 'balanced';
 state.satisfaction = num(state.satisfaction, 0, 100, 50);
 state.health = num(state.health, 0, 100, 50);
+if (state.pendingEvent && !eventCardFor(state.pendingEvent.id)) state.pendingEvent = null;
+if (!Object.prototype.hasOwnProperty.call(state, 'pendingEvent')) state.pendingEvent = null;
 if (state.resources && typeof state.resources === 'object') {
 Object.keys(RESOURCE_NAMES).forEach((key) => { state.resources[key] = num(state.resources[key], 0, 1e9, 0); });
 }
@@ -1377,6 +1400,7 @@ const foodNet = foodProduction - foodConsumption;
 const foodRaw = r.food + foodNet;
 const foodAfter = Math.max(0, foodRaw);
 const medicineProduced = scale(fundedClinics * BUILDINGS.clinic.medicine);
+const researchProduced = scale(on.lab * BUILDINGS.lab.research[mode]);
 const healthFromClinics = scale(fundedClinics * BUILDINGS.clinic.healthBonus[mode]);
 const energyStockAfter = powerShortage ? 0 : r.energy + energyGeneration - energyDemand;
 const waterShortagePeople = waterPeople < needPeopleServed || cutOffHomes > 0;
@@ -1400,6 +1424,7 @@ wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: trea
 waste: { before: r.waste, produced: wasteProduced, capacity: wasteCap, treated: wasteTreated, after: wasteAfter, net: wasteAfter - r.waste, metal: recycledMetal, limit: WASTE_LIMIT, hygienePenalty: wastePenalty, over: wasteOver },
 hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
 medicine: { produced: medicineProduced, clinics: fundedClinics },
+research: { produced: researchProduced },
 healthFromClinics,
 ore: { mined: oreMined, used: oreUsed, net: oreMined - oreUsed, after: r.ore + oreMined - oreUsed },
 silicon: { mined: siliconMined, used: siliconUsed, net: siliconMined - siliconUsed, after: r.silicon + siliconMined - siliconUsed },
@@ -1532,7 +1557,15 @@ let oxygen = flow.oxygen.after, food = flow.food.after, water = flow.water.after
 let medicine = before.medicine + flow.medicine.produced;
 let metal = Math.max(0, before.metal + flow.metal.produced + flow.metal.recycled - flow.maintenance.paidMetal);
 let chips = before.chips + flow.chips.produced;
-let satisfactionDelta = satisfactionDeltaFor(flow, focus);
+let research = (before.research || 0) + flow.research.produced;
+const breakthroughs = Math.floor(research / 10);
+if (breakthroughs > 0) {
+research -= breakthroughs * 10;
+metal += breakthroughs * 15;
+chips += breakthroughs * 3;
+medicine += breakthroughs * 1;
+}
+let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
 let healthDelta = healthDeltaFor(flow, focus);
 const pop = { adults: state.population.adults, children: state.population.children.slice() };
 let eventType = level.scriptedEvents[round] || null;
@@ -1623,7 +1656,7 @@ if (b.condition <= 0) ruined.push({ id: b.id, type: b.type });
 state.resources = {
 oxygen, food, water, energy, medicine,
 ore: flow.ore.after, silicon: flow.silicon.after, ice: flow.ice.after, metal, chips,
-wastewater: flow.wastewater.after, waste: flow.waste.after,
+wastewater: flow.wastewater.after, waste: flow.waste.after, research,
 };
 state.population = pop;
 state.satisfaction = satisfaction;
@@ -1646,11 +1679,18 @@ satisfactionDelta, healthDelta, satisfactionBefore: satBefore, healthBefore,
 satisfactionAfter: satisfaction, healthAfter: health,
 capacity: flow.housing.servedCapacity, housing: flow.housing, focus: focus.id, phase: state.phase, levelTarget: level.target,
 work: flow.work, waste: flow.waste, hygiene: flow.hygiene,
-roundsCompleted: state.roundsCompleted,
+roundsCompleted: state.roundsCompleted, breakthroughs,
 maintenance: { paidMetal: flow.maintenance.paidMetal, paid: flow.maintenance.paid, due: flow.maintenance.due, decayed: decayed, ruined: ruined },
 };
 if (state.phase === 'playing') state.round += 1;
 result.roundAfter = state.round;
+state.pendingEvent = null;
+if (state.phase === 'playing' && !state.mp && !level.tutorial && state.round >= 2) {
+if (nextRandom(state) < 0.32) {
+const pick = Math.floor(nextRandom(state) * EVENT_CARDS.length) % EVENT_CARDS.length;
+state.pendingEvent = { id: EVENT_CARDS[pick].id };
+}
+}
 let msg = describeRound(result);
 if (getLevel(state).tutorial && state.phase === 'playing') {
 const tip = tutorialInfo(state).active;
@@ -1661,6 +1701,31 @@ state.log.push({ round, tone: msg.tone, text: msg.text, key: msg.key || null, pa
 if (state.log.length > 5) state.log.shift();
 syncTutorial(state);
 return result;
+}
+function eventCardFor(id) {
+for (let i = 0; i < EVENT_CARDS.length; i += 1) if (EVENT_CARDS[i].id === id) return EVENT_CARDS[i];
+return null;
+}
+function applyEventChoice(state, choiceIndex) {
+if (!state || !state.pendingEvent) return null;
+const card = eventCardFor(state.pendingEvent.id);
+const choice = card && card.choices[choiceIndex];
+if (!choice) return null;
+const deltas = {};
+Object.keys(choice.effects).forEach(function (key) {
+const change = choice.effects[key];
+if (key === 'satisfaction' || key === 'health') {
+const before = state[key];
+state[key] = clamp(before + change, 0, 100);
+deltas[key] = state[key] - before;
+} else {
+const before = state.resources[key] || 0;
+state.resources[key] = Math.max(0, before + change);
+deltas[key] = state.resources[key] - before;
+}
+});
+state.pendingEvent = null;
+return { card, choice, deltas };
 }
 function balanceText(result) {
 return tr('Balance: O₂ {oxygen} · Food {food} · Water {water} · Energy {energy}', {
@@ -1687,6 +1752,7 @@ list.forEach((d) => { const n = tr(BUILDINGS[d.type].name); if (names.indexOf(n)
 return names.join(', ');
 };
 if (mnt.decayed.length > 0 && mnt.ruined.length === 0) extras.push(tr('{names}: no metal for maintenance – wearing out', { names: maintenanceNames(mnt.decayed) }));
+if (result.breakthroughs > 0) extras.push(tr('Research breakthrough ×{count}: bonus metal, semiconductors, medicine and satisfaction.', { count: result.breakthroughs }));
 const extra = extras.length ? ' ' + extras.join(', ') + '.' : '';
 if (result.phase === 'lost') {
 let why = tr('The supplies and health were used up.');
@@ -2125,6 +2191,7 @@ MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
 isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
 tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,
 computeFlow, forecast, resolveRound, describeRound, describePlacementFailure, describeSelection, describePlacement,
+EVENT_CARDS, eventCardFor, applyEventChoice,
 balanceText, signed, costText, generateTerrain,
 };
 });
@@ -3350,6 +3417,23 @@ ctx.restore();
 ctx.fillStyle = 'rgba(255, 255, 255, 0.55)'; rr(ctx, cx + 2.6, cy - 3.4, 2.2, 7, 1); ctx.fill();
 ctx.fillStyle = '#ff9f8a'; rr(ctx, cx + 12, cy + 11, 6, 6, 1.6); ctx.fill(); ctx.fillStyle = '#fff'; rr(ctx, cx + 13.4, cy + 9.6, 3.2, 2, 0.8); ctx.fill();
 }
+function drawLab(ctx, cx, cy) {
+shadow(ctx, cx, cy + 21, 26, 6, 0.38);
+const g = ctx.createLinearGradient(cx - 21, cy - 16, cx + 21, cy + 17);
+g.addColorStop(0, '#efe9ff'); g.addColorStop(0.6, '#c4b6ee'); g.addColorStop(1, '#7d6bb0');
+ctx.fillStyle = g; rr(ctx, cx - 21, cy - 6, 42, 23, 7); ctx.fill();
+ctx.strokeStyle = 'rgba(34, 24, 60, 0.6)'; ctx.lineWidth = 1.2; rr(ctx, cx - 21, cy - 6, 42, 23, 7); ctx.stroke();
+ctx.fillStyle = '#57458f'; ctx.beginPath(); ctx.arc(cx - 3, cy - 4, 15, Math.PI, 0); ctx.closePath(); ctx.fill();
+ctx.fillStyle = 'rgba(180, 140, 255, 0.75)'; ctx.beginPath(); ctx.arc(cx - 3, cy - 4, 9.5, Math.PI, 0); ctx.closePath(); ctx.fill();
+ctx.save(); ctx.translate(cx + 14, cy - 12); ctx.rotate(-0.6);
+ctx.fillStyle = '#e8edf5'; rr(ctx, -3, -15, 6, 20, 3); ctx.fill();
+ctx.fillStyle = '#ffb454'; rr(ctx, -4, -17, 8, 4, 1.5); ctx.fill();
+ctx.fillStyle = '#3c2f66'; rr(ctx, -4, 2, 8, 4, 1.5); ctx.fill();
+ctx.restore();
+ctx.fillStyle = '#2d2350'; rr(ctx, cx - 18, cy + 4, 10, 13, 3); ctx.fill();
+ctx.fillStyle = 'rgba(180, 140, 255, 0.8)'; rr(ctx, cx - 16, cy + 6, 6, 5, 1.5); ctx.fill();
+ctx.save(); ctx.shadowColor = '#b48cff'; ctx.shadowBlur = 9; ctx.fillStyle = '#e0d2ff'; ctx.beginPath(); ctx.arc(cx + 18, cy + 15, 2.2, 0, TAU); ctx.fill(); ctx.restore();
+}
 function drawWellPump(ctx, cx, cy, anim) {
 const th = activeTheme || THEMES.kepler;
 shadow(ctx, cx, cy + 20, 25, 6, 0.4);
@@ -3625,6 +3709,7 @@ else if (type === 'pondPump') drawPondPump(ctx, cx, cy, anim);
 else if (type === 'treatment') drawTreatment(ctx, cx, cy);
 else if (type === 'recycler') drawRecycler(ctx, cx, cy);
 else if (type === 'clinic') drawClinic(ctx, cx, cy);
+else if (type === 'lab') drawLab(ctx, cx, cy);
 if (type !== 'fence' && type !== 'pondPump') drawPlanetDressing(ctx, cx, cy);
 }
 function drawNetworks(ctx, state) {
@@ -4008,12 +4093,163 @@ drawBuilding(ctx, tool, px + CELL / 2, py + CELL / 2);
 ctx.restore();
 }
 }
+const DAY_MS = 180000;
+const WEATHER_MS = 45000;
+function environmentFor(state, now) {
+const seed = state && typeof state.seed === 'number' ? state.seed : 0;
+const offset = (seed % 997) * 131;
+const time = (((now + offset) % DAY_MS) + DAY_MS) % DAY_MS;
+const dayPhase = time / DAY_MS;
+const night = clamp((1 - Math.cos(dayPhase * TAU)) / 2, 0, 1);
+let dayPart = 'night';
+if (dayPhase >= 0.2 && dayPhase < 0.4) dayPart = 'morning';
+else if (dayPhase >= 0.4 && dayPhase < 0.62) dayPart = 'day';
+else if (dayPhase >= 0.62 && dayPhase < 0.8) dayPart = 'evening';
+const segment = Math.floor((now + offset) / WEATHER_MS);
+const roll = mulberry32((seed ^ Math.imul(segment + 1, 2654435761)) >>> 0)();
+const weather = roll < 0.55 ? 'clear' : roll < 0.8 ? 'dust' : 'rain';
+return { dayPart, weather, night };
+}
+function drawEnvironment(ctx, env, now) {
+if (env.night > 0.02) {
+ctx.save();
+ctx.fillStyle = 'rgba(10,16,44,' + (env.night * 0.28).toFixed(3) + ')';
+ctx.fillRect(0, 0, W, H);
+ctx.restore();
+}
+if (env.weather === 'clear') return;
+const t = now / 1000;
+ctx.save();
+if (env.weather === 'dust') {
+ctx.fillStyle = 'rgba(214,170,110,' + (0.05 + env.night * 0.04).toFixed(3) + ')';
+ctx.fillRect(0, 0, W, H);
+ctx.fillStyle = 'rgba(255,224,170,0.35)';
+for (let i = 0; i < 46; i += 1) {
+const sx = (i * 137.5 + t * (14 + (i % 5) * 4)) % (W + 40) - 20;
+const sy = (i * 89.3 + Math.sin(t * 0.7 + i) * 14 + t * 6) % H;
+ctx.beginPath();
+ctx.arc(sx, sy, 1 + (i % 3) * 0.7, 0, TAU);
+ctx.fill();
+}
+} else {
+ctx.fillStyle = 'rgba(80,120,170,0.07)';
+ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = 'rgba(190,225,255,0.4)';
+ctx.lineWidth = 1.2;
+for (let i = 0; i < 64; i += 1) {
+const x = (i * 151.3 + t * 160) % (W + 30) - 15;
+const y = (i * 67.7 + t * 520) % (H + 30) - 15;
+ctx.beginPath();
+ctx.moveTo(x, y);
+ctx.lineTo(x - 3, y + 11);
+ctx.stroke();
+}
+}
+ctx.restore();
+}
+function roverStops(state, logic) {
+if (!state || !Array.isArray(state.buildings) || !logic || typeof logic.analyzeNetworks !== 'function') return [];
+let net;
+try { net = logic.analyzeNetworks(state); } catch (error) { return []; }
+const stops = [];
+for (let i = 0; i < state.buildings.length; i += 1) {
+const b = state.buildings[i];
+if (!b || (b.x === state.base.x && b.y === state.base.y)) continue;
+if (typeof logic.isRuin === 'function' && logic.isRuin(b)) continue;
+const st = net.status ? net.status[b.id] : null;
+if (st && st.connected) stops.push(b);
+}
+return stops;
+}
+function drawRover(ctx, state, stops, now) {
+const slot = Math.floor(now / 16000);
+const b = stops[slot % stops.length];
+const cycle = (now % 16000) / 16000;
+const t = cycle < 0.5 ? cycle * 2 : (1 - cycle) * 2;
+const x0 = state.base.x * CELL + CELL / 2, y0 = state.base.y * CELL + CELL / 2 + 15;
+const x1 = b.x * CELL + CELL / 2, y1 = b.y * CELL + CELL / 2 + 15;
+const dx = x1 - x0, dy = y1 - y0;
+const lenH = Math.abs(dx), lenV = Math.abs(dy);
+const d = t * Math.max(1, lenH + lenV);
+let x, y, angle;
+if (d <= lenH) {
+x = x0 + (dx >= 0 ? 1 : -1) * d; y = y0;
+angle = dx >= 0 ? 0 : Math.PI;
+} else {
+x = x1; y = y0 + (dy >= 0 ? 1 : -1) * (d - lenH);
+angle = dy >= 0 ? Math.PI / 2 : -Math.PI / 2;
+}
+if (cycle >= 0.5) angle += Math.PI;
+ctx.save();
+ctx.translate(x, y);
+ctx.rotate(angle);
+ctx.fillStyle = 'rgba(0,0,0,0.25)';
+ctx.beginPath();
+ctx.ellipse(0, 6, 10, 3.5, 0, 0, TAU);
+ctx.fill();
+ctx.fillStyle = '#e8edf5';
+rr(ctx, -9, -6, 18, 10, 3);
+ctx.fill();
+ctx.fillStyle = '#ffb454';
+rr(ctx, -2, -9, 8, 5, 2);
+ctx.fill();
+ctx.fillStyle = '#1b2436';
+ctx.beginPath();
+ctx.arc(-5, 5, 3, 0, TAU);
+ctx.arc(5, 5, 3, 0, TAU);
+ctx.fill();
+ctx.fillStyle = '#5fdcff';
+ctx.beginPath();
+ctx.arc(8, -3, 1.6, 0, TAU);
+ctx.fill();
+ctx.restore();
+}
 function createRenderer(canvas) {
 const ctx = canvas.getContext('2d');
 if (!ctx) throw new Error('Canvas 2D is not supported.');
 let dpr = 1;
 let terrainLayer = null;
 let terrainDirty = true;
+const particles = [];
+function burst(tileX, tileY, color, count) {
+if (prefersReducedMotion() || typeof document === 'undefined') return;
+const cx = tileX * CELL + CELL / 2, cy = tileY * CELL + CELL / 2;
+const born = typeof performance !== 'undefined' ? performance.now() : Date.now();
+const total = count || 14;
+for (let i = 0; i < total; i += 1) {
+const a = Math.random() * TAU;
+const speed = 0.03 + Math.random() * 0.1;
+particles.push({
+x: cx, y: cy, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed - 0.06,
+born: born, life: 520 + Math.random() * 260, size: 2 + Math.random() * 2.4,
+color: color || '#ffd166', square: i % 2 === 0,
+});
+}
+if (particles.length > 240) particles.splice(0, particles.length - 240);
+}
+function celebrate() {
+const colors = ['#ffd166', '#5fdcff', '#8de28d', '#ff9f55', '#b48cff'];
+for (let i = 0; i < 6; i += 1) burst(2 + i * 2.2, 2 + (i % 3) * 3, colors[i % colors.length], 18);
+}
+function drawParticles(now) {
+if (!particles.length) return false;
+let alive = false;
+for (let i = particles.length - 1; i >= 0; i -= 1) {
+const p = particles[i];
+const age = now - p.born;
+if (age < 0 || age >= p.life) { if (age >= p.life) particles.splice(i, 1); continue; }
+alive = true;
+const t = age / p.life;
+const x = p.x + p.vx * age, y = p.y + p.vy * age + 0.00018 * age * age;
+ctx.save();
+ctx.globalAlpha = (1 - t) * 0.9;
+ctx.fillStyle = p.color;
+if (p.square) ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+else { ctx.beginPath(); ctx.arc(x, y, p.size * 0.6, 0, TAU); ctx.fill(); }
+ctx.restore();
+}
+return alive;
+}
 function syncDpr() {
 const cssScale = canvas.clientWidth ? canvas.clientWidth / W : 1;
 const next = clamp(Math.max(window.devicePixelRatio || 1, cssScale), 1, 2.5);
@@ -4051,6 +4287,7 @@ const hover = view ? view.hover : null;
 const selectedTool = view ? view.selectedTool : null;
 const hoverValid = Boolean(view && view.hoverValid);
 const selected = view ? view.selected : null;
+const env = environmentFor(state, now);
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.globalAlpha = 1;
 ctx.clearRect(0, 0, W, H);
@@ -4119,6 +4356,13 @@ if (!ruin && working && AMBIENT_TYPES.indexOf(b.type) !== -1) ambient = true;
 ctx.restore();
 }
 drawFenceOnBuildings(ctx, state);
+const stops = reducedMotion ? [] : roverStops(state, logic);
+if (stops.length) {
+drawRover(ctx, state, stops, now);
+ambient = true;
+}
+drawEnvironment(ctx, env, now);
+if (!reducedMotion && (env.weather !== 'clear' || env.night > 0.02)) ambient = true;
 if (selected) drawSelection(ctx, state, selected);
 if (hover) drawHover(ctx, hover, selectedTool, hoverValid);
 const landing = view ? view.landing : null;
@@ -4129,9 +4373,10 @@ drawLanding(ctx, landing, now);
 animating = true;
 }
 }
+if (drawParticles(now)) animating = true;
 const ambientOn = ambient && !reducedMotion;
 ctx.globalAlpha = 1;
-return { fast: animating, ambient: ambientOn };
+return { fast: animating, ambient: ambientOn, env: env };
 }
 function getTileAtPoint(clientX, clientY) {
 const rect = canvas.getBoundingClientRect();
@@ -4146,6 +4391,8 @@ return { x, y };
 syncDpr();
 return {
 render,
+burst,
+celebrate,
 invalidateTerrain,
 getTileAtPoint,
 width: W,
@@ -4532,7 +4779,7 @@ return { ok: true, name: account.name, key: key };
 }
 function logoutUser() { removeKey(KEY_SESSION); }
 function defaultProfile() {
-return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '', gameMode: 'standard' };
+return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '', gameMode: 'standard', sound: true, achievements: {}, stats: {} };
 }
 function normalizeProfile(raw) {
 const base = defaultProfile();
@@ -4546,6 +4793,16 @@ base.lang = LANGUAGES.indexOf(raw.lang) !== -1 ? raw.lang : '';
 base.gameMode = (L && L.GAME_MODES && L.GAME_MODES[raw.gameMode]) ? raw.gameMode : 'standard';
 if (raw.completed && typeof raw.completed === 'object') {
 Object.keys(raw.completed).forEach(function (id) { if (raw.completed[id]) base.completed[id] = true; });
+}
+base.sound = raw.sound !== false;
+if (raw.achievements && typeof raw.achievements === 'object') {
+Object.keys(raw.achievements).forEach(function (id) { if (raw.achievements[id]) base.achievements[id] = true; });
+}
+if (raw.stats && typeof raw.stats === 'object') {
+Object.keys(raw.stats).forEach(function (id) {
+const value = raw.stats[id];
+if (typeof value === 'number' && isFinite(value) && value >= 0) base.stats[id] = Math.floor(value);
+});
 }
 return base;
 }
@@ -4882,6 +5139,91 @@ if (ctrl) { try { ctrl.abort(); } catch (error) {   } ctrl = null; }
 },
 };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+(function (root) {
+'use strict';
+let ctx = null;
+let enabled = true;
+const SOUNDS = {
+click: [{ f: 520, t: 0, d: 0.05, type: 'triangle', g: 0.05 }],
+place: [
+{ f: 392, t: 0, d: 0.09, type: 'triangle', g: 0.09 },
+{ f: 523, t: 0.07, d: 0.12, type: 'triangle', g: 0.09 },
+{ f: 784, t: 0.15, d: 0.16, type: 'sine', g: 0.07 },
+],
+link: [
+{ f: 330, t: 0, d: 0.06, type: 'square', g: 0.045 },
+{ f: 440, t: 0.05, d: 0.08, type: 'triangle', g: 0.07 },
+],
+error: [
+{ f: 220, t: 0, d: 0.12, type: 'sawtooth', g: 0.06, slide: 150 },
+{ f: 150, t: 0.1, d: 0.16, type: 'sawtooth', g: 0.05, slide: 110 },
+],
+round: [
+{ f: 440, t: 0, d: 0.1, type: 'sine', g: 0.07 },
+{ f: 554, t: 0.09, d: 0.14, type: 'sine', g: 0.07 },
+],
+event: [
+{ f: 659, t: 0, d: 0.12, type: 'triangle', g: 0.08 },
+{ f: 880, t: 0.11, d: 0.16, type: 'triangle', g: 0.08 },
+{ f: 659, t: 0.26, d: 0.18, type: 'sine', g: 0.06 },
+],
+achievement: [
+{ f: 523, t: 0, d: 0.1, type: 'triangle', g: 0.08 },
+{ f: 659, t: 0.09, d: 0.1, type: 'triangle', g: 0.08 },
+{ f: 784, t: 0.18, d: 0.12, type: 'triangle', g: 0.08 },
+{ f: 1047, t: 0.28, d: 0.22, type: 'sine', g: 0.07 },
+],
+win: [
+{ f: 523, t: 0, d: 0.14, type: 'triangle', g: 0.09 },
+{ f: 659, t: 0.13, d: 0.14, type: 'triangle', g: 0.09 },
+{ f: 784, t: 0.26, d: 0.14, type: 'triangle', g: 0.09 },
+{ f: 1047, t: 0.39, d: 0.34, type: 'sine', g: 0.09 },
+],
+lose: [
+{ f: 392, t: 0, d: 0.2, type: 'sine', g: 0.08, slide: 330 },
+{ f: 294, t: 0.2, d: 0.26, type: 'sine', g: 0.08, slide: 220 },
+{ f: 196, t: 0.48, d: 0.4, type: 'sine', g: 0.08, slide: 147 },
+],
+};
+function audioContext() {
+if (!enabled) return null;
+const AC = root.AudioContext || root.webkitAudioContext;
+if (!AC) return null;
+try {
+if (!ctx) ctx = new AC();
+if (ctx.state === 'suspended' && typeof ctx.resume === 'function') ctx.resume();
+return ctx;
+} catch (error) { return null; }
+}
+function play(name) {
+if (!enabled) return;
+const notes = SOUNDS[name];
+if (!notes) return;
+const c = audioContext();
+if (!c || typeof c.createOscillator !== 'function') return;
+const start = c.currentTime + 0.01;
+notes.forEach(function (note) {
+try {
+const osc = c.createOscillator();
+const gain = c.createGain();
+osc.type = note.type || 'sine';
+osc.frequency.setValueAtTime(note.f, start + note.t);
+if (note.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, note.slide), start + note.t + note.d);
+gain.gain.setValueAtTime(0.0001, start + note.t);
+gain.gain.exponentialRampToValueAtTime(note.g || 0.06, start + note.t + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.0001, start + note.t + note.d);
+osc.connect(gain);
+gain.connect(c.destination);
+osc.start(start + note.t);
+osc.stop(start + note.t + note.d + 0.03);
+} catch (error) {   }
+});
+}
+function setEnabled(value) { enabled = Boolean(value); }
+function isEnabled() { return enabled; }
+root.Exo = root.Exo || {};
+root.Exo.audio = { play: play, setEnabled: setEnabled, isEnabled: isEnabled };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 (function () {
 'use strict';
 const L = window.Exo.logic;
@@ -4889,23 +5231,40 @@ const R = window.Exo.render;
 const I = window.Exo.input;
 const P = window.Exo.profile;
 const T = window.Exo.i18n;
+const A = window.Exo.audio || { play: function () {}, setEnabled: function () {}, isEnabled: function () { return true; } };
 const MP = window.Exo.mp || {
 available: function () { return Promise.resolve(false); },
 getSession: function () { return null; }, setSession: function () {}, clearSession: function () {},
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.23.1';
+const APP_VERSION = '1.24.0';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
 home: 'b-home', oxygen: 'b-oxygen', greenhouse: 'b-greenhouse', clinic: 'b-clinic', solar: 'i-solar', wind: 'i-wind',
 mine: 'i-pick', siliconMine: 'i-silicon', iceDrill: 'i-drill', smelter: 'i-flame', fab: 'b-fab', waterPlant: 'i-water',
 wellPump: 'i-pipe', pondPump: 'i-water',
-treatment: 'b-treatment', recycler: 'i-recycle', fence: 'b-fence', link: 'i-cable',
+treatment: 'b-treatment', recycler: 'i-recycle', lab: 'b-lab', fence: 'b-fence', link: 'i-cable',
 };
 const TONE_ICONS = { info: 'i-info', good: 'i-good', warn: 'i-warn', bad: 'i-bad' };
 const HOTKEY_LABELS = ['1', '2', '3', '4', '5', '6'];
+const ACHIEVEMENTS = [
+{ id: 'first_build', title: 'First building', desc: 'Build your first building.' },
+{ id: 'ten_buildings', title: 'Master builder', desc: 'Build ten buildings in total.' },
+{ id: 'pop_10', title: 'Growing colony', desc: 'Reach 10 residents in one colony.' },
+{ id: 'round_10', title: 'Steady hand', desc: 'Complete ten rounds.' },
+{ id: 'event_1', title: 'Decision maker', desc: 'Resolve an event card.' },
+{ id: 'mission_1', title: 'Mission accomplished', desc: 'Complete a campaign mission.' },
+{ id: 'all_missions', title: 'Coloniser', desc: 'Complete all campaign missions.' },
+];
+const STAT_DEFS = [
+{ id: 'buildingsBuilt', label: 'Buildings built' },
+{ id: 'roundsPlayed', label: 'Rounds played' },
+{ id: 'eventsResolved', label: 'Event cards resolved' },
+{ id: 'bestPopulation', label: 'Best population' },
+{ id: 'missionsWon', label: 'Campaign missions completed' },
+];
 const el = {};
 let state = null;
 let renderer = null;
@@ -4941,6 +5300,87 @@ return p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + ' 
 }
 const AMBIENT_FRAME_MS = 250;
 let ambientTimer = 0;
+let weatherKey = '';
+function updateWeatherLabel(env) {
+if (!el.weatherLabel || !env) return;
+const key = env.dayPart + '|' + env.weather;
+if (key === weatherKey) return;
+weatherKey = key;
+const days = { morning: 'Morning', day: 'Day', evening: 'Evening', night: 'Night' };
+const weathers = { clear: 'Clear', dust: 'Dust', rain: 'Rain' };
+el.weatherLabel.textContent = tr(days[env.dayPart] || 'Day') + ' · ' + tr(weathers[env.weather] || 'Clear');
+}
+function updateSoundButton() {
+const btn = $('sound-toggle');
+if (!btn) return;
+const on = A.isEnabled();
+const label = on ? tr('Sound on') : tr('Sound off');
+btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+btn.title = label;
+btn.setAttribute('aria-label', label);
+if ($('sound-label')) $('sound-label').textContent = label;
+if ($('sound-icon')) $('sound-icon').setAttribute('href', on ? '#i-sound' : '#i-mute');
+}
+function toggleSound() {
+A.setEnabled(!A.isEnabled());
+profile.sound = A.isEnabled();
+profile = P.saveProfile(profile);
+updateSoundButton();
+if (A.isEnabled()) A.play('click');
+}
+function toast(title, text) {
+if (!el.toastStack) return;
+const node = document.createElement('div');
+node.className = 'toast';
+node.innerHTML = '<b>' + escapeHtml(title) + '</b><span>' + escapeHtml(text) + '</span>';
+el.toastStack.appendChild(node);
+window.setTimeout(function () { node.classList.add('is-out'); }, 4200);
+window.setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 4800);
+}
+function statAdd(key, amount) {
+if (!profile.stats) profile.stats = {};
+profile.stats[key] = (profile.stats[key] || 0) + amount;
+}
+function statMax(key, value) {
+if (!profile.stats) profile.stats = {};
+if ((profile.stats[key] || 0) < value) profile.stats[key] = value;
+}
+function unlockAchievement(id) {
+if (!profile.achievements) profile.achievements = {};
+if (profile.achievements[id]) return;
+const def = ACHIEVEMENTS.filter(function (a) { return a.id === id; })[0];
+if (!def) return;
+profile.achievements[id] = true;
+profile = P.saveProfile(profile);
+toast(tr('Achievement unlocked'), tr(def.title));
+A.play('achievement');
+}
+function checkAchievements() {
+if (!profile.achievements) profile.achievements = {};
+const s = profile.stats || {};
+if ((s.buildingsBuilt || 0) >= 1) unlockAchievement('first_build');
+if ((s.buildingsBuilt || 0) >= 10) unlockAchievement('ten_buildings');
+if ((s.bestPopulation || 0) >= 10) unlockAchievement('pop_10');
+if ((s.roundsPlayed || 0) >= 10) unlockAchievement('round_10');
+if ((s.eventsResolved || 0) >= 1) unlockAchievement('event_1');
+if ((s.missionsWon || 0) >= 1) unlockAchievement('mission_1');
+if (L.LEVELS.every(function (level) { return profile.completed[level.id]; })) unlockAchievement('all_missions');
+if (P.currentUser()) profile = P.saveProfile(profile);
+}
+function renderStats() {
+if (!el.statsGrid || !el.achList) return;
+const s = profile.stats || {};
+el.statsGrid.innerHTML = STAT_DEFS.map(function (def) {
+return '<div class="stat-cell"><span>' + escapeHtml(tr(def.label)) + '</span><b>' + (s[def.id] || 0) + '</b></div>';
+}).join('');
+let unlocked = 0;
+el.achList.innerHTML = ACHIEVEMENTS.map(function (a) {
+const done = Boolean(profile.achievements && profile.achievements[a.id]);
+if (done) unlocked += 1;
+return '<li class="ach-item' + (done ? ' is-done' : '') + '"><span class="ach-mark">' + (done ? '✓' : '·') + '</span><div><b>' + escapeHtml(tr(a.title)) + '</b><span>' + escapeHtml(tr(a.desc)) + '</span></div></li>';
+}).join('');
+if (el.achCount) el.achCount.textContent = unlocked + ' / ' + ACHIEVEMENTS.length;
+}
 function scheduleAmbient() {
 if (ambientTimer) return;
 ambientTimer = window.setTimeout(function () {
@@ -4962,6 +5402,7 @@ const rule = L.BUILDING_RULES[sel.type];
 selected = { x: sel.x, y: sel.y, type: sel.type, connected: !rule.connect || Boolean(status && status.connected) };
 }
 const out = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing, world: mpActive() && state.mp ? state.mp.world : null });
+updateWeatherLabel(out && out.env);
 if (out && out.fast) scheduleDraw();
 else if (out && out.ambient) scheduleAmbient();
 });
@@ -5217,6 +5658,7 @@ const type = selectedTool;
 const check = L.canPlace(state, type, tile.x, tile.y);
 if (!check.ok) {
 const hint = L.describePlacementFailure(check, state, type);
+A.play('error');
 setHint(hint.tone, hint.text, hint.detail);
 if (check.reason === 'cost') { selectedTool = null; renderBuildCards(); refreshHoverValid(); scheduleDraw(); }
 return;
@@ -5226,11 +5668,14 @@ mpAct({ type: 'place', tool: type, x: tile.x, y: tile.y }).then(function (res) {
 if (!mp || !state) return;
 if (!res.ok) {
 const fail = L.describePlacementFailure({ ok: false, reason: res.error || 'place' }, state, type);
+A.play('error');
 setHint(fail.tone, fail.text, fail.detail);
 return;
 }
 if (L.missingCosts(state, type)) { selectedTool = null; renderBuildCards(); }
 refreshHoverValid();
+A.play(L.isNetTool(type) ? 'link' : 'place');
+if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
 const hint = L.describePlacement(type, state);
 setHint(hint.tone, hint.text, hint.detail);
 scheduleDraw();
@@ -5242,6 +5687,12 @@ if (!result.ok) return;
 if (L.missingCosts(state, type)) selectedTool = null;
 refreshHoverValid();
 renderBuildCards();
+A.play(L.isNetTool(type) ? 'link' : 'place');
+if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
+if (result.building) {
+statAdd('buildingsBuilt', 1);
+checkAchievements();
+}
 updateUI();
 autoSave();
 const hint = L.describePlacement(type, state);
@@ -5272,6 +5723,7 @@ scheduleDraw();
 }
 function handleNextRound() {
 if (!state || state.phase !== 'playing') return;
+if (state.pendingEvent) { showEventCard(); return; }
 if (mpActive()) {
 selectedTool = null;
 hoverValid = false;
@@ -5291,16 +5743,58 @@ hoverValid = false;
 const result = L.resolveRound(state);
 if (!result) return;
 if (state.phase === 'won' && state.mode !== 'sandbox') recordLevelWon();
+statAdd('roundsPlayed', 1);
+statMax('bestPopulation', L.getPopulation(state).total);
+checkAchievements();
 if (state.phase === 'playing') autoSave();
 else P.clearAutosave();
 renderBuildCards();
 updateUI();
 const msg = result.message;
 setHint(msg.tone, msg.text, msg.detail);
+A.play(state.phase === 'won' ? 'win' : state.phase === 'lost' ? 'lose' : 'round');
+if (state.phase === 'won' && renderer) renderer.celebrate();
 if (state.phase !== 'playing') {
 showEndOverlay();
 hover = null;
+} else if (state.pendingEvent) {
+showEventCard();
 }
+refreshHoverValid();
+scheduleDraw();
+}
+function showEventCard() {
+if (!state || !state.pendingEvent || !el.eventOverlay) return;
+const card = L.eventCardFor(state.pendingEvent.id);
+if (!card) { state.pendingEvent = null; return; }
+el.eventEyebrow.textContent = tr('Event card');
+el.eventTitle.textContent = tr(card.title);
+el.eventText.textContent = tr(card.text);
+el.eventChoices.innerHTML = card.choices.map(function (choice, index) {
+return '<button type="button" class="event-choice" data-choice="' + index + '"><b>' + escapeHtml(tr(choice.label)) + '</b><span>' + escapeHtml(tr(choice.result)) + '</span></button>';
+}).join('');
+el.eventOverlay.hidden = false;
+const first = el.eventChoices.querySelector('button');
+if (first) window.setTimeout(function () { first.focus(); }, 40);
+}
+function chooseEvent(index) {
+if (!state || !state.pendingEvent) return;
+const res = L.applyEventChoice(state, index);
+if (!res) return;
+if (el.eventOverlay) el.eventOverlay.hidden = true;
+statAdd('eventsResolved', 1);
+checkAchievements();
+autoSave();
+const parts = [];
+Object.keys(res.deltas).forEach(function (key) {
+if (!res.deltas[key]) return;
+const name = key === 'satisfaction' ? tr('Satisfaction') : key === 'health' ? tr('Health') : tr(L.RESOURCE_NAMES[key] || key);
+parts.push((res.deltas[key] > 0 ? '+' : '−') + Math.abs(res.deltas[key]) + ' ' + name);
+});
+setHint('info', tr(res.card.title), tr(res.choice.result) + (parts.length ? ' (' + parts.join(', ') + ')' : ''));
+A.play('click');
+if (renderer) renderer.burst(state.base.x, state.base.y, '#b48cff', 10);
+updateUI();
 refreshHoverValid();
 scheduleDraw();
 }
@@ -5308,6 +5802,7 @@ function recordLevelWon() {
 const level = L.getLevel(state);
 const outcome = P.markLevelWon(profile, level.id);
 if (outcome.newlyCompleted) {
+statAdd('missionsWon', 1);
 profile = P.saveProfile(profile);
 state.unlockedLevelId = outcome.unlocked || null;
 }
@@ -5633,6 +6128,8 @@ helperStep = '';
 prevRes = {};
 el.overlay.hidden = true;
 if (el.guideOverlay) el.guideOverlay.hidden = true;
+if (el.eventOverlay) el.eventOverlay.hidden = true;
+weatherKey = '';
 renderBuildingInfo();
 if (renderer) renderer.invalidateTerrain();
 el.tutorialList.hidden = true;
@@ -5657,6 +6154,7 @@ setHint('info', tr('Mission "{name}" started.', { name: tr(level.name) }), tr(le
 }
 autoSave();
 scheduleDraw();
+if (state.pendingEvent) window.setTimeout(showEventCard, 80);
 }
 function startLandingAnimation() {
 if (!state) return;
@@ -6346,7 +6844,9 @@ el.authPanel.hidden = startView !== 'auth';
 el.startNew.hidden = !(user && startView === 'new');
 el.startSaves.hidden = !(user && startView === 'saves');
 el.mpPanel.hidden = startView !== 'mp';
-el.startFoot.hidden = startView === 'home' || startView === 'mp';
+if (el.startStats) el.startStats.hidden = startView !== 'stats';
+el.startFoot.hidden = startView === 'home' || startView === 'mp' || startView === 'stats';
+if (startView === 'stats') renderStats();
 renderAuth();
 renderMpStart();
 if (user && startView === 'new') {
@@ -6479,10 +6979,13 @@ function showStart() {
 if (state && state.phase === 'playing') autoSave();
 if (renderer && el.startScreen.hidden) renderer.invalidateTerrain();
 el.overlay.hidden = true;
+if (el.eventOverlay) el.eventOverlay.hidden = true;
 el.app.hidden = true;
 el.startScreen.hidden = false;
 if (mp && mp.view && mp.view.room.status === 'ended') mpCloseSession();
 profile = P.loadProfile();
+A.setEnabled(profile.sound !== false);
+updateSoundButton();
 pendingAccount = null;
 authIntent = 'new';
 startView = 'home';
@@ -6590,8 +7093,8 @@ setRes('water', 'chip-water', 'res-water', 'sub-water', r.water, perRound(f.wate
 setRes('energy', 'chip-energy', 'res-energy', 'sub-energy', r.energy, perRound(f.energy.net), f.energy.net < 0 ? 'neg' : 'pos', f.powerShortage ? 'danger' : f.energy.net < 0 ? 'warn' : '');
 setRes('population', 'chip-population', 'res-population', 'sub-population', pop.total, tr('{adults} adults · {children} children', { adults: pop.adults, children: pop.children }), '', pop.total >= level.target ? 'good' : '');
 setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
-['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste'].forEach(function (key) {
-$( 'stock-' + key).textContent = r[key];
+['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste', 'research'].forEach(function (key) {
+$( 'stock-' + key).textContent = r[key] || 0;
 });
 const medChip = $('stock-chip-medicine');
 if (medChip) medChip.classList.toggle('is-warn', !ev.infection.safe && ev.infection.chance >= 0.2);
@@ -6941,6 +7444,17 @@ el.startScreen = $('start-screen');
 el.startHome = $('start-home');
 el.startNew = $('start-new-panel');
 el.startSaves = $('start-saves-panel');
+el.startStats = $('start-stats-panel');
+el.statsGrid = $('stats-grid');
+el.achList = $('ach-list');
+el.achCount = $('ach-count');
+el.eventOverlay = $('event-overlay');
+el.eventEyebrow = $('event-eyebrow');
+el.eventTitle = $('event-title');
+el.eventText = $('event-text');
+el.eventChoices = $('event-choices');
+el.toastStack = $('toast-stack');
+el.weatherLabel = $('weather-label');
 el.langButtons = $('lang-buttons');
 el.startFoot = $('start-foot');
 el.startManager = $('start-manager');
@@ -7020,6 +7534,12 @@ if (btn) changeLanguage(btn.getAttribute('data-lang'));
 if ($('home-new')) $('home-new').addEventListener('click', function () { openStartView('new', el.startNew); });
 if ($('home-continue')) $('home-continue').addEventListener('click', function () { openStartView('saves', el.startSaves); });
 if ($('home-mp')) $('home-mp').addEventListener('click', function () { openStartView('mp', el.mpPanel); });
+if ($('home-stats')) $('home-stats').addEventListener('click', function () { openStartView('stats', el.startStats); });
+if ($('sound-toggle')) $('sound-toggle').addEventListener('click', toggleSound);
+if (el.eventChoices) el.eventChoices.addEventListener('click', function (e) {
+const btn = e.target.closest ? e.target.closest('[data-choice]') : null;
+if (btn) chooseEvent(Number(btn.getAttribute('data-choice')));
+});
 Array.prototype.forEach.call(document.querySelectorAll('[data-start-back]'), function (btn) {
 btn.addEventListener('click', backToStartHome);
 });
@@ -7297,6 +7817,8 @@ T.apply(document);
 const appVersionEl = $('app-version');
 if (appVersionEl) appVersionEl.textContent = APP_VERSION;
 MP.captureSessionLink();
+A.setEnabled(profile.sound !== false);
+updateSoundButton();
 updateBrand();
 showStart();
 mpResumeSession();
