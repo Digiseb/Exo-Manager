@@ -24,7 +24,7 @@ Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten, i
 - **Konten:** Neuer Spieler anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg.
 - **Gespeicherte Spiele:** Autosave und bis zu 10 eigene Speicherplätze je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
-- **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte, Verbrauch und Rundenzahl; die Kampagne hat feste Werte.
+- **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
 - **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Der Host wählt beim Erstellen den Spielmodus. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
 - **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
 - **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
@@ -38,13 +38,13 @@ Jeder Planet hat ein eigenes Gelände, eigene Vorkommen und einen eigenen Wasser
 | Kepler-442 b | dünn, mit Sauerstoff | Eis | ja | Windräder laufen, Zaun nötig, ausgewogene Vorkommen |
 | Gaia-7 | atembar | Teiche | ja | Teichpumpen auf Teichfeldern, etwas reichere Vorkommen, weniger Krater |
 | Erebus-9 | dicht, ohne Sauerstoff | Tiefbrunnen | nein | Tiefbrunnenpumpen, viele Krater, reiche Erzvorkommen, kein Zaun nötig |
-| Nyx-4 | keine | Eis | nein | Windräder gesperrt, nur Solaranlagen liefern Strom, reiche Siliziumvorkommen, kein Zaun nötig |
+| Nyx-4 | keine | Eis | nein | Windräder gesperrt, Strom kommt nur aus der Basis und Solaranlagen, reiche Siliziumvorkommen, kein Zaun nötig |
 
-Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teich**. Krater sind immer gesperrt. Vorkommen sind **Erz**, **Silizium** und **Eis** (nur auf Eisplaneten). Jedes Vorkommen kann nur einmal bebaut werden und ist begrenzt.
+Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teich**. Krater sind immer gesperrt. Vorkommen sind **Erz**, **Silizium** und **Eis** (nur auf Eisplaneten). Jedes Vorkommen kann nur einmal bebaut werden; die Zahl der Vorkommen auf der Karte ist begrenzt.
 
 ## 4. Steuerung
 
-- **Maus oder Finger:** Kategorie unten links wählen, dann eine Baukarte anklicken, dann ein Feld auf der Karte anklicken. Ein Klick auf ein bestehendes Gebäude öffnet die Gebäudeinfo.
+- **Maus oder Finger:** In der Bauleiste eine Kategorie wählen, dann eine Baukarte anklicken, dann ein Feld auf der Karte anklicken. Ein Klick auf ein bestehendes Gebäude öffnet die Gebäudeinfo.
 - **Abbrechen:** `Esc` oder erneuter Klick auf dieselbe Baukarte.
 - **Tastenkürzel:** `1` bis `6` wählen die Baukarten der geöffneten Kategorie. `N` startet die nächste Runde.
 - **Karte per Tastatur:** Mit `Tab` die Karte fokussieren, mit den Pfeiltasten den Cursor bewegen, mit `Eingabe` oder `Leertaste` auf dem Feld bauen oder auswählen.
@@ -57,19 +57,19 @@ Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teic
 Eine Runde läuft in fester Reihenfolge ab, sobald du „Nächste Runde“ drückst oder `N` tippst:
 
 1. Gebäude produzieren und verbrauchen Rohstoffe, Energie und Wasser.
-2. Nahrung, Sauerstoff und Medizin werden verbraucht; Mangel senkt Zufriedenheit und Gesundheit.
+2. Nahrung und Sauerstoff werden verbraucht; Mangel senkt Zufriedenheit und Gesundheit. Medizin wird nur bei Infektionen verbraucht.
 3. Ereignisse können eintreten (Tierangriffe, Infektionen, Glücksfälle).
 4. Geburten und Erwachsenwerden: Kinder werden nach 3 Runden erwachsen und gründen dann Familien.
-5. Wartung: Jedes zweite Gebäude bezahlt abwechselnd 1 Metall. Fehlt Metall, verschleißt das Gebäude und wird bei 0 % zur Ruine.
+5. Wartung: Jedes Gebäude bezahlt alle zwei Runden 1 Metall – versetzt, also die eine Hälfte in dieser Runde und die andere in der nächsten. Fehlt Metall, verschleißt das Gebäude und wird bei 0 % zur Ruine.
 6. Die Runde steigt um eins.
 
 Die **Prognose** und das **Gleichgewicht** rechts zeigen vor der Runde, was passieren wird. Die Hinweiszeile unter der Karte erklärt Fehler und Folgen.
 
 ## 6. Rohstoffe und Anzeigen
 
-**Spielmodi (freies Spiel und Multiplayer):** Der Modus skaliert die Startvorräte und den Verbrauch pro Person. Die Kampagne nutzt feste Werte.
+**Spielmodi (freies Spiel und Multiplayer):** Der Modus skaliert die Startvorräte und den Verbrauch pro Person. Die Rundenzahl gilt nur im Multiplayer; im freien Spiel gibt es kein Rundenlimit. Die Kampagne nutzt feste Werte.
 
-| Modus | Runden | Startvorräte | Verbrauch pro Person |
+| Modus | Runden (Multiplayer) | Startvorräte | Verbrauch pro Person |
 | --- | --- | --- | --- |
 | Schnell | 8 | ×1,5 (270 O₂, 390 Nahrung, 360 Wasser, 120 Energie, 90 Metall, 12 Halbleiter) | ×1,0 |
 | Standard | 16 | ×1,0 (180 O₂, 260 Nahrung, 240 Wasser, 80 Energie, 60 Metall, 8 Halbleiter) | ×0,6 |
@@ -79,7 +79,7 @@ Der Faktor auf die Startvorräte gilt auch für Medizin, Erz, Silizium und Eis (
 
 - **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde (mal Modusfaktor), jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
 - **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde (mal Modusfaktor). Mangel senkt Zufriedenheit und Gesundheit.
-- **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde (mal Modusfaktor). Wasser erreicht nur Bewohner in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
+- **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde (mal Modusfaktor). Wasser erreicht nur Bewohner in der Basis und in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
 - **Energie:** Die Basis liefert 20 Energie pro Runde. Bei Energiemangel arbeiten Anlagen mit halber Kraft.
 - **Medizin und Gesundheit:** Die Klinik stellt Medizin her und hebt die Gesundheit. Medizin schützt bei Infektionen.
 - **Erz, Silizium, Eis:** Werden in Minen und im Eisextraktor gefördert und in Schmelze, Halbleiterwerk und Wasserwerk verarbeitet.
@@ -109,9 +109,9 @@ Werte gelten pro Runde. „Mangel“ bedeutet Energiemangel (halbe Kraft).
 | Tiefbrunnenpumpe | 5 Metall | 2 | liefert 1 Durchlauf Rohwasser für ein Wasserwerk | 6 Energie | Fels, Geröll, Sand (Erebus-9) |
 | Teichpumpe | 5 Metall | 2 | liefert 1 Durchlauf Rohwasser für ein Wasserwerk | 6 Energie | nur Teichfeld (Gaia-7) |
 | Kläranlage | 8 Metall, 1 Halbleiter | 2 | reinigt 120 Abwasser → 80 Wasser (Mangel: 60 → 40) | 6 Energie | Fels |
-| Recycling-Station | 8 Metall, 1 Halbleiter | 2 | reinigt 60 Müll → 2 Metall (Mangel: 30 Müll) | 6 Energie | Fels, Geröll |
+| Recycling-Station | 8 Metall, 1 Halbleiter | 2 | reinigt 60 Müll → 2 Metall (Mangel: 30 Müll → 0 Metall) | 6 Energie | Fels, Geröll |
 | Anschluss | 2 Metall | 0 | Weg, Kabel und Rohr auf einem Feld | – | kein Krater, kein Teich |
-| Sicherheitszaun | 4 Metall | 0 | schließt die Kolonie mit Zaunfeldern, Gebäuden und Feldrand | – | freies Feld oder Gebäude, kein Krater, kein Teich |
+| Sicherheitszaun | 4 Metall | 0 | schließt die Kolonie mit Zaunfeldern, Gebäuden und Feldrand | – | freies Feld (kein Krater, kein Teich) oder Gebäude (auch auf einem Teich) |
 
 Wartung: Jedes betriebsbereite Gebäude bezahlt alle zwei Runden 1 Metall. Ohne Metall steigt der Verschleiß. Reparatur kostet 1 Metall je angefangene 20 % fehlendem Zustand, höchstens 5 Metall.
 
@@ -129,7 +129,7 @@ Wartung: Jedes betriebsbereite Gebäude bezahlt alle zwei Runden 1 Metall. Ohne 
 - **Wasser und Wohnraum:** Ein nicht angeschlossenes Wohnhabitat zählt nicht als versorgt. Der Wasserbedarf der Bewohner richtet sich nach den versorgten Personen.
 - **Kinder und Geburten:** Erwachsene erhöhen den Geburtenfortschritt, wenn freier Wohnraum da ist. Bei vollem Wohnraum bleibt der Fortschritt bei höchstens 95 % stehen. Kinder werden nach 3 Runden erwachsen.
 - **Arbeitskräfte:** Jedes Gebäude braucht Arbeiter (siehe Tabelle). Reichen die Erwachsenen nicht für alle Arbeitsplätze, arbeiten alle Anlagen anteilig schwächer (Effizienz = Erwachsene ÷ Arbeitsplätze). Die Gebäudeinfo zeigt den tatsächlichen Ertrag und den Prozentwert.
-- **Müll und Hygiene:** Menschen und laufende Anlagen erzeugen Müll. Die Recycling-Station reinigt ihn. Über 100 Müll sinkt die Hygiene und damit die Gesundheit.
+- **Müll und Hygiene:** Menschen und laufende Anlagen erzeugen Müll. Die Recycling-Station reinigt ihn. Über 100 Müll sinkt die Hygiene; bei sehr viel Müll sinkt auch die Gesundheit.
 
 ## 9. Politik
 
@@ -151,26 +151,26 @@ Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält si
 ## 11. Multiplayer
 
 1. Öffne die veröffentlichte Website <https://exo-manager.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
-2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet, Spielerzahl (2–4) und Spielmodus wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
+2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet, Spielerzahl (2–4) und Spielmodus wählen und „Raum anlegen“ drücken. Du bekommst einen 5-stelligen Raumcode.
 3. Die anderen Spieler treten mit dem Raumcode bei.
 4. Der Host startet das Spiel.
 
 Regeln im Multiplayer:
 
 - Alle spielen auf demselben Planeten. Jedes Feld und jedes Vorkommen kann nur ein Spieler nutzen. Vorkommen haben einen gemeinsamen Vorrat und werden von allen Spielern zusammen abgebaut.
-- Jeder Spieler hat eine eigene Basis und einen eigenen Spielstand. Gebaut wird auf dem eigenen Zug, der Server prüft jede Aktion.
+- Jeder Spieler hat eine eigene Basis und einen eigenen Spielstand. Jeder baut in seinem eigenen Bereich; der Server prüft jede Aktion.
 - **Handel:** Biete Rohstoffe an oder nimm ein Angebot an. Pro Spieler sind bis zu 5 offene Angebote möglich.
 - **Runden:** Bist du fertig, drückst du „Bereit für die nächste Runde“. Die Runde beginnt, sobald alle bereit sind. Wer länger als 15 Sekunden kein Lebenszeichen sendet (z. B. weil der Browser geschlossen ist), gilt als bereit und blockiert die Runde nicht. Sind alle Spieler abwesend, läuft keine Runde weiter.
-- Die Rundenzahl kommt aus dem Spielmodus: Schnell 8, Standard 16, Schwer 24. Nach der letzten Runde gewinnt die Kolonie mit den meisten Bewohnern.
+- Die Rundenzahl kommt aus dem Spielmodus: Schnell 8, Standard 16, Schwer 24. Nach der letzten Runde gewinnt die Kolonie mit den meisten Bewohnern; bei Gleichstand entscheiden Zufriedenheit und Gesundheit.
 - Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen (F5) kehrst du automatisch in denselben Raum und auf deinen Platz zurück, solange das Spiel läuft.
-- **Sitzungslink:** In der Lobby und im laufenden Spiel kopierst du mit „Sitzungslink kopieren“ einen Link, der Raumcode und deinen persönlichen Zugang enthält. Öffne ihn im selben oder in einem anderen Browser (z. B. anderer Tab oder anderes Gerät), um als derselbe Spieler weiterzuspielen. Der Zugang steht nach dem `#` in der Adresse und wird nicht an den Server geschickt. Teile den Link nicht mit anderen Spielern, sonst übernehmen sie deinen Platz.
+- **Sitzungslink:** In der Lobby und im laufenden Spiel kopierst du mit „Sitzungslink kopieren“ einen Link, der Raumcode und deinen persönlichen Zugang enthält. Öffne ihn im selben oder in einem anderen Browser (z. B. anderer Tab oder anderes Gerät), um als derselbe Spieler weiterzuspielen. Der Zugang steht im URL-Fragment nach dem `#` und wird nicht als Teil der Adresse an den Server geschickt; das Spiel sendet ihn nur im `Authorization`-Header oder im Anfrage-Body. Teile den Link nicht mit anderen Spielern, sonst übernehmen sie deinen Platz.
 
 ## 12. Speichern und Konten
 
 - Das Spiel speichert automatisch nach jeder Aktion im Browser.
 - Mit „Speichern“ legst du zusätzlich einen eigenen Spielstand an (bis zu 10 Stück).
 - Konten sind lokal an den Browser gebunden: Benutzername und 8-stelliger Code (Format `XXXX-XXXX`). Der Code wird als Passwort behandelt und nur einmal angezeigt.
-- Multiplayer wird nicht im Browser gespeichert, sondern auf dem Server (lokal im Ordner `data/`, auf der Website in der D1-Datenbank).
+- Die Multiplayer-Räume und -Spielstände liegen auf dem Server (lokal im Ordner `data/`, auf der Website in der D1-Datenbank); im Browser werden nur dein Platz und deine Sitzung gemerkt.
 
 ## 13. Tipps für den Start
 

@@ -2182,7 +2182,7 @@
 
   function createRenderer(canvas) {
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('Canvas 2D wird nicht unterstützt.');
+    if (!ctx) throw new Error('Canvas 2D is not supported.');
 
     let dpr = 1;
     let terrainLayer = null;

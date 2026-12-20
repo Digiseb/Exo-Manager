@@ -1696,10 +1696,10 @@
     let msg = describeRound(result);
     if (getLevel(state).tutorial && state.phase === 'playing') {
       const tip = tutorialInfo(state).active;
-      if (tip) msg = { tone: msg.tone, text: msg.text, detail: tr('{detail} Next goal: {goal}', { detail: msg.detail, goal: tr(tip.title) }) };
+      if (tip) msg = { tone: msg.tone, text: msg.text, key: msg.key || null, params: msg.params || null, detail: tr('{detail} Next goal: {goal}', { detail: msg.detail, goal: tr(tip.title) }) };
     }
     result.message = msg;
-    state.log.push({ round, tone: msg.tone, text: msg.text });
+    state.log.push({ round, tone: msg.tone, text: msg.text, key: msg.key || null, params: msg.params || null });
     if (state.log.length > 5) state.log.shift();
     syncTutorial(state);
     return result;
@@ -1716,6 +1716,10 @@
       water: signed(result.after.water - result.before.water),
       energy: signed(result.after.energy - result.before.energy),
     });
+  }
+
+  function roundMessage(tone, key, params, detail) {
+    return { tone, text: tr(key, params), key, params: params || null, detail };
   }
 
   function describeRound(result) {
@@ -1741,134 +1745,110 @@
       else if (result.event && result.event.deaths > 0) why = tr('An infection wiped out the colony.');
       else if (result.oxygenShortage) why = tr('Oxygen was at 0.');
       else if (result.healthCollapse) why = tr('Health was at 0.');
-      return { tone: 'bad', text: tr('The colony is lost – nobody survived.'), detail: tr('{reason} Round {round}.', { reason: why, round: result.round }) };
+      return roundMessage('bad', 'The colony is lost – nobody survived.', null, tr('{reason} Round {round}.', { reason: why, round: result.round }));
     }
 
     if (result.phase === 'won') {
-      return {
-        tone: 'good', text: tr('Mission complete – {count} residents!', { count }),
-        detail: tr('Target population reached after {rounds} rounds. {balance}.', { rounds: result.roundsCompleted, balance }),
-      };
+      return roundMessage('good', 'Mission complete – {count} residents!', { count }, tr('Target population reached after {rounds} rounds. {balance}.', { rounds: result.roundsCompleted, balance }));
     }
 
     // Tödliche Ereignisse zuerst
     if (result.event && result.event.deaths > 0) {
       const n = result.event.deaths;
       if (result.event.type === 'beasts') {
-        return {
-          tone: 'bad', text: tr('Wild animals attack – {count} {colonists} killed!', { count: n, colonists: tr(n === 1 ? 'colonist' : 'colonists') }),
-          detail: tr('Attack strength {strength}. Close the fence around the base and all buildings – or connect it to the edge of the field.', { strength: result.event.strength }) +
-            (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra,
-        };
+        return roundMessage('bad', n === 1 ? 'Wild animals attack – 1 colonist killed!' : 'Wild animals attack – {count} colonists killed!', n === 1 ? null : { count: n },
+          tr('Attack strength {strength}. Close the fence around the base and all buildings – or connect it to the edge of the field.', { strength: result.event.strength }) +
+            (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra);
       }
-      return {
-        tone: 'bad', text: tr('Infection out of control – {count} {colonists} died!', { count: n, colonists: tr(n === 1 ? 'colonist' : 'colonists') }),
-        detail: tr('{count} medicine was missing. A clinic produces medicine every round.', { count: result.event.missing }) +
-          (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra,
-      };
+      return roundMessage('bad', n === 1 ? 'Infection out of control – 1 colonist died!' : 'Infection out of control – {count} colonists died!', n === 1 ? null : { count: n },
+        tr('{count} medicine was missing. A clinic produces medicine every round.', { count: result.event.missing }) +
+          (d.oxygen > 0 ? tr(' In addition, 1 death from lack of oxygen.') : '') + extra);
     }
 
     if (d.oxygen > 0) {
-      return {
-        tone: 'bad', text: tr('Oxygen at 0 – 1 colonist died!'),
-        detail: tr('{balance}. Build an oxygen habitat.', { balance }) + (result.waterShortage ? tr(' Water is running short too.') : '') + (result.foodShortage ? tr(' Food is running short too.') : ''),
-      };
+      return roundMessage('bad', 'Oxygen at 0 – 1 colonist died!', null,
+        tr('{balance}. Build an oxygen habitat.', { balance }) + (result.waterShortage ? tr(' Water is running short too.') : '') + (result.foodShortage ? tr(' Food is running short too.') : ''));
     }
     if (d.health > 0) {
-      return {
-        tone: 'bad', text: tr('Health at 0 – 1 colonist died!'),
-        detail: tr('{balance}. Secure food, water and medical care.', { balance }) + extra,
-      };
+      return roundMessage('bad', 'Health at 0 – 1 colonist died!', null,
+        tr('{balance}. Secure food, water and medical care.', { balance }) + extra);
     }
 
     if (result.event && result.event.type === 'beasts') {
-      return { tone: 'good', text: tr('Wild animal attack repelled!'), detail: tr('The fence around the colony held: attack strength {strength}.', { strength: result.event.strength }) + extra };
+      return roundMessage('good', 'Wild animal attack repelled!', null, tr('The fence around the colony held: attack strength {strength}.', { strength: result.event.strength }) + extra);
     }
     if (result.event && result.event.type === 'infection') {
-      return { tone: 'good', text: tr('Infection contained!'), detail: tr('{count} {medicine} used. The colony stays healthy.', { count: result.event.used, medicine: tr(result.event.used === 1 ? 'medicine' : 'medicines') }) + extra };
+      return roundMessage('good', 'Infection contained!', null, tr('{count} {medicine} used. The colony stays healthy.', { count: result.event.used, medicine: tr(result.event.used === 1 ? 'medicine' : 'medicines') }) + extra);
     }
     if (result.event && result.event.type === 'windfall') {
       const b = result.event.bonus;
-      return { tone: 'good', text: tr('Supply capsule recovered!'), detail: tr('+{metal} metal, +{chips} semiconductors', { metal: b.metal, chips: b.chips }) + (b.medicine ? tr(', +{count} medicine', { count: b.medicine }) : '') + tr(' from old stockpiles.') + extra };
+      return roundMessage('good', 'Supply capsule recovered!', null, tr('+{metal} metal, +{chips} semiconductors', { metal: b.metal, chips: b.chips }) + (b.medicine ? tr(', +{count} medicine', { count: b.medicine }) : '') + tr(' from old stockpiles.') + extra);
     }
 
     // Wartung: Ruinen und Verschleiß melden, wenn nichts Dringenderes vorliegt.
     if (mnt.ruined.length > 0) {
-      return {
-        tone: 'bad',
-        text: tr(mnt.ruined.length === 1 ? '{count} building broke down into a ruin!' : '{count} buildings broke down into ruins!', { count: mnt.ruined.length }),
-        detail: tr('No metal for maintenance: {names}. Repair the ruins in their building panel and expand the metal supply.', { names: maintenanceNames(mnt.ruined) }) + extra,
-      };
+      return roundMessage('bad', mnt.ruined.length === 1 ? '{count} building broke down into a ruin!' : '{count} buildings broke down into ruins!', { count: mnt.ruined.length },
+        tr('No metal for maintenance: {names}. Repair the ruins in their building panel and expand the metal supply.', { names: maintenanceNames(mnt.ruined) }) + extra);
     }
     if (mnt.decayed.length > 0) {
-      return {
-        tone: 'warn',
-        text: tr(mnt.decayed.length === 1 ? '{count} building is wearing out!' : '{count} buildings are wearing out!', { count: mnt.decayed.length }),
-        detail: tr('No metal for maintenance. Repair worn buildings in their building panel and expand the metal supply.') + extra,
-      };
+      return roundMessage('warn', mnt.decayed.length === 1 ? '{count} building is wearing out!' : '{count} buildings are wearing out!', { count: mnt.decayed.length },
+        tr('No metal for maintenance. Repair worn buildings in their building panel and expand the metal supply.') + extra);
     }
 
     const offlineBuildings = result.flow && result.flow.network ? result.flow.network.disconnected : [];
     if (offlineBuildings.length > 0) {
       const names = [];
       offlineBuildings.slice(0, 3).forEach((d) => { const n = tr(BUILDINGS[d.type].name); if (names.indexOf(n) === -1) names.push(n); });
-      return {
-        tone: 'warn', text: tr(offlineBuildings.length === 1 ? '{count} building is not connected!' : '{count} buildings are not connected!', { count: offlineBuildings.length }),
-        detail: tr('Without a connection they do not work: {names}{more}. Pick a connection tile in the Basics category and lay tiles from the base to the building. Buildings that stand directly next to each other are connected automatically.', { names: names.join(', '), more: offlineBuildings.length > 3 ? ' …' : '' }) + extra,
-      };
+      return roundMessage('warn', offlineBuildings.length === 1 ? '{count} building is not connected!' : '{count} buildings are not connected!', { count: offlineBuildings.length },
+        tr('Without a connection they do not work: {names}{more}. Pick a connection tile in the Basics category and lay tiles from the base to the building. Buildings that stand directly next to each other are connected automatically.', { names: names.join(', '), more: offlineBuildings.length > 3 ? ' …' : '' }) + extra);
     }
     if (result.powerShortage) {
-      return { tone: 'bad', text: tr('Power shortage – many facilities only run at half power!'), detail: tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra };
+      return roundMessage('bad', 'Power shortage – many facilities only run at half power!', null, tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra);
     }
     if (result.waterShortage) {
-      return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build a water source with a water plant, or a wastewater plant.', { balance }) + extra };
+      return roundMessage('bad', 'Water shortage – satisfaction is falling!', null, tr('{balance}. Check the connections and build a water source with a water plant, or a wastewater plant.', { balance }) + extra);
     }
     if (result.foodShortage) {
-      return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +40 food per round.', { balance }) + extra };
+      return roundMessage('bad', 'Food shortage – satisfaction is falling!', null, tr('{balance}. A greenhouse supplies +40 food per round.', { balance }) + extra);
     }
     if (result.housing && result.housing.overcrowded) {
-      return {
-        tone: 'bad', text: tr('Overcrowded housing – satisfaction and hygiene are falling!'),
-        detail: tr('{excess} people have no proper housing. Build habitats: overcrowding causes dissatisfaction, illness and infections.', { excess: result.housing.excess }) + extra,
-      };
+      return roundMessage('bad', 'Overcrowded housing – satisfaction and hygiene are falling!', null,
+        tr('{excess} people have no proper housing. Build habitats: overcrowding causes dissatisfaction, illness and infections.', { excess: result.housing.excess }) + extra);
     }
     if (result.waste && result.waste.hygienePenalty > 0) {
-      return {
-        tone: 'bad', text: tr('Too much waste – hygiene is suffering!'),
-        detail: tr('Waste stock {after} · Build a recycling station to keep the colony clean.', { after: result.waste.after }) + extra,
-      };
+      return roundMessage('bad', 'Too much waste – hygiene is suffering!', null,
+        tr('Waste stock {after} · Build a recycling station to keep the colony clean.', { after: result.waste.after }) + extra);
     }
     if (result.work && result.work.shortage) {
-      return {
-        tone: 'warn', text: tr('Understaffed – facilities run at {percent} % output!', { percent: result.work.productivity }),
-        detail: tr('{adults} adults cover {jobs} jobs. Build habitats so more colonists move in.', { adults: result.work.adults, jobs: result.work.jobs }) + extra,
-      };
+      return roundMessage('warn', 'Understaffed – facilities run at {percent} % output!', { percent: result.work.productivity },
+        tr('{adults} adults cover {jobs} jobs. Build habitats so more colonists move in.', { adults: result.work.adults, jobs: result.work.jobs }) + extra);
     }
 
     if (result.births > 0) {
       const b = result.births;
-      const word = b === 1 ? tr('A child was born!') : tr('{count} children were born!', { count: b });
-      return { tone: 'good', text: word, detail: tr(b === 1 ? 'It will grow up after {rounds} rounds and then start a family.' : 'They will grow up after {rounds} rounds and then start families.', { rounds: CHILDHOOD_ROUNDS }) + extra };
+      return roundMessage('good', b === 1 ? 'A child was born!' : '{count} children were born!', b === 1 ? null : { count: b },
+        tr(b === 1 ? 'It will grow up after {rounds} rounds and then start a family.' : 'They will grow up after {rounds} rounds and then start families.', { rounds: CHILDHOOD_ROUNDS }) + extra);
     }
     if (result.matured > 0) {
-      return { tone: 'good', text: result.matured === 1 ? tr('A child has grown up!') : tr('{count} children have grown up!', { count: result.matured }), detail: tr('Adults can now start families of their own. {balance}.', { balance }) };
+      return roundMessage('good', result.matured === 1 ? 'A child has grown up!' : '{count} children have grown up!', result.matured === 1 ? null : { count: result.matured },
+        tr('Adults can now start families of their own. {balance}.', { balance }));
     }
 
     const dO2 = result.after.oxygen - result.before.oxygen;
     const dFood = result.after.food - result.before.food;
     const dWater = result.after.water - result.before.water;
     const dEnergy = result.after.energy - result.before.energy;
-    if (dO2 < 0) return { tone: 'warn', text: tr('Oxygen is falling!'), detail: tr('{balance} · Stock: {value} O₂.', { balance, value: result.after.oxygen }) };
-    if (dWater < 0) return { tone: 'warn', text: tr('Water is falling!'), detail: tr('{balance} · Stock: {value} water.', { balance, value: result.after.water }) };
-    if (dFood < 0) return { tone: 'warn', text: tr('Food is falling!'), detail: tr('{balance} · Stock: {value} food.', { balance, value: result.after.food }) };
-    if (dEnergy < 0) return { tone: 'info', text: tr('Energy is falling.'), detail: tr('{balance} · Stock: {value} energy.', { balance, value: result.after.energy }) };
+    if (dO2 < 0) return roundMessage('warn', 'Oxygen is falling!', null, tr('{balance} · Stock: {value} O₂.', { balance, value: result.after.oxygen }));
+    if (dWater < 0) return roundMessage('warn', 'Water is falling!', null, tr('{balance} · Stock: {value} water.', { balance, value: result.after.water }));
+    if (dFood < 0) return roundMessage('warn', 'Food is falling!', null, tr('{balance} · Stock: {value} food.', { balance, value: result.after.food }));
+    if (dEnergy < 0) return roundMessage('info', 'Energy is falling.', null, tr('{balance} · Stock: {value} energy.', { balance, value: result.after.energy }));
 
     let growthNote = '';
     if (result.popAfter.total >= result.capacity) growthNote = tr('Housing is full ({total} / {capacity}). Build a habitat.', { total: result.popAfter.total, capacity: result.capacity });
     else if (result.satisfactionAfter < 50) growthNote = tr('Growing the population needs satisfaction of at least 50.');
     else if (result.healthAfter < 40) growthNote = tr('Growing the population needs health of at least 40.');
     else growthNote = tr('Birth progress: {percent} %.', { percent: Math.floor(result.birthProgress * 100) });
-    return { tone: 'good', text: tr('Round {round} was stable.', { round: result.round }), detail: balance + '. ' + growthNote };
+    return roundMessage('good', 'Round {round} was stable.', { round: result.round }, balance + '. ' + growthNote);
   }
 
   function terrainList(kinds) { return (kinds || []).map((k) => tr(TERRAIN_NAMES[k] || k)).join(', '); }

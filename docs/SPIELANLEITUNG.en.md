@@ -22,9 +22,9 @@ A mission is won as soon as the target population is reached. It is lost when no
 On the start screen you set your name and colony name, choose a planet, choose a game mode for free play and start the campaign or free play. You also find:
 
 - **Accounts:** create a new player or log in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone.
-- **Saved games:** autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create an own slot.
+- **Saved games:** autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create your own slot.
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
-- **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources, consumption and the number of rounds; the campaign has fixed values.
+- **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
 - **Multiplayer:** create rooms or join with a room code. The host chooses the game mode when creating the room. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
 - **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
 - **Language:** switch between English, Deutsch, Français and Español, also during the game at the top right.
@@ -38,13 +38,13 @@ Each planet has its own terrain, its own deposits and its own water source.
 | Kepler-442 b | thin, with oxygen | ice | yes | wind turbines work, fence needed, balanced deposits |
 | Gaia-7 | breathable | ponds | yes | pond pumps on pond tiles, slightly richer deposits, fewer craters |
 | Erebus-9 | dense, without oxygen | deep wells | no | deep well pumps, many craters, rich ore deposits, no fence needed |
-| Nyx-4 | none | ice | no | wind turbines locked, only solar arrays supply power, rich silicon deposits, no fence needed |
+| Nyx-4 | none | ice | no | wind turbines locked, power comes only from the base and solar arrays, rich silicon deposits, no fence needed |
 
-Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **pond**. Craters are always locked. Deposits are **ore**, **silicon** and **ice** (only on ice planets). Each deposit can be built on only once and is limited.
+Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **pond**. Craters are always locked. Deposits are **ore**, **silicon** and **ice** (only on ice planets). Each deposit can be built on only once; the number of deposits on the map is limited.
 
 ## 4. Controls
 
-- **Mouse or finger:** choose a category at the bottom left, then click a build card, then click a tile on the map. Clicking an existing building opens the building info.
+- **Mouse or finger:** in the build bar choose a category, then click a build card, then click a tile on the map. Clicking an existing building opens the building info.
 - **Cancel:** `Esc` or another click on the same build card.
 - **Hotkeys:** `1` to `6` select the build cards of the open category. `N` starts the next round.
 - **Map by keyboard:** press `Tab` to focus the map, use the arrow keys to move the cursor, and `Enter` or `Space` to build on or select the tile.
@@ -57,19 +57,19 @@ Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **po
 A round runs in a fixed order as soon as you press "Next round" or type `N`:
 
 1. Buildings produce and consume raw materials, energy and water.
-2. Food, oxygen and medicine are consumed; shortages lower satisfaction and health.
+2. Food and oxygen are consumed; shortages lower satisfaction and health. Medicine is consumed only during infections.
 3. Events can happen (animal attacks, infections, windfalls).
 4. Births and coming of age: children become adults after 3 rounds and then start families.
-5. Maintenance: every second building pays 1 metal in turn. Without metal, the building wears and becomes a ruin at 0 %.
+5. Maintenance: every building pays 1 metal every two rounds, staggered: half of the buildings pay this round, the other half next round. Without metal, the building wears and becomes a ruin at 0 %.
 6. The round increases by one.
 
 The **forecast** and the **balance** on the right show what will happen before the round. The hint line below the map explains errors and consequences.
 
 ## 6. Raw materials and displays
 
-**Game modes (free play and multiplayer):** the mode scales the starting resources and the consumption per person. The campaign uses fixed values.
+**Game modes (free play and multiplayer):** the mode scales the starting resources and the consumption per person. The number of rounds applies only in multiplayer; free play has no round limit. The campaign uses fixed values.
 
-| Mode | Rounds | Starting resources | Consumption per person |
+| Mode | Rounds (multiplayer) | Starting resources | Consumption per person |
 | --- | --- | --- | --- |
 | Fast | 8 | ×1.5 (270 O₂, 390 food, 360 water, 120 energy, 90 metal, 12 semiconductors) | ×1.0 |
 | Standard | 16 | ×1.0 (180 O₂, 260 food, 240 water, 80 energy, 60 metal, 8 semiconductors) | ×0.6 |
@@ -79,7 +79,7 @@ The starting resource factor also applies to medicine, ore, silicon and ice (Sta
 
 - **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round (times the mode factor), and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
 - **Food:** adults eat 2, children 1 food per round (times the mode factor). A shortage lowers satisfaction and health.
-- **Water:** adults need 2, children 1 water per round (times the mode factor). Water reaches only inhabitants in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
+- **Water:** adults need 2, children 1 water per round (times the mode factor). Water reaches only inhabitants in the base and in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
 - **Energy:** the base supplies 20 energy per round. During an energy shortage, facilities work at half power.
 - **Medicine and health:** the clinic produces medicine and raises health. Medicine protects against infections.
 - **Ore, silicon, ice:** extracted in mines and in the ice extractor and processed in the smelter, semiconductor plant and water plant.
@@ -109,9 +109,9 @@ Values apply per round. "Shortage" means energy shortage (half power).
 | Deep Well Pump | 5 metal | 2 | supplies 1 run of raw water for a Water Plant | 6 energy | rock, regolith, sand (Erebus-9) |
 | Pond Pump | 5 metal | 2 | supplies 1 run of raw water for a Water Plant | 6 energy | pond tile only (Gaia-7) |
 | Wastewater Plant | 8 metal, 1 semiconductor | 2 | cleans 120 wastewater → 80 water (shortage: 60 → 40) | 6 energy | rock |
-| Recycling Station | 8 metal, 1 semiconductor | 2 | cleans 60 waste → 2 metal (shortage: 30 waste) | 6 energy | rock, regolith |
+| Recycling Station | 8 metal, 1 semiconductor | 2 | cleans 60 waste → 2 metal (shortage: 30 waste → 0 metal) | 6 energy | rock, regolith |
 | Connection | 2 metal | 0 | path, cable and pipe on one tile | – | no crater, no pond |
-| Safety Fence | 4 metal | 0 | closes the colony with fence tiles, buildings and field edge | – | free tile or building, no crater, no pond |
+| Safety Fence | 4 metal | 0 | closes the colony with fence tiles, buildings and field edge | – | free tile (no crater, no pond) or building (also on a pond) |
 
 Maintenance: every operational building pays 1 metal every two rounds. Without metal, wear increases. Repair costs 1 metal per started 20 % of missing condition, at most 5 metal.
 
@@ -129,7 +129,7 @@ Maintenance: every operational building pays 1 metal every two rounds. Without m
 - **Water and housing:** an unconnected habitat does not count as supplied. The water demand of the inhabitants depends on the supplied people.
 - **Children and births:** adults increase birth progress when free housing is available. With full housing, progress stops at 95 % at most. Children become adults after 3 rounds.
 - **Workers:** every building needs workers (see table). If the adults are not enough for all jobs, all facilities work proportionally weaker (efficiency = adults ÷ jobs). The building info shows the actual yield and the percentage.
-- **Waste and hygiene:** people and running facilities produce waste. The recycling station cleans it. Above 100 waste, hygiene falls and with it health.
+- **Waste and hygiene:** people and running facilities produce waste. The recycling station cleans it. Above 100 waste, hygiene falls; with very much waste, health falls too.
 
 ## 9. Politics
 
@@ -158,19 +158,19 @@ On planets with animals, animals can attack. A closed fence keeps them out. Infe
 Rules in multiplayer:
 
 - Everyone plays on the same planet. Each tile and each deposit can be used by only one player. Deposits have a shared stock and are mined by all players together.
-- Each player has an own base and an own game state. Building happens on your own turn, and the server checks every action.
+- Each player has their own base and game state. You build in your own area; the server checks every action.
 - **Trade:** offer raw materials or accept an offer. Up to 5 open offers per player are possible.
 - **Rounds:** when you are done, press "Ready for the next round". The round starts as soon as everyone is ready. A player who sends no sign of life for more than 15 seconds (e.g. because the browser is closed) counts as ready and does not block the round. If all players are away, no round continues.
-- The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colony with the most inhabitants wins.
+- The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colony with the most inhabitants wins; on a tie, satisfaction and health decide.
 - No account needed: multiplayer remembers your seat in the browser. After a reload (F5) you return automatically to the same room and your seat as long as the game is running.
-- **Session link:** in the lobby and during the game, "Copy session link" copies a link that contains the room code and your personal access. Open it in the same or another browser (e.g. another tab or device) to continue as the same player. The access sits after the `#` in the address and is not sent to the server. Do not share the link with other players, or they will take over your seat.
+- **Session link:** in the lobby and during the game, "Copy session link" copies a link that contains the room code and your personal access. Open it in the same or another browser (e.g. another tab or device) to continue as the same player. The access sits in the URL fragment after the `#` and is not sent to the server as part of the address; the game sends it only in the `Authorization` header or request body. Do not share the link with other players, or they will take over your seat.
 
 ## 12. Saving and accounts
 
 - The game saves automatically in the browser after every action.
-- With "Save" you also create an own save (up to 10).
+- With "Save" you also create your own save (up to 10).
 - Accounts are bound locally to the browser: user name and 8-character code (format `XXXX-XXXX`). The code is treated as a password and shown only once.
-- Multiplayer is not saved in the browser, but on the server (locally in the `data/` folder, on the website in the D1 database).
+- Multiplayer rooms and game states are stored on the server (locally in the `data/` folder, on the website in the D1 database); the browser only remembers your seat and session.
 
 ## 13. Tips for the start
 

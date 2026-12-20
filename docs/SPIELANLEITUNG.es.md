@@ -24,7 +24,7 @@ En la pantalla de inicio defines tu nombre y el nombre de la colonia, eliges un 
 - **Cuentas:** crear un jugador nuevo o iniciar sesión con nombre de usuario y código. El código se muestra una sola vez y sirve como contraseña. Guárdalo bien. Las cuentas y las partidas guardadas están solo en el navegador (localStorage). Si borras los datos del navegador, desaparecen.
 - **Partidas guardadas:** guardado automático y hasta 10 espacios propios por cuenta. El juego guarda automáticamente después de casi cada acción. Con «Guardar» creas un espacio propio.
 - **Campaña:** lista de misiones con progreso. Una misión solo se desbloquea cuando se gana la anterior.
-- **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales, el consumo y el número de rondas; la campaña tiene valores fijos.
+- **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales y el consumo, y en multijugador también el número de rondas; la campaña tiene valores fijos.
 - **Multijugador:** crear salas o unirse con un código de sala. El anfitrión elige el modo de juego al crear la sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
 - **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
 - **Idioma:** cambio entre English, Deutsch, Français y Español, también durante la partida arriba a la derecha.
@@ -38,13 +38,13 @@ Cada planeta tiene su propio terreno, sus propios yacimientos y su propia fuente
 | Kepler-442 b | fina, con oxígeno | hielo | sí | los aerogeneradores funcionan, hace falta valla, yacimientos equilibrados |
 | Gaia-7 | respirable | estanques | sí | bombas de estanque en casillas de estanque, yacimientos algo más ricos, menos cráteres |
 | Erebus-9 | densa, sin oxígeno | pozos profundos | no | bombas de pozo profundo, muchos cráteres, ricos yacimientos de mineral, no hace falta valla |
-| Nyx-4 | ninguna | hielo | no | aerogeneradores bloqueados, solo los campos solares dan electricidad, ricos yacimientos de silicio, no hace falta valla |
+| Nyx-4 | ninguna | hielo | no | aerogeneradores bloqueados, la energía solo viene de la base y de los campos solares, ricos yacimientos de silicio, no hace falta valla |
 
-Tipos de terreno: **roca**, **regolito**, **arena**, **cráter** y, en Gaia-7, **estanque**. Los cráteres siempre están bloqueados. Los yacimientos son **mineral**, **silicio** e **hielo** (solo en planetas de hielo). Cada yacimiento solo se puede construir una vez y es limitado.
+Tipos de terreno: **roca**, **regolito**, **arena**, **cráter** y, en Gaia-7, **estanque**. Los cráteres siempre están bloqueados. Los yacimientos son **mineral**, **silicio** e **hielo** (solo en planetas de hielo). Cada yacimiento solo se puede construir una vez; el número de yacimientos en el mapa es limitado.
 
 ## 4. Controles
 
-- **Ratón o dedo:** elige una categoría abajo a la izquierda, luego pulsa una tarjeta de construcción y después una casilla del mapa. Al pulsar un edificio existente se abre la información del edificio.
+- **Ratón o dedo:** en la barra de construcción elige una categoría, luego pulsa una tarjeta de construcción y después una casilla del mapa. Al pulsar un edificio existente se abre la información del edificio.
 - **Cancelar:** `Esc` o otro clic en la misma tarjeta de construcción.
 - **Atajos:** `1` a `6` seleccionan las tarjetas de construcción de la categoría abierta. `N` inicia la siguiente ronda.
 - **Mapa con teclado:** con `Tab` enfoca el mapa, mueve el cursor con las flechas y con `Intro` o `Espacio` construye o selecciona la casilla.
@@ -57,29 +57,29 @@ Tipos de terreno: **roca**, **regolito**, **arena**, **cráter** y, en Gaia-7, *
 Una ronda se ejecuta en un orden fijo en cuanto pulsas «Siguiente ronda» o escribes `N`:
 
 1. Los edificios producen y consumen materias primas, energía y agua.
-2. Se consumen comida, oxígeno y medicamentos; la escasez baja la satisfacción y la salud.
+2. Se consumen comida y oxígeno; la escasez baja la satisfacción y la salud. Los medicamentos solo se consumen en las infecciones.
 3. Pueden ocurrir eventos (ataques de animales, infecciones, golpes de suerte).
 4. Nacimientos y madurez: los niños se hacen adultos después de 3 rondas y entonces forman familias.
-5. Mantenimiento: cada dos edificios paga 1 de metal por turno alterno. Sin metal, el edificio se desgasta y a 0 % se convierte en ruina.
+5. Mantenimiento: cada edificio paga 1 de metal cada dos rondas, de forma alterna: la mitad paga esta ronda y la otra mitad la siguiente. Sin metal, el edificio se desgasta y a 0 % se convierte en ruina.
 6. La ronda aumenta en uno.
 
 La **previsión** y el **equilibrio** a la derecha muestran antes de la ronda lo que va a pasar. La línea de aviso bajo el mapa explica errores y consecuencias.
 
 ## 6. Materias primas e indicadores
 
-**Modos de juego (juego libre y multijugador):** el modo escala los recursos iniciales y el consumo por persona. La campaña usa valores fijos.
+**Modos de juego (juego libre y multijugador):** el modo escala los recursos iniciales y el consumo por persona. El número de rondas solo se aplica en multijugador; en el juego libre no hay límite de rondas. La campaña usa valores fijos.
 
-| Modo | Rondas | Recursos iniciales | Consumo por persona |
+| Modo | Rondas (multijugador) | Recursos iniciales | Consumo por persona |
 | --- | --- | --- | --- |
 | Rápido | 8 | ×1,5 (270 O₂, 390 comida, 360 agua, 120 energía, 90 metal, 12 semiconductores) | ×1,0 |
 | Estándar | 16 | ×1,0 (180 O₂, 260 comida, 240 agua, 80 energía, 60 metal, 8 semiconductores) | ×0,6 |
 | Difícil | 24 | ×0,8 (144 O₂, 208 comida, 192 agua, 64 energía, 48 metal, 6 semiconductores) | ×0,6 |
 
-El factor de los recursos iniciales también se aplica a medicamentos, mineral, silicio y hielo (Estándar: 4 / 2 / 2 / 2). El consumo por persona se aplica a comida, agua y oxígeno y se redondea hacia arriba; el mantenimiento de edificios y el consumo de las viviendas no cambian. La campaña usa ×1,0.
+El factor de los recursos iniciales también se aplica a medicamentos, mineral, silicio y hielo (Estándar: 4 / 2 / 2 / 2). El consumo por persona se aplica a comida, agua y oxígeno y se redondea hacia arriba; el mantenimiento de edificios y el consumo de los hábitats no cambian. La campaña usa ×1,0.
 
 - **O₂ (oxígeno):** cada habitante respira 1 O₂ por ronda (por el factor del modo), y cada hábitat necesita además 1 O₂. Si la reserva llega a 0, muere un habitante.
 - **Comida:** los adultos comen 2, los niños 1 de comida por ronda (por el factor del modo). La escasez baja la satisfacción y la salud.
-- **Agua:** los adultos necesitan 2, los niños 1 de agua por ronda (por el factor del modo). El agua solo llega a los habitantes de hábitats conectados. Cada hábitat necesita 1 de agua, y los invernaderos y las clínicas también consumen agua. Si el agua no alcanza, primero se abastece a las personas, luego a las viviendas, luego a los invernaderos y clínicas.
+- **Agua:** los adultos necesitan 2, los niños 1 de agua por ronda (por el factor del modo). El agua solo llega a los habitantes de la base y de los hábitats conectados. Cada hábitat necesita 1 de agua, y los invernaderos y las clínicas también consumen agua. Si el agua no alcanza, primero se abastece a las personas, luego a las viviendas, luego a los invernaderos y clínicas.
 - **Energía:** la base aporta 20 de energía por ronda. Con escasez de energía, las instalaciones trabajan a media potencia.
 - **Medicamentos y salud:** la clínica produce medicamentos y sube la salud. Los medicamentos protegen ante infecciones.
 - **Mineral, silicio, hielo:** se extraen en las minas y en el extractor de hielo y se procesan en la fundición, la fábrica de semiconductores y la planta de agua.
@@ -109,9 +109,9 @@ Los valores se aplican por ronda. «Escasez» significa escasez de energía (med
 | Bomba de pozo profundo | 5 de metal | 2 | aporta 1 ciclo de agua bruta para una planta de agua | 6 de energía | roca, regolito, arena (Erebus-9) |
 | Bomba de estanque | 5 de metal | 2 | aporta 1 ciclo de agua bruta para una planta de agua | 6 de energía | solo casilla de estanque (Gaia-7) |
 | Planta de aguas residuales | 8 de metal, 1 semiconductor | 2 | limpia 120 aguas residuales → 80 de agua (escasez: 60 → 40) | 6 de energía | roca |
-| Estación de reciclaje | 8 de metal, 1 semiconductor | 2 | limpia 60 residuos → 2 de metal (escasez: 30 residuos) | 6 de energía | roca, regolito |
+| Estación de reciclaje | 8 de metal, 1 semiconductor | 2 | limpia 60 residuos → 2 de metal (escasez: 30 residuos → 0 de metal) | 6 de energía | roca, regolito |
 | Conexión | 2 de metal | 0 | camino, cable y tubería en una casilla | – | sin cráter, sin estanque |
-| Valla de seguridad | 4 de metal | 0 | cierra la colonia con casillas de valla, edificios y borde del campo | – | casilla libre o edificio, sin cráter, sin estanque |
+| Valla de seguridad | 4 de metal | 0 | cierra la colonia con casillas de valla, edificios y borde del campo | – | casilla libre (sin cráter, sin estanque) o edificio (también en un estanque) |
 
 Mantenimiento: cada edificio operativo paga 1 de metal cada dos rondas. Sin metal, aumenta el desgaste. La reparación cuesta 1 de metal por cada 20 % iniciado de estado faltante, como máximo 5 de metal.
 
@@ -129,7 +129,7 @@ Mantenimiento: cada edificio operativo paga 1 de metal cada dos rondas. Sin meta
 - **Agua y vivienda:** un hábitat sin conexión no cuenta como abastecido. La demanda de agua de los habitantes depende de las personas abastecidas.
 - **Niños y nacimientos:** los adultos aumentan el progreso de nacimientos cuando hay vivienda libre. Con la vivienda llena, el progreso se detiene como máximo al 95 %. Los niños se hacen adultos después de 3 rondas.
 - **Trabajadores:** cada edificio necesita trabajadores (ver tabla). Si los adultos no alcanzan para todos los puestos, todas las instalaciones trabajan proporcionalmente más débiles (eficiencia = adultos ÷ puestos). La información del edificio muestra el rendimiento real y el porcentaje.
-- **Residuos e higiene:** las personas y las instalaciones en marcha producen residuos. La estación de reciclaje los limpia. Por encima de 100 residuos baja la higiene y con ella la salud.
+- **Residuos e higiene:** las personas y las instalaciones en marcha producen residuos. La estación de reciclaje los limpia. Por encima de 100 residuos baja la higiene; con mucha cantidad de residuos también baja la salud.
 
 ## 9. Política
 
@@ -158,19 +158,19 @@ En planetas con animales, los animales pueden atacar. Una valla cerrada los mant
 Reglas en multijugador:
 
 - Todos juegan en el mismo planeta. Cada casilla y cada yacimiento solo puede usarlo un jugador. Los yacimientos tienen una reserva común y los explotan todos los jugadores juntos.
-- Cada jugador tiene su propia base y su propia partida. Se construye en el propio turno y el servidor comprueba cada acción.
+- Cada jugador tiene su propia base y su propia partida. Cada uno construye en su propia zona; el servidor comprueba cada acción.
 - **Comercio:** ofrece materias primas o acepta una oferta. Por jugador se permiten hasta 5 ofertas abiertas.
 - **Rondas:** cuando termines, pulsa «Listo para la siguiente ronda». La ronda empieza en cuanto todos están listos. Quien no envía señal de vida durante más de 15 segundos (p. ej. porque cerró el navegador) cuenta como listo y no bloquea la ronda. Si todos los jugadores están ausentes, ninguna ronda continúa.
-- El número de rondas depende del modo de juego: Rápido 8, Estándar 16, Difícil 24. Después de la última ronda gana la colonia con más habitantes.
+- El número de rondas depende del modo de juego: Rápido 8, Estándar 16, Difícil 24. Después de la última ronda gana la colonia con más habitantes; en caso de empate deciden la satisfacción y la salud.
 - No hace falta cuenta: el multijugador recuerda tu puesto en el navegador. Tras recargar (F5) vuelves automáticamente a la misma sala y a tu puesto mientras la partida siga en curso.
-- **Enlace de sesión:** en la sala de espera y durante la partida, «Copiar enlace de sesión» copia un enlace que contiene el código de la sala y tu acceso personal. Ábrelo en el mismo navegador o en otro (p. ej. otra pestaña u otro dispositivo) para seguir como el mismo jugador. El acceso va después del `#` en la dirección y no se envía al servidor. No compartas el enlace con otros jugadores o ocuparán tu puesto.
+- **Enlace de sesión:** en la sala de espera y durante la partida, «Copiar enlace de sesión» copia un enlace que contiene el código de la sala y tu acceso personal. Ábrelo en el mismo navegador o en otro (p. ej. otra pestaña u otro dispositivo) para seguir como el mismo jugador. El acceso va en el fragmento de URL después del `#` y no se envía al servidor como parte de la dirección; el juego solo lo envía en la cabecera `Authorization` o en el cuerpo de la petición. No compartas el enlace con otros jugadores o ocuparán tu puesto.
 
 ## 12. Guardar y cuentas
 
 - El juego guarda automáticamente en el navegador después de cada acción.
 - Con «Guardar» creas además una partida propia (hasta 10).
 - Las cuentas están ligadas localmente al navegador: nombre de usuario y código de 8 caracteres (formato `XXXX-XXXX`). El código se trata como contraseña y se muestra una sola vez.
-- El multijugador no se guarda en el navegador, sino en el servidor (en local en la carpeta `data/`, en la web en la base de datos D1).
+- Las salas y partidas multijugador se guardan en el servidor (en local en la carpeta `data/`, en la web en la base de datos D1); el navegador solo recuerda tu puesto y tu sesión.
 
 ## 13. Consejos para empezar
 

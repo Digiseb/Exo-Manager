@@ -24,8 +24,8 @@ Sur l'écran de démarrage, tu définis ton nom et le nom de la colonie, tu choi
 - **Comptes :** créer un nouveau joueur ou se connecter avec un nom d'utilisateur et un code. Le code est affiché une seule fois et sert de mot de passe. Garde-le bien. Les comptes et les sauvegardes restent uniquement dans le navigateur (localStorage). Si tu supprimes les données du navigateur, ils sont perdus.
 - **Parties sauvegardées :** sauvegarde automatique et jusqu'à 10 emplacements personnels par compte. Le jeu sauvegarde automatiquement après presque chaque action. Avec « Sauvegarder », tu crées un emplacement personnel.
 - **Campagne :** liste des missions avec progression. Une mission n'est débloquée qu'après la victoire de la précédente.
-- **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ, la consommation et le nombre de tours ; la campagne a des valeurs fixes.
-- **Multijoueur :** créer une salle ou la rejoindre avec un code de salle. L'hôte choisit le mode de jeu à la création de la salle. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
+- **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ et la consommation, et en multijoueur aussi le nombre de tours ; la campagne a des valeurs fixes.
+- **Multijoueur :** créer un salon ou le rejoindre avec un code de salon. L'hôte choisit le mode de jeu à la création du salon. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
 - **Guide dans le jeu :** le bouton « Guide » en haut de l'en-tête ouvre le guide du jeu dans la langue choisie sans quitter la partie. Ferme-le avec « Fermer », `Échap` ou un clic à côté.
 - **Langue :** bascule entre English, Deutsch, Français et Español, aussi pendant la partie en haut à droite.
 
@@ -38,13 +38,13 @@ Chaque planète a son propre terrain, ses propres gisements et sa propre source 
 | Kepler-442 b | mince, avec oxygène | glace | oui | les éoliennes fonctionnent, clôture nécessaire, gisements équilibrés |
 | Gaia-7 | respirable | étangs | oui | pompes d'étang sur les cases d'étang, gisements un peu plus riches, moins de cratères |
 | Erebus-9 | dense, sans oxygène | puits profonds | non | pompes à puits profond, nombreux cratères, riches gisements de minerai, pas de clôture nécessaire |
-| Nyx-4 | aucune | glace | non | éoliennes bloquées, seuls les champs solaires fournissent de l'énergie, riches gisements de silicium, pas de clôture nécessaire |
+| Nyx-4 | aucune | glace | non | éoliennes bloquées, l'énergie vient uniquement de la base et des champs solaires, riches gisements de silicium, pas de clôture nécessaire |
 
-Types de terrain : **roche**, **régolithe**, **sable**, **cratère** et, sur Gaia-7, **étang**. Les cratères sont toujours bloqués. Les gisements sont **minerai**, **silicium** et **glace** (seulement sur les planètes de glace). Chaque gisement ne peut être construit qu'une seule fois et il est limité.
+Types de terrain : **roche**, **régolithe**, **sable**, **cratère** et, sur Gaia-7, **étang**. Les cratères sont toujours bloqués. Les gisements sont **minerai**, **silicium** et **glace** (seulement sur les planètes de glace). Chaque gisement ne peut être construit qu'une seule fois ; le nombre de gisements sur la carte est limité.
 
 ## 4. Commandes
 
-- **Souris ou doigt :** choisis une catégorie en bas à gauche, clique ensuite sur une carte de construction, puis sur une case de la carte. Un clic sur un bâtiment existant ouvre les infos du bâtiment.
+- **Souris ou doigt :** dans la barre de construction, choisis une catégorie, clique ensuite sur une carte de construction, puis sur une case de la carte. Un clic sur un bâtiment existant ouvre les infos du bâtiment.
 - **Annuler :** `Échap` ou un nouveau clic sur la même carte de construction.
 - **Raccourcis :** `1` à `6` sélectionnent les cartes de construction de la catégorie ouverte. `N` lance le tour suivant.
 - **Carte au clavier :** avec `Tab`, donne le focus à la carte, déplace le curseur avec les flèches, puis construis ou sélectionne la case avec `Entrée` ou `Espace`.
@@ -57,19 +57,19 @@ Types de terrain : **roche**, **régolithe**, **sable**, **cratère** et, sur Ga
 Un tour se déroule dans un ordre fixe dès que tu appuies sur « Tour suivant » ou que tu tapes `N` :
 
 1. Les bâtiments produisent et consomment des matières premières, de l'énergie et de l'eau.
-2. La nourriture, l'oxygène et les médicaments sont consommés ; les pénuries font baisser la satisfaction et la santé.
+2. La nourriture et l'oxygène sont consommés ; les pénuries font baisser la satisfaction et la santé. Les médicaments ne sont consommés que lors des infections.
 3. Des événements peuvent survenir (attaques d'animaux, infections, bonnes surprises).
 4. Naissances et passage à l'âge adulte : les enfants deviennent adultes après 3 tours et fondent alors une famille.
-5. Entretien : tous les deux bâtiments, l'un après l'autre, paient 1 métal. Sans métal, le bâtiment s'use et devient une ruine à 0 %.
+5. Entretien : chaque bâtiment paie 1 métal tous les deux tours, en alternance : la moitié paie ce tour-ci, l'autre moitié au tour suivant. Sans métal, le bâtiment s'use et devient une ruine à 0 %.
 6. Le tour augmente de un.
 
 La **prévision** et l'**équilibre** à droite montrent ce qui va se passer avant le tour. La ligne d'indice sous la carte explique les erreurs et les conséquences.
 
 ## 6. Matières premières et affichages
 
-**Modes de jeu (jeu libre et multijoueur) :** le mode met à l'échelle les ressources de départ et la consommation par personne. La campagne utilise des valeurs fixes.
+**Modes de jeu (jeu libre et multijoueur) :** le mode met à l'échelle les ressources de départ et la consommation par personne. Le nombre de tours ne s'applique qu'en multijoueur ; en jeu libre, il n'y a pas de limite de tours. La campagne utilise des valeurs fixes.
 
-| Mode | Tours | Ressources de départ | Consommation par personne |
+| Mode | Tours (multijoueur) | Ressources de départ | Consommation par personne |
 | --- | --- | --- | --- |
 | Rapide | 8 | ×1,5 (270 O₂, 390 nourriture, 360 eau, 120 énergie, 90 métal, 12 semi-conducteurs) | ×1,0 |
 | Standard | 16 | ×1,0 (180 O₂, 260 nourriture, 240 eau, 80 énergie, 60 métal, 8 semi-conducteurs) | ×0,6 |
@@ -79,7 +79,7 @@ Le facteur des ressources de départ s'applique aussi aux médicaments, au miner
 
 - **O₂ (oxygène) :** chaque habitant respire 1 O₂ par tour (fois le facteur du mode), et chaque habitat a besoin de 1 O₂ en plus. Si le stock tombe à 0, un habitant meurt.
 - **Nourriture :** les adultes mangent 2, les enfants 1 nourriture par tour (fois le facteur du mode). Une pénurie fait baisser la satisfaction et la santé.
-- **Eau :** les adultes ont besoin de 2, les enfants de 1 eau par tour (fois le facteur du mode). L'eau n'atteint que les habitants des habitats raccordés. Chaque habitat a besoin de 1 eau, et les serres et cliniques consomment aussi de l'eau. Si l'eau ne suffit pas, on fournit d'abord les personnes, puis les logements, puis les serres et les cliniques.
+- **Eau :** les adultes ont besoin de 2, les enfants de 1 eau par tour (fois le facteur du mode). L'eau n'atteint que les habitants de la base et des habitats raccordés. Chaque habitat a besoin de 1 eau, et les serres et cliniques consomment aussi de l'eau. Si l'eau ne suffit pas, on fournit d'abord les personnes, puis les logements, puis les serres et les cliniques.
 - **Énergie :** la base fournit 20 énergie par tour. En cas de pénurie d'énergie, les installations travaillent à moitié puissance.
 - **Médicaments et santé :** la clinique produit des médicaments et augmente la santé. Les médicaments protègent contre les infections.
 - **Minerai, silicium, glace :** extraits dans les mines et dans l'extracteur de glace et transformés dans la fonderie, l'usine de semi-conducteurs et l'usine de traitement de l'eau.
@@ -109,9 +109,9 @@ Les valeurs s'appliquent par tour. « Pénurie » signifie pénurie d'énergie (
 | Pompe à puits profond | 5 métal | 2 | fournit 1 cycle d'eau brute pour une usine de traitement de l'eau | 6 énergie | roche, régolithe, sable (Erebus-9) |
 | Pompe d'étang | 5 métal | 2 | fournit 1 cycle d'eau brute pour une usine de traitement de l'eau | 6 énergie | case d'étang seulement (Gaia-7) |
 | Station d'épuration | 8 métal, 1 semi-conducteur | 2 | nettoie 120 eaux usées → 80 eau (pénurie : 60 → 40) | 6 énergie | roche |
-| Station de recyclage | 8 métal, 1 semi-conducteur | 2 | nettoie 60 déchets → 2 métal (pénurie : 30 déchets) | 6 énergie | roche, régolithe |
+| Station de recyclage | 8 métal, 1 semi-conducteur | 2 | nettoie 60 déchets → 2 métal (pénurie : 30 déchets → 0 métal) | 6 énergie | roche, régolithe |
 | Raccordement | 2 métal | 0 | chemin, câble et tuyau sur une case | – | pas de cratère, pas d'étang |
-| Clôture de sécurité | 4 métal | 0 | ferme la colonie avec cases de clôture, bâtiments et bord du terrain | – | case libre ou bâtiment, pas de cratère, pas d'étang |
+| Clôture de sécurité | 4 métal | 0 | ferme la colonie avec cases de clôture, bâtiments et bord du terrain | – | case libre (pas de cratère, pas d'étang) ou bâtiment (même sur un étang) |
 
 Entretien : chaque bâtiment opérationnel paie 1 métal tous les deux tours. Sans métal, l'usure augmente. La réparation coûte 1 métal par tranche entamée de 20 % d'état manquant, au maximum 5 métal.
 
@@ -125,11 +125,11 @@ Entretien : chaque bâtiment opérationnel paie 1 métal tous les deux tours. Sa
 
 ## 8. Population et travailleurs
 
-- **Logement :** la base offre 50 places, chaque habitat +10. L'affichage montre l'occupation et l'hygiène. 80 à 100 % de la capacité approvisionnée sont optimaux et apportent de la satisfaction. Au-delà, il y a surpopulation, ce qui fait baisser la satisfaction, la santé et l'hygiène.
+- **Logement :** la base offre 50 places, chaque habitat +10. L'affichage montre l'occupation et l'hygiène. De 80 à 100 % de la capacité approvisionnée, le remplissage est considéré comme optimal et apporte de la satisfaction. Au-delà, il y a surpopulation, ce qui fait baisser la satisfaction, la santé et l'hygiène.
 - **Eau et logement :** un habitat non raccordé ne compte pas comme approvisionné. Le besoin en eau des habitants dépend des personnes approvisionnées.
 - **Enfants et naissances :** les adultes augmentent la progression des naissances quand il y a du logement libre. Quand le logement est plein, la progression s'arrête à 95 % au maximum. Les enfants deviennent adultes après 3 tours.
 - **Travailleurs :** chaque bâtiment a besoin de travailleurs (voir tableau). Si les adultes ne suffisent pas pour tous les postes, toutes les installations travaillent proportionnellement moins fort (efficacité = adultes ÷ postes). Les infos du bâtiment montrent le rendement réel et le pourcentage.
-- **Déchets et hygiène :** les personnes et les installations en marche produisent des déchets. La station de recyclage les nettoie. Au-dessus de 100 déchets, l'hygiène baisse, et avec elle la santé.
+- **Déchets et hygiène :** les personnes et les installations en marche produisent des déchets. La station de recyclage les nettoie. Au-dessus de 100 déchets, l'hygiène baisse ; avec beaucoup de déchets, la santé baisse aussi.
 
 ## 9. Politique
 
@@ -151,26 +151,26 @@ Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture ferm�
 ## 11. Multijoueur
 
 1. Ouvre le site publié <https://exo-manager.freebuff.site>. Le serveur multijoueur y est déjà inclus. En local, lance-le avec `node server.js` et ouvre le jeu via l'adresse du serveur (par ex. `http://localhost:3000`).
-2. Sur l'écran de démarrage, sous « Multijoueur », saisis ton nom, choisis la planète, le nombre de joueurs (2–4) et le mode de jeu et appuie sur « Créer une salle ». Tu reçois un code de salle de 5 caractères.
-3. Les autres joueurs rejoignent avec le code de salle.
+2. Sur l'écran de démarrage, sous « Multijoueur », saisis ton nom, choisis la planète, le nombre de joueurs (2–4) et le mode de jeu et appuie sur « Créer un salon ». Tu reçois un code de salon de 5 caractères.
+3. Les autres joueurs rejoignent avec le code du salon.
 4. L'hôte lance la partie.
 
 Règles du multijoueur :
 
 - Tout le monde joue sur la même planète. Chaque case et chaque gisement ne peut être utilisé que par un seul joueur. Les gisements ont un stock commun et sont exploités par tous les joueurs ensemble.
-- Chaque joueur a sa propre base et sa propre partie. On construit à son propre tour, et le serveur vérifie chaque action.
+- Chaque joueur a sa propre base et sa propre partie. Chacun construit dans sa propre zone ; le serveur vérifie chaque action.
 - **Échange :** propose des matières premières ou accepte une offre. Jusqu'à 5 offres ouvertes par joueur sont possibles.
 - **Tours :** quand tu as fini, appuie sur « Prêt pour le tour suivant ». Le tour commence dès que tout le monde est prêt. Un joueur qui n'envoie aucun signe de vie pendant plus de 15 secondes (par ex. parce que le navigateur est fermé) compte comme prêt et ne bloque pas le tour. Si tous les joueurs sont absents, aucun tour ne continue.
-- Le nombre de tours dépend du mode de jeu : Rapide 8, Standard 16, Difficile 24. Après le dernier tour, la colonie avec le plus d'habitants gagne.
-- Pas de compte nécessaire : le multijoueur retient ta place dans le navigateur. Après un rechargement (F5), tu reviens automatiquement dans la même salle et à ta place tant que la partie est en cours.
-- **Lien de session :** dans le salon et pendant la partie, « Copier le lien de session » copie un lien qui contient le code de la salle et ton accès personnel. Ouvre-le dans le même navigateur ou dans un autre (par ex. autre onglet ou autre appareil) pour continuer en tant que même joueur. L'accès se trouve après le `#` dans l'adresse et n'est pas envoyé au serveur. Ne partage pas le lien avec d'autres joueurs, sinon ils prendront ta place.
+- Le nombre de tours dépend du mode de jeu : Rapide 8, Standard 16, Difficile 24. Après le dernier tour, la colonie avec le plus d'habitants gagne ; en cas d'égalité, la satisfaction et la santé décident.
+- Pas de compte nécessaire : le multijoueur retient ta place dans le navigateur. Après un rechargement (F5), tu reviens automatiquement dans le même salon et à ta place tant que la partie est en cours.
+- **Lien de session :** dans le salon et pendant la partie, « Copier le lien de session » copie un lien qui contient le code du salon et ton accès personnel. Ouvre-le dans le même navigateur ou dans un autre (par ex. autre onglet ou autre appareil) pour continuer en tant que même joueur. L'accès se trouve dans le fragment d'URL après le `#` et n'est pas envoyé au serveur dans l'adresse ; le jeu l'envoie uniquement dans l'en-tête `Authorization` ou dans le corps de la requête. Ne partage pas le lien avec d'autres joueurs, sinon ils prendront ta place.
 
 ## 12. Sauvegarde et comptes
 
 - Le jeu sauvegarde automatiquement dans le navigateur après chaque action.
 - Avec « Sauvegarder », tu crées en plus une sauvegarde personnelle (jusqu'à 10).
 - Les comptes sont liés localement au navigateur : nom d'utilisateur et code de 8 caractères (format `XXXX-XXXX`). Le code est traité comme un mot de passe et affiché une seule fois.
-- Le multijoueur n'est pas sauvegardé dans le navigateur, mais sur le serveur (en local dans le dossier `data/`, sur le site dans la base de données D1).
+- Les salons et les parties multijoueur sont stockés sur le serveur (en local dans le dossier `data/`, sur le site dans la base de données D1) ; le navigateur ne retient que ta place et ta session.
 
 ## 13. Conseils pour le début
 
@@ -188,7 +188,7 @@ Règles du multijoueur :
 - `js/render.js` dessine la carte. Les animations lentes passent par une minuterie au lieu de chaque image.
 - `js/main.js` relie l'interface, l'entrée, la partie et le multijoueur.
 - `server.js` n'utilise que les modules intégrés de Node (`http`, `fs`, `path`, `crypto`) et fournit des en-têtes de sécurité dont la Content Security Policy. Il est prévu pour le jeu local et les tests.
-- `worker.js` apporte le même jeu et la même API multijoueur sur Freebuff Sites (Cloudflare Worker). Les salles y sont stockées dans la base D1 `DB`.
+- `worker.js` apporte le même jeu et la même API multijoueur sur Freebuff Sites (Cloudflare Worker). Les salons y sont stockés dans la base D1 `DB`.
 - Points de terminaison multijoueur : `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Les messages pour la mise à jour en direct passent par Server-Sent Events (flux), le jeton part dans l'en-tête `Authorization`.
 - Emplacement des données multijoueur locales : `data/multiplayer.json` (modifiable via `EXO_DATA_DIR`).
 - Le guide dans le jeu charge les fichiers Markdown de `docs/` (sur le site sous `/docs/`) ; un petit moteur de rendu dans `js/main.js` les transforme en HTML sûr.

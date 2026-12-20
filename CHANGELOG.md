@@ -10,6 +10,21 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.6.0] – 2026-12-20
+
+### Geändert
+
+- Alle Sprachpakete (Deutsch, Französisch, Spanisch) vollständig überarbeitet: einheitliche Begriffe passend zu den Anleitungen (DE u. a. Bewohner, Wohnhabitat, Erzmine, Siliziumbruch, Eisextraktor, Schmelze, Recycling-Station, Sauerstoff-Habitat; FR tour statt manche, durchgehend tu, raccordement, clôture; ES caja de arena, ronda, valla, durchgehend tú), Grammatik, Plural und natürlichere Formulierungen korrigiert.
+- Anleitungen in allen vier Sprachen inhaltlich aktualisiert und sprachlich geglättet: Medizinverbrauch nur bei Infektionen, Wartung alle zwei Runden, Rundenzahl der Spielmodi nur im Multiplayer, Vorkommen, Wasserversorgung der Basis, Recycling bei Energiemangel, Zaunregeln, Hygiene durch Müll, Baubereich und Gleichstand im Multiplayer, Sitzungslink und Speicherung im Multiplayer, Nyx-4-Stromversorgung.
+
+### Behoben
+
+- Fehlende Übersetzungsschlüssel ergänzt: „Session link“, „Surface“, „unsuitable“ und die Canvas-2D-Fehlermeldung.
+- Chronik-Einträge speichern jetzt Schlüssel und Werte statt fertiger Texte. Sie wechseln beim Sprachwechsel mit und erscheinen auch im Multiplayer in der gewählten Sprache.
+- Die Kartenunterzeile (`board-sub`) wird beim Sprachwechsel aktualisiert.
+- Die Canvas-Fehlermeldung zeigt in allen Sprachen keinen deutschen Rohtext mehr; sichtbare Fehlermeldungen in der alten Sprache werden beim Sprachwechsel ausgeblendet.
+- Deutsches Sprachpaket: Doppelartikel bei Vorkommen und Platzhalterfehler in Opfer-Meldungen behoben.
+
 ## [1.5.3] – 2026-12-20
 
 ### Geändert

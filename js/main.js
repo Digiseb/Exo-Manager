@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.5.3';
+  const APP_VERSION = '1.6.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -699,6 +699,11 @@
     profile.lang = lang;
     profile = P.saveProfile(profile);
     T.apply(document);
+    // Sichtbare Fehlermeldungen in der alten Sprache ausblenden; sie werden bei der nächsten Aktion neu gesetzt.
+    ['mp-error', 'trade-error', 'start-error', 'auth-error'].forEach(function (id) {
+      const box = $(id);
+      if (box && !box.hidden) { box.hidden = true; box.textContent = ''; }
+    });
     syncLanguageSelects();
     renderFocusButtons();
     if (el.startScreen && !el.startScreen.hidden) {
@@ -1739,6 +1744,8 @@
     $('mission-eyebrow').textContent = state.mode === 'sandbox' ? tr('Free play · Sandbox') : tr('Mission {n} · {subtitle}', { n: level.index + 1, subtitle: tr(level.subtitle) });
     $('mission-name').textContent = tr(level.name);
     $('mission-intro').textContent = tr(level.intro);
+    const planetNow = L.getPlanet(state.planetId);
+    $('board-sub').textContent = tr('16 × 12 tiles · {atmosphere}', { atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
     $('goal-current').textContent = pop.total;
     $('goal-target').textContent = level.target;
     const goalPct = Math.min(100, pop.total / level.target * 100);
@@ -1931,7 +1938,7 @@
       el.logList.innerHTML = '<li class="log-empty">' + escapeHtml(tr('No round completed yet.')) + '</li>';
     } else {
       el.logList.innerHTML = state.log.slice().reverse().slice(0, 4).map(function (entry) {
-        return '<li data-tone="' + entry.tone + '"><span class="log-dot"></span><span class="log-round">' + escapeHtml(tr('R{n}', { n: entry.round })) + '</span><span>' + escapeHtml(entry.text) + '</span></li>';
+        return '<li data-tone="' + entry.tone + '"><span class="log-dot"></span><span class="log-round">' + escapeHtml(tr('R{n}', { n: entry.round })) + '</span><span>' + escapeHtml(entry.key ? tr(entry.key, entry.params || {}) : entry.text) + '</span></li>';
       }).join('');
     }
 
@@ -2341,7 +2348,7 @@
     try {
       renderer = R.createRenderer(el.canvas);
     } catch (error) {
-      setHint('bad', tr('Canvas could not be started.'), String(error && error.message ? error.message : error));
+      setHint('bad', tr('Canvas could not be started.'), tr(String(error && error.message ? error.message : error)));
       return;
     }
 
