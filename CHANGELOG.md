@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.18.0] – 2026-12-20
+
+### Neu
+- Benutzernamen dürfen jetzt Buchstaben aller unterstützten Sprachen enthalten, zum Beispiel Arabisch, Hindi, Chinesisch, Russisch, Griechisch und Bengali. Erlaubt sind Buchstaben, Ziffern, '.', '_' und '-'; die Länge von 3 bis 20 Zeichen wird in echten Zeichen gezählt.
+- Benutzernamen werden für Anmeldung und Kontoschlüssel Unicode-normalisiert (NFC), damit dieselben Buchstaben auch bei unterschiedlicher Eingabe gefunden werden.
+
 ## [1.17.0] – 2026-12-20
 
 ### Neu

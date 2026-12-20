@@ -1,4 +1,4 @@
-/* Exo-Manager 1.17.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.18.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -23705,10 +23705,20 @@
 
   const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn'];
 
-  function cleanUsername(value) { return cleanText(value, 64); }
+  function cleanUsername(value) {
+    const clean = cleanText(value, 64);
+    return typeof clean.normalize === 'function' ? clean.normalize('NFC') : clean;
+  }
+  // Buchstaben aller Sprachen (auch Arabisch, Hindi, Chinesisch, Kyrillisch), Ziffern, '.', '_' und '-'.
+  // Zeichen wie kombinierende Akzente (z. B. Hindi-Matras) gehören zum Buchstaben und sind erlaubt.
+  // Ältere Engines ohne Unicode-Eigenschaften fallen auf lateinische Buchstaben und Umlaute zurück.
+  let USERNAME_RE;
+  try { USERNAME_RE = new RegExp('^[\\p{L}\\p{M}\\p{N}._-]+$', 'u'); }
+  catch (error) { USERNAME_RE = /^[A-Za-z0-9ÄÖÜäöüß._-]+$/; }
   function isValidUsername(name) {
     const clean = cleanUsername(name);
-    return clean.length >= 3 && clean.length <= 20 && /^[A-Za-z0-9ÄÖÜäöüß._-]+$/.test(clean);
+    const length = Array.from(clean).length;
+    return length >= 3 && length <= 20 && USERNAME_RE.test(clean);
   }
   function userKey(name) { return cleanUsername(name).toLowerCase(); }
 
@@ -24298,7 +24308,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.17.0';
+  const APP_VERSION = '1.18.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }

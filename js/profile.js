@@ -75,10 +75,20 @@
 
   const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn'];
 
-  function cleanUsername(value) { return cleanText(value, 64); }
+  function cleanUsername(value) {
+    const clean = cleanText(value, 64);
+    return typeof clean.normalize === 'function' ? clean.normalize('NFC') : clean;
+  }
+  // Buchstaben aller Sprachen (auch Arabisch, Hindi, Chinesisch, Kyrillisch), Ziffern, '.', '_' und '-'.
+  // Zeichen wie kombinierende Akzente (z. B. Hindi-Matras) gehören zum Buchstaben und sind erlaubt.
+  // Ältere Engines ohne Unicode-Eigenschaften fallen auf lateinische Buchstaben und Umlaute zurück.
+  let USERNAME_RE;
+  try { USERNAME_RE = new RegExp('^[\\p{L}\\p{M}\\p{N}._-]+$', 'u'); }
+  catch (error) { USERNAME_RE = /^[A-Za-z0-9ÄÖÜäöüß._-]+$/; }
   function isValidUsername(name) {
     const clean = cleanUsername(name);
-    return clean.length >= 3 && clean.length <= 20 && /^[A-Za-z0-9ÄÖÜäöüß._-]+$/.test(clean);
+    const length = Array.from(clean).length;
+    return length >= 3 && length <= 20 && USERNAME_RE.test(clean);
   }
   function userKey(name) { return cleanUsername(name).toLowerCase(); }
 
