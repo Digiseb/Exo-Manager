@@ -10,6 +10,14 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.20.0] – 2026-12-20
+
+### Neu
+- Pluralformen: 35 Texte mit Zahlen (z. B. „{n} inhabitants“, „{rounds} rounds“, „{count} children born“) wählen die Form jetzt nach der Zahl. `js/i18n.js` nutzt dafür `Intl.PluralRules` und die Formen `zero`, `one`, `two`, `few`, `many` und `other`.
+- Die Sprachpakete enthalten die Pluralformen in allen Sprachen mit mehreren Formen, darunter Russisch, Ukrainisch, Griechisch und Arabisch.
+- Die Zahl für die Pluralform kommt aus den Platzhaltern (`{count}`, `{n}`, `{rounds}`, `{target}` …); gespeicherte Protokolltexte werden beim Sprachwechsel weiterhin richtig angezeigt.
+- `scripts/check.js` prüft die Pluralformen und ihre Platzhalter.
+
 ## [1.19.0] – 2026-12-20
 
 ### Geändert

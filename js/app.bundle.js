@@ -1,4 +1,4 @@
-/* Exo-Manager 1.19.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.20.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -77,13 +77,26 @@
     return 'English';
   }
 
+  function isPluralEntry(value) {
+    return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  }
+
   // Neue Sprachpakete ergänzen; vorhandene Schlüssel der Sprache werden überschrieben.
+  // Ein Wert ist entweder ein Text oder ein Pluralobjekt { one, few, many, two, zero, other }.
   function add(lang, pack) {
     const id = normalizeLanguage(lang);
     if (!packs[id]) packs[id] = {};
     if (pack && typeof pack === 'object') {
       Object.keys(pack).forEach(function (key) {
-        if (typeof pack[key] === 'string') packs[id][key] = pack[key];
+        const value = pack[key];
+        if (typeof value === 'string') packs[id][key] = value;
+        else if (isPluralEntry(value)) {
+          const forms = {};
+          Object.keys(value).forEach(function (cat) {
+            if (typeof value[cat] === 'string') forms[cat] = value[cat];
+          });
+          if (Object.keys(forms).length) packs[id][key] = forms;
+        }
       });
       loaded[id] = true;
     }
@@ -148,14 +161,62 @@
     });
   }
 
+  // Zahl, nach der sich die Pluralform richtet: der erste Zahlenwert in params in dieser Reihenfolge.
+  // So funktioniert die Pluralform auch in gespeicherten Protokolltexten, die nur key und params haben.
+  const COUNT_PARAMS = ['count', 'n', 'excess', 'rounds', 'target', 'adults', 'children', 'total', 'tiles', 'served', 'jobs', 'max', 'have', 'need'];
+  const pluralCache = {};
+  function pickCount(params) {
+    if (!params || typeof params !== 'object') return undefined;
+    for (let i = 0; i < COUNT_PARAMS.length; i += 1) {
+      const value = params[COUNT_PARAMS[i]];
+      if (typeof value === 'number' && isFinite(value)) return value;
+    }
+    return undefined;
+  }
+
+  function pluralCategory(lang, count) {
+    const id = normalizeLanguage(lang);
+    const locale = id === 'tlh' ? 'en-GB' : id;
+    try {
+      if (typeof Intl !== 'undefined' && Intl.PluralRules) {
+        if (!pluralCache[locale]) pluralCache[locale] = new Intl.PluralRules(locale);
+        return pluralCache[locale].select(Number(count));
+      }
+    } catch (error) { /* Ausweichlösung unten */ }
+    return Number(count) === 1 ? 'one' : 'other';
+  }
+
+  function selectPlural(entry, lang, count) {
+    if (count === undefined || count === null || !isFinite(Number(count))) {
+      if (typeof entry.other === 'string') return entry.other;
+      if (typeof entry.many === 'string') return entry.many;
+      return '';
+    }
+    const category = pluralCategory(lang, count);
+    if (typeof entry[category] === 'string') return entry[category];
+    if (typeof entry.other === 'string') return entry.other;
+    if (typeof entry.many === 'string') return entry.many;
+    const keys = Object.keys(entry);
+    return typeof entry[keys[0]] === 'string' ? entry[keys[0]] : '';
+  }
+
   // Text in der aktuellen Sprache. Fehlt eine Übersetzung, bleibt der englische Basistext stehen.
-  function t(text, params) {
+  // Bei Pluralobjekten wählt count (oder die Zahl in params) die Form nach Intl.PluralRules.
+  function t(text, params, count) {
     if (text === undefined || text === null) return '';
     const key = String(text);
     let out = key;
-    if (current !== 'en') {
-      const pack = packs[current];
-      if (pack && Object.prototype.hasOwnProperty.call(pack, key)) out = pack[key];
+    const pack = packs[current];
+    if (pack && Object.prototype.hasOwnProperty.call(pack, key)) {
+      const entry = pack[key];
+      if (isPluralEntry(entry)) {
+        let n = count;
+        if (n === undefined || n === null) n = pickCount(params);
+        const form = selectPlural(entry, current, n);
+        if (form) out = form;
+      } else if (current !== 'en' && typeof entry === 'string') {
+        out = entry;
+      }
     }
     return params ? interpolate(out, params) : out;
   }
@@ -208,7 +269,7 @@
 
   return {
     LANGS, STORAGE_KEY, add, isLoaded, load, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
-    t, has, apply, formatWhen, formatNumber, onChange, coverage,
+    t, has, apply, formatWhen, formatNumber, onChange, coverage, pluralCategory,
   };
 });
 
@@ -5700,7 +5761,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.19.0';
+  const APP_VERSION = '1.20.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }

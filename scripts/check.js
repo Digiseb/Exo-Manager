@@ -134,9 +134,36 @@ stats.packs = Object.keys(packs).length;
 stats.keys = enKeys.length;
 if (!enKeys.length) fail('i18n', 'Englisches Basis-Paket (js/lang/en.js) ist leer.');
 
+function isPlural(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function pluralCategories(id) {
+  const locale = id === 'tlh' ? 'en-GB' : id;
+  try { return new Intl.PluralRules(locale).resolvedOptions().pluralCategories; }
+  catch (error) { return ['one', 'other']; }
+}
+
+let pluralKeys = 0;
 enKeys.forEach(function (key) {
-  if (typeof en[key] !== 'string' || !en[key].trim()) fail('i18n', 'en: leerer oder ungültiger Text für Schlüssel ' + JSON.stringify(key));
+  const value = en[key];
+  if (typeof value === 'string') {
+    if (!value.trim()) fail('i18n', 'en: leerer oder ungültiger Text für Schlüssel ' + JSON.stringify(key));
+    return;
+  }
+  if (!isPlural(value)) { fail('i18n', 'en: ungültiger Wert für Schlüssel ' + JSON.stringify(key)); return; }
+  pluralKeys += 1;
+  if (typeof value.other !== 'string' || !value.other.trim()) fail('plural', 'en: Pluralform "other" fehlt für ' + JSON.stringify(key));
+  const expected = placeholders(typeof value.other === 'string' ? value.other : key);
+  Object.keys(value).forEach(function (cat) {
+    if (typeof value[cat] !== 'string' || !value[cat].trim()) {
+      fail('plural', 'en: leere oder ungültige Pluralform "' + cat + '" für ' + JSON.stringify(key));
+    } else if (!sameList(expected, placeholders(value[cat]))) {
+      fail('placeholder', 'en: Platzhalter weichen in Pluralform "' + cat + '" ab für ' + JSON.stringify(key));
+    }
+  });
 });
+if (!pluralKeys) fail('plural', 'Keine Pluralformen im englischen Paket gefunden.');
 
 langIds.forEach(function (id) {
   if (id === 'en' || !packs[id]) return;
@@ -146,18 +173,50 @@ langIds.forEach(function (id) {
   const extra = keys.filter(function (key) { return !Object.prototype.hasOwnProperty.call(en, key); });
   if (missing.length) fail('i18n', id + ': ' + missing.length + ' Schlüssel fehlen, z. B. ' + JSON.stringify(missing[0]));
   if (extra.length) fail('i18n', id + ': ' + extra.length + ' Schlüssel stehen nicht in en, z. B. ' + JSON.stringify(extra[0]));
+  const cats = pluralCategories(id);
   enKeys.forEach(function (key) {
     if (!Object.prototype.hasOwnProperty.call(pack, key)) return;
+    const base = en[key];
     const value = pack[key];
-    if (typeof value !== 'string' || !value.trim()) {
-      fail('i18n', id + ': leerer oder ungültiger Text für ' + JSON.stringify(key));
+    if (typeof base === 'string') {
+      if (typeof value !== 'string' || !value.trim()) {
+        fail('i18n', id + ': leerer oder ungültiger Text für ' + JSON.stringify(key));
+        return;
+      }
+      if (!sameList(placeholders(base), placeholders(value))) {
+        fail('placeholder', id + ': Platzhalter weichen ab für ' + JSON.stringify(key) + ' (en: {' + placeholders(base).join(', ') + '}, ' + id + ': {' + placeholders(value).join(', ') + '})');
+      }
       return;
     }
-    const a = placeholders(en[key]);
-    const b = placeholders(value);
-    if (!sameList(a, b)) {
-      fail('placeholder', id + ': Platzhalter weichen ab für ' + JSON.stringify(key) + ' (en: {' + a.join(', ') + '}, ' + id + ': {' + b.join(', ') + '})');
+    // Englischer Schlüssel ist ein Pluralobjekt. Eine Sprache darf einen einzelnen Text nutzen
+    // (gilt für alle Zahlen) oder ein Pluralobjekt mit allen Formen ihrer Sprache.
+    const basePlaceholders = placeholders(typeof base.other === 'string' ? base.other : key);
+    if (typeof value === 'string') {
+      if (!value.trim()) fail('i18n', id + ': leerer oder ungültiger Text für ' + JSON.stringify(key));
+      else if (!sameList(basePlaceholders, placeholders(value))) {
+        fail('placeholder', id + ': Platzhalter weichen ab für ' + JSON.stringify(key));
+      }
+      return;
     }
+    if (!isPlural(value)) { fail('i18n', id + ': ungültiger Wert für ' + JSON.stringify(key)); return; }
+    if (typeof value.other !== 'string' || !value.other.trim()) {
+      fail('plural', id + ': Pluralform "other" fehlt für ' + JSON.stringify(key));
+    }
+    cats.forEach(function (cat) {
+      if (typeof value[cat] !== 'string' || !value[cat].trim()) {
+        fail('plural', id + ': Pluralform "' + cat + '" fehlt für ' + JSON.stringify(key) + ' (Kategorien: ' + cats.join('/') + ')');
+      }
+    });
+    Object.keys(value).forEach(function (cat) {
+      if (cats.indexOf(cat) === -1) {
+        fail('plural', id + ': unbekannte Pluralform "' + cat + '" für ' + JSON.stringify(key) + ' (erlaubt: ' + cats.join('/') + ')');
+      }
+      if (typeof value[cat] !== 'string' || !value[cat].trim()) {
+        fail('plural', id + ': leere oder ungültige Pluralform "' + cat + '" für ' + JSON.stringify(key));
+      } else if (!sameList(basePlaceholders, placeholders(value[cat]))) {
+        fail('placeholder', id + ': Platzhalter weichen in Pluralform "' + cat + '" ab für ' + JSON.stringify(key));
+      }
+    });
   });
 });
 
@@ -314,6 +373,6 @@ else {
 // ---------------------------------------------------------------------------
 
 failures.forEach(function (line) { console.log('FAIL ' + line); });
-console.log('check: files=' + stats.files + ' packs=' + stats.packs + ' keys=' + stats.keys + ' used=' + stats.used +
+console.log('check: files=' + stats.files + ' packs=' + stats.packs + ' keys=' + stats.keys + ' plurals=' + pluralKeys + ' used=' + stats.used +
   ' guides=' + stats.guides + ' fail=' + failures.length);
 process.exit(failures.length ? 1 : 0);

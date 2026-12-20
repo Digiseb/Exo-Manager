@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.19.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.20.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -55,7 +55,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Politik mit sechs Optionen für die Kolonie (darunter Familie und Geschlechtertrennung).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
-- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen, Tastaturbedienung und reduzierte Bewegung.
+- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen. Texte mit Zahlen nutzen Pluralformen je nach Zahl (`Intl.PluralRules`), etwa im Russischen, Ukrainischen, Griechischen und Arabischen. Dazu Tastaturbedienung und reduzierte Bewegung.
 
 Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
 
@@ -105,6 +105,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 - Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js`. Die Sprachdateien in `js/lang/` bleiben einzeln und werden bei Bedarf nachgeladen. Nach Änderungen an JavaScript-Dateien das Build-Skript ausführen; Sprachdateien brauchen keinen Build. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
+- Texte mit Zahlen können statt eines Textes ein Pluralobjekt `{ one, few, many, other, … }` sein. `js/i18n.js` wählt die Form mit `Intl.PluralRules` nach der Zahl in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
 - `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel und Platzhalter sowie die Struktur aller 26 Anleitungen. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
@@ -160,7 +161,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.19.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.20.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -203,7 +204,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Politics with six colony options (including family and gender segregation).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
-- 26 languages (Arabic with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes, keyboard control and reduced motion.
+- 26 languages (Arabic with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes. Texts with numbers use plural forms selected by the number (`Intl.PluralRules`), for example in Russian, Ukrainian, Greek and Arabic. Plus keyboard control and reduced motion.
 
 The full guide is available in 26 languages in `docs/`; the links are above under "Game guide".
 
@@ -253,6 +254,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 
 - No package manager, but one build step: `node scripts/build.js` bundles the browser scripts from `js/` into `js/app.bundle.js` without dependencies. The language files in `js/lang/` stay separate and are loaded on demand. Run the build script after changes to JavaScript files; language files need no build. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
 - All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
+- Texts with numbers can be a plural object `{ one, few, many, other, … }` instead of a string. `js/i18n.js` picks the form with `Intl.PluralRules` from the number in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
 - `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys and placeholders and the structure of all 26 guides. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
