@@ -1,0 +1,120 @@
+/*
+ * Exo-Manager – Multiplayer-Client
+ * Spricht mit dem Spielserver (server.js) über /api/mp/*.
+ * Ohne Server (z. B. auf GitHub Pages) meldet available() false.
+ */
+(function (root) {
+  'use strict';
+
+  const KEY_PLAYER = 'exo.mp.playerKey.v1';
+  const KEY_SESSION = 'exo.mp.session.v1';
+  let availableCache = null;
+
+  function storage() {
+    try { return root.localStorage || null; } catch (error) { return null; }
+  }
+  function randomHex(bytes) {
+    const arr = new Uint8Array(bytes);
+    const c = root.crypto;
+    if (c && typeof c.getRandomValues === 'function') c.getRandomValues(arr);
+    else { for (let i = 0; i < bytes; i += 1) arr[i] = Math.floor(Math.random() * 256); }
+    return Array.prototype.map.call(arr, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  // Feste Kennung dieses Browsers für die Teilnahme an Multiplayer-Spielen.
+  function playerKey() {
+    const s = storage();
+    let key = s ? s.getItem(KEY_PLAYER) : '';
+    if (!key) {
+      key = randomHex(12);
+      if (s) s.setItem(KEY_PLAYER, key);
+    }
+    return key;
+  }
+  function getSession() {
+    const s = storage();
+    if (!s) return null;
+    try {
+      const raw = s.getItem(KEY_SESSION);
+      const value = raw ? JSON.parse(raw) : null;
+      return value && value.code && value.token ? value : null;
+    } catch (error) { return null; }
+  }
+  function setSession(code, token) {
+    const s = storage();
+    if (s) s.setItem(KEY_SESSION, JSON.stringify({ code: code, token: token }));
+  }
+  function clearSession() {
+    const s = storage();
+    if (s) s.removeItem(KEY_SESSION);
+  }
+
+  async function request(path, options) {
+    const opts = Object.assign({ method: 'GET', headers: { Accept: 'application/json' } }, options || {});
+    if (opts.body !== undefined) {
+      opts.headers = Object.assign({}, opts.headers, { 'Content-Type': 'application/json' });
+      opts.body = JSON.stringify(opts.body);
+    }
+    let res;
+    try { res = await fetch(path, opts); } catch (error) { return { ok: false, error: 'network' }; }
+    let data = null;
+    try { data = await res.json(); } catch (error) { data = null; }
+    if (!res.ok) {
+      if (data && typeof data === 'object') {
+        data.ok = false;
+        if (!data.error) data.error = 'http';
+        return data;
+      }
+      return { ok: false, error: res.status === 404 ? 'notfound' : 'http' };
+    }
+    if (!data || typeof data !== 'object') return { ok: false, error: 'badresponse' };
+    return data;
+  }
+
+  function roomPath(code, suffix) {
+    return '/api/mp/rooms/' + encodeURIComponent(String(code || '').toUpperCase()) + '/' + suffix;
+  }
+
+  async function available() {
+    if (availableCache !== null) return availableCache;
+    const res = await request('/api/mp/ping');
+    availableCache = Boolean(res && res.ok);
+    return availableCache;
+  }
+
+  root.Exo = root.Exo || {};
+  root.Exo.mp = {
+    playerKey, getSession, setSession, clearSession, available,
+    createRoom: function (name, planetId, maxPlayers) {
+      return request('/api/mp/rooms', { method: 'POST', body: { name: name, playerKey: playerKey(), planetId: planetId, maxPlayers: maxPlayers } });
+    },
+    joinRoom: function (code, name) {
+      return request(roomPath(code, 'join'), { method: 'POST', body: { name: name, playerKey: playerKey() } });
+    },
+    sync: function (code, token) {
+      return request(roomPath(code, 'state') + '?token=' + encodeURIComponent(token));
+    },
+    act: function (code, token, action) {
+      return request(roomPath(code, 'action'), { method: 'POST', body: { token: token, action: action } });
+    },
+    start: function (code, token) {
+      return request(roomPath(code, 'start'), { method: 'POST', body: { token: token } });
+    },
+    leave: function (code, token) {
+      return request(roomPath(code, 'leave'), { method: 'POST', body: { token: token } });
+    },
+    // Live-Hinweis: Der Server schickt "change", sobald sich im Raum etwas ändert.
+    subscribe: function (code, token, onChange) {
+      if (typeof EventSource === 'undefined') return function () {};
+      let es;
+      try {
+        es = new EventSource(roomPath(code, 'events') + '?token=' + encodeURIComponent(token));
+      } catch (error) { return function () {}; }
+      es.onmessage = function (ev) {
+        if (ev && ev.data === 'change') {
+          try { onChange(); } catch (error) { /* Zuhörer ignorieren */ }
+        }
+      };
+      return function () { try { es.close(); } catch (error) { /* egal */ } };
+    },
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);

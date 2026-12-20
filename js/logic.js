@@ -524,6 +524,15 @@
     return counts;
   }
   function inBounds(x, y) { return Number.isInteger(x) && Number.isInteger(y) && x >= 0 && x < COLS && y >= 0 && y < ROWS; }
+  // Multiplayer: Felder, die ein anderer Spieler belegt (Basis, Gebäude, Anschluss, Zaun).
+  function isForeignTile(state, x, y) {
+    const blocked = state && state.mp && state.mp.blocked;
+    if (!Array.isArray(blocked)) return false;
+    for (let i = 0; i < blocked.length; i += 1) {
+      if (blocked[i].x === x && blocked[i].y === y) return true;
+    }
+    return false;
+  }
   function tileAt(state, x, y) { return inBounds(x, y) ? state.terrain[y * COLS + x] : null; }
   function isBaseTile(state, x, y) { return state.base.x === x && state.base.y === y; }
   function buildingAt(state, x, y) {
@@ -661,8 +670,11 @@
       const b = state.buildings[i];
       const rule = BUILDING_RULES[b.type];
       const ok = !rule.connect || connected.has(tileKey(b.x, b.y));
+      // Multiplayer: Ein Vorkommen kann aufgebraucht sein. Dann steht die Mine still.
+      const tile = tileAt(state, b.x, b.y);
+      const exhausted = Boolean(rule.deposit && (!tile || tile.deposit !== rule.deposit));
       // Eine Ruine ist angeschlossen, arbeitet aber nicht, bis sie repariert ist.
-      status[b.id] = { connected: ok, operational: ok && !isRuin(b), ruin: isRuin(b) };
+      status[b.id] = { connected: ok, operational: ok && !isRuin(b) && !exhausted, ruin: isRuin(b), exhausted: exhausted };
       if (!ok) { offlineCount += 1; disconnected.push({ id: b.id, type: b.type, x: b.x, y: b.y }); }
       if (b.type === 'home' && !ok) cutOffCount += 1;
     }
@@ -939,6 +951,8 @@
     if (!def) return { ok: false, reason: 'unknown' };
     if (!inBounds(x, y)) return { ok: false, reason: 'bounds' };
     if (isBaseTile(state, x, y)) return { ok: false, reason: 'base' };
+    // Multiplayer: Felder, auf denen ein anderer Spieler schon baut, sind belegt.
+    if (isForeignTile(state, x, y)) return { ok: false, reason: 'foreign' };
     // Regeln für belegte Felder:
     // - Ein Gebäude darf auf ein Anschlussfeld gebaut werden (das Anschlussfeld bleibt darunter).
     // - Auf ein bestehendes Gebäude darf kein Anschlussfeld und kein Zaunfeld: Gebäude reichen
@@ -1205,9 +1219,11 @@
     const popTotal = flow.population.total;
     const safety = focus.id === 'safety';
     const animals = animalsOn(state);
-    const strength = Math.max(1, 4 + level.index * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
+    // Freies Spiel und Multiplayer laufen ohne Missionsstufe: Ereignisse bleiben mild.
+    const tier = level.sandbox ? 0 : level.index;
+    const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
     const enclosed = Boolean(flow.fence && flow.fence.enclosed);
-    const needed = Math.max(1, 1 + level.index + Math.floor(popTotal / 8) - (safety ? focus.medicineReduction : 0));
+    const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 8) - (safety ? focus.medicineReduction : 0));
     const available = state.resources.medicine + flow.medicine.produced;
     const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
     const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + Math.min(0.25, flow.wastewater.after / 100) + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.6);
@@ -1626,6 +1642,7 @@
       }
       return { tone: 'warn', text: tr('{name} cannot be built here.', { name }), detail: tr('This tile is {terrain}. Allowed: {allowed}.', { terrain: tr(TERRAIN_NAMES[check.terrain] || 'unsuitable'), allowed: terrainList(check.allowed) }) };
     }
+    if (check.reason === 'foreign') return { tone: 'warn', text: tr('Another player has already built here.'), detail: tr('This tile is taken. Choose a free tile or trade with the other players.') };
     return { tone: 'warn', text: tr('This structure cannot be built here.'), detail: tr('Choose a free tile and a known structure.') };
   }
 
@@ -1675,6 +1692,7 @@
     const st = (f.network.status && f.network.status[b.id]) || { connected: false, operational: false };
     const connected = Boolean(st.connected);
     const running = Boolean(st.operational);
+    const exhausted = Boolean(st.exhausted);
     const condition = conditionOf(b);
     const ruin = condition <= 0;
     const mode = f.mode;
@@ -1792,6 +1810,7 @@
     }
 
     if (rule.connect && !connected) notes.push(tr('Without a connection this building does not work.'));
+    if (exhausted) notes.push(tr('The deposit on this tile is used up. The mine no longer produces.'));
     if (rule.connect && connected && f.powerShortage && def.energyUse) notes.push(tr('Power shortage: this building runs at reduced power.'));
     if (ruin) notes.push(tr('Broken – only a ruin is left. Repair the building to use it again.'));
     else if (condition < 100) notes.push(tr('Wearing out. Repair the building to restore it.'));
@@ -1812,8 +1831,8 @@
       id: b.id, type: b.type, name: tr(def.name), icon: def.icon, accent: def.accent,
       coord: coordLabel(b.x, b.y), terrain: tr(terrainName(tile ? tile.kind : 'regolith')),
       summary: tr(def.summary), needsConnection: Boolean(rule.connect), connected: connected, operational: running,
-      statusText: ruin ? tr('Ruined') : (!rule.connect ? tr('No connection needed') : tr(connected ? 'Connected' : 'Not connected')),
-      statusTone: ruin ? 'bad' : (!rule.connect ? 'muted' : (connected ? 'good' : 'bad')),
+      statusText: ruin ? tr('Ruined') : exhausted ? tr('Deposit exhausted') : (!rule.connect ? tr('No connection needed') : tr(connected ? 'Connected' : 'Not connected')),
+      statusTone: ruin || exhausted ? 'bad' : (!rule.connect ? 'muted' : (connected ? 'good' : 'bad')),
       condition: condition, ruin: ruin, repairCost: repairCostFor(b), maintenanceDue: dueNow, maintenanceCost: maintMetal,
       notes: notes, connectionRows: connectionRows, links: links,
       workers: def.workers || 0, workforce: getPopulation(state).adults,
@@ -1894,7 +1913,7 @@
   return {
     COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
-    createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
+    createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
     MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
     tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,

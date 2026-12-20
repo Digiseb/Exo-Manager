@@ -1252,6 +1252,50 @@
     ctx.fillStyle = '#ff9f8a'; rr(ctx, cx + 12, cy + 11, 6, 6, 1.6); ctx.fill(); ctx.fillStyle = '#fff'; rr(ctx, cx + 13.4, cy + 9.6, 3.2, 2, 0.8); ctx.fill();
   }
 
+  // Multiplayer: Kolonie eines anderen Spielers (Basis, Gebäude in Spielerfarbe).
+  function drawForeignColony(ctx, other, now) {
+    if (!other || !other.base) return;
+    const items = (other.buildings || []).slice().sort(function (a, b) { return a.y - b.y || a.x - b.x; });
+    for (let i = 0; i < items.length; i += 1) {
+      const b = items[i];
+      const cx = b.x * CELL + CELL / 2;
+      const cy = b.y * CELL + CELL / 2;
+      ctx.save();
+      drawBuilding(ctx, b.type, cx, cy, { now: now, on: false, seed: b.x * 31 + b.y * 17 });
+      ctx.restore();
+    }
+    const bx = other.base.x * CELL + CELL / 2;
+    const by = other.base.y * CELL + CELL / 2;
+    drawBase(ctx, bx, by, now);
+    const color = other.color || '#ffffff';
+    ctx.save();
+    // Farbrahmen um die fremde Basis
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    rr(ctx, other.base.x * CELL + 4, other.base.y * CELL + 4, CELL - 8, CELL - 8, 8);
+    ctx.stroke();
+    // Namensschild über der Basis
+    const label = String(other.name || '').slice(0, 16);
+    if (label) {
+      ctx.font = '800 9px ' + FONT;
+      const w = ctx.measureText(label).width + 12;
+      const lx = Math.max(2, Math.min(W - w - 2, bx - w / 2));
+      const ly = Math.max(2, by - 52);
+      ctx.fillStyle = 'rgba(8, 13, 22, 0.86)';
+      rr(ctx, lx, ly, w, 14, 7);
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1;
+      rr(ctx, lx, ly, w, 14, 7);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, lx + w / 2, ly + 7.4);
+    }
+    ctx.restore();
+  }
+
   function drawBuilding(ctx, type, cx, cy, anim) {
     if (type === 'home') drawHome(ctx, cx, cy, anim);
     else if (type === 'oxygen') drawOxygen(ctx, cx, cy);
@@ -1754,9 +1798,22 @@
       ctx.clearRect(0, 0, W, H);
       ctx.drawImage(terrainLayer, 0, 0, W, H);
 
+      // Multiplayer: zuerst die Kolonien anderer Spieler, dann die eigene darüber.
+      const world = view ? view.world : null;
+      const others = world && Array.isArray(world.others) ? world.others : [];
+      for (let oi = 0; oi < others.length; oi += 1) {
+        const other = others[oi];
+        const pseudo = { base: other.base, buildings: other.buildings || [], networks: { link: other.links || [], fence: other.fences || [] } };
+        if (!pseudo.base) continue;
+        drawNetworks(ctx, pseudo);
+        drawFenceNetwork(ctx, pseudo);
+      }
+
       // Wege, Rohre und Kabel liegen unter Basis und Gebäuden, der Zaun darüber
       drawNetworks(ctx, state);
       drawFenceNetwork(ctx, state);
+
+      for (let oi = 0; oi < others.length; oi += 1) drawForeignColony(ctx, others[oi], now);
 
       // Basis: erst nach der Landung sichtbar. Während der Landung ist nur die Landeplattform
       // zu sehen, danach steht die gelandete Rakete als Start-Basis auf dem Feld.

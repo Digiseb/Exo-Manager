@@ -241,6 +241,33 @@
           <div class="resume-list" id="resume-list"></div>
         </section>
       </div>
+      <section class="start-panel mp-panel" id="mp-panel" hidden aria-labelledby="mp-title">
+        <h2 class="start-title" id="mp-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="start-sub-note" data-i18n="2–4 players on one planet">2–4 players on one planet</span></h2>
+        <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.</p>
+        <p class="start-error" id="mp-offline" hidden data-i18n="Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.">Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.</p>
+        <div id="mp-home">
+          <div class="mp-grid">
+            <div class="mp-col">
+              <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="Create a new game">Create a new game</span></div>
+              <div class="mp-fields">
+                <label class="start-field"><span data-i18n="Planet">Planet</span><select id="mp-planet"></select></label>
+                <label class="start-field"><span data-i18n="Players">Players</span><select id="mp-max"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+              </div>
+              <button id="mp-create" class="btn btn-primary btn-cta" type="button" data-i18n="Create room">Create room</button>
+              <p class="auth-note" data-i18n="You get a room code. Share it with the other players.">You get a room code. Share it with the other players.</p>
+            </div>
+            <div class="mp-col">
+              <div class="step-head"><span class="step-num">2</span><span class="step-label" data-i18n="Join a game">Join a game</span></div>
+              <label class="start-field"><span data-i18n="Room code">Room code</span><input id="mp-code" type="text" maxlength="5" autocomplete="off" spellcheck="false" placeholder="ABCDE"></label>
+              <button id="mp-join" class="btn btn-secondary btn-cta" type="button" data-i18n="Join room">Join room</button>
+            </div>
+          </div>
+          <p class="start-error" id="mp-error" role="alert" hidden></p>
+        </div>
+        <div id="mp-lobby" class="mp-lobby" hidden></div>
+        <div id="mp-running" class="mp-running" hidden></div>
+      </section>
+
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
     </div>
   </div>
@@ -323,6 +350,22 @@
           <div class="flow-list" id="flow-list"></div>
           <h4 class="sub-title" data-i18n="Threats">Threats</h4>
           <div class="threat-list" id="threat-list"></div>
+        </section>
+        <section class="card mp-card" id="mp-game-card" hidden>
+          <h3 class="card-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="card-note" id="mp-round-note"></span></h3>
+          <div class="mp-players" id="mp-players"></div>
+          <p class="mp-news" id="mp-news" hidden></p>
+          <button id="mp-leave" class="mini-btn mp-leave" type="button" data-i18n="Leave game">Leave game</button>
+        </section>
+        <section class="card mp-card" id="trade-card" hidden>
+          <h3 class="card-title"><span data-i18n="Trade">Trade</span> <span class="card-note" id="trade-note"></span></h3>
+          <div class="trade-list" id="trade-list"></div>
+          <div class="trade-form">
+            <label class="trade-field"><span data-i18n="Give">Give</span><span class="trade-line"><select id="trade-give"></select><input id="trade-give-amt" type="number" min="1" max="99" step="1" value="5"></span></label>
+            <label class="trade-field"><span data-i18n="Want">Want</span><span class="trade-line"><select id="trade-want"></select><input id="trade-want-amt" type="number" min="1" max="99" step="1" value="5"></span></label>
+            <button id="trade-offer" class="btn btn-secondary trade-offer" type="button" data-i18n="Offer">Offer</button>
+          </div>
+          <p class="start-error" id="trade-error" role="alert" hidden></p>
         </section>
       </aside>
 
@@ -460,6 +503,7 @@
   <script src="js/render.js" defer></script>
   <script src="js/input.js" defer></script>
   <script src="js/profile.js" defer></script>
+  <script src="js/mp.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,773 @@
+#!/usr/bin/env node
+/*
+ * Exo-Manager – Spielserver (Node.js, ohne zusätzliche Pakete)
+ *
+ * Liefert die statischen Dateien des Spiels und die Multiplayer-API unter /api/mp/*.
+ * Mehrere Spieler landen auf demselben Planeten, bauen um Platz und Vorkommen
+ * und handeln mit Rohstoffen. Die Runden laufen gemeinsam: Die nächste Runde
+ * beginnt, sobald alle Spieler bereit sind.
+ *
+ * Start:  node server.js        (Port über PORT, Standard 3000)
+ * Daten:  data/multiplayer.json (Pfad über EXO_DATA_DIR änderbar)
+ */
+'use strict';
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const L = require('./js/logic.js');
+
+const ROOT = __dirname;
+const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || '0.0.0.0';
+const DATA_DIR = process.env.EXO_DATA_DIR || path.join(ROOT, 'data');
+const DATA_FILE = path.join(DATA_DIR, 'multiplayer.json');
+
+const COLS = L.COLS, ROWS = L.ROWS;
+const MIN_PLAYERS = 2, MAX_PLAYERS = 4, ROUNDS_TOTAL = 12;
+const COLORS = ['#ffb454', '#5fdcff', '#8de28d', '#ff8fa3'];
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
+const DEPOSIT_RESERVE = { ore: 24, silicon: 24, ice: 24 };
+const BASE_SLOTS = {
+  2: [{ x: 3, y: 3 }, { x: 12, y: 8 }],
+  3: [{ x: 3, y: 3 }, { x: 12, y: 3 }, { x: 7, y: 8 }],
+  4: [{ x: 3, y: 3 }, { x: 12, y: 3 }, { x: 3, y: 8 }, { x: 12, y: 8 }],
+};
+const MAX_ROOMS = 60;
+const ROOM_TTL_MS = 24 * 60 * 60 * 1000;
+const OFFLINE_MS = 15000;
+
+// ---------------------------------------------------------------------------
+// Speicher
+// ---------------------------------------------------------------------------
+
+let db = { rooms: {} };
+
+function loadDb() {
+  try {
+    const parsed = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+    if (parsed && parsed.rooms && typeof parsed.rooms === 'object') db = { rooms: parsed.rooms };
+  } catch (error) { db = { rooms: {} }; }
+  pruneRooms(true);
+}
+
+function saveDb() {
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmp = DATA_FILE + '.tmp';
+    fs.writeFileSync(tmp, JSON.stringify(db));
+    fs.renameSync(tmp, DATA_FILE);
+  } catch (error) { console.error('Speichern fehlgeschlagen:', error.message); }
+}
+
+function pruneRooms(silent) {
+  const now = Date.now();
+  let changed = false;
+  Object.keys(db.rooms).forEach(function (code) {
+    const room = db.rooms[code];
+    if (!room || !Array.isArray(room.players)) { delete db.rooms[code]; changed = true; return; }
+    const idle = now - (room.updatedAt || room.createdAt || 0);
+    const nobodyActive = !room.players.some(function (p) { return p.active; });
+    if (idle > ROOM_TTL_MS || (nobodyActive && idle > 10 * 60 * 1000)) { delete db.rooms[code]; changed = true; }
+  });
+  const codes = Object.keys(db.rooms);
+  if (codes.length > MAX_ROOMS) {
+    codes.sort(function (a, b) { return (db.rooms[a].updatedAt || 0) - (db.rooms[b].updatedAt || 0); });
+    while (codes.length > MAX_ROOMS) { delete db.rooms[codes.shift()]; changed = true; }
+  }
+  if (changed && !silent) saveDb();
+}
+
+// ---------------------------------------------------------------------------
+// Kleine Helfer
+// ---------------------------------------------------------------------------
+
+function randomHex(bytes) { return crypto.randomBytes(bytes).toString('hex'); }
+function randomCode() {
+  const buf = crypto.randomBytes(5);
+  let out = '';
+  for (let i = 0; i < 5; i += 1) out += ALPHABET[buf[i] % ALPHABET.length];
+  return out;
+}
+function cleanName(value) {
+  const name = String(value === undefined || value === null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, 20);
+  return name || 'Player';
+}
+function cleanKey(value) {
+  const key = String(value === undefined || value === null ? '' : value).trim();
+  return /^[A-Za-z0-9_-]{8,64}$/.test(key) ? key : '';
+}
+function clampInt(value) {
+  const n = Math.floor(Number(value));
+  if (!Number.isFinite(n) || n < 1 || n > 99) return 0;
+  return n;
+}
+function tileKey(x, y) { return x + ',' + y; }
+function findPlayer(room, token) {
+  const t = String(token || '');
+  if (!t) return null;
+  for (let i = 0; i < room.players.length; i += 1) if (room.players[i].token === t) return room.players[i];
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Live-Verbindungen (Server-Sent Events)
+// ---------------------------------------------------------------------------
+
+const streams = new Map(); // room code -> Set(res)
+
+function broadcast(code) {
+  const set = streams.get(code);
+  if (!set) return;
+  set.forEach(function (res) {
+    try { res.write('data: change\n\n'); } catch (error) { /* Verbindung ist weg */ }
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Raumverwaltung
+// ---------------------------------------------------------------------------
+
+function makePlayer(name, key, slot) {
+  return {
+    id: 'p' + randomHex(5), key: key, name: name, token: randomHex(16),
+    color: COLORS[slot % COLORS.length], slot: slot,
+    base: null, state: null, ready: false, active: true, eliminated: false,
+    joinedAt: Date.now(), lastSeen: Date.now(),
+  };
+}
+
+function createRoom(body) {
+  const name = String(body.name === undefined || body.name === null ? '' : body.name).replace(/\s+/g, ' ').trim().slice(0, 20);
+  const key = cleanKey(body.playerKey);
+  if (!name) return { ok: false, error: 'name' };
+  if (!key) return { ok: false, error: 'playerkey' };
+  const planet = L.getPlanet(body.planetId);
+  const maxPlayers = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Math.floor(Number(body.maxPlayers) || MAX_PLAYERS)));
+  pruneRooms(false);
+  let code = '';
+  do { code = randomCode(); } while (db.rooms[code]);
+  const player = makePlayer(name, key, 0);
+  const room = {
+    code: code, planetId: planet.id, seed: 0, status: 'lobby', hostId: player.id,
+    maxPlayers: maxPlayers, roundsTotal: ROUNDS_TOTAL, round: 1,
+    createdAt: Date.now(), updatedAt: Date.now(), endedAt: 0,
+    players: [player], deposits: {}, trades: [], events: [], ranking: null,
+  };
+  db.rooms[code] = room;
+  saveDb();
+  return { ok: true, code: code, token: player.token, playerId: player.id, view: roomView(room, player) };
+}
+
+function joinRoom(room, body) {
+  const key = cleanKey(body.playerKey);
+  if (!key) return { ok: false, error: 'playerkey' };
+  const name = String(body.name === undefined || body.name === null ? '' : body.name).replace(/\s+/g, ' ').trim().slice(0, 20);
+  let player = room.players.filter(function (p) { return p.key === key; })[0];
+  if (player) {
+    // Zurück im Raum (z. B. nach Neuladen): gleiche Sitzung weiterverwenden.
+    player.lastSeen = Date.now();
+    if (name && room.status === 'lobby') player.name = name;
+    saveDb();
+    return { ok: true, code: room.code, token: player.token, playerId: player.id, view: roomView(room, player) };
+  }
+  if (room.status !== 'lobby') return { ok: false, error: 'started' };
+  if (room.players.filter(function (p) { return p.active; }).length >= room.maxPlayers) return { ok: false, error: 'full' };
+  const used = {};
+  room.players.forEach(function (p) { used[p.slot] = true; });
+  let slot = 0;
+  while (used[slot]) slot += 1;
+  player = makePlayer(name || ('Player ' + (slot + 1)), key, slot);
+  room.players.push(player);
+  room.updatedAt = Date.now();
+  room.events.push({ at: Date.now(), type: 'join', name: player.name });
+  if (room.events.length > 80) room.events.shift();
+  saveDb();
+  broadcast(room.code);
+  return { ok: true, code: room.code, token: player.token, playerId: player.id, view: roomView(room, player) };
+}
+
+function leaveRoom(room, player) {
+  if (room.status === 'lobby') {
+    room.players = room.players.filter(function (p) { return p.id !== player.id; });
+    if (!room.players.length) {
+      delete db.rooms[room.code];
+      saveDb();
+      broadcast(room.code);
+      return { ok: true, closed: true };
+    }
+    if (room.hostId === player.id) room.hostId = room.players[0].id;
+    room.players.forEach(function (p, i) { p.slot = i; p.color = COLORS[i % COLORS.length]; });
+  } else if (room.status === 'playing') {
+    player.active = false;
+    player.ready = true;
+    room.events.push({ at: Date.now(), type: 'left', name: player.name });
+    if (room.events.length > 80) room.events.shift();
+    room.updatedAt = Date.now();
+    maybeAdvance(room);
+  } else {
+    player.active = false;
+  }
+  saveDb();
+  broadcast(room.code);
+  return { ok: true };
+}
+
+// Freies Feld in der Nähe des Wunschplatzes suchen (kein Krater, möglichst kein Vorkommen).
+function pickBase(terrain, wanted, taken) {
+  function free(x, y, allowDeposit) {
+    if (x < 0 || y < 0 || x >= COLS || y >= ROWS) return false;
+    const t = terrain[y * COLS + x];
+    if (!t || t.kind === 'crater') return false;
+    if (!allowDeposit && t.deposit) return false;
+    for (let i = 0; i < taken.length; i += 1) if (taken[i].x === x && taken[i].y === y) return false;
+    return true;
+  }
+  for (let phase = 0; phase < 2; phase += 1) {
+    const allowDeposit = phase === 1;
+    for (let r = 0; r <= 6; r += 1) {
+      for (let dy = -r; dy <= r; dy += 1) {
+        for (let dx = -r; dx <= r; dx += 1) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          if (free(wanted.x + dx, wanted.y + dy, allowDeposit)) return { x: wanted.x + dx, y: wanted.y + dy };
+        }
+      }
+    }
+  }
+  return { x: Math.max(0, Math.min(COLS - 1, wanted.x)), y: Math.max(0, Math.min(ROWS - 1, wanted.y)) };
+}
+
+function startRoom(room, player) {
+  if (player.id !== room.hostId) return { ok: false, error: 'host' };
+  if (room.status !== 'lobby') return { ok: false, error: 'started' };
+  const members = room.players.filter(function (p) { return p.active; });
+  if (members.length < MIN_PLAYERS) return { ok: false, error: 'players' };
+
+  room.seed = (crypto.randomBytes(4).readUInt32BE(0) & 0x7fffffff) >>> 0;
+  const states = members.map(function (p) {
+    return L.createGame(0, room.seed, { planetId: room.planetId, mode: 'sandbox', manager: p.name, colonyName: p.name });
+  });
+  const template = states[0];
+  const slots = BASE_SLOTS[members.length] || BASE_SLOTS[MAX_PLAYERS];
+  const taken = [];
+  members.forEach(function (p, i) {
+    p.base = pickBase(template.terrain, slots[i] || BASE_SLOTS[MAX_PLAYERS][i], taken);
+    taken.push(p.base);
+  });
+  // Auf den Basis-Feldern liegt kein Vorkommen (auch nicht für andere Spieler).
+  states.forEach(function (state) {
+    taken.forEach(function (b) {
+      const tile = state.terrain[b.y * COLS + b.x];
+      if (tile) tile.deposit = null;
+    });
+  });
+  members.forEach(function (p, i) {
+    p.slot = i;
+    p.color = COLORS[i % COLORS.length];
+    p.state = states[i];
+    p.state.base = { x: p.base.x, y: p.base.y };
+    p.state.colonyName = p.name;
+    p.state.phase = 'playing';
+    p.state.round = 1;
+    p.state.roundsCompleted = 0;
+    p.ready = false;
+    p.eliminated = false;
+  });
+  // Gemeinsame Vorräte der Vorkommen: Alle Spieler schürfen aus demselben Topf.
+  room.deposits = {};
+  const terrain = members[0].state.terrain;
+  for (let i = 0; i < terrain.length; i += 1) {
+    const t = terrain[i];
+    if (!t.deposit) continue;
+    const x = i % COLS, y = Math.floor(i / COLS);
+    const capacity = DEPOSIT_RESERVE[t.deposit] || 30;
+    room.deposits[tileKey(x, y)] = { kind: t.deposit, left: capacity, capacity: capacity };
+  }
+  room.trades = [];
+  room.ranking = null;
+  room.round = 1;
+  room.status = 'playing';
+  room.endedAt = 0;
+  room.updatedAt = Date.now();
+  room.events = [{ at: Date.now(), type: 'start' }];
+  saveDb();
+  broadcast(room.code);
+  return { ok: true, view: roomView(room, player) };
+}
+
+// ---------------------------------------------------------------------------
+// Sicht auf den Raum
+// ---------------------------------------------------------------------------
+
+// Alle belegten Felder: Basis, Gebäude, Anschluss und Zaun aller Spieler.
+function occupancy(room) {
+  const map = new Map();
+  room.players.forEach(function (p) {
+    if (!p.state || !p.active) return;
+    map.set(tileKey(p.base.x, p.base.y), { p: p, kind: 'base' });
+    p.state.buildings.forEach(function (b) { map.set(tileKey(b.x, b.y), { p: p, kind: 'building' }); });
+    (p.state.networks.link || []).forEach(function (t) { const k = tileKey(t.x, t.y); if (!map.has(k)) map.set(k, { p: p, kind: 'link' }); });
+    (p.state.networks.fence || []).forEach(function (t) { const k = tileKey(t.x, t.y); if (!map.has(k)) map.set(k, { p: p, kind: 'fence' }); });
+  });
+  return map;
+}
+
+// Fremde Felder in den eigenen Zustand schreiben, damit canPlace sie ablehnt.
+function attachBlocked(room, player) {
+  if (!player.state) return;
+  const blocked = [];
+  occupancy(room).forEach(function (cell, key) {
+    if (cell.p.id === player.id) return;
+    const parts = key.split(',');
+    blocked.push({ x: Number(parts[0]), y: Number(parts[1]), owner: cell.p.name });
+  });
+  // Kolonien der Mitspieler für die Karte (Basis, Gebäude, Leitungen, Zäune).
+  const others = room.players.filter(function (p) { return p.id !== player.id && p.state && p.base; }).map(function (p) {
+    return {
+      id: p.id, name: p.name, color: p.color, base: p.base,
+      buildings: p.state.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y }; }),
+      links: (p.state.networks.link || []).map(function (t) { return { x: t.x, y: t.y }; }),
+      fences: (p.state.networks.fence || []).map(function (t) { return { x: t.x, y: t.y }; }),
+    };
+  });
+  player.state.mp = { blocked: blocked, playerId: player.id, color: player.color, name: player.name, world: { others: others } };
+}
+
+function roomView(room, player) {
+  const now = Date.now();
+  const players = room.players.filter(function (p) { return p.active || p.state; }).map(function (p) {
+    const pop = p.state ? (p.state.population.adults + p.state.population.children.length) : 0;
+    return {
+      id: p.id, name: p.name, color: p.color, isHost: p.id === room.hostId, ready: p.ready,
+      active: p.active, eliminated: !!p.eliminated, online: (now - p.lastSeen) < OFFLINE_MS,
+      population: pop, satisfaction: p.state ? p.state.satisfaction : 0, health: p.state ? p.state.health : 0,
+      coords: p.base ? L.coordLabel(p.base.x, p.base.y) : '',
+      base: p.base,
+      buildings: p.state ? p.state.buildings.map(function (b) { return { type: b.type, x: b.x, y: b.y }; }) : [],
+      links: p.state ? p.state.networks.link.map(function (t) { return { x: t.x, y: t.y }; }) : [],
+      fences: p.state ? p.state.networks.fence.map(function (t) { return { x: t.x, y: t.y }; }) : [],
+      isYou: p.id === player.id,
+    };
+  });
+  let state = null;
+  if (player.state) {
+    attachBlocked(room, player);
+    state = player.state;
+  }
+  const trades = room.trades.slice(-40).map(function (t) {
+    return {
+      id: t.id, from: t.from, fromName: t.fromName, give: t.give, giveAmount: t.giveAmount,
+      want: t.want, wantAmount: t.wantAmount, status: t.status, to: t.to || null, toName: t.toName || '',
+      createdAt: t.createdAt, resolvedAt: t.resolvedAt || 0,
+    };
+  });
+  return {
+    room: {
+      code: room.code, status: room.status, planetId: room.planetId, planetName: L.getPlanet(room.planetId).name,
+      hostId: room.hostId, maxPlayers: room.maxPlayers, roundsTotal: room.roundsTotal, round: room.round,
+      deposits: room.deposits,
+    },
+    you: {
+      id: player.id, name: player.name, color: player.color, ready: player.ready,
+      active: player.active, eliminated: !!player.eliminated, isHost: player.id === room.hostId,
+    },
+    players: players,
+    state: state,
+    trades: trades,
+    events: room.events.slice(-25),
+    ranking: room.ranking,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Runden und Spielende
+// ---------------------------------------------------------------------------
+
+function endRoom(room) {
+  room.status = 'ended';
+  room.endedAt = Date.now();
+  const list = room.players.filter(function (p) { return p.state; }).map(function (p) {
+    const pop = p.state.population.adults + p.state.population.children.length;
+    return {
+      playerId: p.id, name: p.name, color: p.color, population: pop,
+      adults: p.state.population.adults, children: p.state.population.children.length,
+      satisfaction: p.state.satisfaction, health: p.state.health,
+      eliminated: !!p.eliminated, buildings: p.state.buildings.length,
+    };
+  });
+  list.sort(function (a, b) {
+    return (b.population - a.population) || (b.satisfaction - a.satisfaction) || (b.health - a.health);
+  });
+  room.ranking = list;
+  room.players.forEach(function (p) { p.ready = false; });
+  room.updatedAt = Date.now();
+  room.events.push({ at: Date.now(), type: 'ended', winner: list.length ? list[0].name : '' });
+  if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
+  saveDb();
+  broadcast(room.code);
+}
+
+function maybeAdvance(room) {
+  if (room.status !== 'playing') return;
+  const need = room.players.filter(function (p) { return p.active && !p.eliminated && p.state; });
+  if (!need.length) { endRoom(room); return; }
+  const allReady = need.every(function (p) { return p.ready; });
+  if (!allReady) return;
+  advanceRound(room);
+}
+
+function advanceRound(room) {
+  const need = room.players.filter(function (p) { return p.active && !p.eliminated && p.state; });
+
+  // 1) Vorkommen: Verbrauch dieser Runde von den gemeinsamen Vorräten abziehen.
+  const consume = {};
+  need.forEach(function (p) {
+    const f = L.forecast(p.state);
+    const net = L.analyzeNetworks(p.state);
+    p.state.buildings.forEach(function (b) {
+      const rule = L.BUILDING_RULES[b.type];
+      if (!rule || !rule.deposit) return;
+      const st = net.status[b.id];
+      if (!st || !st.operational) return;
+      const def = L.BUILDINGS[b.type];
+      const rate = def[rule.deposit];
+      const amount = rate ? (rate[f.mode] || 0) : 0;
+      if (amount <= 0) return;
+      const key = tileKey(b.x, b.y);
+      consume[key] = (consume[key] || 0) + amount;
+    });
+  });
+  const exhausted = [];
+  Object.keys(consume).forEach(function (key) {
+    const pool = room.deposits[key];
+    if (!pool) return;
+    pool.left = Math.max(0, pool.left - consume[key]);
+    if (pool.left <= 0) exhausted.push(key);
+  });
+
+  // 2) Runde für jede Kolonie auflösen. Im freien Spiel endet sie nicht am Ziel;
+  //    nur eine Kolonie ohne Einwohner scheidet aus.
+  need.forEach(function (p) {
+    L.resolveRound(p.state);
+    if (p.state.phase !== 'playing') {
+      const total = p.state.population.adults + p.state.population.children.length;
+      if (total <= 0) {
+        p.eliminated = true;
+        p.state.phase = 'lost';
+        room.events.push({ at: Date.now(), type: 'eliminated', name: p.name });
+      } else {
+        p.state.phase = 'playing';
+      }
+    }
+  });
+
+  // 3) Erschöpfte Vorkommen auf allen Karten entfernen.
+  exhausted.forEach(function (key) {
+    const parts = key.split(',');
+    const x = Number(parts[0]), y = Number(parts[1]);
+    room.players.forEach(function (p) {
+      if (!p.state) return;
+      const tile = p.state.terrain[y * COLS + x];
+      if (tile) tile.deposit = null;
+    });
+    const pool = room.deposits[key];
+    room.events.push({ at: Date.now(), type: 'deposit', kind: pool ? pool.kind : '', x: x, y: y, round: room.round });
+  });
+
+  room.round += 1;
+  room.updatedAt = Date.now();
+  const stillAlive = room.players.filter(function (p) { return p.active && !p.eliminated && p.state; });
+  if (room.round > room.roundsTotal || !stillAlive.length) { endRoom(room); return; }
+  room.players.forEach(function (p) { p.ready = false; });
+  room.events.push({ at: Date.now(), type: 'round', round: room.round });
+  if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
+}
+
+// ---------------------------------------------------------------------------
+// Aktionen eines Spielers
+// ---------------------------------------------------------------------------
+
+function handleAction(room, player, action) {
+  if (!action || typeof action !== 'object') return { ok: false, error: 'action' };
+  const type = String(action.type || '');
+  player.lastSeen = Date.now();
+
+  if (type === 'ready') {
+    if (room.status !== 'playing' || !player.active || player.eliminated) return { ok: false, error: 'phase', view: roomView(room, player) };
+    player.ready = true;
+    room.updatedAt = Date.now();
+    maybeAdvance(room);
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+  if (room.status !== 'playing') return { ok: false, error: 'phase', view: roomView(room, player) };
+  if (!player.active || player.eliminated) return { ok: false, error: 'inactive', view: roomView(room, player) };
+
+  if (type === 'place') {
+    const tool = String(action.tool || '');
+    const x = Number(action.x), y = Number(action.y);
+    if (!L.toolDef(tool)) return { ok: false, error: 'tool', view: roomView(room, player) };
+    attachBlocked(room, player);
+    const check = L.canPlace(player.state, tool, x, y);
+    if (!check.ok) return { ok: false, error: check.reason || 'place', view: roomView(room, player) };
+    const res = L.placeBuilding(player.state, tool, x, y, Date.now());
+    if (!res.ok) return { ok: false, error: (res.check && res.check.reason) || 'place', view: roomView(room, player) };
+    room.updatedAt = Date.now();
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  if (type === 'focus') {
+    const res = L.setFocus(player.state, String(action.focus || ''));
+    if (!res.ok) return { ok: false, error: 'focus', view: roomView(room, player) };
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  if (type === 'repair') {
+    attachBlocked(room, player);
+    const res = L.repairBuilding(player.state, Number(action.id));
+    if (!res.ok) return { ok: false, error: res.reason || 'repair', view: roomView(room, player) };
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  if (type === 'tradeOffer') {
+    const give = String(action.give || ''), want = String(action.want || '');
+    const giveAmount = clampInt(action.giveAmount), wantAmount = clampInt(action.wantAmount);
+    if (TRADE_RESOURCES.indexOf(give) === -1 || TRADE_RESOURCES.indexOf(want) === -1 || give === want) {
+      return { ok: false, error: 'tradeRes', view: roomView(room, player) };
+    }
+    if (!giveAmount || !wantAmount) return { ok: false, error: 'tradeAmount', view: roomView(room, player) };
+    if ((player.state.resources[give] || 0) < giveAmount) return { ok: false, error: 'tradeStock', view: roomView(room, player) };
+    const openOwn = room.trades.filter(function (t) { return t.status === 'open' && t.from === player.id; }).length;
+    if (openOwn >= 5) return { ok: false, error: 'tradeMany', view: roomView(room, player) };
+    room.trades.push({
+      id: 't' + randomHex(5), from: player.id, fromName: player.name,
+      give: give, giveAmount: giveAmount, want: want, wantAmount: wantAmount,
+      status: 'open', to: null, toName: '', createdAt: Date.now(), resolvedAt: 0,
+    });
+    if (room.trades.length > 120) room.trades.splice(0, room.trades.length - 120);
+    room.updatedAt = Date.now();
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  if (type === 'tradeAccept' || type === 'tradeCancel') {
+    const offer = room.trades.filter(function (t) { return t.id === String(action.tradeId || ''); })[0];
+    if (!offer || offer.status !== 'open') return { ok: false, error: 'tradeGone', view: roomView(room, player) };
+    if (type === 'tradeCancel') {
+      if (offer.from !== player.id) return { ok: false, error: 'tradeOwn', view: roomView(room, player) };
+      offer.status = 'cancelled';
+      offer.resolvedAt = Date.now();
+    } else {
+      if (offer.from === player.id) return { ok: false, error: 'tradeOwn', view: roomView(room, player) };
+      const giver = room.players.filter(function (p) { return p.id === offer.from; })[0];
+      if (!giver || !giver.state || !giver.active) return { ok: false, error: 'tradeGone', view: roomView(room, player) };
+      const rGive = giver.state.resources, rWant = player.state.resources;
+      if ((rGive[offer.give] || 0) < offer.giveAmount) {
+        offer.status = 'failed';
+        offer.resolvedAt = Date.now();
+        room.updatedAt = Date.now();
+        saveDb();
+        broadcast(room.code);
+        return { ok: false, error: 'tradeStockFrom', view: roomView(room, player) };
+      }
+      if ((rWant[offer.want] || 0) < offer.wantAmount) return { ok: false, error: 'tradeStock', view: roomView(room, player) };
+      rGive[offer.give] -= offer.giveAmount;
+      rWant[offer.give] = (rWant[offer.give] || 0) + offer.giveAmount;
+      rWant[offer.want] -= offer.wantAmount;
+      rGive[offer.want] = (rGive[offer.want] || 0) + offer.wantAmount;
+      offer.status = 'accepted';
+      offer.to = player.id;
+      offer.toName = player.name;
+      offer.resolvedAt = Date.now();
+      room.events.push({
+        at: Date.now(), type: 'trade', from: offer.fromName, to: player.name,
+        give: offer.give, giveAmount: offer.giveAmount, want: offer.want, wantAmount: offer.wantAmount,
+      });
+      if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
+    }
+    room.updatedAt = Date.now();
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  return { ok: false, error: 'action', view: roomView(room, player) };
+}
+
+// ---------------------------------------------------------------------------
+// HTTP-API
+// ---------------------------------------------------------------------------
+
+function sendJson(res, status, obj) {
+  const body = JSON.stringify(obj);
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(body);
+}
+
+function readBody(req) {
+  return new Promise(function (resolve) {
+    let raw = '';
+    let tooBig = false;
+    req.on('data', function (chunk) {
+      raw += chunk;
+      if (raw.length > 200000) { tooBig = true; req.destroy(); }
+    });
+    req.on('end', function () {
+      if (tooBig) { resolve(null); return; }
+      try { resolve(raw ? JSON.parse(raw) : {}); } catch (error) { resolve(null); }
+    });
+    req.on('error', function () { resolve(null); });
+  });
+}
+
+function handleEvents(req, res, room, player) {
+  player.lastSeen = Date.now();
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    'Connection': 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  });
+  res.write('retry: 2000\n\n');
+  res.write('data: change\n\n');
+  if (!streams.has(room.code)) streams.set(room.code, new Set());
+  streams.get(room.code).add(res);
+  const ping = setInterval(function () {
+    try { res.write(': ping\n\n'); } catch (error) { /* egal */ }
+  }, 20000);
+  req.on('close', function () {
+    clearInterval(ping);
+    const set = streams.get(room.code);
+    if (set) {
+      set.delete(res);
+      if (!set.size) streams.delete(room.code);
+    }
+  });
+}
+
+async function handleApi(req, res, pathname, url) {
+  if (pathname === '/api/mp/ping' && req.method === 'GET') {
+    return sendJson(res, 200, { ok: true, game: 'Exo-Manager', activeRooms: Object.keys(db.rooms).length });
+  }
+  if (pathname === '/api/mp/rooms' && req.method === 'POST') {
+    const body = await readBody(req);
+    if (!body) return sendJson(res, 400, { ok: false, error: 'body' });
+    return sendJson(res, 200, createRoom(body));
+  }
+  const m = /^\/api\/mp\/rooms\/([A-Z2-9]{5})\/(join|start|action|leave|state|events)$/.exec(pathname);
+  if (!m) return sendJson(res, 404, { ok: false, error: 'notfound' });
+  const code = m[1], what = m[2];
+  const room = db.rooms[code];
+  if (!room) return sendJson(res, 200, { ok: false, error: 'noroom' });
+
+  if (what === 'join' && req.method === 'POST') {
+    const body = await readBody(req);
+    if (!body) return sendJson(res, 400, { ok: false, error: 'body' });
+    return sendJson(res, 200, joinRoom(room, body));
+  }
+
+  let token = '';
+  let body = null;
+  if (req.method === 'GET') {
+    token = url.searchParams.get('token') || '';
+  } else {
+    body = await readBody(req);
+    if (!body) return sendJson(res, 400, { ok: false, error: 'body' });
+    token = String(body.token || '');
+  }
+  const player = findPlayer(room, token);
+  if (!player) return sendJson(res, 200, { ok: false, error: 'token' });
+  player.lastSeen = Date.now();
+
+  if (what === 'state' && req.method === 'GET') {
+    return sendJson(res, 200, Object.assign({ ok: true, you: { id: player.id, name: player.name, color: player.color, ready: player.ready, active: player.active, eliminated: !!player.eliminated, isHost: player.id === room.hostId } }, roomView(room, player)));
+  }
+  if (what === 'events' && req.method === 'GET') {
+    return handleEvents(req, res, room, player);
+  }
+  if (what === 'start' && req.method === 'POST') {
+    return sendJson(res, 200, startRoom(room, player));
+  }
+  if (what === 'leave' && req.method === 'POST') {
+    return sendJson(res, 200, leaveRoom(room, player));
+  }
+  if (what === 'action' && req.method === 'POST') {
+    return sendJson(res, 200, handleAction(room, player, body.action));
+  }
+  return sendJson(res, 404, { ok: false, error: 'notfound' });
+}
+
+// ---------------------------------------------------------------------------
+// Statische Dateien
+// ---------------------------------------------------------------------------
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+function serveStatic(req, res, pathname) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end(); return; }
+  const rel = pathname === '/' ? '/index.html' : pathname;
+  if (rel === '/server.js' || rel === '/data' || rel.indexOf('/data/') === 0 || rel.indexOf('/.git') === 0) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+    return;
+  }
+  const file = path.normalize(path.join(ROOT, rel));
+  if (file !== ROOT && file.indexOf(ROOT + path.sep) !== 0) { res.writeHead(403); res.end(); return; }
+  fs.stat(file, function (err, st) {
+    if (err || !st.isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
+      return;
+    }
+    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(file).pipe(res);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Server starten
+// ---------------------------------------------------------------------------
+
+const server = http.createServer(function (req, res) {
+  let url, pathname;
+  try {
+    url = new URL(req.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+  } catch (error) { res.writeHead(400); res.end('Bad request'); return; }
+  if (pathname.indexOf('/api/mp/') === 0) {
+    handleApi(req, res, pathname, url).catch(function (error) {
+      console.error('API-Fehler:', error);
+      if (!res.headersSent) sendJson(res, 500, { ok: false, error: 'server' });
+      else { try { res.end(); } catch (e) { /* egal */ } }
+    });
+    return;
+  }
+  serveStatic(req, res, pathname);
+});
+
+loadDb();
+server.listen(PORT, HOST, function () {
+  console.log('Exo-Manager läuft auf http://' + HOST + ':' + PORT + ' (Daten: ' + DATA_FILE + ')');
+});

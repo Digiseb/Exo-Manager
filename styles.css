@@ -931,3 +931,72 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .brand-text { min-width: 0; }
 .brand-text p { overflow: hidden; text-overflow: ellipsis; }
 .end-unlock { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: rgba(141, 226, 141, 0.12); border: 1px solid rgba(141, 226, 141, 0.4); color: #b9f2c3; font-size: 12px; font-weight: 700; }
+
+/* ---------------------------------------------------------------------------
+   Multiplayer, Lobby und Handel
+--------------------------------------------------------------------------- */
+.mp-lead { margin: -4px 0 14px; font-size: 12.5px; line-height: 1.55; color: var(--muted-2); max-width: 780px; }
+.mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.mp-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.mp-col .step-head { margin: 0; }
+.mp-col .btn-cta { padding: 12px 18px; font-size: 13.5px; border-radius: 13px; }
+.mp-fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 10px; }
+.mp-panel select, .trade-field select {
+  width: 100%; padding: 10px 11px; border-radius: 11px; font: inherit; font-size: 13px; font-weight: 650;
+  color: #eef3fb; background: rgba(8, 14, 26, 0.72); border: 1px solid var(--line-strong); outline: none;
+}
+.mp-panel select:focus, .trade-field select:focus { border-color: rgba(255, 190, 110, 0.75); box-shadow: 0 0 0 3px rgba(255, 180, 84, 0.16); }
+.mp-code-big { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(26px, 4.6vw, 40px); font-weight: 800; letter-spacing: 0.16em; color: #ffe3b8; }
+.mp-lobby { display: flex; flex-direction: column; gap: 12px; }
+.mp-lobby-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.mp-lobby-meta { font-size: 11.5px; color: var(--muted-2); line-height: 1.5; }
+.mp-lobby-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.mp-lobby-list li { display: flex; align-items: center; gap: 9px; padding: 8px 11px; border-radius: 11px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 12.5px; font-weight: 650; }
+.mp-dot { width: 11px; height: 11px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12); }
+.mp-tag { margin-left: auto; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mp-tag.is-host { color: #ffe3b8; }
+.mp-lobby-actions { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; }
+.mp-lobby-actions .btn { padding: 11px 18px; font-size: 13px; border-radius: 12px; }
+.mp-lobby-wait { font-size: 12px; color: var(--muted-2); }
+.mp-running { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mp-running-text { font-size: 12.5px; color: var(--muted-2); }
+.mp-running-text b { color: #ffe3b8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.1em; }
+
+/* Im Spiel: Spielerliste und Handel */
+.mp-card { display: flex; flex-direction: column; gap: 9px; }
+.mp-players { display: flex; flex-direction: column; gap: 6px; }
+.mp-player { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 11px; }
+.mp-player.is-you { border-color: rgba(255, 190, 110, 0.45); background: rgba(255, 180, 84, 0.07); }
+.mp-player.is-ready { border-color: rgba(141, 226, 141, 0.4); }
+.mp-player-name { min-width: 0; font-weight: 750; color: #eef3fb; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mp-player-sub { display: block; font-size: 9.5px; font-weight: 650; color: var(--muted); }
+.mp-player-pop { font-weight: 800; color: #ffe3b8; white-space: nowrap; }
+.mp-leave { align-self: flex-start; }
+.mp-leave span { display: inline; }
+.mp-news { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--muted-2); }
+.mp-news b { color: #ffe3b8; }
+.trade-list { display: flex; flex-direction: column; gap: 6px; max-height: 200px; overflow-y: auto; }
+.trade-empty { margin: 0; padding: 8px; border-radius: 10px; border: 1px dashed rgba(148, 170, 204, 0.28); color: var(--muted); font-size: 11px; text-align: center; }
+.trade-item { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 11px; line-height: 1.4; }
+.trade-item.is-done { opacity: 0.62; }
+.trade-text { color: var(--muted-2); }
+.trade-text b { color: #eef3fb; }
+.trade-actions { display: flex; gap: 5px; flex-wrap: wrap; }
+.trade-actions .mini-btn { padding: 3px 8px; font-size: 10px; }
+.trade-form { display: flex; flex-direction: column; gap: 7px; }
+.trade-field { display: flex; flex-direction: column; gap: 4px; font-size: 10px; font-weight: 750; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.trade-line { display: grid; grid-template-columns: minmax(0, 1fr) 58px; gap: 6px; }
+.trade-field select { padding: 7px 8px; font-size: 11.5px; border-radius: 9px; }
+.trade-line input { width: 100%; padding: 7px 8px; border-radius: 9px; font: inherit; font-size: 11.5px; font-weight: 700; color: #eef3fb; background: rgba(8, 14, 26, 0.72); border: 1px solid var(--line-strong); outline: none; }
+.trade-line input:focus { border-color: rgba(255, 190, 110, 0.75); }
+.trade-offer { padding: 8px 12px; font-size: 11.5px; border-radius: 10px; }
+
+/* Rangliste im Ende-Dialog */
+.end-stats.is-ranking { grid-template-columns: minmax(0, 1fr); }
+.end-stats.is-ranking > div { display: grid; grid-template-columns: 22px 11px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.end-stats.is-ranking span, .end-stats.is-ranking b { display: inline; margin: 0; font-size: 12.5px; }
+.end-stats.is-ranking .mp-rank-pos { font-size: 13px; font-weight: 850; color: #ffe3b8; }
+
+@media (max-width: 760px) {
+  .mp-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}

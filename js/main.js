@@ -10,6 +10,12 @@
   const I = window.Exo.input;
   const P = window.Exo.profile;
   const T = window.Exo.i18n;
+  const MP = window.Exo.mp || {
+    available: function () { return Promise.resolve(false); },
+    getSession: function () { return null; }, setSession: function () {}, clearSession: function () {},
+    subscribe: function () { return function () {}; },
+  };
+  const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -36,6 +42,8 @@
   let helperStep = ''; // merkt den letzten Tutorial-Schritt für die Sprechblasen-Animation
   let profile = P.loadProfile();
   let pendingAccount = null; // neues Konto, dessen Code gerade angezeigt wird
+  let mp = null; // laufende Multiplayer-Sitzung: { code, token, view, inGame, ... }
+  let mpServerOk = null; // null = noch unbekannt, true/false = Server erreichbar?
   const hotkeyMap = {};
 
   function escapeHtml(text) {
@@ -68,7 +76,7 @@
         const rule = L.BUILDING_RULES[sel.type];
         selected = { x: sel.x, y: sel.y, type: sel.type, connected: !rule.connect || Boolean(status && status.connected) };
       }
-      const animating = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing });
+      const animating = renderer.render(state, { hover: hover, selectedTool: selectedTool, hoverValid: hoverValid, now: now, selected: selected, landing: landing, world: mpActive() && state.mp ? state.mp.world : null });
       if (animating) scheduleDraw();
     });
   }
@@ -179,6 +187,22 @@
     if (!state || selectedBuildingId === null) return;
     const b = findSelectedBuilding();
     if (!b) return;
+    if (mpActive()) {
+      const id = selectedBuildingId;
+      const cost = L.repairCostFor(b).metal;
+      mpAct({ type: 'repair', id: id }).then(function (res) {
+        if (!mp || !state) return;
+        if (!res.ok) {
+          if (res.error === 'cost') setHint('warn', tr('Not enough building material for the repair.'), '');
+          return;
+        }
+        setHint('good', tr('{name} repaired.', { name: tr(L.BUILDINGS[b.type].name) }), tr('Condition is back at 100 %. Cost: {cost}.', { cost: cost + ' ' + tr('Metal') }));
+        renderBuildingInfo();
+        updateUI();
+        scheduleDraw();
+      });
+      return;
+    }
     const res = L.repairBuilding(state, selectedBuildingId);
     if (!res.ok) {
       if (res.reason === 'cost') setHint('warn', tr('Not enough building material for the repair.'), tr('Missing: {parts}.', { parts: res.missing.metal + ' ' + tr('Metal') }));
@@ -333,6 +357,23 @@
       if (check.reason === 'cost') { selectedTool = null; renderBuildCards(); refreshHoverValid(); scheduleDraw(); }
       return;
     }
+    if (mpActive()) {
+      // Multiplayer: Der Server prüft und setzt den Bau. Danach gilt sein Zustand.
+      mpAct({ type: 'place', tool: type, x: tile.x, y: tile.y }).then(function (res) {
+        if (!mp || !state) return;
+        if (!res.ok) {
+          const fail = L.describePlacementFailure({ ok: false, reason: res.error || 'place' }, state, type);
+          setHint(fail.tone, fail.text, fail.detail);
+          return;
+        }
+        if (L.missingCosts(state, type)) { selectedTool = null; renderBuildCards(); }
+        refreshHoverValid();
+        const hint = L.describePlacement(type, state);
+        setHint(hint.tone, hint.text, hint.detail);
+        scheduleDraw();
+      });
+      return;
+    }
     const result = L.placeBuilding(state, type, tile.x, tile.y, performance.now());
     if (!result.ok) return;
     if (L.missingCosts(state, type)) selectedTool = null;
@@ -347,6 +388,15 @@
 
   function handleFocus(focusId) {
     if (!state || state.phase !== 'playing') return;
+    if (mpActive()) {
+      mpAct({ type: 'focus', focus: focusId }).then(function (res) {
+        if (!mp || !state || !res.ok) return;
+        const def = L.FOCUSES[focusId];
+        setHint('info', tr('Focus: {name}.', { name: tr(def.name) }), tr(def.description));
+        scheduleDraw();
+      });
+      return;
+    }
     const result = L.setFocus(state, focusId);
     if (!result.ok) return;
     updateUI();
@@ -361,6 +411,20 @@
 
   function handleNextRound() {
     if (!state || state.phase !== 'playing') return;
+    if (mpActive()) {
+      selectedTool = null;
+      hoverValid = false;
+      refreshHoverValid();
+      if (mp.view && mp.view.you && mp.view.you.ready) return;
+      mpAct({ type: 'ready' }).then(function (res) {
+        if (!mp || !mp.view) return;
+        if (!res.ok) { setHint('warn', mpErrorText(res.error), ''); return; }
+        const waiting = mp.view.players.filter(function (p) { return !p.isYou && p.active && !p.eliminated && !p.ready; }).map(function (p) { return p.name; });
+        setHint('info', tr('You are ready for the next round.'), waiting.length ? tr('Waiting for: {names}.', { names: waiting.join(', ') }) : tr('The round is being resolved.'));
+        scheduleDraw();
+      });
+      return;
+    }
     selectedTool = null;
     hoverValid = false;
     const result = L.resolveRound(state);
@@ -445,6 +509,8 @@
   }
 
   function autoSave() {
+    // Im Multiplayer speichert der Server; auf der Startseite erscheint das Spiel nicht als Einzelspieler-Stand.
+    if (mp && mp.inGame) return;
     if (state && state.phase === 'playing') P.setAutosave(state);
   }
 
@@ -611,6 +677,461 @@
     }).join('');
   }
 
+  // ---------------------------------------------------------------------------
+  // Multiplayer: Raum, Lobby, Spielstand vom Server, Handel
+  // ---------------------------------------------------------------------------
+
+  function mpActive() {
+    return Boolean(mp && mp.inGame && mp.view && (mp.view.room.status === 'playing' || mp.view.room.status === 'ended'));
+  }
+
+  function mpErrorText(error) {
+    const map = {
+      name: 'Please enter a username.',
+      noroom: 'This room does not exist. Check the code.',
+      full: 'This room is full.',
+      started: 'This game has already started.',
+      token: 'You are no longer part of this room.',
+      network: 'The game server cannot be reached.',
+      players: 'At least two players are needed.',
+      host: 'Only the host can start the game.',
+      tradeStock: 'You do not have enough of the resource you want to give.',
+      tradeStockFrom: 'The other player no longer has enough to give. The offer was cancelled.',
+      tradeGone: 'This offer is no longer open.',
+      tradeOwn: 'That is your own offer.',
+      tradeMany: 'You already have five open offers.',
+      tradeAmount: 'Enter an amount between 1 and 99.',
+      tradeRes: 'Choose two different resources.',
+      foreign: 'Another player has already built here.',
+    };
+    return tr(map[error] || 'That did not work. Please try again.');
+  }
+
+  function setMpError(id, text, focusEl) {
+    const box = $(id);
+    if (!box) return;
+    if (!text) { box.hidden = true; box.textContent = ''; return; }
+    box.textContent = text;
+    box.hidden = false;
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+  }
+
+  function mpExtractView(res) {
+    if (!res || typeof res !== 'object') return null;
+    if (res.view && res.view.room) return res.view;
+    if (res.room) return res;
+    return null;
+  }
+
+  function mpDetachStream() {
+    if (!mp) return;
+    if (mp.stopStream) { try { mp.stopStream(); } catch (error) { /* egal */ } mp.stopStream = null; }
+    if (mp.timer) { window.clearInterval(mp.timer); mp.timer = null; }
+  }
+
+  function mpStartSync() {
+    if (!mp) return;
+    mp.stopStream = MP.subscribe(mp.code, mp.token, function () { mpSyncNow(); });
+    mp.timer = window.setInterval(function () { mpSyncNow(); }, 2500);
+  }
+
+  function mpSyncNow() {
+    if (!mp || mp.pollBusy) return;
+    mp.pollBusy = true;
+    const session = mp;
+    MP.sync(session.code, session.token).then(function (res) {
+      session.pollBusy = false;
+      if (mp !== session) return;
+      if (!res.ok) {
+        if (res.error === 'noroom' || res.error === 'token') mpSessionLost(res.error);
+        return;
+      }
+      mpHandleView(res);
+    }, function () { session.pollBusy = false; });
+  }
+
+  function mpNewSession(code, token, view) {
+    if (mp) mpDetachStream();
+    mp = { code: code, token: token, view: null, inGame: false, terrainSig: '', pollBusy: false, stopStream: null, timer: null, rankingShown: false, lastRound: 0 };
+    MP.setSession(code, token);
+    mpStartSync();
+    if (view) mpHandleView(view);
+  }
+
+  function mpCloseSession() {
+    if (!mp) return;
+    mpDetachStream();
+    mp = null;
+    MP.clearSession();
+  }
+
+  function mpSessionLost(error) {
+    if (!mp) return;
+    const wasInGame = mp.inGame;
+    mpDetachStream();
+    mp = null;
+    MP.clearSession();
+    if (wasInGame) {
+      state = null;
+      el.app.hidden = true;
+      el.overlay.hidden = true;
+      el.startScreen.hidden = false;
+      profile = P.loadProfile();
+      renderStart();
+    } else {
+      renderMpStart();
+    }
+    if (error === 'noroom' || error === 'token') setMpError('mp-error', mpErrorText(error));
+  }
+
+  function mpResumeSession() {
+    const session = MP.getSession();
+    if (!session || mp) return;
+    MP.sync(session.code, session.token).then(function (res) {
+      if (mp) return;
+      if (!res.ok) {
+        if (res.error === 'noroom' || res.error === 'token') { MP.clearSession(); renderMpStart(); }
+        return;
+      }
+      mpNewSession(session.code, session.token, res);
+    }, function () { /* Server nicht erreichbar: Sitzung behalten */ });
+  }
+
+  function mpAct(action) {
+    if (!mp) return Promise.resolve({ ok: false, error: 'token' });
+    const session = mp;
+    return MP.act(session.code, session.token, action).then(function (res) {
+      if (mp !== session) return res;
+      if (!res.ok && (res.error === 'noroom' || res.error === 'token')) { mpSessionLost(res.error); return res; }
+      const view = mpExtractView(res);
+      if (view) mpHandleView(view);
+      return res;
+    }, function () { return { ok: false, error: 'network' }; });
+  }
+
+  function mpNewsText(view) {
+    const events = (view.events || []).slice(-3).reverse();
+    const parts = [];
+    events.forEach(function (ev) {
+      if (ev.type === 'trade') parts.push(tr('{from} gave {to} {giveAmount} {give} for {wantAmount} {want}.', { from: ev.from, to: ev.to, give: tr(L.RESOURCE_NAMES[ev.give] || ev.give), giveAmount: ev.giveAmount, want: tr(L.RESOURCE_NAMES[ev.want] || ev.want), wantAmount: ev.wantAmount }));
+      else if (ev.type === 'deposit') parts.push(tr('Deposit {kind} at {coord} is used up.', { kind: tr(L.DEPOSIT_NAMES[ev.kind] || ev.kind), coord: L.coordLabel(ev.x, ev.y) }));
+      else if (ev.type === 'eliminated') parts.push(tr('{name} lost the colony.', { name: ev.name }));
+      else if (ev.type === 'left') parts.push(tr('{name} left the game.', { name: ev.name }));
+      else if (ev.type === 'join') parts.push(tr('{name} joined the room.', { name: ev.name }));
+      else if (ev.type === 'ended' && ev.winner) parts.push(tr('The game has ended. {name} wins.', { name: ev.winner }));
+    });
+    return parts.slice(0, 3).map(function (line) { return '<span>' + escapeHtml(line) + '</span>'; }).join('<br>');
+  }
+
+  function resourceOptions(current) {
+    return MP_TRADE_RESOURCES.map(function (res) {
+      return '<option value="' + res + '"' + (res === current ? ' selected' : '') + '>' + escapeHtml(tr(L.RESOURCE_NAMES[res] || res)) + '</option>';
+    }).join('');
+  }
+
+  function renderMpTrades() {
+    const listEl = $('trade-list');
+    if (!listEl || !mp || !mp.view) return;
+    const view = mp.view;
+    const youId = view.you.id;
+    const trades = view.trades || [];
+    const open = trades.filter(function (t) { return t.status === 'open'; });
+    const done = trades.filter(function (t) { return t.status !== 'open'; }).slice(-3).reverse();
+    $('trade-note').textContent = open.length ? '(' + open.length + ')' : '';
+    let html = '';
+    if (!open.length && !done.length) html = '<p class="trade-empty">' + escapeHtml(tr('No offers yet. Make an offer to the other players.')) + '</p>';
+    open.forEach(function (t) {
+      const own = t.from === youId;
+      const line = '<b>' + escapeHtml(t.fromName) + '</b> ' + escapeHtml(tr('gives')) + ' <b>' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + '</b> → <b>' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + '</b>';
+      const action = own
+        ? '<button class="mini-btn" type="button" data-trade-cancel="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Cancel offer')) + '</button>'
+        : '<button class="mini-btn" type="button" data-trade-accept="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Accept')) + '</button>';
+      html += '<div class="trade-item"><span class="trade-text">' + line + '</span><span class="trade-actions">' + action + '</span></div>';
+    });
+    done.forEach(function (t) {
+      const statusText = t.status === 'accepted' ? tr('accepted by {name}', { name: t.toName || '—' }) : t.status === 'cancelled' ? tr('cancelled') : tr('failed');
+      html += '<div class="trade-item is-done"><span class="trade-text"><b>' + escapeHtml(t.fromName) + '</b>: ' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + ' → ' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + ' · ' + escapeHtml(statusText) + '</span></div>';
+    });
+    listEl.innerHTML = html;
+    if (!$('trade-give').options.length) {
+      $('trade-give').innerHTML = resourceOptions('ore');
+      $('trade-want').innerHTML = resourceOptions('metal');
+    }
+  }
+
+  function updateMpChrome() {
+    const on = mpActive();
+    const gameCard = $('mp-game-card');
+    const tradeCard = $('trade-card');
+    const saveBtn = $('save-game');
+    if (gameCard) gameCard.hidden = !on;
+    if (tradeCard) tradeCard.hidden = !on;
+    if (saveBtn) saveBtn.hidden = on;
+    const nextBtn = $('next-round');
+    if (!nextBtn) return;
+    const lbl = nextBtn.querySelector('.next-label');
+    if (!on) {
+      nextBtn.disabled = false;
+      if (lbl) lbl.textContent = tr('Next round');
+      return;
+    }
+    const view = mp.view;
+    const room = view.room;
+    const you = view.you;
+    $('mp-round-note').textContent = tr('Round {round} of {total}', { round: room.round, total: room.roundsTotal });
+    const playersEl = $('mp-players');
+    if (playersEl) {
+      playersEl.innerHTML = view.players.filter(function (p) { return p.active || p.isYou; }).map(function (p) {
+        const tags = [];
+        if (p.isYou) tags.push(tr('You'));
+        if (p.eliminated) tags.push(tr('Out'));
+        else if (!p.active) tags.push(tr('Left'));
+        else if (p.ready) tags.push(tr('Ready'));
+        const sub = (tags.length ? tags.join(' · ') + ' · ' : '') + tr('{n} inhabitants', { n: p.population });
+        return '<div class="mp-player' + (p.isYou ? ' is-you' : '') + (p.ready && !p.eliminated ? ' is-ready' : '') + '">' +
+          '<span class="mp-dot" style="background:' + escapeHtml(p.color) + '"></span>' +
+          '<span class="mp-player-name">' + escapeHtml(p.name) + '<span class="mp-player-sub">' + escapeHtml(sub) + '</span></span>' +
+          '<span class="mp-player-pop">' + escapeHtml(String(p.population)) + '</span>' +
+        '</div>';
+      }).join('');
+    }
+    const newsEl = $('mp-news');
+    if (newsEl) {
+      const news = mpNewsText(view);
+      newsEl.hidden = !news;
+      newsEl.innerHTML = news;
+    }
+    const ready = Boolean(you.ready);
+    nextBtn.disabled = ready || room.status !== 'playing' || !you.active || you.eliminated;
+    if (lbl) lbl.textContent = room.status === 'ended' ? tr('Game finished') : ready ? tr('Waiting for the others…') : tr('Ready for next round');
+    renderMpTrades();
+    // Missionskarte zeigt im Multiplayer das gemeinsame Ziel.
+    $('mission-eyebrow').textContent = tr('Multiplayer · Round {round} of {total}', { round: room.round, total: room.roundsTotal });
+    $('mission-name').textContent = tr('Colony race');
+    $('mission-intro').textContent = tr('Be the largest colony after {total} rounds. Every tile and every deposit can only be used by one player.', { total: room.roundsTotal });
+    el.levelTabs.innerHTML = '<span class="level-tab is-active"><b>∞</b><span>' + escapeHtml(tr('Multiplayer · {planet}', { planet: room.planetName })) + '</span></span>';
+  }
+
+  function enterMpGame(view) {
+    mp.inGame = true;
+    mp.rankingShown = false;
+    mp.lastRound = view.room.round;
+    state = view.state;
+    beginGame(view.state);
+    const others = view.players.filter(function (p) { return !p.isYou && p.active; }).map(function (p) { return p.name; });
+    setHint('info', tr('Multiplayer on {planet}: round {round} of {total}.', { planet: view.room.planetName, round: view.room.round, total: view.room.roundsTotal }), others.length ? tr('Other players: {names}. Build, trade and be ready when you are done.', { names: others.join(', ') }) : '');
+    if (view.room.status === 'ended') showMpRanking();
+  }
+
+  function applyMpState(view) {
+    state = view.state;
+    if (selectedBuildingId !== null && !findSelectedBuilding()) { selectedBuildingId = null; renderBuildingInfo(); }
+    refreshHoverValid();
+    renderBuildCards();
+    updateUI();
+    scheduleDraw();
+    if (view.room.status === 'ended') showMpRanking();
+  }
+
+  function mpHandleView(view) {
+    if (!mp || !view || !view.room) return;
+    mp.view = view;
+    const status = view.room.status;
+    if (view.state) {
+      const sig = view.state.terrain.map(function (t) { return t.deposit ? t.deposit.charAt(0) : '-'; }).join('');
+      if (mp.terrainSig && mp.terrainSig !== sig && renderer) renderer.invalidateTerrain();
+      mp.terrainSig = sig;
+    }
+    const startVisible = el.startScreen && !el.startScreen.hidden;
+    if (status === 'lobby') {
+      mp.inGame = false;
+      if (startVisible) renderMpStart();
+      return;
+    }
+    if (!view.state) return;
+    if (startVisible) {
+      // Auf der Startseite: Multiplayer-Spiel betreten (nur wenn nicht schon drin).
+      if (!mp.inGame) enterMpGame(view);
+      else renderMpStart();
+      return;
+    }
+    if (!mp.inGame) { enterMpGame(view); return; }
+    if (status === 'playing' && mp.lastRound && view.room.round > mp.lastRound) {
+      setHint('info', tr('Round {round} of {total}.', { round: view.room.round, total: view.room.roundsTotal }), tr('The round is done. Check your stock, trade, and get ready for the next round.'));
+    }
+    if (status === 'playing') mp.lastRound = view.room.round;
+    applyMpState(view);
+  }
+
+  function showMpRanking() {
+    const view = mp && mp.view;
+    if (!view || !view.ranking || mp.rankingShown) return;
+    mp.rankingShown = true;
+    const you = view.you;
+    const winner = view.ranking[0];
+    const won = Boolean(winner && winner.playerId === you.id);
+    el.dialog.classList.toggle('is-won', won);
+    el.dialog.classList.toggle('is-lost', !won);
+    $('end-badge').textContent = tr('Multiplayer finished');
+    $('end-title').textContent = won ? tr('You win the colony race!') : (winner ? tr('{name} wins the colony race.', { name: winner.name }) : tr('Multiplayer finished'));
+    $('end-text').textContent = tr('{rounds} rounds on {planet} are over. The largest colony wins.', { rounds: view.room.roundsTotal, planet: view.room.planetName });
+    const unlockEl = $('end-unlock');
+    if (unlockEl) { unlockEl.textContent = ''; unlockEl.hidden = true; }
+    el.endStats.classList.add('is-ranking');
+    el.endStats.innerHTML = view.ranking.map(function (r, i) {
+      return '<div><span class="mp-rank-pos">' + (i + 1) + '</span><span class="mp-dot" style="background:' + escapeHtml(r.color) + '"></span>' +
+        '<span>' + escapeHtml(r.name) + (r.playerId === you.id ? ' (' + escapeHtml(tr('You')) + ')' : '') + (r.eliminated ? ' · ' + escapeHtml(tr('Out')) : '') + '</span>' +
+        '<b>' + r.population + ' ' + escapeHtml(tr('Inhabitants')) + '</b></div>';
+    }).join('');
+    $('next-level').hidden = true;
+    $('restart-button').hidden = true;
+    $('tutorial-button').hidden = true;
+    el.overlay.hidden = false;
+  }
+
+  function renderMpStart() {
+    const panel = el.mpPanel;
+    if (!panel) return;
+    panel.hidden = !P.currentUser();
+    if (panel.hidden) return;
+    if (mpServerOk === null) {
+      MP.available().then(function (ok) { mpServerOk = ok; renderMpStart(); }, function () { mpServerOk = false; renderMpStart(); });
+    }
+    const offline = $('mp-offline');
+    if (offline) offline.hidden = mpServerOk !== false;
+    const view = mp && mp.view ? mp.view : null;
+    const status = view ? view.room.status : '';
+    $('mp-home').hidden = status === 'lobby' || status === 'playing';
+    $('mp-lobby').hidden = status !== 'lobby';
+    $('mp-running').hidden = status !== 'playing';
+    if (status === 'lobby') renderMpLobby();
+    else if (status === 'playing') renderMpRunning();
+  }
+
+  function renderMpLobby() {
+    const box = $('mp-lobby');
+    if (!box || !mp || !mp.view) return;
+    const view = mp.view, room = view.room;
+    const members = view.players.filter(function (p) { return p.active; });
+    const list = members.map(function (p) {
+      return '<li><span class="mp-dot" style="background:' + escapeHtml(p.color) + '"></span><span>' + escapeHtml(p.name) + '</span>' +
+        (p.isYou ? '<span class="mp-tag">' + escapeHtml(tr('You')) + '</span>' : '') +
+        (p.isHost ? '<span class="mp-tag is-host">' + escapeHtml(tr('Host')) + '</span>' : '') + '</li>';
+    }).join('');
+    const canStart = members.length >= 2;
+    let actions = '';
+    if (view.you.isHost) {
+      actions = '<button class="btn btn-primary" type="button" data-mp-start' + (canStart ? '' : ' disabled') + '>' + escapeHtml(tr('Start game')) + '</button>' +
+        (canStart ? '' : '<span class="mp-lobby-wait">' + escapeHtml(tr('At least two players are needed.')) + '</span>');
+    } else {
+      actions = '<span class="mp-lobby-wait">' + escapeHtml(tr('Waiting for the host to start the game…')) + '</span>';
+    }
+    box.innerHTML =
+      '<div class="mp-lobby-head"><div><span class="eyebrow">' + escapeHtml(tr('Room code')) + '</span><div class="mp-code-big">' + escapeHtml(room.code) + '</div></div>' +
+      '<div class="mp-lobby-meta">' + escapeHtml(tr('{planet} · {count} of {max} players', { planet: room.planetName, count: members.length, max: room.maxPlayers })) + '<br>' + escapeHtml(tr('{rounds} rounds · the largest colony wins', { rounds: room.roundsTotal })) + '</div></div>' +
+      '<ul class="mp-lobby-list">' + list + '</ul>' +
+      '<div class="mp-lobby-actions">' + actions + '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave room')) + '</button></div>';
+  }
+
+  function renderMpRunning() {
+    const box = $('mp-running');
+    if (!box || !mp || !mp.view) return;
+    const room = mp.view.room;
+    box.innerHTML = '<span class="mp-running-text">' + escapeHtml(tr('Your game is running in room')) + ' <b>' + escapeHtml(room.code) + '</b> · ' + escapeHtml(tr('Round {round} of {total}', { round: room.round, total: room.roundsTotal })) + '</span>' +
+      '<button class="btn btn-primary" type="button" data-mp-rejoin>' + escapeHtml(tr('Rejoin')) + '</button>' +
+      '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave game')) + '</button>';
+  }
+
+  function mpCreateRoom() {
+    setMpError('mp-error', '');
+    const name = P.currentUser();
+    const planetId = el.mpPlanet.value;
+    const maxPlayers = Number(el.mpMax.value) || 4;
+    MP.createRoom(name, planetId, maxPlayers).then(function (res) {
+      if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
+      mpNewSession(res.code, res.token, res.view);
+      renderStart();
+      mpSyncNow();
+    }, function () { setMpError('mp-error', mpErrorText('network')); });
+  }
+
+  function mpJoinRoom() {
+    setMpError('mp-error', '');
+    const code = String(el.mpCode.value || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+    if (code.length !== 5) { setMpError('mp-error', tr('Enter the five-character room code.'), el.mpCode); return; }
+    MP.joinRoom(code, P.currentUser()).then(function (res) {
+      if (!res.ok) { setMpError('mp-error', mpErrorText(res.error), el.mpCode); return; }
+      el.mpCode.value = '';
+      mpNewSession(res.code, res.token, res.view);
+      renderStart();
+      mpSyncNow();
+    }, function () { setMpError('mp-error', mpErrorText('network')); });
+  }
+
+  function mpStartGame() {
+    if (!mp) return;
+    setMpError('mp-error', '');
+    MP.start(mp.code, mp.token).then(function (res) {
+      if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
+      const view = mpExtractView(res);
+      if (view) mpHandleView(view);
+      mpSyncNow();
+    }, function () { setMpError('mp-error', mpErrorText('network')); });
+  }
+
+  function mpLeaveRoom() {
+    if (!mp) return;
+    const session = mp;
+    const wasInGame = session.inGame;
+    MP.leave(session.code, session.token).then(function () {}, function () {});
+    mpDetachStream();
+    mp = null;
+    MP.clearSession();
+    setMpError('mp-error', '');
+    if (wasInGame) {
+      state = null;
+      selectedTool = null;
+      selectedBuildingId = null;
+      el.overlay.hidden = true;
+      el.app.hidden = true;
+      el.startScreen.hidden = false;
+      profile = P.loadProfile();
+      renderStart();
+    } else {
+      renderStart();
+    }
+  }
+
+  function mpRejoin() {
+    if (!mp) return;
+    if (!mp.view || !mp.view.state) { mpSyncNow(); return; }
+    el.overlay.hidden = true;
+    enterMpGame(mp.view);
+    mpSyncNow();
+  }
+
+  function tradeOffer() {
+    if (!mp) return;
+    setMpError('trade-error', '');
+    const give = $('trade-give').value, want = $('trade-want').value;
+    const ga = Math.floor(Number($('trade-give-amt').value));
+    const wa = Math.floor(Number($('trade-want-amt').value));
+    if (give === want) { setMpError('trade-error', mpErrorText('tradeRes')); return; }
+    if (!(ga >= 1 && ga <= 99) || !(wa >= 1 && wa <= 99)) { setMpError('trade-error', mpErrorText('tradeAmount')); return; }
+    mpAct({ type: 'tradeOffer', give: give, giveAmount: ga, want: want, wantAmount: wa }).then(function (res) {
+      if (!mp) return;
+      if (!res.ok) setMpError('trade-error', mpErrorText(res.error));
+    });
+  }
+
+  function tradeRespond(type, id) {
+    setMpError('trade-error', '');
+    mpAct({ type: type, tradeId: id }).then(function (res) {
+      if (!mp) return;
+      if (!res.ok) setMpError('trade-error', mpErrorText(res.error));
+    });
+  }
+
   // Anmeldung: ohne Konto zeigt die Startseite nur die Anmeldung (neues Konto oder Code).
   function renderAuth() {
     const user = P.currentUser();
@@ -643,6 +1164,12 @@
     hideAuthError();
     renderAuth();
     if (!P.currentUser()) return;
+    // Solange ein Multiplayer-Spiel läuft, zeigt die Startseite nur den Multiplayer-Bereich.
+    const mpBusy = Boolean(mp && mp.view && mp.view.room.status === 'playing');
+    el.startGrid.hidden = mpBusy;
+    el.startFoot.hidden = mpBusy;
+    renderMpStart();
+    if (mpBusy) return;
     el.startManager.value = profile.manager;
     el.startColony.value = profile.colonyName;
     renderPlanets();
@@ -754,6 +1281,8 @@
     el.overlay.hidden = true;
     el.app.hidden = true;
     el.startScreen.hidden = false;
+    // Ein beendetes Multiplayer-Spiel wird beim Verlassen abgeschlossen.
+    if (mp && mp.view && mp.view.room.status === 'ended') mpCloseSession();
     profile = P.loadProfile();
     renderStart();
     window.scrollTo(0, 0);
@@ -1052,6 +1581,7 @@
 
     // Runden-Unterzeile
     $('round-sub').textContent = tr('Round {round} · {mode} · Goal: {target} inhabitants', { round: state.round, mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target });
+    if (mp && mp.inGame) updateMpChrome();
     renderBuildingInfo();
     updateReadout();
   }
@@ -1061,6 +1591,7 @@
     if (!hover || !state) { el.readout.textContent = tr('Field —'); return; }
     const coord = L.coordLabel(hover.x, hover.y);
     if (L.isBaseTile(state, hover.x, hover.y)) { el.readout.textContent = tr('Field {coord} · Base camp', { coord: coord }); return; }
+    if (L.isForeignTile(state, hover.x, hover.y)) { el.readout.textContent = tr('Field {coord} · occupied by another player', { coord: coord }); return; }
     const b = L.buildingAt(state, hover.x, hover.y);
     if (b) { el.readout.textContent = tr('Field {coord} · {name}', { coord: coord, name: tr(L.BUILDINGS[b.type].name) }); return; }
     const tile = L.tileAt(state, hover.x, hover.y);
@@ -1083,6 +1614,8 @@
     const counts = L.countBuildings(state);
     el.dialog.classList.toggle('is-won', won);
     el.dialog.classList.toggle('is-lost', !won);
+    el.endStats.classList.remove('is-ranking');
+    $('restart-button').hidden = false;
     $('end-badge').textContent = won ? tr('Mission complete') : tr('Mission failed');
     $('end-title').textContent = won ? (level.tutorial ? tr('Tutorial mastered!') : tr('The colony stands on its own!')) : tr('The colony is lost.');
     let text;
@@ -1204,6 +1737,16 @@
     el.userChip = $('user-chip');
     el.userChipName = $('user-chip-name');
     el.logoutBtn = $('logout-button');
+    // Multiplayer
+    el.mpPanel = $('mp-panel');
+    el.mpHome = $('mp-home');
+    el.mpLobby = $('mp-lobby');
+    el.mpRunning = $('mp-running');
+    el.mpPlanet = $('mp-planet');
+    el.mpMax = $('mp-max');
+    el.mpCode = $('mp-code');
+    el.mpPlanet.innerHTML = L.PLANETS.map(function (p) { return '<option value="' + p.id + '">' + escapeHtml(p.name) + '</option>'; }).join('');
+    el.mpPlanet.value = profile.planetId || 'kepler';
 
     // Anmeldung: neues Konto anlegen, Code bestätigen, anmelden, abmelden
     el.authCreate.addEventListener('click', handleCreateAccount);
@@ -1257,6 +1800,32 @@
       });
       input.addEventListener('input', hideStartError);
     });
+
+    // Multiplayer: Raum anlegen/beitreten, Lobby, Handel
+    $('mp-create').addEventListener('click', mpCreateRoom);
+    $('mp-join').addEventListener('click', mpJoinRoom);
+    el.mpCode.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); mpJoinRoom(); } });
+    el.mpCode.addEventListener('input', function () { setMpError('mp-error', ''); });
+    el.mpLobby.addEventListener('click', function (e) {
+      const startBtn = e.target.closest ? e.target.closest('[data-mp-start]') : null;
+      if (startBtn) { mpStartGame(); return; }
+      const leaveBtn = e.target.closest ? e.target.closest('[data-mp-leave]') : null;
+      if (leaveBtn) mpLeaveRoom();
+    });
+    el.mpRunning.addEventListener('click', function (e) {
+      const rejoinBtn = e.target.closest ? e.target.closest('[data-mp-rejoin]') : null;
+      if (rejoinBtn) { mpRejoin(); return; }
+      const leaveBtn = e.target.closest ? e.target.closest('[data-mp-leave]') : null;
+      if (leaveBtn) mpLeaveRoom();
+    });
+    $('trade-list').addEventListener('click', function (e) {
+      const acceptBtn = e.target.closest ? e.target.closest('[data-trade-accept]') : null;
+      if (acceptBtn) { tradeRespond('tradeAccept', acceptBtn.getAttribute('data-trade-accept')); return; }
+      const cancelBtn = e.target.closest ? e.target.closest('[data-trade-cancel]') : null;
+      if (cancelBtn) tradeRespond('tradeCancel', cancelBtn.getAttribute('data-trade-cancel'));
+    });
+    $('trade-offer').addEventListener('click', tradeOffer);
+    $('mp-leave').addEventListener('click', mpLeaveRoom);
 
     // Kopfleiste: Speichern und zurück zur Startseite
     $('save-game').addEventListener('click', handleSave);
@@ -1360,6 +1929,20 @@
       getLanguage: function () { return T.getLanguage(); },
       setLanguage: changeLanguage,
       save: handleSave,
+      mp: {
+        state: function () {
+          if (!mp || !mp.view) return null;
+          return { code: mp.code, inGame: mp.inGame, room: mp.view.room, you: mp.view.you, players: mp.view.players, trades: mp.view.trades, ranking: mp.view.ranking, events: mp.view.events };
+        },
+        createRoom: mpCreateRoom,
+        joinRoom: mpJoinRoom,
+        start: mpStartGame,
+        leave: mpLeaveRoom,
+        rejoin: mpRejoin,
+        act: function (action) { return mpAct(action); },
+        tradeOffer: tradeOffer,
+        tradeRespond: tradeRespond,
+      },
     };
 
     // Sprache aus Profil, Speicher oder Browser übernehmen und feste Texte übersetzen.
@@ -1374,6 +1957,8 @@
     // startLevel(0) wird nicht mehr automatisch aufgerufen: zuerst die Startseite zeigen.
     updateBrand();
     showStart();
+    // Laufende Multiplayer-Sitzung (z. B. nach Neuladen) wieder aufnehmen.
+    mpResumeSession();
     fitCanvas();
   }
 
