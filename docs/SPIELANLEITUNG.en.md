@@ -4,6 +4,8 @@
 
 This guide describes how to play Exo-Manager, which rules apply and how the interface is organised.
 
+![Title image: A night colony on Kepler-442 b](../images/titelbild.png)
+
 ## 1. Goal of the game
 
 You lead a colony on an alien planet. Fighting hunger, water shortages, oxygen shortages, power shortages, diseases and wild animals, your settlement grows from round to round.
@@ -32,6 +34,7 @@ More information:
 - **Accounts:** create an account or sign in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone. Multiplayer does not need an account.
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
 - **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
+- **Guide on the start page:** the "Read the game guide" button under the three play options opens the guide in the selected language without starting a game.
 - **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
 - **Language:** the start screen shows four language buttons. In the game you change the language at the top right. "Back" returns from any subwindow to the start screen.
 

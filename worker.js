@@ -803,6 +803,7 @@ function assetCacheControl(pathname, versioned) {
     return 'public, max-age=31536000, immutable';
   }
   if (pathname.indexOf('/docs/') === 0) return 'public, max-age=86400';
+  if (pathname.indexOf('/images/') === 0) return 'public, max-age=86400';
   return 'public, max-age=3600';
 }
 

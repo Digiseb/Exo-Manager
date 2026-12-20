@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.12.0] – 2026-12-20
+
+### Geändert
+- Titelbild ergänzt: `images/titelbild.png` (Nachtkolonie auf Kepler-442 b) erscheint oben im README und in allen vier Sprachfassungen der Spielanleitung.
+- Die Anleitung im Spiel zeigt Bilder aus den Markdown-Dateien an (Bild mit Bildunterschrift, volle Breite, ohne externes Laden).
+- Die Anleitung nennt auf der Startseite den neuen Knopf „Spielanleitung lesen“.
+
 ## [1.11.0] – 2026-12-20
 
 ### Geändert

@@ -4,6 +4,8 @@
 
 Esta guía describe cómo se juega a Exo-Manager, qué reglas se aplican y cómo está organizada la interfaz.
 
+![Imagen de portada: una colonia nocturna en Kepler-442 b](../images/titelbild.png)
+
 ## 1. Objetivo del juego
 
 Diriges una colonia en un planeta extranjero. Luchando contra el hambre, la falta de agua, la falta de oxígeno, la falta de electricidad, las enfermedades y los animales salvajes, tu asentamiento crece ronda a ronda.
@@ -32,6 +34,7 @@ Más información:
 - **Cuentas:** crear una cuenta o iniciar sesión con nombre de usuario y código. El código se muestra una sola vez y sirve como contraseña. Guárdalo bien. Las cuentas y las partidas guardadas están solo en el navegador (localStorage). Si borras los datos del navegador, desaparecen. El multijugador no necesita cuenta.
 - **Campaña:** lista de misiones con progreso. Una misión solo se desbloquea cuando se gana la anterior.
 - **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales y el consumo, y en multijugador también el número de rondas; la campaña tiene valores fijos.
+- **Guía en la página de inicio:** el botón «Leer la guía del juego» bajo las tres opciones de juego abre la guía en el idioma elegido sin iniciar una partida.
 - **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
 - **Idioma:** la pantalla de inicio muestra cuatro botones de idioma. Durante la partida cambias el idioma arriba a la derecha. «Volver» te lleva de cualquier subventana a la pantalla de inicio.
 

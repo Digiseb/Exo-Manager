@@ -1,4 +1,4 @@
-/* Exo-Manager 1.11.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.12.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -8493,7 +8493,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.11.0';
+  const APP_VERSION = '1.12.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -9097,6 +9097,16 @@
         if (level > 1) {
           const tag = 'h' + Math.min(4, level);
           out.push('<' + tag + '>' + renderGuideInline(heading[2]) + '</' + tag + '>');
+        }
+        i += 1;
+        continue;
+      }
+      const image = /^!\[([^\]]*)\]\(([^)\s]+)\)$/.exec(line.trim());
+      if (image) {
+        const alt = image[1];
+        const src = image[2].replace(/^(\.\.\/)+/, '').replace(/^\//, '');
+        if (/^[A-Za-z0-9_./ -]+$/.test(src) && src.indexOf('..') === -1) {
+          out.push('<figure class="guide-figure"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '" loading="lazy" decoding="async">' + (alt ? '<figcaption>' + escapeHtml(alt) + '</figcaption>' : '') + '</figure>');
         }
         i += 1;
         continue;

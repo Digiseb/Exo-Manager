@@ -594,6 +594,9 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .guide-body p { margin: 0 0 10px; }
 .guide-body ul, .guide-body ol { margin: 0 0 10px; padding-left: 22px; }
 .guide-body li { margin: 3px 0; }
+.guide-figure { margin: 0 0 16px; }
+.guide-figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(148, 170, 204, 0.22); }
+.guide-figure figcaption { margin-top: 6px; font-size: 12px; color: var(--muted-2); text-align: center; }
 .guide-body li > ul, .guide-body li > ol { margin: 3px 0 0; }
 .guide-body a { color: var(--amber-2); text-decoration: underline; text-underline-offset: 2px; }
 .guide-body code {
