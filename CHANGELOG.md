@@ -10,6 +10,15 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.7.0] – 2026-12-20
+
+### Geändert
+
+- 16:9-Vollbild für Spiele: Das App-Raster nutzt die gesamte Bildschirmbreite und -höhe (kein 1520-px-Limit mehr, nur kleine Außenabstände). Auf 1920×1080 und 2560×1440 füllt die Oberfläche den Bildschirm.
+- Die Karte ist nicht mehr auf 640 px Breite begrenzt und skaliert mit der verfügbaren Höhe und Breite. Bilanz und Seitenleiste wachsen mit; ab 1600 px Breite wird die Seitenleiste zweispaltig (Mission oben über die volle Breite, Kolonie und Politik nebeneinander, Chronik darunter über die volle Breite), Texte und Baukarten sind etwas größer.
+- Die Startseite nutzt bis 1880 px Breite.
+- Die Canvas-Zeichenauflösung wächst mit der angezeigten Kartengröße, damit die Karte auch im Vollbild scharf bleibt.
+
 ## [1.6.0] – 2026-12-20
 
 ### Geändert

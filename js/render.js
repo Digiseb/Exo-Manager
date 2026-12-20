@@ -2189,7 +2189,10 @@
     let terrainDirty = true;
 
     function syncDpr() {
-      const next = clamp(window.devicePixelRatio || 1, 1, 2.5);
+      // Auf großen Displays ist die Karte per CSS breiter als 960 px. Dann die Zeichenauflösung
+      // mitwachsen lassen, damit die Karte auch im Vollbild scharf bleibt.
+      const cssScale = canvas.clientWidth ? canvas.clientWidth / W : 1;
+      const next = clamp(Math.max(window.devicePixelRatio || 1, cssScale), 1, 2.5);
       const targetW = Math.round(W * next);
       const targetH = Math.round(H * next);
       if (next !== dpr || canvas.width !== targetW || canvas.height !== targetH) {
