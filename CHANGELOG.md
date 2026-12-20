@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.23.1] – 2026-12-20
+
+### Behoben
+
+- Die transparente Bauvorschau und der Rahmen am Mauszeiger fehlten bei vielen Gebäuden (z. B. Klinik, Solaranlage, Windrad, Bergwerk, Schmelze, Halbleiterwerk, Wasserwerk, Kläranlage, Recyclingstation). Ursache war ein Fehler beim Zeichnen der Vorschau, weil die Vorschau nur für einige Gebäudetypen eine Farbe hatte. Jetzt erscheint die Vorschau bei allen Gebäuden.
+
 ## [1.23.0] – 2026-12-20
 
 ### Hinzugefügt

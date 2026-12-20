@@ -2127,7 +2127,7 @@
   function drawHover(ctx, hover, tool, valid) {
     const px = hover.x * CELL;
     const py = hover.y * CELL;
-    const accent = tool ? TOOL_COLORS[tool] : '#ffffff';
+    const accent = tool ? (TOOL_COLORS[tool] || '#ffffff') : '#ffffff';
 
     ctx.save();
     rr(ctx, px + 2.5, py + 2.5, CELL - 5, CELL - 5, 9);

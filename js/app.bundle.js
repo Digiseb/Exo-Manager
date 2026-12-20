@@ -1,4 +1,4 @@
-/* Exo-Manager 1.23.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.23.1 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -3964,7 +3964,7 @@ ctx.restore();
 function drawHover(ctx, hover, tool, valid) {
 const px = hover.x * CELL;
 const py = hover.y * CELL;
-const accent = tool ? TOOL_COLORS[tool] : '#ffffff';
+const accent = tool ? (TOOL_COLORS[tool] || '#ffffff') : '#ffffff';
 ctx.save();
 rr(ctx, px + 2.5, py + 2.5, CELL - 5, CELL - 5, 9);
 if (tool) {
@@ -4895,7 +4895,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.23.0';
+const APP_VERSION = '1.23.1';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
