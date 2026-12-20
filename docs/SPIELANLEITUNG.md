@@ -13,18 +13,19 @@ Du führst eine Kolonie auf einem fremden Planeten. Im Kampf gegen Hunger, Wasse
   - **Aufbruch:** Ziel 75 Bewohner, Start mit vorbereiteten Gebäuden und Zaun.
   - **Beständigkeit:** Ziel 90 Bewohner, große Kolonie bei harten Bedingungen.
 - **Freies Spiel:** Sandkasten ohne Missionsziel. Ab 100 Bewohnern gilt das Ziel als erreicht, du kannst aber weiterbauen.
-- **Multiplayer:** 2–4 Spieler auf einem gemeinsamen Planeten. Nach 12 Runden gewinnt die größte Kolonie.
+- **Multiplayer:** 2–4 Spieler auf einem gemeinsamen Planeten. Die Rundenzahl kommt aus dem Spielmodus (Schnell 8, Standard 16, Schwer 24); danach gewinnt die größte Kolonie.
 
 Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist verloren, wenn kein Bewohner mehr lebt.
 
 ## 2. Startseite
 
-Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten und startest die Kampagne oder das freie Spiel. Außerdem findest du dort:
+Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten, im freien Spiel einen Spielmodus und startest die Kampagne oder das freie Spiel. Außerdem findest du dort:
 
 - **Konten:** Neuer Spieler anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg.
 - **Gespeicherte Spiele:** Autosave und bis zu 10 eigene Speicherplätze je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
-- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
+- **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte, Verbrauch und Rundenzahl; die Kampagne hat feste Werte.
+- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Der Host wählt beim Erstellen den Spielmodus. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
 - **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
 
 ## 3. Die Planeten
@@ -63,9 +64,19 @@ Die **Prognose** und das **Gleichgewicht** rechts zeigen vor der Runde, was pass
 
 ## 6. Rohstoffe und Anzeigen
 
-- **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde, jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
-- **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde. Mangel senkt Zufriedenheit und Gesundheit.
-- **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde. Wasser erreicht nur Bewohner in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
+**Spielmodi (freies Spiel und Multiplayer):** Der Modus skaliert die Startvorräte und den Verbrauch pro Person. Die Kampagne nutzt feste Werte.
+
+| Modus | Runden | Startvorräte | Verbrauch pro Person |
+| --- | --- | --- | --- |
+| Schnell | 8 | ×1,5 (270 O₂, 390 Nahrung, 360 Wasser, 120 Energie, 90 Metall, 12 Halbleiter) | ×1,0 |
+| Standard | 16 | ×1,0 (180 O₂, 260 Nahrung, 240 Wasser, 80 Energie, 60 Metall, 8 Halbleiter) | ×0,6 |
+| Schwer | 24 | ×0,8 (144 O₂, 208 Nahrung, 192 Wasser, 64 Energie, 48 Metall, 6 Halbleiter) | ×0,6 |
+
+Der Faktor auf die Startvorräte gilt auch für Medizin, Erz, Silizium und Eis (Standard: 4 / 2 / 2 / 2). Der Verbrauch pro Person gilt für Nahrung, Wasser und Sauerstoff und wird aufgerundet; Gebäudeunterhalt und der Verbrauch von Wohnhabitäten bleiben unverändert. In der Kampagne gilt ×1,0.
+
+- **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde (mal Modusfaktor), jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
+- **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde (mal Modusfaktor). Mangel senkt Zufriedenheit und Gesundheit.
+- **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde (mal Modusfaktor). Wasser erreicht nur Bewohner in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
 - **Energie:** Die Basis liefert 20 Energie pro Runde. Bei Energiemangel arbeiten Anlagen mit halber Kraft.
 - **Medizin und Gesundheit:** Die Klinik stellt Medizin her und hebt die Gesundheit. Medizin schützt bei Infektionen.
 - **Erz, Silizium, Eis:** Werden in Minen und im Eisextraktor gefördert und in Schmelze, Halbleiterwerk und Wasserwerk verarbeitet.
@@ -137,7 +148,7 @@ Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält si
 ## 11. Multiplayer
 
 1. Öffne die veröffentlichte Website <https://exo-manager.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
-2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet und Spielerzahl (2–4) wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
+2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet, Spielerzahl (2–4) und Spielmodus wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
 3. Die anderen Spieler treten mit dem Raumcode bei.
 4. Der Host startet das Spiel.
 
@@ -147,8 +158,9 @@ Regeln im Multiplayer:
 - Jeder Spieler hat eine eigene Basis und einen eigenen Spielstand. Gebaut wird auf dem eigenen Zug, der Server prüft jede Aktion.
 - **Handel:** Biete Rohstoffe an oder nimm ein Angebot an. Pro Spieler sind bis zu 5 offene Angebote möglich.
 - **Runden:** Bist du fertig, drückst du „Bereit für die nächste Runde“. Die Runde beginnt, sobald alle bereit sind. Wer länger als 15 Sekunden kein Lebenszeichen sendet (z. B. weil der Browser geschlossen ist), gilt als bereit und blockiert die Runde nicht. Sind alle Spieler abwesend, läuft keine Runde weiter.
-- Nach 12 Runden endet das Spiel. Die Kolonie mit den meisten Bewohnern gewinnt.
-- Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen kannst du in denselben Raum zurückkehren, solange das Spiel läuft.
+- Die Rundenzahl kommt aus dem Spielmodus: Schnell 8, Standard 16, Schwer 24. Nach der letzten Runde gewinnt die Kolonie mit den meisten Bewohnern.
+- Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen (F5) kehrst du automatisch in denselben Raum und auf deinen Platz zurück, solange das Spiel läuft.
+- **Sitzungslink:** In der Lobby und im laufenden Spiel kopierst du mit „Sitzungslink kopieren“ einen Link, der Raumcode und deinen persönlichen Zugang enthält. Öffne ihn im selben oder in einem anderen Browser (z. B. anderer Tab oder anderes Gerät), um als derselbe Spieler weiterzuspielen. Der Zugang steht nach dem `#` in der Adresse und wird nicht an den Server geschickt. Teile den Link nicht mit anderen Spielern, sonst übernehmen sie deinen Platz.
 
 ## 12. Speichern und Konten
 

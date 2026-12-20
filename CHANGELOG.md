@@ -10,6 +10,22 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.3.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Drei Spielmodi für freies Spiel und Multiplayer: **Schnell** (8 Runden, viele Startvorräte, hoher Verbrauch), **Standard** (16 Runden, mittlere Vorräte, geringerer Verbrauch) und **Schwer** (24 Runden, wenige Vorräte, geringer Verbrauch, zähes Spiel). Der Host wählt den Modus beim Erstellen eines Multiplayer-Raums; die Kampagne behält feste Werte.
+- Spielmodus-Auswahl auf der Startseite für das freie Spiel und für neue Multiplayer-Räume, mit Erklärung des gewählten Modus.
+- Session-Link im Multiplayer: In der Lobby und im laufenden Spiel kopiert „Sitzungslink kopieren“ einen Link, mit dem du nach einem Neuladen oder in einem anderen Tab bzw. Browser als derselbe Spieler in deinen Platz zurückkehrst. Der persönliche Zugang steht im URL-Fragment und wird nicht an den Server geschickt.
+
+### Geändert
+
+- Startressourcen im freien Spiel und Multiplayer gesenkt: Standard startet mit 180 O₂, 260 Nahrung, 240 Wasser, 80 Energie, 60 Metall und 8 Halbleitern statt mit den bisherigen hohen Vorräten. So braucht die Station einige Runden zum Aufbau.
+- Verbrauch von Nahrung, Wasser und Sauerstoff pro Person im freien Spiel und Multiplayer gesenkt: Standard und Schwer ×0,6, Schnell ×1,0 (bisher ×1,0). Gebäudeunterhalt und Wohnverbrauch bleiben gleich.
+- Multiplayer-Rundenzahl richtet sich nach dem Modus (8, 16 oder 24) statt fest 12.
+- Wiedereinstieg nach dem Neuladen robuster: bei Netzwerkfehlern versucht der Client es erneut; ein ungültiger oder abgelaufener Session-Link zeigt eine klare Meldung auf der Startseite.
+- Anleitung in allen vier Sprachen um Spielmodi, Startvorräte, Verbrauch und Session-Link ergänzt.
+
 ## [1.2.2] – 2026-12-20
 
 ### Hinzugefügt

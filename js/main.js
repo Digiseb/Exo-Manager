@@ -488,6 +488,36 @@
     });
   }
 
+  // Spielmodi: Auswahl, Beschriftung und Hinweistexte.
+  const MODE_DESCRIPTIONS = {
+    fast: 'Fast: many starting resources, high consumption, short game with {rounds} rounds in multiplayer.',
+    standard: 'Standard: medium starting resources, lower consumption, {rounds} rounds in multiplayer.',
+    hard: 'Hard: few starting resources, low consumption, long tough game with {rounds} rounds in multiplayer.',
+  };
+  function modeInfo(id) { return L.GAME_MODES[L.normalizeGameMode(id)]; }
+  function modeLabel(id) { return tr(modeInfo(id).name); }
+  function modeDescription(id) { const m = modeInfo(id); return tr(MODE_DESCRIPTIONS[m.id], { rounds: m.rounds }); }
+  function fillModeSelect(select, value) {
+    if (!select) return;
+    select.innerHTML = L.GAME_MODE_ORDER.map(function (id) {
+      return '<option value="' + id + '">' + escapeHtml(modeLabel(id)) + '</option>';
+    }).join('');
+    select.value = L.normalizeGameMode(value);
+  }
+  function updateModeNotes() {
+    const startNote = $('start-mode-note');
+    if (startNote && el.startMode) startNote.textContent = modeDescription(el.startMode.value);
+    const mpNote = $('mp-mode-note');
+    if (mpNote && el.mpMode) mpNote.textContent = modeDescription(el.mpMode.value);
+  }
+  function renderModeSelects() {
+    const startVal = el.startMode ? el.startMode.value : (profile.gameMode || 'standard');
+    const mpVal = el.mpMode ? el.mpMode.value : 'standard';
+    fillModeSelect(el.startMode, startVal);
+    fillModeSelect(el.mpMode, mpVal);
+    updateModeNotes();
+  }
+
   // Sprache wechseln: alle festen Texte und die laufende Oberfläche sofort neu beschriften.
   function changeLanguage(id) {
     const lang = T.setLanguage(id);
@@ -598,11 +628,16 @@
     startLandingAnimation();
   }
 
-  function startSandboxGame(planetId) {
+  function startSandboxGame(planetId, gameMode) {
+    const chosen = L.normalizeGameMode(gameMode || (el.startMode && el.startMode.value) || profile.gameMode);
+    profile.gameMode = chosen;
+    profile = P.saveProfile(profile);
     beginGame(L.createGame(0, undefined, {
       planetId: planetId || profile.planetId,
-      mode: 'sandbox', manager: profile.manager, colonyName: profile.colonyName,
+      mode: 'sandbox', gameMode: chosen, manager: profile.manager, colonyName: profile.colonyName,
     }));
+    const def = modeInfo(chosen);
+    setHint('info', tr('Free play started on {planet}.', { planet: L.getPlanet(profile.planetId).name }), tr('Mode: {mode}.', { mode: tr(def.name) }) + ' ' + modeDescription(chosen));
     startLandingAnimation();
   }
 
@@ -611,7 +646,7 @@
 
   function restartCurrent() {
     if (!state) return;
-    if (state.mode === 'sandbox') startSandboxGame(state.planetId);
+    if (state.mode === 'sandbox') startSandboxGame(state.planetId, state.gameMode);
     else startCampaignLevel(state.levelIndex, undefined, state.planetId);
   }
 
@@ -816,11 +851,53 @@
     MP.sync(session.code, session.token).then(function (res) {
       if (mp) return;
       if (!res.ok) {
-        if (res.error === 'noroom' || res.error === 'token') { MP.clearSession(); renderMpStart(); }
+        if (res.error === 'noroom' || res.error === 'token') {
+          MP.clearSession();
+          renderStart();
+          setMpError('mp-error', mpErrorText(res.error));
+          return;
+        }
+        // Netzwerkfehler: Sitzung behalten und bald erneut versuchen.
+        window.setTimeout(mpResumeSession, 2500);
         return;
       }
       mpNewSession(session.code, session.token, res);
-    }, function () { /* Server nicht erreichbar: Sitzung behalten */ });
+    }, function () { window.setTimeout(mpResumeSession, 2500); });
+  }
+
+  function mpCopyLink(btn) {
+    if (!mp) return;
+    const link = MP.sessionLink(mp.code, mp.token);
+    let done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () {}, function () {});
+        done = true;
+      }
+    } catch (error) { done = false; }
+    if (!done) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = link;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        done = Boolean(document.execCommand && document.execCommand('copy'));
+        document.body.removeChild(ta);
+      } catch (error) { done = false; }
+    }
+    if (mpActive()) {
+      setHint(done ? 'good' : 'info', tr(done ? 'Session link copied.' : 'Session link'), tr('Rejoin with this link after a reload or in another tab.'));
+    }
+    if (btn) {
+      const old = tr('Copy session link');
+      btn.textContent = tr(done ? 'Session link copied.' : 'Copy session link');
+      window.setTimeout(function () { btn.textContent = old; }, 1800);
+    }
+    if (!done) {
+      try { window.prompt(tr('Copy session link'), link); } catch (error) { /* egal */ }
+    }
   }
 
   function mpAct(action) {
@@ -938,7 +1015,7 @@
     // Missionskarte zeigt im Multiplayer das gemeinsame Ziel.
     $('mission-eyebrow').textContent = tr('Multiplayer · Round {round} of {total}', { round: room.round, total: room.roundsTotal });
     $('mission-name').textContent = tr('Colony race');
-    $('mission-intro').textContent = tr('Be the largest colony after {total} rounds. Every tile and every deposit can only be used by one player.', { total: room.roundsTotal });
+    $('mission-intro').textContent = tr('Mode: {mode}. Be the largest colony after {total} rounds. Every tile and every deposit can only be used by one player.', { mode: modeLabel(room.gameMode), total: room.roundsTotal });
     el.levelTabs.innerHTML = '<span class="level-tab is-active"><b>∞</b><span>' + escapeHtml(tr('Multiplayer · {planet}', { planet: room.planetName })) + '</span></span>';
   }
 
@@ -1070,17 +1147,18 @@
     }
     box.innerHTML =
       '<div class="mp-lobby-head"><div><span class="eyebrow">' + escapeHtml(tr('Room code')) + '</span><div class="mp-code-big">' + escapeHtml(room.code) + '</div></div>' +
-      '<div class="mp-lobby-meta">' + escapeHtml(tr('{planet} · {count} of {max} players', { planet: room.planetName, count: members.length, max: room.maxPlayers })) + '<br>' + escapeHtml(tr('{rounds} rounds · the largest colony wins', { rounds: room.roundsTotal })) + '</div></div>' +
+      '<div class="mp-lobby-meta">' + escapeHtml(tr('{planet} · {count} of {max} players', { planet: room.planetName, count: members.length, max: room.maxPlayers })) + '<br>' + escapeHtml(tr('{mode} · {rounds} rounds · the largest colony wins', { mode: modeLabel(room.gameMode), rounds: room.roundsTotal })) + '</div></div>' +
       '<ul class="mp-lobby-list">' + list + '</ul>' +
-      '<div class="mp-lobby-actions">' + actions + '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave room')) + '</button></div>';
+      '<div class="mp-lobby-actions">' + actions + '<button class="btn btn-ghost" type="button" data-mp-copy-link>' + escapeHtml(tr('Copy session link')) + '</button>' + '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave room')) + '</button></div>';
   }
 
   function renderMpRunning() {
     const box = $('mp-running');
     if (!box || !mp || !mp.view) return;
     const room = mp.view.room;
-    box.innerHTML = '<span class="mp-running-text">' + escapeHtml(tr('Your game is running in room')) + ' <b>' + escapeHtml(room.code) + '</b> · ' + escapeHtml(tr('Round {round} of {total}', { round: room.round, total: room.roundsTotal })) + '</span>' +
+    box.innerHTML = '<span class="mp-running-text">' + escapeHtml(tr('Your game is running in room')) + ' <b>' + escapeHtml(room.code) + '</b> · ' + escapeHtml(tr('{mode} · Round {round} of {total}', { mode: modeLabel(room.gameMode), round: room.round, total: room.roundsTotal })) + '</span>' +
       '<button class="btn btn-primary" type="button" data-mp-rejoin>' + escapeHtml(tr('Rejoin')) + '</button>' +
+      '<button class="btn btn-ghost" type="button" data-mp-copy-link>' + escapeHtml(tr('Copy session link')) + '</button>' +
       '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave game')) + '</button>';
   }
 
@@ -1090,7 +1168,8 @@
     if (!name) { setMpError('mp-error', mpErrorText('name'), el.mpName); return; }
     const planetId = el.mpPlanet.value;
     const maxPlayers = Number(el.mpMax.value) || 4;
-    MP.createRoom(name, planetId, maxPlayers).then(function (res) {
+    const gameMode = L.normalizeGameMode(el.mpMode ? el.mpMode.value : 'standard');
+    MP.createRoom(name, planetId, maxPlayers, gameMode).then(function (res) {
       if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
       mpNewSession(res.code, res.token, res.view);
       renderStart();
@@ -1205,6 +1284,7 @@
 
   function renderStart() {
     syncLanguageSelects();
+    renderModeSelects();
     hideStartError();
     hideAuthError();
     renderAuth();
@@ -1360,7 +1440,11 @@
 
   function startSandboxFromStart() {
     if (!readIdentity()) return;
-    startSandboxGame(profile.planetId);
+    if (el.startMode) {
+      profile.gameMode = L.normalizeGameMode(el.startMode.value);
+      profile = P.saveProfile(profile);
+    }
+    startSandboxGame(profile.planetId, profile.gameMode);
   }
 
   function resumeFromStart(id) {
@@ -1839,6 +1923,14 @@
     el.mpName = $('mp-name');
     el.mpPlanet.innerHTML = L.PLANETS.map(function (p) { return '<option value="' + p.id + '">' + escapeHtml(p.name) + '</option>'; }).join('');
     el.mpPlanet.value = profile.planetId || 'kepler';
+    el.startMode = $('start-mode');
+    el.mpMode = $('mp-mode');
+    if (el.startMode) el.startMode.addEventListener('change', function () {
+      profile.gameMode = L.normalizeGameMode(el.startMode.value);
+      profile = P.saveProfile(profile);
+      updateModeNotes();
+    });
+    if (el.mpMode) el.mpMode.addEventListener('change', updateModeNotes);
 
     // Anmeldung: neues Konto anlegen, Code bestätigen, anmelden, abmelden
     el.authCreate.addEventListener('click', handleCreateAccount);
@@ -1902,15 +1994,20 @@
     el.mpLobby.addEventListener('click', function (e) {
       const startBtn = e.target.closest ? e.target.closest('[data-mp-start]') : null;
       if (startBtn) { mpStartGame(); return; }
+      const copyBtn = e.target.closest ? e.target.closest('[data-mp-copy-link]') : null;
+      if (copyBtn) { mpCopyLink(copyBtn); return; }
       const leaveBtn = e.target.closest ? e.target.closest('[data-mp-leave]') : null;
       if (leaveBtn) mpLeaveRoom();
     });
     el.mpRunning.addEventListener('click', function (e) {
       const rejoinBtn = e.target.closest ? e.target.closest('[data-mp-rejoin]') : null;
       if (rejoinBtn) { mpRejoin(); return; }
+      const copyBtn = e.target.closest ? e.target.closest('[data-mp-copy-link]') : null;
+      if (copyBtn) { mpCopyLink(copyBtn); return; }
       const leaveBtn = e.target.closest ? e.target.closest('[data-mp-leave]') : null;
       if (leaveBtn) mpLeaveRoom();
     });
+    if ($('mp-copy-link')) $('mp-copy-link').addEventListener('click', function () { mpCopyLink($('mp-copy-link')); });
     $('trade-list').addEventListener('click', function (e) {
       const acceptBtn = e.target.closest ? e.target.closest('[data-trade-accept]') : null;
       if (acceptBtn) { tradeRespond('tradeAccept', acceptBtn.getAttribute('data-trade-accept')); return; }
@@ -2030,7 +2127,7 @@
       place: handlePlace,
       setFocus: handleFocus,
       nextRound: handleNextRound,
-      startSandbox: function (planetId) { startSandboxGame(planetId); },
+      startSandbox: function (planetId, gameMode) { startSandboxGame(planetId, gameMode); },
       resume: resumeFromStart,
       showStart: showStart,
       getProfile: function () { return profile; },
@@ -2052,6 +2149,8 @@
         act: function (action) { return mpAct(action); },
         tradeOffer: tradeOffer,
         tradeRespond: tradeRespond,
+        sessionLink: function () { return mp ? MP.sessionLink(mp.code, mp.token) : null; },
+        copyLink: function () { mpCopyLink($('mp-copy-link')); return mp ? MP.sessionLink(mp.code, mp.token) : null; },
       },
     };
 
@@ -2063,6 +2162,9 @@
       profile = P.saveProfile(profile);
     }
     T.apply(document);
+
+    // Sitzungslink (#mp=CODE:TOKEN) übernehmen, bevor die Startseite aufgebaut wird.
+    MP.captureSessionLink();
 
     // startLevel(0) wird nicht mehr automatisch aufgerufen: zuerst die Startseite zeigen.
     updateBrand();

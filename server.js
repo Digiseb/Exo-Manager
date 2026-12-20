@@ -26,7 +26,8 @@ const DATA_DIR = process.env.EXO_DATA_DIR || path.join(ROOT, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'multiplayer.json');
 
 const COLS = L.COLS, ROWS = L.ROWS;
-const MIN_PLAYERS = 2, MAX_PLAYERS = 4, ROUNDS_TOTAL = 12;
+const MIN_PLAYERS = 2, MAX_PLAYERS = 4;
+function roundsForGameMode(id) { return L.GAME_MODES[L.normalizeGameMode(id)].rounds; }
 const COLORS = ['#ffb454', '#5fdcff', '#8de28d', '#ff8fa3'];
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
@@ -157,13 +158,14 @@ function createRoom(body) {
   if (!key) return { ok: false, error: 'playerkey' };
   const planet = L.getPlanet(body.planetId);
   const maxPlayers = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Math.floor(Number(body.maxPlayers) || MAX_PLAYERS)));
+  const gameMode = L.normalizeGameMode(body.gameMode);
   pruneRooms(false);
   let code = '';
   do { code = randomCode(); } while (db.rooms[code]);
   const player = makePlayer(name, key, 0);
   const room = {
     code: code, planetId: planet.id, seed: 0, status: 'lobby', hostId: player.id,
-    maxPlayers: maxPlayers, roundsTotal: ROUNDS_TOTAL, round: 1,
+    maxPlayers: maxPlayers, roundsTotal: roundsForGameMode(gameMode), gameMode: gameMode, round: 1,
     createdAt: Date.now(), updatedAt: Date.now(), endedAt: 0,
     players: [player], deposits: {}, trades: [], events: [], ranking: null,
   };
@@ -258,7 +260,7 @@ function startRoom(room, player) {
 
   room.seed = (crypto.randomBytes(4).readUInt32BE(0) & 0x7fffffff) >>> 0;
   const states = members.map(function (p) {
-    return L.createGame(0, room.seed, { planetId: room.planetId, mode: 'sandbox', manager: p.name, colonyName: p.name });
+    return L.createGame(0, room.seed, { planetId: room.planetId, mode: 'sandbox', gameMode: room.gameMode, manager: p.name, colonyName: p.name });
   });
   const template = states[0];
   const slots = BASE_SLOTS[members.length] || BASE_SLOTS[MAX_PLAYERS];
@@ -377,7 +379,7 @@ function roomView(room, player) {
   return {
     room: {
       code: room.code, status: room.status, planetId: room.planetId, planetName: L.getPlanet(room.planetId).name,
-      hostId: room.hostId, maxPlayers: room.maxPlayers, roundsTotal: room.roundsTotal, round: room.round,
+      hostId: room.hostId, maxPlayers: room.maxPlayers, roundsTotal: room.roundsTotal, gameMode: room.gameMode || 'standard', round: room.round,
       deposits: room.deposits,
     },
     you: {

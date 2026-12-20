@@ -13,18 +13,19 @@ Tu diriges une colonie sur une planète étrangère. Face à la faim, au manque 
   - **Élan :** objectif 75 habitants, départ avec des bâtiments préparés et une clôture.
   - **Persévérance :** objectif 90 habitants, grande colonie dans des conditions difficiles.
 - **Jeu libre :** bac à sable sans objectif de mission. À partir de 100 habitants, l'objectif est considéré comme atteint, mais tu peux continuer à construire.
-- **Multijoueur :** 2 à 4 joueurs sur une planète commune. Après 12 tours, la plus grande colonie gagne.
+- **Multijoueur :** 2 à 4 joueurs sur une planète commune. Le nombre de tours dépend du mode de jeu (Rapide 8, Standard 16, Difficile 24) ; ensuite, la plus grande colonie gagne.
 
 Une mission est gagnée dès que la population cible est atteinte. Elle est perdue quand plus aucun habitant n'est en vie.
 
 ## 2. Écran de démarrage
 
-Sur l'écran de démarrage, tu définis ton nom et le nom de la colonie, tu choisis une planète et tu lances la campagne ou le jeu libre. Tu y trouves aussi :
+Sur l'écran de démarrage, tu définis ton nom et le nom de la colonie, tu choisis une planète, un mode de jeu pour le jeu libre et tu lances la campagne ou le jeu libre. Tu y trouves aussi :
 
 - **Comptes :** créer un nouveau joueur ou se connecter avec un nom d'utilisateur et un code. Le code est affiché une seule fois et sert de mot de passe. Garde-le bien. Les comptes et les sauvegardes restent uniquement dans le navigateur (localStorage). Si tu supprimes les données du navigateur, ils sont perdus.
 - **Parties sauvegardées :** sauvegarde automatique et jusqu'à 10 emplacements personnels par compte. Le jeu sauvegarde automatiquement après presque chaque action. Avec « Sauvegarder », tu crées un emplacement personnel.
 - **Campagne :** liste des missions avec progression. Une mission n'est débloquée qu'après la victoire de la précédente.
-- **Multijoueur :** créer une salle ou la rejoindre avec un code de salle. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
+- **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ, la consommation et le nombre de tours ; la campagne a des valeurs fixes.
+- **Multijoueur :** créer une salle ou la rejoindre avec un code de salle. L'hôte choisit le mode de jeu à la création de la salle. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
 - **Langue :** bascule entre English, Deutsch, Français et Español, aussi pendant la partie en haut à droite.
 
 ## 3. Les planètes
@@ -63,9 +64,19 @@ La **prévision** et l'**équilibre** à droite montrent ce qui va se passer ava
 
 ## 6. Matières premières et affichages
 
-- **O₂ (oxygène) :** chaque habitant respire 1 O₂ par tour, et chaque habitat a besoin de 1 O₂ en plus. Si le stock tombe à 0, un habitant meurt.
-- **Nourriture :** les adultes mangent 2, les enfants 1 nourriture par tour. Une pénurie fait baisser la satisfaction et la santé.
-- **Eau :** les adultes ont besoin de 2, les enfants de 1 eau par tour. L'eau n'atteint que les habitants des habitats raccordés. Chaque habitat a besoin de 1 eau, et les serres et cliniques consomment aussi de l'eau. Si l'eau ne suffit pas, on fournit d'abord les personnes, puis les logements, puis les serres et les cliniques.
+**Modes de jeu (jeu libre et multijoueur) :** le mode met à l'échelle les ressources de départ et la consommation par personne. La campagne utilise des valeurs fixes.
+
+| Mode | Tours | Ressources de départ | Consommation par personne |
+| --- | --- | --- | --- |
+| Rapide | 8 | ×1,5 (270 O₂, 390 nourriture, 360 eau, 120 énergie, 90 métal, 12 semi-conducteurs) | ×1,0 |
+| Standard | 16 | ×1,0 (180 O₂, 260 nourriture, 240 eau, 80 énergie, 60 métal, 8 semi-conducteurs) | ×0,6 |
+| Difficile | 24 | ×0,8 (144 O₂, 208 nourriture, 192 eau, 64 énergie, 48 métal, 6 semi-conducteurs) | ×0,6 |
+
+Le facteur des ressources de départ s'applique aussi aux médicaments, au minerai, au silicium et à la glace (Standard : 4 / 2 / 2 / 2). La consommation par personne concerne la nourriture, l'eau et l'oxygène et est arrondie à l'entier supérieur ; l'entretien des bâtiments et la consommation des habitats restent inchangés. La campagne utilise ×1,0.
+
+- **O₂ (oxygène) :** chaque habitant respire 1 O₂ par tour (fois le facteur du mode), et chaque habitat a besoin de 1 O₂ en plus. Si le stock tombe à 0, un habitant meurt.
+- **Nourriture :** les adultes mangent 2, les enfants 1 nourriture par tour (fois le facteur du mode). Une pénurie fait baisser la satisfaction et la santé.
+- **Eau :** les adultes ont besoin de 2, les enfants de 1 eau par tour (fois le facteur du mode). L'eau n'atteint que les habitants des habitats raccordés. Chaque habitat a besoin de 1 eau, et les serres et cliniques consomment aussi de l'eau. Si l'eau ne suffit pas, on fournit d'abord les personnes, puis les logements, puis les serres et les cliniques.
 - **Énergie :** la base fournit 20 énergie par tour. En cas de pénurie d'énergie, les installations travaillent à moitié puissance.
 - **Médicaments et santé :** la clinique produit des médicaments et augmente la santé. Les médicaments protègent contre les infections.
 - **Minerai, silicium, glace :** extraits dans les mines et dans l'extracteur de glace et transformés dans la fonderie, l'usine de semi-conducteurs et l'usine de traitement de l'eau.
@@ -137,7 +148,7 @@ Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture ferm�
 ## 11. Multijoueur
 
 1. Ouvre le site publié <https://exo-manager.freebuff.site>. Le serveur multijoueur y est déjà inclus. En local, lance-le avec `node server.js` et ouvre le jeu via l'adresse du serveur (par ex. `http://localhost:3000`).
-2. Sur l'écran de démarrage, sous « Multijoueur », saisis ton nom, choisis la planète et le nombre de joueurs (2–4) et appuie sur « Créer une salle ». Tu reçois un code de salle de 5 caractères.
+2. Sur l'écran de démarrage, sous « Multijoueur », saisis ton nom, choisis la planète, le nombre de joueurs (2–4) et le mode de jeu et appuie sur « Créer une salle ». Tu reçois un code de salle de 5 caractères.
 3. Les autres joueurs rejoignent avec le code de salle.
 4. L'hôte lance la partie.
 
@@ -147,8 +158,9 @@ Règles du multijoueur :
 - Chaque joueur a sa propre base et sa propre partie. On construit à son propre tour, et le serveur vérifie chaque action.
 - **Échange :** propose des matières premières ou accepte une offre. Jusqu'à 5 offres ouvertes par joueur sont possibles.
 - **Tours :** quand tu as fini, appuie sur « Prêt pour le tour suivant ». Le tour commence dès que tout le monde est prêt. Un joueur qui n'envoie aucun signe de vie pendant plus de 15 secondes (par ex. parce que le navigateur est fermé) compte comme prêt et ne bloque pas le tour. Si tous les joueurs sont absents, aucun tour ne continue.
-- Après 12 tours, la partie se termine. La colonie avec le plus d'habitants gagne.
-- Pas de compte nécessaire : le multijoueur retient ta place dans le navigateur. Après un rechargement, tu peux revenir dans la même salle tant que la partie est en cours.
+- Le nombre de tours dépend du mode de jeu : Rapide 8, Standard 16, Difficile 24. Après le dernier tour, la colonie avec le plus d'habitants gagne.
+- Pas de compte nécessaire : le multijoueur retient ta place dans le navigateur. Après un rechargement (F5), tu reviens automatiquement dans la même salle et à ta place tant que la partie est en cours.
+- **Lien de session :** dans le salon et pendant la partie, « Copier le lien de session » copie un lien qui contient le code de la salle et ton accès personnel. Ouvre-le dans le même navigateur ou dans un autre (par ex. autre onglet ou autre appareil) pour continuer en tant que même joueur. L'accès se trouve après le `#` dans l'adresse et n'est pas envoyé au serveur. Ne partage pas le lien avec d'autres joueurs, sinon ils prendront ta place.
 
 ## 12. Sauvegarde et comptes
 

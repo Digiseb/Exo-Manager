@@ -48,6 +48,28 @@
     const s = storage();
     if (s) s.removeItem(KEY_SESSION);
   }
+  // Sitzungslink: Raumcode und Token stehen im URL-Fragment (#mp=CODE:TOKEN).
+  // Das Fragment wird nicht an den Server geschickt und landet nicht in Server-Logs.
+  function parseSessionLink(hash) {
+    const m = /^#mp=([A-Z2-9]{5}):([a-f0-9]{32})$/i.exec(String(hash || ''));
+    if (!m) return null;
+    return { code: m[1].toUpperCase(), token: m[2].toLowerCase() };
+  }
+  function sessionLink(code, token) {
+    const origin = root.location ? (root.location.origin + root.location.pathname) : '';
+    return origin + '#mp=' + encodeURIComponent(String(code || '').toUpperCase()) + ':' + encodeURIComponent(String(token || ''));
+  }
+  // Beim Laden einen Sitzungslink übernehmen und aus der Adresszeile entfernen.
+  function captureSessionLink() {
+    if (!root.location) return null;
+    const parsed = parseSessionLink(root.location.hash);
+    if (!parsed) return null;
+    setSession(parsed.code, parsed.token);
+    try {
+      if (root.history && typeof root.history.replaceState === 'function') root.history.replaceState(null, '', root.location.pathname + root.location.search);
+    } catch (error) { /* Adresszeile bleibt, falls der Browser es nicht erlaubt */ }
+    return parsed;
+  }
 
   async function request(path, options) {
     const opts = Object.assign({ method: 'GET', headers: { Accept: 'application/json' } }, options || {});
@@ -84,9 +106,9 @@
 
   root.Exo = root.Exo || {};
   root.Exo.mp = {
-    playerKey, getSession, setSession, clearSession, available,
-    createRoom: function (name, planetId, maxPlayers) {
-      return request('/api/mp/rooms', { method: 'POST', body: { name: name, playerKey: playerKey(), planetId: planetId, maxPlayers: maxPlayers } });
+    playerKey, getSession, setSession, clearSession, available, parseSessionLink, sessionLink, captureSessionLink,
+    createRoom: function (name, planetId, maxPlayers, gameMode) {
+      return request('/api/mp/rooms', { method: 'POST', body: { name: name, playerKey: playerKey(), planetId: planetId, maxPlayers: maxPlayers, gameMode: gameMode || 'standard' } });
     },
     joinRoom: function (code, name) {
       return request(roomPath(code, 'join'), { method: 'POST', body: { name: name, playerKey: playerKey() } });

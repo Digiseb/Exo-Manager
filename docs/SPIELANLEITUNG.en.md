@@ -13,18 +13,19 @@ You lead a colony on an alien planet. Fighting hunger, water shortages, oxygen s
   - **Breakout:** target 75 inhabitants, start with prepared buildings and a fence.
   - **Endurance:** target 90 inhabitants, a large colony under hard conditions.
 - **Free play:** sandbox without a mission target. From 100 inhabitants the target counts as reached, but you can keep building.
-- **Multiplayer:** 2–4 players on a shared planet. After 12 rounds, the largest colony wins.
+- **Multiplayer:** 2–4 players on a shared planet. The number of rounds comes from the game mode (Fast 8, Standard 16, Hard 24); after that, the largest colony wins.
 
 A mission is won as soon as the target population is reached. It is lost when no inhabitant is alive anymore.
 
 ## 2. Start screen
 
-On the start screen you set your name and colony name, choose a planet and start the campaign or free play. You also find:
+On the start screen you set your name and colony name, choose a planet, choose a game mode for free play and start the campaign or free play. You also find:
 
 - **Accounts:** create a new player or log in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone.
 - **Saved games:** autosave and up to 10 own save slots per account. The game saves automatically after almost every action. With "Save" you create an own slot.
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
-- **Multiplayer:** create rooms or join with a room code. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
+- **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources, consumption and the number of rounds; the campaign has fixed values.
+- **Multiplayer:** create rooms or join with a room code. The host chooses the game mode when creating the room. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
 - **Language:** switch between English, Deutsch, Français and Español, also during the game at the top right.
 
 ## 3. The planets
@@ -63,9 +64,19 @@ The **forecast** and the **balance** on the right show what will happen before t
 
 ## 6. Raw materials and displays
 
-- **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round, and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
-- **Food:** adults eat 2, children 1 food per round. A shortage lowers satisfaction and health.
-- **Water:** adults need 2, children 1 water per round. Water reaches only inhabitants in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
+**Game modes (free play and multiplayer):** the mode scales the starting resources and the consumption per person. The campaign uses fixed values.
+
+| Mode | Rounds | Starting resources | Consumption per person |
+| --- | --- | --- | --- |
+| Fast | 8 | ×1.5 (270 O₂, 390 food, 360 water, 120 energy, 90 metal, 12 semiconductors) | ×1.0 |
+| Standard | 16 | ×1.0 (180 O₂, 260 food, 240 water, 80 energy, 60 metal, 8 semiconductors) | ×0.6 |
+| Hard | 24 | ×0.8 (144 O₂, 208 food, 192 water, 64 energy, 48 metal, 6 semiconductors) | ×0.6 |
+
+The starting resource factor also applies to medicine, ore, silicon and ice (Standard: 4 / 2 / 2 / 2). Consumption per person applies to food, water and oxygen and is rounded up; building upkeep and the consumption of habitats stay unchanged. The campaign uses ×1.0.
+
+- **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round (times the mode factor), and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
+- **Food:** adults eat 2, children 1 food per round (times the mode factor). A shortage lowers satisfaction and health.
+- **Water:** adults need 2, children 1 water per round (times the mode factor). Water reaches only inhabitants in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
 - **Energy:** the base supplies 20 energy per round. During an energy shortage, facilities work at half power.
 - **Medicine and health:** the clinic produces medicine and raises health. Medicine protects against infections.
 - **Ore, silicon, ice:** extracted in mines and in the ice extractor and processed in the smelter, semiconductor plant and water plant.
@@ -137,7 +148,7 @@ On planets with animals, animals can attack. A closed fence keeps them out. Infe
 ## 11. Multiplayer
 
 1. Open the published website <https://exo-manager.freebuff.site>. The multiplayer server is already included there. Locally, start it with `node server.js` and open the game via the server address (e.g. `http://localhost:3000`).
-2. On the start screen under "Multiplayer", enter your name, choose planet and number of players (2–4) and press "Create room". You get a 5-character room code.
+2. On the start screen under "Multiplayer", enter your name, choose planet, number of players (2–4) and game mode and press "Create room". You get a 5-character room code.
 3. The other players join with the room code.
 4. The host starts the game.
 
@@ -147,8 +158,9 @@ Rules in multiplayer:
 - Each player has an own base and an own game state. Building happens on your own turn, and the server checks every action.
 - **Trade:** offer raw materials or accept an offer. Up to 5 open offers per player are possible.
 - **Rounds:** when you are done, press "Ready for the next round". The round starts as soon as everyone is ready. A player who sends no sign of life for more than 15 seconds (e.g. because the browser is closed) counts as ready and does not block the round. If all players are away, no round continues.
-- After 12 rounds, the game ends. The colony with the most inhabitants wins.
-- No account needed: multiplayer remembers your seat in the browser. After a reload you can return to the same room as long as the game is running.
+- The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colony with the most inhabitants wins.
+- No account needed: multiplayer remembers your seat in the browser. After a reload (F5) you return automatically to the same room and your seat as long as the game is running.
+- **Session link:** in the lobby and during the game, "Copy session link" copies a link that contains the room code and your personal access. Open it in the same or another browser (e.g. another tab or device) to continue as the same player. The access sits after the `#` in the address and is not sent to the server. Do not share the link with other players, or they will take over your seat.
 
 ## 12. Saving and accounts
 

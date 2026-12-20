@@ -31,6 +31,27 @@
   const BASE_TILE = Object.freeze({ x: 8, y: 6 });
   const BASE_CAPACITY = 50;
   const BASE_ENERGY = 20;
+  // Spielmodi für freies Spiel und Multiplayer. Sie ändern Startvorräte, Verbrauch
+  // und (im Multiplayer) die Rundenzahl. Die Kampagne behält ihre feste Balance.
+  const GAME_MODES = Object.freeze({
+    fast: Object.freeze({ id: 'fast', name: 'Fast', rounds: 8, startMult: 1.5, consumptionMult: 1.0 }),
+    standard: Object.freeze({ id: 'standard', name: 'Standard', rounds: 16, startMult: 1, consumptionMult: 0.6 }),
+    hard: Object.freeze({ id: 'hard', name: 'Hard', rounds: 24, startMult: 0.8, consumptionMult: 0.6 }),
+  });
+  const GAME_MODE_ORDER = Object.freeze(['fast', 'standard', 'hard']);
+  // Startvorräte im freien Spiel und im Multiplayer (Basis für den Modus Standard).
+  const SANDBOX_START = Object.freeze({ oxygen: 180, food: 260, water: 240, energy: 80, medicine: 4, ore: 2, silicon: 2, ice: 2, metal: 60, chips: 8, wastewater: 0 });
+  function normalizeGameMode(id) {
+    return Object.prototype.hasOwnProperty.call(GAME_MODES, id) ? id : 'standard';
+  }
+  function sandboxStart(modeId) {
+    const mode = GAME_MODES[normalizeGameMode(modeId)];
+    const start = {};
+    Object.keys(SANDBOX_START).forEach(function (key) {
+      start[key] = Math.round(SANDBOX_START[key] * mode.startMult);
+    });
+    return start;
+  }
   const CHILDHOOD_ROUNDS = 3;
   const BASE_BIRTH_RATE = 0.06;
   const WASTE_NOTICE = 80;
@@ -525,6 +546,7 @@
     const level = mode === 'sandbox' ? SANDBOX_LEVEL : LEVELS[idx];
     const planet = getPlanet(options.planetId);
     const safeSeed = (seed === undefined ? (Date.now() & 0x7fffffff) : seed) >>> 0;
+    const gameMode = mode === 'sandbox' ? normalizeGameMode(options.gameMode) : null;
     const state = {
       seed: safeSeed, rngState: (safeSeed ^ 0x51ed270b) >>> 0,
       cols: COLS, rows: ROWS, levelIndex: idx, levelId: level.id, levelTarget: level.target,
@@ -533,9 +555,9 @@
       terrain: generateTerrain(safeSeed, level, planet), buildings: [], nextBuildingId: 1,
       networks: { link: [], fence: [] },
       base: { x: BASE_TILE.x, y: BASE_TILE.y },
-      round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null,
+      round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
       population: { adults: level.startAdults, children: level.startChildren.slice() },
-      resources: Object.assign({ waste: 0 }, level.start),
+      resources: Object.assign({ waste: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
       focus: 'balanced', tutorialStep: 0, log: [],
     };
@@ -983,6 +1005,7 @@
     if (state.networks && !Array.isArray(state.networks.fence)) state.networks.fence = [];
     // Kaputte Zahlenwerte sanieren (z. B. aus beschädigten Spielständen).
     const num = (v, lo, hi, fallback) => (typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : fallback);
+    if (state.mode === 'sandbox') state.gameMode = normalizeGameMode(state.gameMode);
     state.round = Math.floor(num(state.round, 1, 1e6, 1));
     state.roundsCompleted = Math.floor(num(state.roundsCompleted, 0, 1e6, Math.max(0, state.round - 1)));
     if (!Object.prototype.hasOwnProperty.call(FOCUSES, state.focus)) state.focus = 'balanced';
@@ -1180,6 +1203,10 @@
     const net = analyzeNetworks(state);
     const status = net.status;
     const fence = analyzeFence(state);
+    // Verbrauch je Person: nur im freien Spiel und im Multiplayer über den Modus
+    // geregelt; die Kampagne bleibt bei ihren festen Werten.
+    const modeDef = state.mode === 'sandbox' ? GAME_MODES[normalizeGameMode(state.gameMode)] : null;
+    const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) - 1e-9));
 
     // Nur angeschlossene Gebäude arbeiten. "on" zählt die betriebsbereiten Anlagen je Typ.
     const on = {};
@@ -1313,7 +1340,7 @@
     const freeUsable = Math.max(0, servedCapacity - housingUsed);
     const hygieneOvercrowd = overcrowded ? Math.round(overcrowdRatio * 160) + 15 : 0;
     const hygiene = clamp(100 - hygieneOvercrowd - wastePenalty, 0, 100);
-    const needPeople = pop.adults * 2 + pop.children * 1;
+    const needPeople = consume(pop.adults * 2 + pop.children * 1);
     const needPeopleServed = Math.ceil(needPeople * connectedShare);
     const needHomes = on.home;
     const ghWaterPer = BUILDINGS.greenhouse.waterUse[mode];
@@ -1338,13 +1365,13 @@
     const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
     const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
     const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
-    const oxygenConsumption = pop.total * 1 + on.home * BUILDINGS.home.oxygenUse;
+    const oxygenConsumption = consume(pop.total) + on.home * BUILDINGS.home.oxygenUse;
     const oxygenNet = oxygenProduction - oxygenConsumption;
     const oxygenRaw = r.oxygen + oxygenNet;
     const oxygenAfter = Math.max(0, oxygenRaw);
 
     const foodProduction = ghFood + supplyBonus.food;
-    const foodConsumption = pop.adults * 2 + pop.children * 1;
+    const foodConsumption = consume(pop.adults * 2 + pop.children * 1);
     const foodNet = foodProduction - foodConsumption;
     const foodRaw = r.food + foodNet;
     const foodAfter = Math.max(0, foodRaw);
@@ -2208,6 +2235,7 @@
 
   return {
     COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+    GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,

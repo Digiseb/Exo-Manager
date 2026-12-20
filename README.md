@@ -10,7 +10,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.2.2`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.3.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -44,12 +44,13 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 
 - Vier Planeten mit eigenen Vorkommen, eigenem Wasserweg und eigener Optik.
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
+- Drei Spielmodi für freies Spiel und Multiplayer: Schnell (8 Runden), Standard (16 Runden) und Schwer (24 Runden) mit eigenen Startvorräten und eigenem Verbrauch.
 - 16 Gebäude, Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
 - Bevölkerung mit Wohnraum, Geburten, Arbeitskräften, Überbelegung und Hygiene.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
 - Politik mit sechs Optionen für die Kolonie (darunter Familie und Geschlechtertrennung).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
-- Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel und 12 Runden.
+- Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
 - Vier Sprachen, Tastaturbedienung und reduzierte Bewegung.
 
 Die vollständige Anleitung steht in [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) (Deutsch) sowie auf [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md) und [Español](docs/SPIELANLEITUNG.es.md).
@@ -151,7 +152,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.2.2`
+- **Version:** see [`VERSION`](VERSION) – currently `1.3.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** English, Deutsch, Français, Español
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -185,12 +186,13 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 
 - Four planets with their own deposits, water source and look.
 - Campaign with three missions and free play (sandbox).
+- Three game modes for free play and multiplayer: Fast (8 rounds), Standard (16 rounds) and Hard (24 rounds) with their own starting resources and consumption.
 - 16 buildings, connections and fence; buildings connect automatically when they stand next to each other.
 - Population with housing, births, workers, overcrowding and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
 - Politics with six colony options (including family and gender segregation).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
-- Multiplayer for 2–4 players with a shared planet, trade and 12 rounds.
+- Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
 - Four languages, keyboard control and reduced motion.
 
 The full guide is available in [English](docs/SPIELANLEITUNG.en.md), [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md) and [Español](docs/SPIELANLEITUNG.es.md).

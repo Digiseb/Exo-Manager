@@ -233,7 +233,7 @@
   // ---------------------------------------------------------------------------
 
   function defaultProfile() {
-    return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '' };
+    return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '', gameMode: 'standard' };
   }
 
   function normalizeProfile(raw) {
@@ -245,6 +245,7 @@
     base.colonyName = cleanText(raw.colonyName, 36);
     base.planetId = planets.some(function (p) { return p.id === raw.planetId; }) ? raw.planetId : 'kepler';
     base.lang = LANGUAGES.indexOf(raw.lang) !== -1 ? raw.lang : '';
+    base.gameMode = (L && L.GAME_MODES && L.GAME_MODES[raw.gameMode]) ? raw.gameMode : 'standard';
     if (raw.completed && typeof raw.completed === 'object') {
       Object.keys(raw.completed).forEach(function (id) { if (raw.completed[id]) base.completed[id] = true; });
     }

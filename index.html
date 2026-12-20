@@ -234,6 +234,11 @@
           <div class="planet-grid" id="planet-cards" role="radiogroup" aria-label="Choose a planet" data-i18n-aria-label="Choose a planet"></div>
           <p class="start-error" id="start-error" role="alert" hidden></p>
           <div class="step-head"><span class="step-num">3</span><span class="step-label" data-i18n="How do you want to play?">How do you want to play?</span></div>
+          <div class="start-mode-row">
+            <label class="start-field"><span data-i18n="Game mode">Game mode</span><select id="start-mode"></select></label>
+            <p class="start-mode-note" id="start-mode-note"></p>
+          </div>
+          <p class="start-action-note" data-i18n="Campaign missions keep their fixed balance. The mode applies to free play and multiplayer.">Campaign missions keep their fixed balance. The mode applies to free play and multiplayer.</p>
           <div class="start-actions">
             <button id="start-campaign" class="btn btn-primary btn-cta" type="button" data-i18n="Start campaign">Start campaign</button>
             <button id="start-sandbox" class="btn btn-secondary btn-cta" type="button" data-i18n="Start free play">Start free play</button>
@@ -249,7 +254,7 @@
       </div>
       <section class="start-panel mp-panel" id="mp-panel" hidden aria-labelledby="mp-title">
         <h2 class="start-title" id="mp-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="start-sub-note" data-i18n="2–4 players on one planet">2–4 players on one planet</span></h2>
-        <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after 12 rounds to win.</p>
+        <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.</p>
         <p class="start-error" id="mp-offline" hidden data-i18n="Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.">Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.</p>
         <div id="mp-home">
           <div class="mp-name-row" id="mp-name-field" hidden>
@@ -262,7 +267,9 @@
               <div class="mp-fields">
                 <label class="start-field"><span data-i18n="Planet">Planet</span><select id="mp-planet"></select></label>
                 <label class="start-field"><span data-i18n="Players">Players</span><select id="mp-max"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
+                <label class="start-field mp-mode-field"><span data-i18n="Game mode">Game mode</span><select id="mp-mode"></select></label>
               </div>
+              <p class="auth-note" id="mp-mode-note"></p>
               <button id="mp-create" class="btn btn-primary btn-cta" type="button" data-i18n="Create room">Create room</button>
               <p class="auth-note" data-i18n="You get a room code. Share it with the other players.">You get a room code. Share it with the other players.</p>
             </div>
@@ -367,6 +374,10 @@
           <h3 class="card-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="card-note" id="mp-round-note"></span></h3>
           <div class="mp-players" id="mp-players"></div>
           <p class="mp-news" id="mp-news" hidden></p>
+          <div class="mp-session-row">
+            <button id="mp-copy-link" class="mini-btn" type="button" data-i18n="Copy session link">Copy session link</button>
+            <span class="mp-session-hint" data-i18n="Rejoin with this link after a reload or in another tab.">Rejoin with this link after a reload or in another tab.</span>
+          </div>
           <button id="mp-leave" class="mini-btn mp-leave" type="button" data-i18n="Leave game">Leave game</button>
         </section>
         <section class="card mp-card" id="trade-card" hidden>

@@ -13,18 +13,19 @@ Diriges una colonia en un planeta extranjero. Luchando contra el hambre, la falt
   - **Despegue:** objetivo 75 habitantes, empiezas con edificios preparados y una valla.
   - **Resistencia:** objetivo 90 habitantes, colonia grande en condiciones duras.
 - **Juego libre:** caja de arena sin objetivo de misión. A partir de 100 habitantes el objetivo se considera alcanzado, pero puedes seguir construyendo.
-- **Multijugador:** de 2 a 4 jugadores en un planeta compartido. Después de 12 rondas gana la colonia más grande.
+- **Multijugador:** de 2 a 4 jugadores en un planeta compartido. El número de rondas depende del modo de juego (Rápido 8, Estándar 16, Difícil 24); después gana la colonia más grande.
 
 Una misión se gana en cuanto se alcanza la población objetivo. Se pierde cuando ya no queda vivo ningún habitante.
 
 ## 2. Pantalla de inicio
 
-En la pantalla de inicio defines tu nombre y el nombre de la colonia, eliges un planeta y empiezas la campaña o el juego libre. También encuentras allí:
+En la pantalla de inicio defines tu nombre y el nombre de la colonia, eliges un planeta, un modo de juego para el juego libre y empiezas la campaña o el juego libre. También encuentras allí:
 
 - **Cuentas:** crear un jugador nuevo o iniciar sesión con nombre de usuario y código. El código se muestra una sola vez y sirve como contraseña. Guárdalo bien. Las cuentas y las partidas guardadas están solo en el navegador (localStorage). Si borras los datos del navegador, desaparecen.
 - **Partidas guardadas:** guardado automático y hasta 10 espacios propios por cuenta. El juego guarda automáticamente después de casi cada acción. Con «Guardar» creas un espacio propio.
 - **Campaña:** lista de misiones con progreso. Una misión solo se desbloquea cuando se gana la anterior.
-- **Multijugador:** crear salas o unirse con un código de sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
+- **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales, el consumo y el número de rondas; la campaña tiene valores fijos.
+- **Multijugador:** crear salas o unirse con un código de sala. El anfitrión elige el modo de juego al crear la sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
 - **Idioma:** cambio entre English, Deutsch, Français y Español, también durante la partida arriba a la derecha.
 
 ## 3. Los planetas
@@ -63,9 +64,19 @@ La **previsión** y el **equilibrio** a la derecha muestran antes de la ronda lo
 
 ## 6. Materias primas e indicadores
 
-- **O₂ (oxígeno):** cada habitante respira 1 O₂ por ronda, y cada hábitat necesita además 1 O₂. Si la reserva llega a 0, muere un habitante.
-- **Comida:** los adultos comen 2, los niños 1 de comida por ronda. La escasez baja la satisfacción y la salud.
-- **Agua:** los adultos necesitan 2, los niños 1 de agua por ronda. El agua solo llega a los habitantes de hábitats conectados. Cada hábitat necesita 1 de agua, y los invernaderos y las clínicas también consumen agua. Si el agua no alcanza, primero se abastece a las personas, luego a las viviendas, luego a los invernaderos y clínicas.
+**Modos de juego (juego libre y multijugador):** el modo escala los recursos iniciales y el consumo por persona. La campaña usa valores fijos.
+
+| Modo | Rondas | Recursos iniciales | Consumo por persona |
+| --- | --- | --- | --- |
+| Rápido | 8 | ×1,5 (270 O₂, 390 comida, 360 agua, 120 energía, 90 metal, 12 semiconductores) | ×1,0 |
+| Estándar | 16 | ×1,0 (180 O₂, 260 comida, 240 agua, 80 energía, 60 metal, 8 semiconductores) | ×0,6 |
+| Difícil | 24 | ×0,8 (144 O₂, 208 comida, 192 agua, 64 energía, 48 metal, 6 semiconductores) | ×0,6 |
+
+El factor de los recursos iniciales también se aplica a medicamentos, mineral, silicio y hielo (Estándar: 4 / 2 / 2 / 2). El consumo por persona se aplica a comida, agua y oxígeno y se redondea hacia arriba; el mantenimiento de edificios y el consumo de las viviendas no cambian. La campaña usa ×1,0.
+
+- **O₂ (oxígeno):** cada habitante respira 1 O₂ por ronda (por el factor del modo), y cada hábitat necesita además 1 O₂. Si la reserva llega a 0, muere un habitante.
+- **Comida:** los adultos comen 2, los niños 1 de comida por ronda (por el factor del modo). La escasez baja la satisfacción y la salud.
+- **Agua:** los adultos necesitan 2, los niños 1 de agua por ronda (por el factor del modo). El agua solo llega a los habitantes de hábitats conectados. Cada hábitat necesita 1 de agua, y los invernaderos y las clínicas también consumen agua. Si el agua no alcanza, primero se abastece a las personas, luego a las viviendas, luego a los invernaderos y clínicas.
 - **Energía:** la base aporta 20 de energía por ronda. Con escasez de energía, las instalaciones trabajan a media potencia.
 - **Medicamentos y salud:** la clínica produce medicamentos y sube la salud. Los medicamentos protegen ante infecciones.
 - **Mineral, silicio, hielo:** se extraen en las minas y en el extractor de hielo y se procesan en la fundición, la fábrica de semiconductores y la planta de agua.
@@ -137,7 +148,7 @@ En planetas con animales, los animales pueden atacar. Una valla cerrada los mant
 ## 11. Multijugador
 
 1. Abre la web publicada <https://exo-manager.freebuff.site>. Allí el servidor multijugador ya está incluido. En local lo inicias con `node server.js` y abres el juego por la dirección del servidor (p. ej. `http://localhost:3000`).
-2. En la pantalla de inicio, en «Multijugador», escribe tu nombre, elige planeta y número de jugadores (2–4) y pulsa «Crear sala». Recibes un código de sala de 5 caracteres.
+2. En la pantalla de inicio, en «Multijugador», escribe tu nombre, elige planeta, número de jugadores (2–4) y modo de juego y pulsa «Crear sala». Recibes un código de sala de 5 caracteres.
 3. Los demás jugadores se unen con el código de sala.
 4. El anfitrión inicia la partida.
 
@@ -147,8 +158,9 @@ Reglas en multijugador:
 - Cada jugador tiene su propia base y su propia partida. Se construye en el propio turno y el servidor comprueba cada acción.
 - **Comercio:** ofrece materias primas o acepta una oferta. Por jugador se permiten hasta 5 ofertas abiertas.
 - **Rondas:** cuando termines, pulsa «Listo para la siguiente ronda». La ronda empieza en cuanto todos están listos. Quien no envía señal de vida durante más de 15 segundos (p. ej. porque cerró el navegador) cuenta como listo y no bloquea la ronda. Si todos los jugadores están ausentes, ninguna ronda continúa.
-- Después de 12 rondas termina la partida. Gana la colonia con más habitantes.
-- No hace falta cuenta: el multijugador recuerda tu puesto en el navegador. Tras recargar puedes volver a la misma sala mientras la partida siga en curso.
+- El número de rondas depende del modo de juego: Rápido 8, Estándar 16, Difícil 24. Después de la última ronda gana la colonia con más habitantes.
+- No hace falta cuenta: el multijugador recuerda tu puesto en el navegador. Tras recargar (F5) vuelves automáticamente a la misma sala y a tu puesto mientras la partida siga en curso.
+- **Enlace de sesión:** en la sala de espera y durante la partida, «Copiar enlace de sesión» copia un enlace que contiene el código de la sala y tu acceso personal. Ábrelo en el mismo navegador o en otro (p. ej. otra pestaña u otro dispositivo) para seguir como el mismo jugador. El acceso va después del `#` en la dirección y no se envía al servidor. No compartas el enlace con otros jugadores o ocuparán tu puesto.
 
 ## 12. Guardar y cuentas
 
