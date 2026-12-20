@@ -4,8 +4,8 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.2.0`
-- **Spielbar im Browser:** <https://exo-manager-3paeba.freebuff.site> (ohne Login, mit Online-Multiplayer)
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.2.1`
+- **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
@@ -16,7 +16,7 @@ Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gib
 
 ### Direkt im Browser spielen
 
-Öffne <https://exo-manager-3paeba.freebuff.site>. Das Spiel läuft ohne Anmeldung. Einzelspieler und Multiplayer funktionieren dort direkt. Konten und Spielstände bleiben im jeweiligen Browser.
+Öffne <https://exo-manager.freebuff.site>. Das Spiel läuft ohne Anmeldung. Einzelspieler und Multiplayer funktionieren dort direkt. Konten und Spielstände bleiben im jeweiligen Browser.
 
 ### Lokal starten
 
@@ -95,7 +95,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 Die Website läuft auf Freebuff Sites:
 
-- Adresse: <https://exo-manager-3paeba.freebuff.site>
+- Adresse: <https://exo-manager.freebuff.site>
 - Vorschau: <https://exo-manager-3paeba-preview.freebuff.site>
 - Site-ID: `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`
 - Einstieg: `worker.js` (Cloudflare Worker, ESM)

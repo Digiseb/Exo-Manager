@@ -602,6 +602,7 @@
     "Only on a pond tile, not on land.": "Uniquement sur une case d'étang, pas sur la terre ferme.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager est un logiciel libre.",
     "GPLv3 License": "Licence GPLv3",
+    "GitHub repository": "Dépôt GitHub",
     "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · Licence GPLv3",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Transforme la glace, l’eau de puits ou l’eau d’étang en eau potable. Jusqu’à 5 passes par manche.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pompe l’eau liquide du sous-sol profond. Une usine à eau en fait de l’eau potable.",

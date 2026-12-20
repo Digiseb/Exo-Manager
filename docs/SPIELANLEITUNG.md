@@ -134,7 +134,7 @@ Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält si
 
 ## 11. Multiplayer
 
-1. Öffne die veröffentlichte Website <https://exo-manager-3paeba.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
+1. Öffne die veröffentlichte Website <https://exo-manager.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
 2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet und Spielerzahl (2–4) wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
 3. Die anderen Spieler treten mit dem Raumcode bei.
 4. Der Host startet das Spiel.

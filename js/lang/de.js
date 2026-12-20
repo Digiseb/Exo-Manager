@@ -602,6 +602,7 @@
     "Only on a pond tile, not on land.": "Nur auf einem Teichfeld, nicht auf dem Land.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager ist Open-Source-Software.",
     "GPLv3 License": "GPLv3-Lizenz",
+    "GitHub repository": "GitHub-Repository",
     "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · GPLv3-Lizenz",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Macht aus Eis, Brunnenwasser oder Teichwasser Trinkwasser. Bis zu 5 Durchläufe pro Runde.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pumpt flüssiges Wasser aus der Tiefe nach oben. Ein Wasserwerk macht daraus Trinkwasser.",

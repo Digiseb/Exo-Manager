@@ -602,6 +602,7 @@
     "Only on a pond tile, not on land.": "Solo en una casilla de estanque, no en tierra firme.",
     "© 2026 Digiseb · Exo-Manager is open source software.": "© 2026 Digiseb · Exo-Manager es software libre.",
     "GPLv3 License": "Licencia GPLv3",
+    "GitHub repository": "Repositorio de GitHub",
     "© 2026 Digiseb · GPLv3 License": "© 2026 Digiseb · Licencia GPLv3",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Convierte hielo, agua de pozo o agua de estanque en agua potable. Hasta 5 pasadas por ronda.",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Bombe agua líquida desde las profundidades. Una planta de agua la convierte en agua potable.",
