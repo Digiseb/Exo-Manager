@@ -618,9 +618,7 @@
     "MIT License": "Licence MIT",
     "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
     "+2 ice per round": "+2 glace par manche",
-    "+6 water per run · up to 5 runs": "+6 eau par passe · jusqu’à 5 passes",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Transforme la glace, l’eau de puits ou l’eau d’étang en eau potable. Jusqu’à 5 passes par manche.",
-    "+6 water per round (through a Water Plant)": "+6 eau par manche (via une usine à eau)",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pompe l’eau liquide du sous-sol profond. Une usine à eau en fait de l’eau potable.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Puise l’eau liquide d’un étang. Une usine à eau en fait de l’eau potable.",
     "4 ore → 4 metal · up to 5 runs": "4 minerai → 4 métal · jusqu’à 5 passes",
@@ -637,5 +635,7 @@
     "4 ore per run + 2 energy": "4 minerai par passe + 2 énergie",
     "3 silicon per run + 2 energy": "3 silicium par passe + 2 énergie",
     "input per run + 2 energy": "matière par passe + 2 énergie",
+    "+10 water per run · up to 5 runs": "+10 eau par passe · jusqu’à 5 passes",
+    "+10 water per round (through a Water Plant)": "+10 eau par manche (via une usine à eau)",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

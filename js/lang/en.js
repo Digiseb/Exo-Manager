@@ -617,9 +617,7 @@
     "MIT License": "MIT License",
     "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
     "+2 ice per round": "+2 ice per round",
-    "+6 water per run · up to 5 runs": "+6 water per run · up to 5 runs",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.",
-    "+6 water per round (through a Water Plant)": "+6 water per round (through a Water Plant)",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Draws liquid water from a pond. A Water Plant turns it into drinking water.",
     "4 ore → 4 metal · up to 5 runs": "4 ore → 4 metal · up to 5 runs",
@@ -636,5 +634,7 @@
     "4 ore per run + 2 energy": "4 ore per run + 2 energy",
     "3 silicon per run + 2 energy": "3 silicon per run + 2 energy",
     "input per run + 2 energy": "input per run + 2 energy",
+    "+10 water per run · up to 5 runs": "+10 water per run · up to 5 runs",
+    "+10 water per round (through a Water Plant)": "+10 water per round (through a Water Plant)",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -618,9 +618,7 @@
     "MIT License": "MIT-Lizenz",
     "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
     "+2 ice per round": "+2 Eis pro Runde",
-    "+6 water per run · up to 5 runs": "+6 Wasser pro Durchlauf · bis zu 5 Durchläufe",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Macht aus Eis, Brunnenwasser oder Teichwasser Trinkwasser. Bis zu 5 Durchläufe pro Runde.",
-    "+6 water per round (through a Water Plant)": "+6 Wasser pro Runde (über ein Wasserwerk)",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Pumpt flüssiges Wasser aus der Tiefe nach oben. Ein Wasserwerk macht daraus Trinkwasser.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Fördert flüssiges Wasser aus einem Teich. Ein Wasserwerk macht daraus Trinkwasser.",
     "4 ore → 4 metal · up to 5 runs": "4 Erz → 4 Metall · bis zu 5 Durchläufe",
@@ -637,5 +635,7 @@
     "4 ore per run + 2 energy": "4 Erz pro Durchlauf + 2 Energie",
     "3 silicon per run + 2 energy": "3 Silizium pro Durchlauf + 2 Energie",
     "input per run + 2 energy": "Rohstoff pro Durchlauf + 2 Energie",
+    "+10 water per run · up to 5 runs": "+10 Wasser pro Durchlauf · bis zu 5 Durchläufe",
+    "+10 water per round (through a Water Plant)": "+10 Wasser pro Runde (über ein Wasserwerk)",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

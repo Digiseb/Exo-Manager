@@ -618,9 +618,7 @@
     "MIT License": "Licencia MIT",
     "© 2026 Digiseb · MIT License": "© 2026 Digiseb · MIT License",
     "+2 ice per round": "+2 hielo por ronda",
-    "+6 water per run · up to 5 runs": "+6 agua por pasada · hasta 5 pasadas",
     "Turns ice, well water or pond water into drinking water. Up to 5 runs per round.": "Convierte hielo, agua de pozo o agua de estanque en agua potable. Hasta 5 pasadas por ronda.",
-    "+6 water per round (through a Water Plant)": "+6 agua por ronda (mediante una planta de agua)",
     "Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.": "Bombe agua líquida desde las profundidades. Una planta de agua la convierte en agua potable.",
     "Draws liquid water from a pond. A Water Plant turns it into drinking water.": "Extrae agua líquida de un estanque. Una planta de agua la convierte en agua potable.",
     "4 ore → 4 metal · up to 5 runs": "4 mineral → 4 metal · hasta 5 pasadas",
@@ -637,5 +635,7 @@
     "4 ore per run + 2 energy": "4 mineral por pasada + 2 energía",
     "3 silicon per run + 2 energy": "3 silicio por pasada + 2 energía",
     "input per run + 2 energy": "material por pasada + 2 energía",
+    "+10 water per run · up to 5 runs": "+10 agua por pasada · hasta 5 pasadas",
+    "+10 water per round (through a Water Plant)": "+10 agua por ronda (mediante una planta de agua)",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
