@@ -996,6 +996,9 @@
       state.animals = planet.animals !== false;
       if (typeof state.oxygen !== 'boolean') state.oxygen = planet.oxygen !== false;
     }
+    // Alte Spielstände: Geburtsfortschritt nie über 95 % ansparen.
+    if (typeof state.birthProgress !== 'number' || !isFinite(state.birthProgress) || state.birthProgress < 0) state.birthProgress = 0;
+    else state.birthProgress = Math.min(state.birthProgress, 0.95);
     // Alte Spielstände: Gebäude starten in gutem Zustand.
     if (Array.isArray(state.buildings)) {
       for (let i = 0; i < state.buildings.length; i += 1) {
@@ -1572,7 +1575,9 @@
       births = Math.min(freeHousing, Math.floor(pool));
       pool -= births;
       for (let i = 0; i < births; i += 1) pop.children.push(CHILDHOOD_ROUNDS);
-      birthProgress = pool;
+      // Ohne freien Wohnraum wird der Fortschritt bei 95 % gehalten. So staut sich
+      // nichts an, das nach einem neuen Habitat auf einmal Geburten auslöst.
+      birthProgress = freeHousing === 0 ? Math.min(pool, 0.95) : pool;
     } else if (freeHousing === 0) {
       birthProgress = Math.min(birthProgress, 0.95);
     }
