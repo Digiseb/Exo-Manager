@@ -1426,7 +1426,7 @@
     const medChip = $('stock-chip-medicine');
     if (medChip) medChip.classList.toggle('is-warn', !ev.infection.safe && ev.infection.chance >= 0.2);
     const wasteChip = $('stock-chip-wastewater');
-    wasteChip.classList.toggle('is-danger', r.wastewater > 30);
+    wasteChip.classList.toggle('is-danger', r.wastewater > L.WASTE_NOTICE * 1.5);
     wasteChip.classList.toggle('tone-warn', r.wastewater > 20 && r.wastewater <= 30);
 
     // Ressourcen-Flash nach Änderungen
@@ -1491,7 +1491,17 @@
     dHealth.className = f.healthDelta > 0 ? 'pos' : f.healthDelta < 0 ? 'neg' : 'zero';
     setBar('fill-satisfaction', state.satisfaction, state.satisfaction < 35);
     setBar('fill-health', state.health, state.health < 40);
-    $('val-housing').textContent = pop.total + ' / ' + f.housing.capacity;
+    $('val-housing').textContent = pop.total + ' / ' + f.housing.servedCapacity;
+    const occPct = Math.round(f.housing.occupancy * 100);
+    const occEl = $('val-occupancy');
+    occEl.textContent = occPct + ' %';
+    occEl.className = f.housing.overcrowded ? 'neg' : (f.housing.optimal ? 'pos' : 'warn');
+    const hygEl = $('val-hygiene');
+    hygEl.textContent = f.housing.hygiene + ' %';
+    hygEl.className = f.housing.hygiene < 60 ? 'neg' : (f.housing.hygiene < 100 ? 'warn' : 'pos');
+    const workEl = $('val-workers');
+    workEl.textContent = f.work.staffedJobs + ' / ' + f.work.jobs;
+    workEl.className = f.work.shortage ? 'neg' : 'pos';
     $('val-adults').textContent = pop.adults;
     $('val-children').textContent = pop.children;
 
@@ -1499,7 +1509,10 @@
     let birthNote = '';
     let waiting = false;
     let birthLabel = tr('Birth progress');
-    if (pop.total >= f.housing.capacity) {
+    if (f.housing.overcrowded) {
+      waiting = true;
+      birthNote = tr('Overcrowded – build a Habitat so everyone has room.');
+    } else if (f.housing.free <= 0) {
       waiting = true;
       birthNote = tr('Housing is full – build a Habitat so newborns have room.');
     } else if (tut && tut.done < tut.total - 1) {
@@ -1553,8 +1566,8 @@
     if (f.metal.produced > 0 || r.metal > 0) matRows.push(flowRow('i-metal', tr('Metal'), tr('+{n} smelted', { n: f.metal.produced }), '+' + f.metal.produced, 'pos', false));
     if (f.chips.produced > 0 || r.chips > 0) matRows.push(flowRow('i-chips', tr('Semiconductors'), tr('+{n} manufactured', { n: f.chips.produced }), '+' + f.chips.produced, 'pos', false));
     if (f.wastewater.produced > 0 || f.wastewater.treated > 0 || r.wastewater > 0) {
-      const wClass = f.wastewater.after > 30 ? 'neg' : f.wastewater.after > 20 ? 'warn' : '';
-      matRows.push(flowRow('i-wastewater', tr('Wastewater'), '+' + f.wastewater.produced + ' / −' + f.wastewater.treated, signed(f.wastewater.net), wClass, f.wastewater.after > 20));
+      const wClass = f.wastewater.after > L.WASTE_NOTICE * 1.5 ? 'neg' : f.wastewater.after > L.WASTE_NOTICE ? 'warn' : '';
+      matRows.push(flowRow('i-wastewater', tr('Wastewater'), '+' + f.wastewater.produced + ' / −' + f.wastewater.treated, signed(f.wastewater.net), wClass, f.wastewater.after > L.WASTE_NOTICE));
     }
     if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
     el.flowList.innerHTML = rows.join('');
@@ -1583,12 +1596,24 @@
       '<span class="threat-main"><b>' + escapeHtml(tr('Infection · {chance}', { chance: pct(inf.chance) })) + '</b><small>' + escapeHtml(iLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
     const w = f.wastewater;
-    const wLevel = w.after > 30 ? 'danger' : w.after > 20 ? 'warn' : 'safe';
+    const wLevel = w.after > L.WASTE_NOTICE * 1.5 ? 'danger' : w.after > L.WASTE_NOTICE ? 'warn' : 'safe';
     const wLabel = tr('Stock {before} → {after} · Treatment plants handle {capacity} per round', { before: r.wastewater, after: w.after, capacity: w.capacity });
     threats.push('<div class="threat-row ' + wLevel + '">' +
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg></span>' +
-      '<span class="threat-main"><b>' + escapeHtml(tr('Wastewater · {chance} extra risk', { chance: pct(Math.min(0.25, w.after / 100)) })) + '</b><small>' + escapeHtml(wLabel) + '</small></span>' +
+      '<span class="threat-main"><b>' + escapeHtml(tr('Wastewater · {chance} extra risk', { chance: pct(ev.wasteRisk || 0) })) + '</b><small>' + escapeHtml(wLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(wLevel === 'danger' ? tr('overflowing') : wLevel === 'warn' ? tr('watch') : tr('under control')) + '</span></div>');
+    const oc = f.housing;
+    const ocTone = oc.overcrowded ? 'danger' : (oc.optimal ? 'safe' : 'warn');
+    const ocPill = oc.overcrowded ? tr('Overcrowded') : (oc.optimal ? tr('Optimal') : tr('ok'));
+    const ocLabel = oc.overcrowded
+      ? tr('Overcrowded: {excess} people without housing – hygiene {hygiene} %, more infections and dissatisfaction.', { excess: oc.excess, hygiene: oc.hygiene })
+      : oc.optimal
+        ? tr('Optimal occupancy ({percent} %) – high satisfaction and good hygiene.', { percent: occPct })
+        : tr('Occupancy {percent} % – below the optimal range (80–100 %).', { percent: occPct });
+    threats.push('<div class="threat-row ' + ocTone + '">' +
+      '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg></span>' +
+      '<span class="threat-main"><b>' + escapeHtml(tr('Housing · {percent} % occupied', { percent: occPct })) + '</b><small>' + escapeHtml(ocLabel) + '</small></span>' +
+      '<span class="threat-pill">' + escapeHtml(ocPill) + '</span></div>');
     el.threatList.innerHTML = threats.join('');
 
     // Chronik
@@ -1688,7 +1713,7 @@
   function init() {
     [
       'hint-bar', 'hint-icon', 'hint-text', 'hint-detail', 'level-tabs', 'tutorial-box', 'tutorial-count', 'tutorial-title', 'tutorial-hint', 'tutorial-list', 'tutorial-toggle',
-      'val-satisfaction', 'val-health', 'delta-satisfaction', 'delta-health', 'fill-satisfaction', 'fill-health', 'val-housing', 'val-adults', 'val-children', 'birth-box', 'birth-label', 'birth-pct', 'fill-birth', 'birth-note',
+      'val-satisfaction', 'val-health', 'delta-satisfaction', 'delta-health', 'fill-satisfaction', 'fill-health', 'val-housing', 'val-occupancy', 'val-hygiene', 'val-adults', 'val-children', 'val-workers', 'birth-box', 'birth-label', 'birth-pct', 'fill-birth', 'birth-note',
       'focus-grid', 'focus-desc', 'flow-list', 'flow-note', 'threat-list', 'log-list', 'category-tabs', 'build-cards', 'next-round', 'round-sub', 'end-overlay', 'end-badge', 'end-title', 'end-text', 'end-stats', 'next-level', 'restart-button', 'tutorial-button',
       'goal-fill', 'goal-current', 'goal-target', 'goal-remain', 'mission-eyebrow', 'mission-name', 'mission-intro', 'fill-birth', 'res-round', 'sub-round', 'tile-readout', 'board-stage', 'map', 'canvas-shell',
       'building-card', 'building-name', 'building-sub', 'building-body', 'building-close', 'building-ico', 'building-use', 'sidebar',

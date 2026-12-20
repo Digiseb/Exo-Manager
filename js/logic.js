@@ -28,12 +28,14 @@
   const COLS = 16;
   const ROWS = 12;
   const BASE_TILE = Object.freeze({ x: 8, y: 6 });
-  const BASE_CAPACITY = 3;
-  const BASE_ENERGY = 3;
+  const BASE_CAPACITY = 50;
+  const BASE_ENERGY = 20;
   const CHILDHOOD_ROUNDS = 3;
   const FENCE_PROTECT = 5;
-  const BASE_BIRTH_RATE = 0.24;
-  const WASTE_NOTICE = 20;
+  const BASE_BIRTH_RATE = 0.06;
+  const WASTE_NOTICE = 80;
+  // Belegung: 80–100 % der Wohnkapazität gelten als optimal. Darüber ist Überbelegung.
+  const OPTIMAL_OCCUPANCY_MIN = 0.8;
 
   // Wartung: Jedes betriebsbereite Gebäude braucht alle zwei Runden 1 Metall (versetzt
   // nach Runde und Gebäude-ID). Fehlt das Metall, verschleißt das Gebäude: Der Schaden
@@ -70,21 +72,21 @@
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
   // "unpowered" = Energiemangel (halbe Kraft).
   const BUILDINGS = Object.freeze({
-    home: Object.freeze({ id: 'home', category: 'basis', name: 'Habitat', cost: { metal: 6, chips: 1 }, workers: 0, energyGen: 5, housing: 3, oxygenUse: 1, waterUse: 1, satisfaction: 2, icon: 'home', accent: '#ffb454', card: '+3 housing · +5 energy · +2 satisfaction', upkeep: '1 O₂ + 1 water', summary: 'Housing, solar power and satisfaction. Children grow up here.' }),
-    oxygen: Object.freeze({ id: 'oxygen', category: 'basis', name: 'Oxygen Habitat', cost: { metal: 6, chips: 2 }, workers: 2, energyUse: 2, oxygen: { powered: 8, unpowered: 4 }, icon: 'oxygen', accent: '#5fdcff', card: '+8 O₂ per round', upkeep: '2 energy', summary: 'Splits rock and produces breathable oxygen.' }),
-    greenhouse: Object.freeze({ id: 'greenhouse', category: 'basis', name: 'Greenhouse', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 3, waterUse: { powered: 2, unpowered: 1 }, food: { powered: 6, unpowered: 3 }, oxygen: { powered: 1, unpowered: 0 }, icon: 'greenhouse', accent: '#8de28d', card: '+6 food · +1 O₂', upkeep: '2 water + 3 energy', summary: 'Food for adults and children. Needs water and energy.' }),
-    clinic: Object.freeze({ id: 'clinic', category: 'basis', name: 'Clinic & Lab', cost: { metal: 8, chips: 2 }, workers: 2, energyUse: 2, waterUse: { powered: 2, unpowered: 2 }, medicine: 1, healthBonus: { powered: 3, unpowered: 0 }, icon: 'clinic', accent: '#7de3c3', card: '+1 medicine · +3 health', upkeep: '2 water + 2 energy', summary: 'Produces medicine and raises health. Protects against infections.' }),
-    solar: Object.freeze({ id: 'solar', category: 'energie', name: 'Solar Array', cost: { metal: 4, chips: 2 }, workers: 1, energyGen: 6, icon: 'solar', accent: '#ffd166', card: '+6 energy per round', upkeep: 'No upkeep', summary: 'Reliable power with no running costs.' }),
-    wind: Object.freeze({ id: 'wind', category: 'energie', name: 'Wind Turbine', cost: { metal: 5, chips: 1 }, workers: 1, energyGen: 5, icon: 'wind', accent: '#9bd8ff', card: '+5 energy per round', upkeep: 'No upkeep', summary: 'Cheap in semiconductors, delivers slightly less power than solar.' }),
-    mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 2, ore: { powered: 6, unpowered: 3 }, icon: 'mine', accent: '#f0b27a', card: '+6 ore per round', upkeep: '2 energy', summary: 'Extracts ore for the smelter.' }),
-    siliconMine: Object.freeze({ id: 'siliconMine', category: 'rohstoffe', name: 'Silicon Quarry', cost: { metal: 6 }, workers: 2, energyUse: 2, silicon: { powered: 3, unpowered: 2 }, icon: 'siliconMine', accent: '#b9c7ff', card: '+3 silicon per round', upkeep: '2 energy', summary: 'Yields silicon for the semiconductor plant.' }),
-    iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 2, ice: { powered: 2, unpowered: 1 }, icon: 'iceDrill', accent: '#aee9ff', card: '+2 ice per round', upkeep: '2 energy', summary: 'Drills water ice for the water plant.' }),
-    smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 2, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 4, unpowered: 2 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 4 metal · up to 5 runs', upkeep: '4 ore per run + 2 energy', summary: 'Melts ore into metal. Metal is needed for almost every building. Up to 5 runs per round.' }),
-    fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 2, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor · up to 5 runs', upkeep: '3 silicon per run + 2 energy', summary: 'Makes semiconductors for power, water and medicine. Up to 5 runs per round.' }),
-    waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 2, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 10, unpowered: 5 }, icon: 'waterPlant', accent: '#63c7ff', card: '+10 water per run · up to 5 runs', upkeep: 'input per run + 2 energy', summary: 'Turns ice, well water or pond water into drinking water. Up to 5 runs per round.' }),
-    wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 5 }, workers: 2, energyUse: 2, feeds: 'water', icon: 'wellPump', accent: '#4fb8e8', card: '+10 water per round (through a Water Plant)', upkeep: '2 energy', summary: 'Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.' }),
-    pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 2, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+10 water per round (through a Water Plant)', upkeep: '2 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
-    treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 2, treat: { powered: 30, unpowered: 15 }, recycle: { powered: 18, unpowered: 9 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 30 wastewater → 18 water', upkeep: '2 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
+    home: Object.freeze({ id: 'home', category: 'basis', name: 'Habitat', cost: { metal: 6, chips: 1 }, workers: 0, energyGen: 15, housing: 10, oxygenUse: 1, waterUse: 1, satisfaction: 2, icon: 'home', accent: '#ffb454', card: '+10 housing · +15 energy · +2 satisfaction', upkeep: '1 O₂ + 1 water', summary: 'Housing, solar power and satisfaction. Children grow up here.' }),
+    oxygen: Object.freeze({ id: 'oxygen', category: 'basis', name: 'Oxygen Habitat', cost: { metal: 6, chips: 2 }, workers: 2, energyUse: 6, oxygen: { powered: 40, unpowered: 20 }, icon: 'oxygen', accent: '#5fdcff', card: '+40 O₂ per round', upkeep: '6 energy', summary: 'Splits rock and produces breathable oxygen.' }),
+    greenhouse: Object.freeze({ id: 'greenhouse', category: 'basis', name: 'Greenhouse', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 6, waterUse: { powered: 10, unpowered: 6 }, food: { powered: 40, unpowered: 20 }, oxygen: { powered: 3, unpowered: 0 }, icon: 'greenhouse', accent: '#8de28d', card: '+40 food · +3 O₂', upkeep: '10 water + 6 energy', summary: 'Food for adults and children. Needs water and energy.' }),
+    clinic: Object.freeze({ id: 'clinic', category: 'basis', name: 'Clinic & Lab', cost: { metal: 8, chips: 2 }, workers: 2, energyUse: 4, waterUse: { powered: 4, unpowered: 4 }, medicine: 2, healthBonus: { powered: 3, unpowered: 0 }, icon: 'clinic', accent: '#7de3c3', card: '+2 medicine · +3 health', upkeep: '4 water + 4 energy', summary: 'Produces medicine and raises health. Protects against infections.' }),
+    solar: Object.freeze({ id: 'solar', category: 'energie', name: 'Solar Array', cost: { metal: 4, chips: 2 }, workers: 1, energyGen: 25, icon: 'solar', accent: '#ffd166', card: '+25 energy per round', upkeep: 'No upkeep', summary: 'Reliable power with no running costs.' }),
+    wind: Object.freeze({ id: 'wind', category: 'energie', name: 'Wind Turbine', cost: { metal: 5, chips: 1 }, workers: 1, energyGen: 20, icon: 'wind', accent: '#9bd8ff', card: '+20 energy per round', upkeep: 'No upkeep', summary: 'Cheap in semiconductors, delivers slightly less power than solar.' }),
+    mine: Object.freeze({ id: 'mine', category: 'rohstoffe', name: 'Ore Mine', cost: { metal: 6 }, workers: 2, energyUse: 6, ore: { powered: 8, unpowered: 4 }, icon: 'mine', accent: '#f0b27a', card: '+8 ore per round', upkeep: '6 energy', summary: 'Extracts ore for the smelter.' }),
+    siliconMine: Object.freeze({ id: 'siliconMine', category: 'rohstoffe', name: 'Silicon Quarry', cost: { metal: 6 }, workers: 2, energyUse: 6, silicon: { powered: 4, unpowered: 2 }, icon: 'siliconMine', accent: '#b9c7ff', card: '+4 silicon per round', upkeep: '6 energy', summary: 'Yields silicon for the semiconductor plant.' }),
+    iceDrill: Object.freeze({ id: 'iceDrill', category: 'rohstoffe', name: 'Ice Extractor', cost: { metal: 5 }, workers: 2, energyUse: 6, ice: { powered: 4, unpowered: 2 }, icon: 'iceDrill', accent: '#aee9ff', card: '+4 ice per round', upkeep: '6 energy', summary: 'Drills water ice for the water plant.' }),
+    smelter: Object.freeze({ id: 'smelter', category: 'industrie', name: 'Smelter', cost: { metal: 6 }, workers: 2, energyUse: 6, input: 'ore', inputPer: { powered: 4, unpowered: 2 }, output: 'metal', outputPer: { powered: 6, unpowered: 3 }, icon: 'smelter', accent: '#ff9b5e', card: '4 ore → 6 metal · up to 5 runs', upkeep: '4 ore per run + 6 energy', summary: 'Melts ore into metal. Metal is needed for almost every building. Up to 5 runs per round.' }),
+    fab: Object.freeze({ id: 'fab', category: 'industrie', name: 'Semiconductor Plant', cost: { metal: 8 }, workers: 2, energyUse: 6, input: 'silicon', inputPer: { powered: 3, unpowered: 3 }, output: 'chips', outputPer: { powered: 1, unpowered: 1 }, icon: 'fab', accent: '#c7b8ff', card: '3 silicon → 1 semiconductor · up to 5 runs', upkeep: '3 silicon per run + 6 energy', summary: 'Makes semiconductors for power, water and medicine. Up to 5 runs per round.' }),
+    waterPlant: Object.freeze({ id: 'waterPlant', category: 'industrie', name: 'Water Plant', cost: { metal: 6, chips: 1 }, workers: 2, energyUse: 6, input: 'ice', inputPer: { powered: 2, unpowered: 2 }, output: 'water', outputPer: { powered: 20, unpowered: 10 }, icon: 'waterPlant', accent: '#63c7ff', card: '+20 water per run · up to 5 runs', upkeep: 'input per run + 6 energy', summary: 'Turns ice, well water or pond water into drinking water. Up to 5 runs per round.' }),
+    wellPump: Object.freeze({ id: 'wellPump', category: 'industrie', name: 'Deep Well Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'wellPump', accent: '#4fb8e8', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Pumps liquid water up from deep underground. A Water Plant turns it into drinking water.' }),
+    pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
+    treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, treat: { powered: 120, unpowered: 60 }, recycle: { powered: 80, unpowered: 40 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 120 wastewater → 80 water', upkeep: '6 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
   });
 
   const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'waterPlant', 'wellPump', 'pondPump', 'treatment']);
@@ -151,21 +153,21 @@
     { id: 'focus', title: 'Pick a focus (e.g. Supply).', hint: 'Focuses tell the colony what matters most next.' },
     { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
     { id: 'treatment', title: 'Build a Wastewater Plant.', hint: 'Only on rock. It cleans wastewater and returns water to the supply.' },
-    { id: 'target', title: 'Reach 8 residents.', hint: 'Build more habitats and greenhouses. Children grow up after 3 rounds and then start families.' },
+    { id: 'target', title: 'Reach 60 residents.', hint: 'Build more habitats and greenhouses. Children grow up after 3 rounds and then start families.' },
   ]);
 
   const LEVELS = Object.freeze([
     Object.freeze({
-      id: 'landung', index: 0, name: 'Landing', subtitle: 'Tutorial', target: 8, tutorial: true,
+      id: 'landung', index: 0, name: 'Landing', subtitle: 'Tutorial', target: 60, tutorial: true,
       intro: 'Small colony, clear tasks. Get to know terrain, deposits and connections. Buildings next to each other connect automatically.',
-      startAdults: 3, startChildren: [], start: { oxygen: 36, food: 44, water: 48, energy: 50, medicine: 1, ore: 2, silicon: 2, ice: 2, metal: 64, chips: 10, wastewater: 0 }, satisfaction: 76, health: 86,
+      startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 8, ore: 2, silicon: 2, ice: 2, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
       beastsChance: 0, infectionChance: 0, windfallChance: 0.08,
       scriptedEvents: Object.freeze({ 14: 'infection' }),
     }),
     Object.freeze({
-      id: 'aufbruch', index: 1, name: 'Breakout', subtitle: 'Level 2', target: 20, tutorial: false,
+      id: 'aufbruch', index: 1, name: 'Breakout', subtitle: 'Level 2', target: 75, tutorial: false,
       intro: 'The colony is growing. Watch the terrain, the deposits and the connections. Buildings next to each other are connected automatically.',
-      startAdults: 5, startChildren: [2], start: { oxygen: 28, food: 30, water: 28, energy: 40, medicine: 2, ore: 2, silicon: 2, ice: 2, metal: 28, chips: 5, wastewater: 0 }, satisfaction: 74, health: 84,
+      startAdults: 50, startChildren: [], start: { oxygen: 320, food: 440, water: 420, energy: 140, medicine: 8, ore: 2, silicon: 2, ice: 2, metal: 120, chips: 16, wastewater: 0 }, satisfaction: 74, health: 84,
       startBuildings: Object.freeze([
         { type: 'home', x: 7, y: 5 }, { type: 'greenhouse', x: 7, y: 7 }, { type: 'waterPlant', x: 8, y: 7 }, { type: 'oxygen', x: 9, y: 7 },
         { type: 'solar', x: 9, y: 5 }, { type: 'wind', x: 10, y: 5 }, { type: 'smelter', x: 10, y: 6 }, { type: 'fab', x: 11, y: 6 },
@@ -180,9 +182,9 @@
       scriptedEvents: Object.freeze({ 5: 'beasts', 10: 'infection', 15: 'beasts', 20: 'infection', 25: 'beasts' }),
     }),
     Object.freeze({
-      id: 'bestaendigkeit', index: 2, name: 'Endurance', subtitle: 'Level 3', target: 32, tutorial: false,
+      id: 'bestaendigkeit', index: 2, name: 'Endurance', subtitle: 'Level 3', target: 90, tutorial: false,
       intro: 'Big colony, harsh conditions. Keep connections, protection and supplies intact.',
-      startAdults: 7, startChildren: [2, 1], start: { oxygen: 30, food: 38, water: 32, energy: 40, medicine: 2, ore: 4, silicon: 2, ice: 2, metal: 28, chips: 5, wastewater: 8 }, satisfaction: 72, health: 82,
+      startAdults: 50, startChildren: [], start: { oxygen: 320, food: 420, water: 420, energy: 140, medicine: 8, ore: 4, silicon: 2, ice: 2, metal: 120, chips: 16, wastewater: 40 }, satisfaction: 72, health: 82,
       startBuildings: Object.freeze([
         { type: 'solar', x: 6, y: 4 }, { type: 'home', x: 7, y: 4 }, { type: 'home', x: 9, y: 4 }, { type: 'solar', x: 12, y: 3 }, { type: 'oxygen', x: 12, y: 4 },
         { type: 'solar', x: 6, y: 3 }, { type: 'solar', x: 10, y: 3 },
@@ -246,9 +248,9 @@
 
   // Freies Spiel: immer verfügbar, kein Tutorial, kein Ende am Ziel.
   const SANDBOX_LEVEL = Object.freeze({
-    id: 'sandbox', index: 3, name: 'Free Play', subtitle: 'Sandbox', target: 40, tutorial: false, sandbox: true,
-    intro: 'Free sandbox with no mission constraints. Build at your own pace; from 40 residents the goal counts as reached, but you can keep building.',
-    startAdults: 5, startChildren: [2], start: { oxygen: 36, food: 44, water: 48, energy: 50, medicine: 2, ore: 4, silicon: 4, ice: 4, metal: 64, chips: 12, wastewater: 0 }, satisfaction: 76, health: 86,
+    id: 'sandbox', index: 3, name: 'Free Play', subtitle: 'Sandbox', target: 100, tutorial: false, sandbox: true,
+    intro: 'Free sandbox with no mission constraints. Build at your own pace; from 100 residents the goal counts as reached, but you can keep building.',
+    startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 6, ore: 4, silicon: 4, ice: 4, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
     beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08,
     scriptedEvents: Object.freeze({}),
   });
@@ -1100,14 +1102,28 @@
     for (let i = 0; i < ORDER.length; i += 1) on[ORDER[i]] = 0;
     let energyGeneration = BASE_ENERGY;
     let energyDemand = 0;
+    // Arbeitskräfte: Jede betriebsbereite Anlage braucht ihre Arbeiter. Reichen die
+    // Erwachsenen nicht, bleiben die zuletzt gebauten Anlagen unbesetzt und stehen still.
+    const work = { adults: pop.adults, jobs: 0, staffedJobs: 0, idleAdults: pop.adults, unstaffedIds: [], staffedIds: [], shortage: false };
+    let workersLeft = pop.adults;
     for (let i = 0; i < state.buildings.length; i += 1) {
       const b = state.buildings[i];
       if (!status[b.id].operational) continue;
-      on[b.type] += 1;
       const d = BUILDINGS[b.type];
+      const need = d.workers || 0;
+      work.jobs += need;
+      if (need > 0) {
+        if (workersLeft < need) { work.unstaffedIds.push(b.id); continue; }
+        workersLeft -= need;
+        work.staffedJobs += need;
+      }
+      work.staffedIds.push(b.id);
+      on[b.type] += 1;
       if (d.energyGen) energyGeneration += d.energyGen;
       if (d.energyUse) energyDemand += d.energyUse;
     }
+    work.idleAdults = workersLeft;
+    work.shortage = work.unstaffedIds.length > 0;
     // Windräder liefern nur auf Planeten mit Atmosphäre Strom.
     const windIdle = state.atmosphere === false ? on.wind : 0;
     if (windIdle > 0) energyGeneration -= windIdle * BUILDINGS.wind.energyGen;
@@ -1185,6 +1201,15 @@
     const capacity = BASE_CAPACITY + counts.home * BUILDINGS.home.housing;
     const servedCapacity = BASE_CAPACITY + on.home * BUILDINGS.home.housing;
     const connectedShare = capacity > 0 ? Math.min(1, servedCapacity / capacity) : 1;
+    // Belegung: Wohnkapazität gegen tatsächliche Bevölkerung.
+    // 80–100 % gelten als optimal, darüber ist Überbelegung (schlechte Hygiene).
+    const housingUsed = pop.total;
+    const housingExcess = Math.max(0, housingUsed - servedCapacity);
+    const overcrowdRatio = servedCapacity > 0 ? housingExcess / servedCapacity : 0;
+    const overcrowded = housingExcess > 0;
+    const optimalOccupancy = !overcrowded && housingUsed >= Math.ceil(servedCapacity * OPTIMAL_OCCUPANCY_MIN);
+    const freeUsable = Math.max(0, servedCapacity - housingUsed);
+    const hygiene = overcrowded ? clamp(100 - Math.round(overcrowdRatio * 160) - 15, 0, 100) : 100;
     const needPeople = pop.adults * 2 + pop.children * 1;
     const needPeopleServed = Math.ceil(needPeople * connectedShare);
     const cutOffHomes = net.cutOffCount;
@@ -1252,7 +1277,12 @@
       metal: { produced: metalProduced, after: metalLeft },
       maintenance: { due: maintenance.due, paid: maintenance.paid, paidMetal: maintenance.paidMetal, unpaid: maintenance.unpaid, dueIds: maintenance.dueIds, unpaidIds: maintenance.unpaidIds },
       chips: { produced: chipsProduced, after: r.chips + chipsProduced },
-      housing: { capacity, servedCapacity, used: pop.total, free: Math.max(0, capacity - pop.total), connectedFree: Math.max(0, servedCapacity - pop.total) },
+      work,
+      housing: {
+        capacity, servedCapacity, used: housingUsed, free: freeUsable, connectedFree: freeUsable,
+        builtFree: Math.max(0, capacity - housingUsed), occupancy: servedCapacity > 0 ? housingUsed / servedCapacity : 1,
+        optimal: optimalOccupancy, overcrowded, excess: housingExcess, overcrowdRatio, optimalMin: OPTIMAL_OCCUPANCY_MIN, hygiene,
+      },
       fence: { tiles: fence.tiles, enclosed: fence.enclosed, outside: fence.outside },
       raw: { smelterRuns, fabRuns, waterPlantRuns, fundedGH, fundedClinics, treated, recycledWater },
     };
@@ -1267,6 +1297,9 @@
     if (flow.water.shortagePeople) d -= 15;
     if (flow.powerShortage) d -= 8;
     if (flow.network.cutOffCount > 0) d -= 8;
+    // Optimale Belegung hebt die Zufriedenheit, Überbelegung senkt sie massiv.
+    if (flow.housing.optimal && calm && !flow.housing.overcrowded) d += 8;
+    if (flow.housing.overcrowded) d -= Math.min(58, Math.ceil(flow.housing.overcrowdRatio * 200));
     if (focus.satisfactionBonus) d += focus.satisfactionBonus;
     return clamp(d, -60, 60);
   }
@@ -1280,6 +1313,8 @@
     if (flow.water.shortagePeople) d -= 10;
     if (flow.powerShortage) d -= 3;
     if (flow.network.cutOffCount > 0) d -= 2;
+    // Schlechte Hygiene durch Überbelegung belastet die Gesundheit.
+    if (flow.housing.overcrowded) d -= Math.min(25, 8 + Math.ceil(flow.housing.overcrowdRatio * 40));
     if (focus.healthBonus) d += focus.healthBonus;
     return clamp(d, -45, 45);
   }
@@ -1302,16 +1337,20 @@
     const tier = level.sandbox ? 0 : level.index;
     const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
     const enclosed = Boolean(flow.fence && flow.fence.enclosed);
-    const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 8) - (safety ? focus.medicineReduction : 0));
+    const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 25) - (safety ? focus.medicineReduction : 0));
     const available = state.resources.medicine + flow.medicine.produced;
     const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
-    const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + Math.min(0.25, flow.wastewater.after / 100) + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.6);
+    // Überbelegung bedeutet schlechte Hygiene und erhöht die Ansteckungsgefahr deutlich.
+    const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0);
+    const wasteRisk = Math.min(0.25, Math.max(0, flow.wastewater.after - WASTE_NOTICE) / 500);
+    const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
     return {
       scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
       beasts: { chance: scripted ? (scripted === 'beasts' && animals ? 1 : 0) : beastsChance, strength, enclosed, safe: !animals || enclosed, animals },
-      infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed },
+      infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed, hygieneRisk, hygiene: flow.housing.hygiene },
       windfall: { chance: scripted ? 0 : level.windfallChance },
       wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
+      wasteRisk,
     };
   }
 
@@ -1416,7 +1455,7 @@
         healthDelta -= 12; satisfactionDelta -= 8;
       }
     } else if (eventType === 'windfall') {
-      const bonus = { metal: 5 + level.index * 2, chips: 1 + level.index, medicine: level.index >= 1 ? 1 : 0 };
+      const bonus = { metal: 20 + level.index * 10, chips: 3 + level.index * 2, medicine: 2 };
       metal += bonus.metal; chips += bonus.chips; medicine += bonus.medicine;
       event = { type: 'windfall', outcome: 'found', title: 'Supply capsule recovered', bonus, deaths: 0 };
     }
@@ -1445,7 +1484,7 @@
     // Geburten
     const calm = totalDeaths === 0 && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0;
     const tutorialGate = level.tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1; // Zuzug erst, wenn die Grundversorgung steht
-    const freeHousing = Math.max(0, flow.housing.capacity - (pop.adults + pop.children.length));
+    const freeHousing = Math.max(0, flow.housing.servedCapacity - (pop.adults + pop.children.length));
     let births = 0;
     let birthProgress = state.birthProgress;
     if (calm && !tutorialGate && satisfaction >= 50 && health >= 40) {
@@ -1506,7 +1545,8 @@
       powerShortage: flow.powerShortage, healthCollapse,
       satisfactionDelta, healthDelta, satisfactionBefore: satBefore, healthBefore,
       satisfactionAfter: satisfaction, healthAfter: health,
-      capacity: flow.housing.capacity, focus: focus.id, phase: state.phase, levelTarget: level.target,
+      capacity: flow.housing.servedCapacity, housing: flow.housing, focus: focus.id, phase: state.phase, levelTarget: level.target,
+      work: Object.assign({}, flow.work, { unstaffed: flow.work.unstaffedIds.map(function (id) { const bb = state.buildings.filter(function (x) { return x.id === id; })[0]; return bb ? bb.type : null; }).filter(Boolean) }),
       roundsCompleted: state.roundsCompleted,
       maintenance: { paidMetal: flow.maintenance.paidMetal, paid: flow.maintenance.paid, due: flow.maintenance.due, decayed: decayed, ruined: ruined },
     };
@@ -1645,7 +1685,22 @@
       return { tone: 'bad', text: tr('Water shortage – satisfaction is falling!'), detail: tr('{balance}. Check the connections and build a water source with a water plant, or a wastewater plant.', { balance }) + extra };
     }
     if (result.foodShortage) {
-      return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +6 food per round.', { balance }) + extra };
+      return { tone: 'bad', text: tr('Food shortage – satisfaction is falling!'), detail: tr('{balance}. A greenhouse supplies +40 food per round.', { balance }) + extra };
+    }
+    if (result.housing && result.housing.overcrowded) {
+      return {
+        tone: 'bad', text: tr('Overcrowded housing – satisfaction and hygiene are falling!'),
+        detail: tr('{excess} people have no proper housing. Build habitats: overcrowding causes dissatisfaction, illness and infections.', { excess: result.housing.excess }) + extra,
+      };
+    }
+    if (result.work && result.work.unstaffed && result.work.unstaffed.length > 0) {
+      const names = [];
+      result.work.unstaffed.forEach((type) => { const n = tr(BUILDINGS[type].name); if (names.indexOf(n) === -1) names.push(n); });
+      const count = result.work.unstaffed.length;
+      return {
+        tone: 'warn', text: tr(count === 1 ? '1 building has no workers!' : '{count} buildings have no workers!', { count }),
+        detail: tr('Not enough adults for all jobs. {names} are idle. Build habitats so more colonists move in.', { names: names.join(', ') }) + extra,
+      };
     }
 
     if (result.births > 0) {
@@ -1782,7 +1837,8 @@
     const f = forecast(state);
     const st = (f.network.status && f.network.status[b.id]) || { connected: false, operational: false };
     const connected = Boolean(st.connected);
-    const running = Boolean(st.operational);
+    const staffed = !f.work || f.work.staffedIds.indexOf(b.id) !== -1;
+    const running = Boolean(st.operational) && staffed;
     const exhausted = Boolean(st.exhausted);
     const condition = conditionOf(b);
     const ruin = condition <= 0;
@@ -1802,6 +1858,7 @@
     }
     const calm = running && !f.oxygen.shortage && !f.food.shortage && !f.water.shortagePeople && !f.powerShortage;
     const notes = [];
+    if (st.operational && !staffed) notes.push(tr('Not enough workers: this building is not producing.'));
     let waterOk = true; // false, wenn dieses Gebäude kein Wasser bekommt und deshalb stillsteht
 
     // Ohne Anschluss: „—“. Angeschlossen, aber ohne Versorgung: „±0“ mit Hinweis.
@@ -1941,11 +1998,11 @@
       id: b.id, type: b.type, name: tr(def.name), icon: def.icon, accent: def.accent,
       coord: coordLabel(b.x, b.y), terrain: tr(terrainName(tile ? tile.kind : 'regolith')),
       summary: tr(def.summary), needsConnection: Boolean(rule.connect), connected: connected, operational: running,
-      statusText: ruin ? tr('Ruined') : exhausted ? tr('Deposit exhausted') : (!rule.connect ? tr('No connection needed') : tr(connected ? 'Connected' : 'Not connected')),
-      statusTone: ruin || exhausted ? 'bad' : (!rule.connect ? 'muted' : (connected ? 'good' : 'bad')),
+      statusText: ruin ? tr('Ruined') : exhausted ? tr('Deposit exhausted') : (!rule.connect ? tr('No connection needed') : (!connected ? tr('Not connected') : (!staffed ? tr('Understaffed') : tr('Connected')))),
+      statusTone: ruin || exhausted ? 'bad' : (!rule.connect ? 'muted' : (!connected ? 'bad' : (!staffed ? 'warn' : 'good'))),
       condition: condition, ruin: ruin, repairCost: repairCostFor(b), maintenanceDue: dueNow, maintenanceCost: maintMetal,
       notes: notes, connectionRows: connectionRows, links: links,
-      workers: def.workers || 0, workforce: getPopulation(state).adults,
+      workers: def.workers || 0, workforce: f.work ? f.work.idleAdults + f.work.staffedJobs : getPopulation(state).adults, staffed: staffed, jobs: f.work ? f.work.jobs : 0,
       outputs: outputs, costs: costs,
     };
   }
@@ -2009,7 +2066,7 @@
       return { tone: 'warn', text: tr('{name} built – but there is not enough water!', { name }), detail: tr('Forecast: drinking water shortage. Check the water pipes and build a water source with a water plant, or a wastewater plant.') };
     }
     if (f.food.shortage) {
-      return { tone: 'warn', text: tr('{name} built – but there is not enough food!', { name }), detail: tr('Forecast: food shortage. A greenhouse supplies +6 food per round.') };
+      return { tone: 'warn', text: tr('{name} built – but there is not enough food!', { name }), detail: tr('Forecast: food shortage. A greenhouse supplies +40 food per round.') };
     }
     if (animalsOn(state)) {
       const fence = analyzeFence(state);
@@ -2021,7 +2078,7 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE,
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, FENCE_PROTECT, BASE_BIRTH_RATE, WASTE_NOTICE, OPTIMAL_OCCUPANCY_MIN,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, ENERGY_USERS, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,

@@ -401,6 +401,9 @@ button { font-family: inherit; }
 .stat-grid > div { padding: 6px 8px; border-radius: 9px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(148, 170, 204, 0.09); min-width: 0; }
 .stat-grid span { display: block; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .stat-grid b { display: block; margin-top: 1px; font-size: 13px; font-weight: 750; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat-grid b.pos { color: #96e6ac; }
+.stat-grid b.warn { color: #ffd08a; }
+.stat-grid b.neg { color: #ff9c9c; }
 .birth-box { padding: 8px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 170, 204, 0.1); }
 .birth-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 11px; color: var(--muted-2); }
 .birth-head > span { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
