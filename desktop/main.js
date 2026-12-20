@@ -13,7 +13,7 @@ const path = require('path');
 const net = require('net');
 const http = require('http');
 
-// Im gepackten AppImage liegen die Spieldateien unter resources/game.
+// In der gepackten App (AppImage, Portable EXE, macOS-App) liegen die Spieldateien unter resources/game.
 const GAME_DIR = app.isPackaged
   ? path.join(process.resourcesPath, 'game')
   : path.join(__dirname, 'game');

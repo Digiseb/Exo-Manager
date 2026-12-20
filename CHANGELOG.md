@@ -10,6 +10,19 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.23.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Windows-Paket `Exo-Manager-<Version>-x64.exe` (Portable EXE): eine einzelne Datei, die das Spiel in einem eigenen Fenster öffnet. Node.js muss auf dem Rechner nicht installiert sein, eine Installation ist nicht nötig.
+- macOS-Pakete `Exo-Manager-<Version>-<Architektur>.dmg` und `.zip` (Apple Silicon und Intel): die App öffnet das Spiel in einem eigenen Fenster, ohne Node.js.
+- `scripts/build-desktop.js` baut die Desktop-Apps für Linux, Windows und macOS (`linux`, `win`, `mac`, `all`). Windows kann auch unter Linux gebaut werden (electron-builder nutzt dafür Wine). `scripts/build-appimage.js` ruft es für Linux auf.
+- `scripts/check.js` prüft zusätzlich die Windows- und macOS-Ziele in `desktop/package.json`.
+
+### Geändert
+
+- README beschreibt die Desktop-App für Linux, Windows und macOS (Deutsch und Englisch).
+
 ## [1.22.0] – 2026-12-20
 
 ### Hinzugefügt

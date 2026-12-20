@@ -349,6 +349,15 @@ if (exists('desktop/package.json')) {
     if (desktopPkg.version !== version) {
       fail('consistency', 'desktop/package.json: Version ist ' + JSON.stringify(desktopPkg.version) + ', erwartet ' + JSON.stringify(version) + '.');
     }
+    const build = desktopPkg.build || {};
+    const winTargets = (build.win && build.win.target) || [];
+    const macTargets = (build.mac && build.mac.target) || [];
+    if (!Array.isArray(winTargets) || winTargets.indexOf('portable') === -1) {
+      fail('consistency', 'desktop/package.json: Windows-Ziel "portable" fehlt.');
+    }
+    if (!Array.isArray(macTargets) || !macTargets.length) {
+      fail('consistency', 'desktop/package.json: macOS-Ziele (dmg, zip) fehlen.');
+    }
   } catch (error) {
     fail('consistency', 'desktop/package.json lässt sich nicht lesen: ' + error.message);
   }

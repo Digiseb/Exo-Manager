@@ -42,15 +42,32 @@ Der Server liefert das Spiel aus und stellt die Multiplayer-Schnittstelle unter 
 
 Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.css` und der Ordner `js/` lassen sich mit jedem statischen Webserver ausliefern. Multiplayer braucht lokal `node server.js`, auf der veröffentlichten Website übernimmt `worker.js` diese Aufgabe.
 
-#### Als AppImage (Linux)
+#### Als Desktop-App (Linux, Windows, macOS)
 
-Für Linux gibt es das Spiel als AppImage: eine einzelne Datei, die ein eigenes Fenster öffnet. Node.js muss auf dem Rechner nicht installiert sein, denn die App bringt alles mit.
+Für Linux, Windows und macOS gibt es das Spiel als fertige App mit eigenem Fenster. Node.js muss auf dem Rechner nicht installiert sein, denn die App bringt alles mit. Die App startet den lokalen Spielserver auf `127.0.0.1` an einem freien Port. Konten und Spielstände bleiben im App-Profil auf dem Rechner.
+
+**Linux (AppImage)**
 
 1. Lade `Exo-Manager-<Version>-x86_64.AppImage` von den [GitHub-Releases](https://github.com/Digiseb/Exo-Manager/releases) herunter.
 2. Mache die Datei ausführbar: `chmod +x Exo-Manager-<Version>-x86_64.AppImage`.
 3. Starte sie mit einem Doppelklick oder `./Exo-Manager-<Version>-x86_64.AppImage`.
 
-Die App startet den lokalen Spielserver auf `127.0.0.1` an einem freien Port und öffnet das Spiel in einem Fenster. Konten und Spielstände bleiben im App-Profil auf dem Rechner. Wenn das System kein FUSE hat, starte die App mit `./Exo-Manager-<Version>-x86_64.AppImage --appimage-extract-and-run`.
+Wenn das System kein FUSE hat, starte die App mit `./Exo-Manager-<Version>-x86_64.AppImage --appimage-extract-and-run`.
+
+**Windows (Portable EXE)**
+
+1. Lade `Exo-Manager-<Version>-x64.exe` von den [GitHub-Releases](https://github.com/Digiseb/Exo-Manager/releases) herunter.
+2. Starte die Datei mit einem Doppelklick. Es ist keine Installation nötig.
+
+Die Datei ist nicht signiert. Windows zeigt beim ersten Start vielleicht einen SmartScreen-Hinweis („Der Computer wurde durch Windows geschützt“). Klicke auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“.
+
+**macOS (DMG/ZIP)**
+
+1. Lade `Exo-Manager-<Version>-<Architektur>.dmg` von den [GitHub-Releases](https://github.com/Digiseb/Exo-Manager/releases) herunter (`arm64` für Apple Silicon, `x64` für Intel).
+2. Öffne das DMG und ziehe `Exo-Manager` in den Ordner „Programme“. Alternativ kannst du das ZIP entpacken.
+3. Starte `Exo-Manager` aus „Programme“.
+
+Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der rechten Maustaste auf die App und wähle „Öffnen“, oder erlaube sie unter „Systemeinstellungen“ → „Datenschutz & Sicherheit“ → „Dennoch öffnen“.
 
 ### Funktionen
 
@@ -88,8 +105,9 @@ js/lang/*.js            Sprachpakete (26 Sprachen, werden bei Bedarf einzeln gel
 js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
 scripts/build.js        Bündelt die Browser-Skripte zu js/app.bundle.js
 scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
-scripts/build-appimage.js  Baut die Linux-AppImage (Electron, electron-builder)
-desktop/                Desktop-App für Linux: main.js, package.json, icon.png (Spieldateien werden nach desktop/game kopiert)
+scripts/build-desktop.js  Baut die Desktop-Apps: Linux-AppImage, Windows Portable EXE, macOS (DMG/ZIP)
+scripts/build-appimage.js  Kurzer Aufruf für die Linux-AppImage
+desktop/                Desktop-App für Linux, Windows und macOS: main.js, package.json, icon.png (Spieldateien werden nach desktop/game kopiert)
 .github/workflows/check.yml  GitHub-Action: führt scripts/check.js bei jedem Push aus
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
 docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
@@ -121,7 +139,10 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
 - `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel, Pluralformen und Platzhalter sowie die Struktur aller 26 Anleitungen. Ein automatischer Test mit simuliertem Browser prüft das Nachladen der Sprachpakete: nur das gewählte Paket beim Start, nur das neue Paket beim Wechsel, Rückfall auf Englisch bei einem Fehler und keine Konsolenfehler. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
-- Die Linux-AppImage baut `node scripts/build-appimage.js`. Einmalig vorher `npm install --prefix desktop` ausführen; das lädt Electron und electron-builder in `desktop/node_modules`, nicht ins Spiel. Das Skript kopiert die Spieldateien nach `desktop/game` und legt die AppImage in `desktop/dist/` ab.
+- Die Desktop-Apps baut `node scripts/build-desktop.js [linux|win|mac|all]`. Ohne Angabe wird die Plattform des aktuellen Rechners gebaut, mit `all` alle. Für Linux geht auch `node scripts/build-appimage.js`. Einmalig vorher `npm install --prefix desktop` ausführen; das lädt Electron und electron-builder in `desktop/node_modules`, nicht ins Spiel. Das Skript kopiert die Spieldateien nach `desktop/game` und legt die Pakete in `desktop/dist/` ab.
+  - `linux`: `Exo-Manager-<Version>-x86_64.AppImage`
+  - `win`: `Exo-Manager-<Version>-x64.exe` (Portable EXE). Geht auch unter Linux; electron-builder lädt dafür einmalig Wine herunter.
+  - `mac`: `Exo-Manager-<Version>-<Architektur>.dmg` und `.zip`. Geht nur auf einem Mac.
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
 
 ### Veröffentlichung
@@ -204,15 +225,32 @@ The server serves the game and provides the multiplayer interface under `/api/mp
 
 Single-player also works without a server as a plain website: `index.html`, `styles.css` and the `js/` folder can be served by any static web server. Multiplayer needs `node server.js` locally; on the published website, `worker.js` handles this task.
 
-#### As AppImage (Linux)
+#### As desktop app (Linux, Windows, macOS)
 
-For Linux, the game is available as an AppImage: a single file that opens its own window. Node.js does not need to be installed on the computer because the app includes everything.
+For Linux, Windows and macOS, the game is available as a ready-made app with its own window. Node.js does not need to be installed on the computer because the app includes everything. The app starts the local game server on `127.0.0.1` on a free port. Accounts and saves stay in the app profile on the computer.
+
+**Linux (AppImage)**
 
 1. Download `Exo-Manager-<version>-x86_64.AppImage` from the [GitHub releases](https://github.com/Digiseb/Exo-Manager/releases).
 2. Make the file executable: `chmod +x Exo-Manager-<version>-x86_64.AppImage`.
 3. Start it with a double click or `./Exo-Manager-<version>-x86_64.AppImage`.
 
-The app starts the local game server on `127.0.0.1` on a free port and opens the game in a window. Accounts and saves stay in the app profile on the computer. If the system has no FUSE, start the app with `./Exo-Manager-<version>-x86_64.AppImage --appimage-extract-and-run`.
+If the system has no FUSE, start the app with `./Exo-Manager-<version>-x86_64.AppImage --appimage-extract-and-run`.
+
+**Windows (portable EXE)**
+
+1. Download `Exo-Manager-<version>-x64.exe` from the [GitHub releases](https://github.com/Digiseb/Exo-Manager/releases).
+2. Start the file with a double click. No installation is needed.
+
+The file is not signed. On the first start, Windows may show a SmartScreen warning ("Windows protected your PC"). Click "More info" and then "Run anyway".
+
+**macOS (DMG/ZIP)**
+
+1. Download `Exo-Manager-<version>-<arch>.dmg` from the [GitHub releases](https://github.com/Digiseb/Exo-Manager/releases) (`arm64` for Apple Silicon, `x64` for Intel).
+2. Open the DMG and move `Exo-Manager` to the "Applications" folder. Alternatively, unzip the ZIP file.
+3. Start `Exo-Manager` from "Applications".
+
+The app is not signed. If macOS blocks the start, right-click the app and choose "Open", or allow it under "System Settings" → "Privacy & Security" → "Open Anyway".
 
 ### Features
 
@@ -246,8 +284,9 @@ js/main.js              Connects logic, drawing, interface and multiplayer
 js/app.bundle.js        Bundled browser scripts (built by scripts/build.js)
 scripts/build.js        Bundles the browser scripts into js/app.bundle.js
 scripts/check.js        Checks syntax, i18n keys, placeholders and guides
-scripts/build-appimage.js  Builds the Linux AppImage (Electron, electron-builder)
-desktop/                Desktop app for Linux: main.js, package.json, icon.png (game files are copied to desktop/game)
+scripts/build-desktop.js  Builds the desktop apps: Linux AppImage, Windows portable EXE, macOS (DMG/ZIP)
+scripts/build-appimage.js  Shortcut for the Linux AppImage
+desktop/                Desktop app for Linux, Windows and macOS: main.js, package.json, icon.png (game files are copied to desktop/game)
 .github/workflows/check.yml  GitHub Action: runs scripts/check.js on every push
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
@@ -283,7 +322,10 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
 - `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys, plural forms and placeholders and the structure of all 26 guides. An automatic test with a simulated browser checks language pack loading: only the selected pack at start, only the new pack on a switch, fallback to English on a failed load and no console errors. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
-- Build the Linux AppImage with `node scripts/build-appimage.js`. Run `npm install --prefix desktop` once beforehand; it installs Electron and electron-builder into `desktop/node_modules`, not into the game. The script copies the game files to `desktop/game` and writes the AppImage to `desktop/dist/`.
+- Build the desktop apps with `node scripts/build-desktop.js [linux|win|mac|all]`. Without an argument, it builds for the current computer's platform; `all` builds all. For Linux, `node scripts/build-appimage.js` also works. Run `npm install --prefix desktop` once beforehand; it installs Electron and electron-builder into `desktop/node_modules`, not into the game. The script copies the game files to `desktop/game` and writes the packages to `desktop/dist/`.
+  - `linux`: `Exo-Manager-<version>-x86_64.AppImage`
+  - `win`: `Exo-Manager-<version>-x64.exe` (portable EXE). Also works on Linux; electron-builder downloads Wine once for this.
+  - `mac`: `Exo-Manager-<version>-<arch>.dmg` and `.zip`. Works only on a Mac.
 - Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.
 
 ### Deployment
