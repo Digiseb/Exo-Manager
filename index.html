@@ -100,11 +100,18 @@
         <div class="hero-copy">
           <div class="hero-top">
             <span class="hero-eyebrow"><svg class="icon" viewBox="0 0 24 24"><use href="#i-planet"/></svg><span data-i18n="Colony simulation in your browser">Colony simulation in your browser</span></span>
-            <label class="lang-switch" for="lang-select">
-              <svg class="icon" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
-              <span class="sr-only" data-i18n="Language">Language</span>
-              <select id="lang-select" aria-label="Language" data-i18n-aria-label="Language"></select>
-            </label>
+            <span class="hero-tools">
+              <span class="user-chip" id="user-chip" hidden>
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg>
+                <span class="user-chip-name" id="user-chip-name"></span>
+                <button class="mini-btn" id="logout-button" type="button" title="Log out" data-i18n-title="Log out"><span data-i18n="Log out">Log out</span></button>
+              </span>
+              <label class="lang-switch" for="lang-select">
+                <svg class="icon" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
+                <span class="sr-only" data-i18n="Language">Language</span>
+                <select id="lang-select" aria-label="Language" data-i18n-aria-label="Language"></select>
+              </label>
+            </span>
           </div>
           <h1>Exo-<span>Manager</span></h1>
           <p class="hero-lead" data-i18n="A new sky, an empty planet and you right in the middle. Found your colony, bring water, air and power to the people and watch a small landing craft turn into a home.">A new sky, an empty planet and you right in the middle. Found your colony, bring water, air and power to the people and watch a small landing craft turn into a home.</p>
@@ -179,7 +186,37 @@
         </div>
       </header>
 
-      <div class="start-grid">
+      <section class="auth-panel start-panel" id="auth-panel" aria-labelledby="auth-title" hidden>
+        <h2 class="start-title" id="auth-title" data-i18n="Welcome to Exo-Manager">Welcome to Exo-Manager</h2>
+        <p class="auth-lead" data-i18n="New player? Create an account. Already have a code? Sign in.">New player? Create an account. Already have a code? Sign in.</p>
+        <div class="auth-grid" id="auth-forms">
+          <div class="auth-col">
+            <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="New player">New player</span></div>
+            <label class="start-field"><span data-i18n="Username">Username</span><input id="auth-new-name" type="text" maxlength="20" autocomplete="username" spellcheck="false" placeholder="Nova_7"></label>
+            <p class="auth-note" data-i18n="Choose a username. You will get a code that works as your password.">Choose a username. You will get a code that works as your password.</p>
+            <button id="auth-create" class="btn btn-primary btn-cta" type="button" data-i18n="Create account">Create account</button>
+          </div>
+          <div class="auth-col">
+            <div class="step-head"><span class="step-num">2</span><span class="step-label" data-i18n="Returning player">Returning player</span></div>
+            <label class="start-field"><span data-i18n="Username">Username</span><input id="auth-name" type="text" maxlength="20" autocomplete="username" spellcheck="false"></label>
+            <label class="start-field"><span data-i18n="Code (password)">Code (password)</span><input id="auth-code" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX"></label>
+            <button id="auth-login" class="btn btn-secondary btn-cta" type="button" data-i18n="Sign in">Sign in</button>
+          </div>
+        </div>
+        <div class="auth-reveal" id="auth-reveal" hidden>
+          <span class="eyebrow" data-i18n="Your personal code">Your personal code</span>
+          <div class="auth-code-row">
+            <code class="auth-code-value" id="auth-code-value"></code>
+            <button class="mini-btn" id="auth-copy" type="button" data-i18n="Copy">Copy</button>
+          </div>
+          <p class="auth-warn" data-i18n="This code is your password. Write it down now – it is shown only once.">This code is your password. Write it down now – it is shown only once.</p>
+          <p class="auth-note"><span data-i18n="Username">Username</span>: <b id="auth-reveal-name"></b></p>
+          <button id="auth-continue" class="btn btn-primary btn-cta" type="button" data-i18n="Code saved – continue">Code saved – continue</button>
+        </div>
+        <p class="start-error" id="auth-error" role="alert" hidden></p>
+      </section>
+
+      <div class="start-grid" id="start-grid">
         <section class="start-panel start-new" aria-labelledby="start-new-title">
           <h2 class="start-title" id="start-new-title" data-i18n="Found a new colony">Found a new colony</h2>
           <div class="step-head"><span class="step-num">1</span><span class="step-label" data-i18n="Who is reporting for duty?">Who is reporting for duty?</span></div>
@@ -204,7 +241,7 @@
           <div class="resume-list" id="resume-list"></div>
         </section>
       </div>
-      <p class="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
+      <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
     </div>
   </div>
 

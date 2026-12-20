@@ -1,6 +1,7 @@
 /*
- * Exo-Manager – Profil und Speicherstände
- * Verwaltet Manager-Profil, freigeschaltete Kampagnen und gespeicherte Spiele.
+ * Exo-Manager – Benutzerkonten, Profil und Speicherstände
+ * Jeder Spieler hat einen Benutzernamen und einen Code (Passwort).
+ * Profil, freigeschaltete Missionen und gespeicherte Spiele gelten je Konto.
  * Nutzt localStorage; ohne Speicher (z. B. in Node) bleibt alles im Arbeitsspeicher.
  */
 (function (root, factory) {
@@ -11,10 +12,15 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
+  const KEY_USERS = 'exo.users.v1';
+  const KEY_SESSION = 'exo.session.v1';
+  // Alte Schlüssel (aus der Zeit ohne Konten): werden beim ersten Konto übernommen.
   const KEY_PROFILE = 'exo.profile.v1';
   const KEY_SAVES = 'exo.saves.v1';
   const KEY_AUTO = 'exo.autosave.v1';
   const MAX_SAVES = 10;
+  const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const CODE_LENGTH = 8;
   const memory = {};
 
   function logic() {
@@ -58,15 +64,172 @@
     } catch (error) { /* nichts zu tun */ }
   }
 
-  // ---------------------------------------------------------------------------
-  // Profil
-  // ---------------------------------------------------------------------------
-
   function cleanText(value, max) {
     return String(value === undefined || value === null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, max);
   }
 
+  // ---------------------------------------------------------------------------
+  // Benutzerkonten
+  // ---------------------------------------------------------------------------
+
   const LANGUAGES = ['en', 'de', 'fr', 'es'];
+
+  function cleanUsername(value) { return cleanText(value, 64); }
+  function isValidUsername(name) {
+    const clean = cleanUsername(name);
+    return clean.length >= 3 && clean.length <= 20 && /^[A-Za-z0-9ÄÖÜäöüß._-]+$/.test(clean);
+  }
+  function userKey(name) { return cleanUsername(name).toLowerCase(); }
+
+  // Schlüssel je Konto, damit sich Spieler auf demselben Gerät nicht vermischen.
+  function profileKey(key) { return 'exo.user.' + encodeURIComponent(key) + '.profile.v1'; }
+  function savesKey(key) { return 'exo.user.' + encodeURIComponent(key) + '.saves.v1'; }
+  function autoKey(key) { return 'exo.user.' + encodeURIComponent(key) + '.autosave.v1'; }
+
+  function readUsers() {
+    const raw = readJson(KEY_USERS, null);
+    if (!raw || typeof raw !== 'object' || !raw.users || typeof raw.users !== 'object') return { users: {} };
+    return { users: raw.users };
+  }
+  function writeUsers(store) { return writeJson(KEY_USERS, { users: store.users || {} }); }
+
+  function getSessionKey() {
+    const key = readJson(KEY_SESSION, '');
+    if (typeof key !== 'string' || !key) return '';
+    return readUsers().users[key] ? key : '';
+  }
+  function currentUser() {
+    const key = getSessionKey();
+    return key ? readUsers().users[key].name : '';
+  }
+  function listUsers() {
+    const users = readUsers().users;
+    return Object.keys(users).map(function (key) {
+      return { name: users[key].name, createdAt: users[key].createdAt || 0 };
+    }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+  }
+
+  function normalizeCode(code) {
+    return String(code === undefined || code === null ? '' : code).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+  function formatCode(code) {
+    const norm = normalizeCode(code);
+    return norm.length === CODE_LENGTH ? norm.slice(0, 4) + '-' + norm.slice(4) : norm;
+  }
+  function randomCode() {
+    const bytes = new Uint8Array(CODE_LENGTH);
+    const c = root && root.crypto;
+    if (c && typeof c.getRandomValues === 'function') c.getRandomValues(bytes);
+    else { for (let i = 0; i < CODE_LENGTH; i += 1) bytes[i] = Math.floor(Math.random() * 256); }
+    let out = '';
+    for (let i = 0; i < CODE_LENGTH; i += 1) out += CODE_ALPHABET[bytes[i] % CODE_ALPHABET.length];
+    return formatCode(out);
+  }
+
+  function fnv1a(text, seed) {
+    let h = seed >>> 0;
+    for (let i = 0; i < text.length; i += 1) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return ('00000000' + h.toString(16)).slice(-8);
+  }
+  function fallbackHash(code) {
+    const text = 'exo-manager:' + normalizeCode(code);
+    return fnv1a(text, 0x811c9dc5) + fnv1a(text, 0x9e3779b9);
+  }
+  // Hash des Codes: SHA-256, wo der Browser es erlaubt; sonst ein einfacher Fallback.
+  // Beide Werte werden gespeichert, damit die Anmeldung auch ohne SHA-256 noch klappt.
+  function hashCode(code) {
+    const fallback = fallbackHash(code);
+    const subtle = root && root.crypto && root.crypto.subtle;
+    if (subtle && typeof TextEncoder !== 'undefined' && typeof Promise !== 'undefined') {
+      try {
+        return Promise.resolve(subtle.digest('SHA-256', new TextEncoder().encode('exo-manager:' + normalizeCode(code)))).then(function (buf) {
+          const hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+          return { scheme: 'sha256', hash: hex, fallback: fallback };
+        }, function () {
+          return { scheme: 'fnv', hash: fallback, fallback: fallback };
+        });
+      } catch (error) { /* Fallback unten */ }
+    }
+    return Promise.resolve({ scheme: 'fnv', hash: fallback, fallback: fallback });
+  }
+
+  // Konto anlegen (noch nicht gespeichert): liefert den Code im Klartext zurück.
+  // Erst commitAccount schreibt das Konto und meldet den Spieler an.
+  function createAccount(name) {
+    const clean = cleanUsername(name);
+    if (!isValidUsername(clean)) return Promise.resolve({ ok: false, error: 'invalid' });
+    const key = userKey(clean);
+    if (readUsers().users[key]) return Promise.resolve({ ok: false, error: 'exists' });
+    const code = randomCode();
+    return hashCode(code).then(function (hashed) {
+      return {
+        ok: true,
+        name: clean,
+        key: key,
+        code: code,
+        record: {
+          name: clean,
+          key: key,
+          codeHash: hashed.scheme === 'sha256' ? hashed.hash : '',
+          codeHashFallback: hashed.fallback,
+          scheme: hashed.scheme,
+          createdAt: Date.now(),
+        },
+      };
+    });
+  }
+
+  function adoptLegacy(key) {
+    const legacyProfile = readJson(KEY_PROFILE, null);
+    const legacySaves = readJson(KEY_SAVES, null);
+    const legacyAuto = readJson(KEY_AUTO, null);
+    if (legacyProfile && readJson(profileKey(key), null) === null) writeJson(profileKey(key), legacyProfile);
+    if (Array.isArray(legacySaves) && legacySaves.length && readJson(savesKey(key), null) === null) writeJson(savesKey(key), legacySaves);
+    if (legacyAuto && readJson(autoKey(key), null) === null) writeJson(autoKey(key), legacyAuto);
+    removeKey(KEY_PROFILE);
+    removeKey(KEY_SAVES);
+    removeKey(KEY_AUTO);
+  }
+
+  function commitAccount(created) {
+    if (!created || !created.record || !created.key) return false;
+    const store = readUsers();
+    if (store.users[created.key]) return false;
+    store.users[created.key] = created.record;
+    if (!writeUsers(store)) return false;
+    adoptLegacy(created.key);
+    const prof = normalizeProfile(readJson(profileKey(created.key), null));
+    if (!prof.manager) prof.manager = created.record.name;
+    writeJson(profileKey(created.key), prof);
+    writeJson(KEY_SESSION, created.key);
+    return true;
+  }
+
+  function loginUser(name, code) {
+    const clean = cleanUsername(name);
+    if (!clean) return Promise.resolve({ ok: false, error: 'invalid' });
+    const key = userKey(clean);
+    const account = readUsers().users[key];
+    if (!account) return Promise.resolve({ ok: false, error: 'unknown' });
+    const norm = normalizeCode(code);
+    if (norm.length !== CODE_LENGTH) return Promise.resolve({ ok: false, error: 'badcode' });
+    return hashCode(norm).then(function (hashed) {
+      const strongOk = hashed.scheme === 'sha256' && account.codeHash && hashed.hash === account.codeHash;
+      const fallbackOk = account.codeHashFallback && hashed.fallback === account.codeHashFallback;
+      if (!strongOk && !fallbackOk) return { ok: false, error: 'badcode' };
+      writeJson(KEY_SESSION, key);
+      return { ok: true, name: account.name, key: key };
+    });
+  }
+
+  function logoutUser() { removeKey(KEY_SESSION); }
+
+  // ---------------------------------------------------------------------------
+  // Profil (je Konto)
+  // ---------------------------------------------------------------------------
 
   function defaultProfile() {
     return { manager: '', colonyName: '', planetId: 'kepler', completed: {}, lang: '' };
@@ -87,10 +250,15 @@
     return base;
   }
 
-  function loadProfile() { return normalizeProfile(readJson(KEY_PROFILE, null)); }
+  function loadProfile() {
+    const key = getSessionKey();
+    if (!key) return defaultProfile();
+    return normalizeProfile(readJson(profileKey(key), null));
+  }
   function saveProfile(profile) {
     const clean = normalizeProfile(profile);
-    writeJson(KEY_PROFILE, clean);
+    const key = getSessionKey();
+    if (key) writeJson(profileKey(key), clean);
     return clean;
   }
 
@@ -128,7 +296,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Speicherstände
+  // Speicherstände (je Konto)
   // ---------------------------------------------------------------------------
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
@@ -175,39 +343,50 @@
   }
 
   function listSaves() {
-    const raw = readJson(KEY_SAVES, []);
+    const key = getSessionKey();
+    if (!key) return [];
+    const raw = readJson(savesKey(key), []);
     if (!Array.isArray(raw)) return [];
     return sortNewestFirst(raw.filter(function (rec) { return rec && typeof rec === 'object' && isValidState(rec.state); }));
   }
 
   function saveGame(state) {
-    if (!isValidState(state)) return null;
+    const key = getSessionKey();
+    if (!key || !isValidState(state)) return null;
     const record = makeRecord(state, 's' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
     const saves = listSaves();
     saves.unshift(record);
-    writeJson(KEY_SAVES, saves.slice(0, MAX_SAVES));
+    writeJson(savesKey(key), saves.slice(0, MAX_SAVES));
     return record;
   }
 
   function deleteSave(id) {
+    const key = getSessionKey();
+    if (!key) return;
     const saves = listSaves().filter(function (rec) { return rec.id !== id; });
-    writeJson(KEY_SAVES, saves);
+    writeJson(savesKey(key), saves);
   }
 
   function getAutosave() {
-    const rec = readJson(KEY_AUTO, null);
+    const key = getSessionKey();
+    if (!key) return null;
+    const rec = readJson(autoKey(key), null);
     if (!rec || typeof rec !== 'object' || !isValidState(rec.state)) return null;
     return rec;
   }
 
   function setAutosave(state) {
-    if (!isValidState(state)) return null;
+    const key = getSessionKey();
+    if (!key || !isValidState(state)) return null;
     const record = makeRecord(state, 'auto');
-    writeJson(KEY_AUTO, record);
+    writeJson(autoKey(key), record);
     return record;
   }
 
-  function clearAutosave() { removeKey(KEY_AUTO); }
+  function clearAutosave() {
+    const key = getSessionKey();
+    if (key) removeKey(autoKey(key));
+  }
 
   // Alle wiederaufnehmbaren Stände: Autosave zuerst, danach manuelle Stände.
   function listResumable() {
@@ -218,15 +397,25 @@
     return items;
   }
 
+  // Spielstände und Profil des angemeldeten Kontos löschen (das Konto selbst bleibt).
   function resetAll() {
-    removeKey(KEY_PROFILE);
-    removeKey(KEY_SAVES);
-    removeKey(KEY_AUTO);
+    const key = getSessionKey();
+    if (key) {
+      removeKey(profileKey(key));
+      removeKey(savesKey(key));
+      removeKey(autoKey(key));
+    } else {
+      removeKey(KEY_PROFILE);
+      removeKey(KEY_SAVES);
+      removeKey(KEY_AUTO);
+    }
   }
 
   return {
-    KEY_PROFILE, KEY_SAVES, KEY_AUTO,
-    cleanText, defaultProfile, loadProfile, saveProfile,
+    KEY_USERS, KEY_SESSION, KEY_PROFILE, KEY_SAVES, KEY_AUTO,
+    cleanText, cleanUsername, isValidUsername, currentUser, listUsers, normalizeCode, formatCode,
+    createAccount, commitAccount, loginUser, logoutUser,
+    defaultProfile, loadProfile, saveProfile,
     isLevelUnlocked, nextCampaignIndex, markLevelWon,
     isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable, resetAll,
   };

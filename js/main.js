@@ -35,6 +35,7 @@
   let landing = null; // Startanimation: { start, x, y }
   let helperStep = ''; // merkt den letzten Tutorial-Schritt für die Sprechblasen-Animation
   let profile = P.loadProfile();
+  let pendingAccount = null; // neues Konto, dessen Code gerade angezeigt wird
   const hotkeyMap = {};
 
   function escapeHtml(text) {
@@ -541,6 +542,15 @@
     el.startError.hidden = true;
     el.startError.textContent = '';
   }
+  function showAuthError(text, focusEl) {
+    el.authError.textContent = text;
+    el.authError.hidden = false;
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+  }
+  function hideAuthError() {
+    el.authError.hidden = true;
+    el.authError.textContent = '';
+  }
 
   function renderPlanets() {
     el.planetCards.innerHTML = L.PLANETS.map(function (planet) {
@@ -601,14 +611,136 @@
     }).join('');
   }
 
+  // Anmeldung: ohne Konto zeigt die Startseite nur die Anmeldung (neues Konto oder Code).
+  function renderAuth() {
+    const user = P.currentUser();
+    if (!user) {
+      el.startGrid.hidden = true;
+      el.startFoot.hidden = true;
+      el.authPanel.hidden = false;
+      el.userChip.hidden = true;
+      if (pendingAccount) {
+        el.authForms.hidden = true;
+        el.authReveal.hidden = false;
+        el.authCodeValue.textContent = pendingAccount.code;
+        el.authRevealName.textContent = pendingAccount.name;
+      } else {
+        el.authForms.hidden = false;
+        el.authReveal.hidden = true;
+      }
+      return;
+    }
+    el.authPanel.hidden = true;
+    el.startGrid.hidden = false;
+    el.startFoot.hidden = false;
+    el.userChip.hidden = false;
+    el.userChipName.textContent = tr('Signed in as {name}', { name: user });
+  }
+
   function renderStart() {
     syncLanguageSelects();
+    hideStartError();
+    hideAuthError();
+    renderAuth();
+    if (!P.currentUser()) return;
     el.startManager.value = profile.manager;
     el.startColony.value = profile.colonyName;
-    hideStartError();
     renderPlanets();
     renderCampaignList();
     renderResumeList();
+  }
+
+  function finishLogin(name) {
+    profile = P.loadProfile();
+    if (!profile.manager) profile.manager = name || P.currentUser();
+    profile.lang = T.getLanguage();
+    profile = P.saveProfile(profile);
+    el.authName.value = '';
+    el.authCode.value = '';
+    el.authNewName.value = '';
+    hideAuthError();
+    renderStart();
+  }
+
+  async function handleCreateAccount() {
+    hideAuthError();
+    const created = await P.createAccount(el.authNewName.value);
+    if (!created.ok) {
+      if (created.error === 'exists') showAuthError(tr('This username is already taken. Sign in with your code or choose another name.'), el.authNewName);
+      else showAuthError(tr("The username must be 3 to 20 characters long. Letters, digits, '.', '_' and '-' are allowed."), el.authNewName);
+      return;
+    }
+    pendingAccount = created;
+    el.authForms.hidden = true;
+    el.authReveal.hidden = false;
+    el.authCodeValue.textContent = created.code;
+    el.authRevealName.textContent = created.name;
+    el.authCopy.textContent = tr('Copy');
+    window.scrollTo(0, 0);
+  }
+
+  function handleConfirmAccount() {
+    if (!pendingAccount) return;
+    const name = pendingAccount.name;
+    if (!P.commitAccount(pendingAccount)) {
+      showAuthError(tr('Your account could not be created. Browser storage is not available.'));
+      return;
+    }
+    pendingAccount = null;
+    finishLogin(name);
+    window.scrollTo(0, 0);
+  }
+
+  async function handleLogin() {
+    hideAuthError();
+    const name = el.authName.value;
+    if (!P.cleanUsername(name)) { showAuthError(tr('Please enter a username.'), el.authName); return; }
+    const res = await P.loginUser(name, el.authCode.value);
+    if (!res.ok) {
+      if (res.error === 'unknown') showAuthError(tr('Unknown username. Check the name or create a new account.'), el.authName);
+      else if (res.error === 'invalid') showAuthError(tr('Please enter a username.'), el.authName);
+      else showAuthError(tr('Wrong code. Check your code and try again.'), el.authCode);
+      return;
+    }
+    finishLogin(res.name);
+    window.scrollTo(0, 0);
+  }
+
+  function handleCopyCode() {
+    if (!pendingAccount) return;
+    const code = pendingAccount.code;
+    let done = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () {}, function () {});
+        done = true;
+      }
+    } catch (error) { done = false; }
+    // Auswahl markieren; im Notfall kopiert der Browser die Auswahl selbst.
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(el.authCodeValue);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      if (!done && document.execCommand) done = document.execCommand('copy');
+    } catch (error) { done = false; }
+    el.authCopy.textContent = tr(done ? 'Copied!' : 'Copy');
+    if (done) window.setTimeout(function () { el.authCopy.textContent = tr('Copy'); }, 1800);
+  }
+
+  function handleLogout() {
+    if (state && state.phase === 'playing') autoSave();
+    P.logoutUser();
+    state = null;
+    pendingAccount = null;
+    profile = P.loadProfile();
+    el.authName.value = '';
+    el.authCode.value = '';
+    el.authNewName.value = '';
+    hideAuthError();
+    renderStart();
+    window.scrollTo(0, 0);
   }
 
   function hideStart() {
@@ -1041,6 +1173,8 @@
     // Startseite
     el.app = $('app');
     el.startScreen = $('start-screen');
+    el.startGrid = $('start-grid');
+    el.startFoot = $('start-foot');
     el.startManager = $('start-manager');
     el.startColony = $('start-colony');
     el.planetCards = $('planet-cards');
@@ -1053,6 +1187,40 @@
     el.saveCount = $('save-count');
     el.langSelect = $('lang-select');
     el.langSelectGame = $('lang-select-game');
+    // Anmeldung
+    el.authPanel = $('auth-panel');
+    el.authForms = $('auth-forms');
+    el.authReveal = $('auth-reveal');
+    el.authNewName = $('auth-new-name');
+    el.authName = $('auth-name');
+    el.authCode = $('auth-code');
+    el.authCreate = $('auth-create');
+    el.authLogin = $('auth-login');
+    el.authError = $('auth-error');
+    el.authCodeValue = $('auth-code-value');
+    el.authRevealName = $('auth-reveal-name');
+    el.authCopy = $('auth-copy');
+    el.authContinue = $('auth-continue');
+    el.userChip = $('user-chip');
+    el.userChipName = $('user-chip-name');
+    el.logoutBtn = $('logout-button');
+
+    // Anmeldung: neues Konto anlegen, Code bestätigen, anmelden, abmelden
+    el.authCreate.addEventListener('click', handleCreateAccount);
+    el.authLogin.addEventListener('click', handleLogin);
+    el.authContinue.addEventListener('click', handleConfirmAccount);
+    el.authCopy.addEventListener('click', handleCopyCode);
+    el.logoutBtn.addEventListener('click', handleLogout);
+    el.authNewName.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); handleCreateAccount(); }
+    });
+    el.authNewName.addEventListener('input', hideAuthError);
+    [el.authName, el.authCode].forEach(function (input) {
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); handleLogin(); }
+      });
+      input.addEventListener('input', hideAuthError);
+    });
 
     // Sprachauswahl (Startseite und Kopfleiste)
     [el.langSelect, el.langSelectGame].forEach(function (select) {
@@ -1187,6 +1355,8 @@
       resume: resumeFromStart,
       showStart: showStart,
       getProfile: function () { return profile; },
+      getUser: function () { return P.currentUser(); },
+      logout: handleLogout,
       getLanguage: function () { return T.getLanguage(); },
       setLanguage: changeLanguage,
       save: handleSave,
