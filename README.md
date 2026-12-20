@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.16.1`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.17.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -77,6 +77,8 @@ js/i18n.js              Sprachumschaltung
 js/lang/*.js            Sprachpakete (26 Sprachen)
 js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
 scripts/build.js        Bündelt Skripte und Sprachdateien zu js/app.bundle.js
+scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
+.github/workflows/check.yml  GitHub-Action: führt scripts/check.js bei jedem Push aus
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
 docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
 images/titelbild.png    Titelbild für README und Anleitungen
@@ -105,6 +107,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 - Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
+- `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel und Platzhalter sowie die Struktur aller 26 Anleitungen. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
 
 ### Veröffentlichung
@@ -157,7 +160,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.16.1`
+- **Version:** see [`VERSION`](VERSION) – currently `1.17.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -218,6 +221,8 @@ js/input.js             Mouse, touch and keyboard
 js/main.js              Connects logic, drawing, interface and multiplayer
 js/app.bundle.js        Bundled browser scripts (built by scripts/build.js)
 scripts/build.js        Bundles scripts and language files into js/app.bundle.js
+scripts/check.js        Checks syntax, i18n keys, placeholders and guides
+.github/workflows/check.yml  GitHub Action: runs scripts/check.js on every push
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
 js/i18n.js              Language switching
@@ -250,6 +255,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 - All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
+- `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys and placeholders and the structure of all 26 guides. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
 - Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.
 
 ### Deployment

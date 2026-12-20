@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.17.0] – 2026-12-20
+
+### Neu
+- `scripts/check.js` prüft ohne Abhängigkeiten die Syntax aller JavaScript-Dateien, die i18n-Schlüssel und Platzhalter (26 Sprachen, 703 Texte) sowie die Struktur aller 26 Anleitungen und ihre Übereinstimmung mit `index.html`, `js/profile.js` und `js/main.js`.
+- Die GitHub-Action `.github/workflows/check.yml` führt `node scripts/check.js` bei jedem Push aus.
+- Die README beschreibt das Prüfskript und die GitHub-Action.
+
 ## [1.16.1] – 2026-12-20
 
 ### Geändert
