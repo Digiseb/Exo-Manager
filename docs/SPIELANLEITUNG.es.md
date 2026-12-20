@@ -26,6 +26,7 @@ En la pantalla de inicio defines tu nombre y el nombre de la colonia, eliges un 
 - **Campaña:** lista de misiones con progreso. Una misión solo se desbloquea cuando se gana la anterior.
 - **Modo de juego:** en el juego libre y en el multijugador eliges Rápido, Estándar o Difícil. El modo fija los recursos iniciales, el consumo y el número de rondas; la campaña tiene valores fijos.
 - **Multijugador:** crear salas o unirse con un código de sala. El anfitrión elige el modo de juego al crear la sala. En la web publicada, el multijugador funciona sin tu propio servidor; en local necesitas `node server.js`.
+- **Guía en el juego:** el botón «Guía» arriba en la cabecera abre la guía del juego en el idioma elegido sin salir de la partida. Se cierra con «Cerrar», `Esc` o un clic al lado.
 - **Idioma:** cambio entre English, Deutsch, Français y Español, también durante la partida arriba a la derecha.
 
 ## 3. Los planetas
@@ -188,6 +189,7 @@ Reglas en multijugador:
 - `worker.js` lleva el mismo juego y la misma API multijugador a Freebuff Sites (Cloudflare Worker). Las salas se guardan allí en la base de datos D1 `DB`.
 - Endpoints multijugador: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Los mensajes para actualización en vivo van por Server-Sent Events (flujo), el token viaja en la cabecera `Authorization`.
 - Ubicación de los datos multijugador locales: `data/multiplayer.json` (modificable con `EXO_DATA_DIR`).
+- La guía en el juego carga los archivos Markdown de `docs/` (en la web bajo `/docs/`); un pequeño renderizador en `js/main.js` los convierte en HTML seguro.
 - Versionado: `VERSION`, `CHANGELOG.md` y etiquetas Git `vMAJOR.MINOR.PATCH` (ver README).
 
 ## 15. Licencia

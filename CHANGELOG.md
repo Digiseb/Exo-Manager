@@ -10,6 +10,19 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.4.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Spielanleitung im Spiel: Der Knopf „Anleitung“ oben im Header öffnet die Anleitung als Overlay in der aktuellen Sprache (Deutsch, English, Français, Español). Schließen mit Knopf, `Esc` oder Klick daneben; die Spiel-Tastenkürzel sind währenddessen gesperrt.
+- Die Anleitung wird aus den Markdown-Dateien in `docs/` geladen und ohne externe Bibliotheken sicher dargestellt (Überschriften, Listen, Tabellen, Links, Code). Die Website liefert `docs/` dafür mit aus.
+- Fällt das Laden aus (z. B. ohne Server), zeigt das Overlay einen Link zur Online-Anleitung auf GitHub.
+
+### Geändert
+
+- Anleitung in allen vier Sprachen um den Anleitungs-Knopf und den technischen Aufbau ergänzt.
+- Veröffentlichungsbefehl in der README kopiert jetzt auch `docs/` in `site-assets/`.
+
 ## [1.3.0] – 2026-12-20
 
 ### Hinzugefügt

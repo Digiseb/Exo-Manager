@@ -26,6 +26,7 @@ On the start screen you set your name and colony name, choose a planet, choose a
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
 - **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources, consumption and the number of rounds; the campaign has fixed values.
 - **Multiplayer:** create rooms or join with a room code. The host chooses the game mode when creating the room. On the published website, multiplayer runs without your own server; locally you need `node server.js`.
+- **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
 - **Language:** switch between English, Deutsch, Français and Español, also during the game at the top right.
 
 ## 3. The planets
@@ -188,6 +189,7 @@ Rules in multiplayer:
 - `worker.js` brings the same game and the same multiplayer API to Freebuff Sites (Cloudflare Worker). Rooms are stored there in the D1 database `DB`.
 - Multiplayer endpoints: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Messages for live updates run via Server-Sent Events (stream), the token goes in the `Authorization` header.
 - Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
+- The in-game guide loads the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
 - Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
 
 ## 15. License

@@ -26,6 +26,7 @@ Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten, i
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
 - **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte, Verbrauch und Rundenzahl; die Kampagne hat feste Werte.
 - **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Der Host wählt beim Erstellen den Spielmodus. Auf der veröffentlichten Website läuft der Multiplayer ohne eigenen Server; lokal brauchst du `node server.js`.
+- **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
 - **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
 
 ## 3. Die Planeten
@@ -188,6 +189,7 @@ Regeln im Multiplayer:
 - `worker.js` bringt dasselbe Spiel und dieselbe Multiplayer-API auf Freebuff Sites (Cloudflare Worker). Räume liegen dort in der D1-Datenbank `DB`.
 - Multiplayer-Endpunkte: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nachrichten für Live-Aktualisierung laufen über Server-Sent Events (Stream), das Token geht im `Authorization`-Header mit.
 - Speicherort der lokalen Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
+- Die Anleitung im Spiel lädt die Markdown-Dateien aus `docs/` (auf der Website unter `/docs/`); ein kleiner Renderer in `js/main.js` wandelt sie in sicheres HTML um.
 - Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
 
 ## 15. Lizenz

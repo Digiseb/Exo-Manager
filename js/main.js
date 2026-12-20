@@ -518,6 +518,176 @@
     updateModeNotes();
   }
 
+  // ---------------------------------------------------------------------------
+  // Spielanleitung im Overlay (Markdown aus docs/)
+  // ---------------------------------------------------------------------------
+  const GUIDE_FILES = {
+    en: 'docs/SPIELANLEITUNG.en.md',
+    de: 'docs/SPIELANLEITUNG.md',
+    fr: 'docs/SPIELANLEITUNG.fr.md',
+    es: 'docs/SPIELANLEITUNG.es.md',
+  };
+  const guideCache = {};
+  let guideRequest = 0;
+  let guideReturnFocus = null;
+
+  function guideFile(lang) { return GUIDE_FILES[lang] || GUIDE_FILES.en; }
+  function guideOnlineUrl(lang) {
+    return 'https://github.com/Digiseb/Exo-Manager/blob/main/' + guideFile(lang);
+  }
+  function renderGuideInline(text) {
+    const codes = [];
+    let s = escapeHtml(String(text || ''));
+    s = s.replace(/`([^`]+)`/g, function (all, code) { codes.push(code); return '\u0000' + (codes.length - 1) + '\u0000'; });
+    s = s.replace(/&lt;(https?:\/\/[^\s&]+)&gt;/g, function (all, url) {
+      return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>';
+    });
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (all, label, href) {
+      let url = href;
+      if (url.indexOf('../LICENSE') === 0) url = 'LICENSE';
+      if (/^https?:\/\//i.test(url)) return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      if (url === 'LICENSE') return '<a href="LICENSE" target="_blank" rel="noopener">' + label + '</a>';
+      return label;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\u0000(\d+)\u0000/g, function (all, index) { return '<code>' + codes[Number(index)] + '</code>'; });
+    return s;
+  }
+  function renderGuideList(items) {
+    const root = { indent: -1, children: [] };
+    const stack = [root];
+    items.forEach(function (item) {
+      while (stack.length > 1 && item.indent <= stack[stack.length - 1].indent) stack.pop();
+      const node = { indent: item.indent, ordered: item.ordered, text: item.text, children: [] };
+      stack[stack.length - 1].children.push(node);
+      stack.push(node);
+    });
+    function listHtml(nodes) {
+      let html = '';
+      let i = 0;
+      while (i < nodes.length) {
+        const ordered = nodes[i].ordered;
+        let body = '';
+        while (i < nodes.length && nodes[i].ordered === ordered) {
+          const node = nodes[i];
+          body += '<li>' + renderGuideInline(node.text) + (node.children.length ? listHtml(node.children) : '') + '</li>';
+          i += 1;
+        }
+        html += ordered ? '<ol>' + body + '</ol>' : '<ul>' + body + '</ul>';
+      }
+      return html;
+    }
+    return listHtml(root.children);
+  }
+  function renderGuideMarkdown(md) {
+    const lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i += 1; continue; }
+      // Sprachwechsel-Zeile der Anleitung und die große Überschrift nicht mit anzeigen.
+      if (/SPIELANLEITUNG[^)]*\.md/.test(line)) { i += 1; continue; }
+      const heading = /^(#{1,4})\s+(.*)$/.exec(line);
+      if (heading) {
+        const level = heading[1].length;
+        if (level > 1) {
+          const tag = 'h' + Math.min(4, level);
+          out.push('<' + tag + '>' + renderGuideInline(heading[2]) + '</' + tag + '>');
+        }
+        i += 1;
+        continue;
+      }
+      if (/^```/.test(line)) {
+        i += 1;
+        const code = [];
+        while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i += 1; }
+        i += 1;
+        out.push('<pre><code>' + escapeHtml(code.join('\n')) + '</code></pre>');
+        continue;
+      }
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && /^\s*\|[\s:|-]+\|?\s*$/.test(lines[i + 1])) {
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) { rows.push(lines[i]); i += 1; }
+        const cells = function (row) {
+          return row.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return c.trim(); });
+        };
+        const head = cells(rows[0]);
+        let table = '<div class="guide-table-wrap"><table><thead><tr>' + head.map(function (c) { return '<th>' + renderGuideInline(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        rows.slice(2).forEach(function (row) {
+          table += '<tr>' + cells(row).map(function (c) { return '<td>' + renderGuideInline(c) + '</td>'; }).join('') + '</tr>';
+        });
+        out.push(table + '</tbody></table></div>');
+        continue;
+      }
+      if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length) {
+          const item = /^(\s*)([-*]|\d+\.)\s+(.*)$/.exec(lines[i]);
+          if (!item) {
+            if (lines[i].trim() && items.length && !/^(#{1,4}\s|```|\s*\|)/.test(lines[i]) && !/SPIELANLEITUNG[^)]*\.md/.test(lines[i])) {
+              items[items.length - 1].text += ' ' + lines[i].trim();
+              i += 1;
+              continue;
+            }
+            break;
+          }
+          items.push({ indent: item[1].replace(/\t/g, '  ').length, ordered: /\d+\./.test(item[2]), text: item[3] });
+          i += 1;
+        }
+        out.push(renderGuideList(items));
+        continue;
+      }
+      const para = [line.trim()];
+      i += 1;
+      while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|\s*\|)/.test(lines[i]) && !/^\s*([-*]|\d+\.)\s+/.test(lines[i]) && !/SPIELANLEITUNG[^)]*\.md/.test(lines[i])) {
+        para.push(lines[i].trim());
+        i += 1;
+      }
+      out.push('<p>' + renderGuideInline(para.join(' ')) + '</p>');
+    }
+    return out.join('');
+  }
+  function renderGuide(force) {
+    if (!el.guideBody) return;
+    const lang = T.getLanguage();
+    if (!force && guideCache[lang]) {
+      el.guideBody.innerHTML = guideCache[lang];
+      el.guideBody.scrollTop = 0;
+      return;
+    }
+    const request = ++guideRequest;
+    el.guideBody.innerHTML = '<p>' + escapeHtml(tr('Loading guide…')) + '</p>';
+    fetch(guideFile(lang)).then(function (res) {
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      if (!text || text.indexOf('SPIELANLEITUNG') === -1) throw new Error('bad guide');
+      const html = renderGuideMarkdown(text);
+      guideCache[lang] = html;
+      if (request !== guideRequest || !el.guideOverlay || el.guideOverlay.hidden) return;
+      el.guideBody.innerHTML = html;
+      el.guideBody.scrollTop = 0;
+    }).catch(function () {
+      if (request !== guideRequest || !el.guideOverlay || el.guideOverlay.hidden) return;
+      el.guideBody.innerHTML = '<p>' + escapeHtml(tr('The guide could not be loaded. Open the online guide instead.')) + '</p><p><a href="' + guideOnlineUrl(lang) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(tr('Open online guide')) + '</a></p>';
+    });
+  }
+  function openGuide() {
+    if (!el.guideOverlay) return;
+    guideReturnFocus = document.activeElement;
+    el.guideOverlay.hidden = false;
+    renderGuide(false);
+    window.setTimeout(function () { if (el.guideClose) el.guideClose.focus(); }, 30);
+  }
+  function closeGuide() {
+    if (!el.guideOverlay || el.guideOverlay.hidden) return;
+    el.guideOverlay.hidden = true;
+    guideRequest += 1;
+    if (guideReturnFocus && typeof guideReturnFocus.focus === 'function') guideReturnFocus.focus();
+    guideReturnFocus = null;
+  }
+
   // Sprache wechseln: alle festen Texte und die laufende Oberfläche sofort neu beschriften.
   function changeLanguage(id) {
     const lang = T.setLanguage(id);
@@ -534,6 +704,7 @@
       renderBuildCards();
       updateUI();
       if (el.overlay && !el.overlay.hidden) showEndOverlay();
+      if (el.guideOverlay && !el.guideOverlay.hidden) renderGuide(true);
       if (mp && mp.view) renderMpTrades();
       if (renderer) renderer.invalidateTerrain();
       scheduleDraw();
@@ -582,6 +753,7 @@
     helperStep = '';
     prevRes = {};
     el.overlay.hidden = true;
+    if (el.guideOverlay) el.guideOverlay.hidden = true;
     renderBuildingInfo();
     if (renderer) renderer.invalidateTerrain();
     el.tutorialList.hidden = true;
@@ -1859,6 +2031,11 @@
     el.readout = $('tile-readout');
     el.overlay = $('end-overlay');
     el.dialog = el.overlay.querySelector('.end-dialog');
+    el.openGuide = $('open-guide');
+    el.guideOverlay = $('guide-overlay');
+    el.guideDialog = el.guideOverlay ? el.guideOverlay.querySelector('.guide-dialog') : null;
+    el.guideBody = $('guide-body');
+    el.guideClose = $('guide-close');
     el.hintBar = $('hint-bar');
     el.hintIcon = $('hint-icon');
     el.hintText = $('hint-text');
@@ -2065,6 +2242,29 @@
       }
     });
 
+    // Spielanleitung: Knopf im Header öffnet das Overlay, Esc oder Klick daneben schließt es.
+    if (el.openGuide) el.openGuide.addEventListener('click', openGuide);
+    if (el.guideClose) el.guideClose.addEventListener('click', closeGuide);
+    if (el.guideOverlay) {
+      el.guideOverlay.addEventListener('click', function (e) { if (e.target === el.guideOverlay) closeGuide(); });
+    }
+    document.addEventListener('keydown', function (e) {
+      if (!el.guideOverlay || el.guideOverlay.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeGuide(); return; }
+      if (e.key !== 'Tab' || !el.guideDialog) return;
+      const items = Array.prototype.slice.call(el.guideDialog.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])')).filter(function (n) {
+        return !n.hidden && !n.disabled && n.offsetParent !== null;
+      });
+      if (!items.length) { e.preventDefault(); return; }
+      const first = items[0], last = items[items.length - 1];
+      const inside = el.guideDialog.contains(document.activeElement);
+      if (e.shiftKey) {
+        if (!inside || document.activeElement === first) { e.preventDefault(); last.focus(); }
+      } else if (!inside || document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    });
+
     $('restart-button').addEventListener('click', restartCurrent);
     $('next-level').addEventListener('click', function () {
       if (!state) return;
@@ -2089,7 +2289,7 @@
       restartButton: $('restart-button'),
       hotkeys: hotkeyMap,
       nextRoundKey: 'n',
-      canInteract: function () { return Boolean(state && state.phase === 'playing' && el.startScreen && el.startScreen.hidden); },
+      canInteract: function () { return Boolean(state && state.phase === 'playing' && el.startScreen && el.startScreen.hidden && (!el.guideOverlay || el.guideOverlay.hidden)); },
       getSelectedTool: function () { return selectedTool; },
       mapSize: function () { return { cols: L.COLS, rows: L.ROWS }; },
       getCursorStart: function () { return state ? { x: state.base.x, y: state.base.y } : null; },

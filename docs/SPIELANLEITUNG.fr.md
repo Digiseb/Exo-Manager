@@ -26,6 +26,7 @@ Sur l'écran de démarrage, tu définis ton nom et le nom de la colonie, tu choi
 - **Campagne :** liste des missions avec progression. Une mission n'est débloquée qu'après la victoire de la précédente.
 - **Mode de jeu :** en jeu libre et en multijoueur, tu choisis Rapide, Standard ou Difficile. Le mode fixe les ressources de départ, la consommation et le nombre de tours ; la campagne a des valeurs fixes.
 - **Multijoueur :** créer une salle ou la rejoindre avec un code de salle. L'hôte choisit le mode de jeu à la création de la salle. Sur le site publié, le multijoueur fonctionne sans ton propre serveur ; en local, tu as besoin de `node server.js`.
+- **Guide dans le jeu :** le bouton « Guide » en haut de l'en-tête ouvre le guide du jeu dans la langue choisie sans quitter la partie. Ferme-le avec « Fermer », `Échap` ou un clic à côté.
 - **Langue :** bascule entre English, Deutsch, Français et Español, aussi pendant la partie en haut à droite.
 
 ## 3. Les planètes
@@ -188,6 +189,7 @@ Règles du multijoueur :
 - `worker.js` apporte le même jeu et la même API multijoueur sur Freebuff Sites (Cloudflare Worker). Les salles y sont stockées dans la base D1 `DB`.
 - Points de terminaison multijoueur : `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Les messages pour la mise à jour en direct passent par Server-Sent Events (flux), le jeton part dans l'en-tête `Authorization`.
 - Emplacement des données multijoueur locales : `data/multiplayer.json` (modifiable via `EXO_DATA_DIR`).
+- Le guide dans le jeu charge les fichiers Markdown de `docs/` (sur le site sous `/docs/`) ; un petit moteur de rendu dans `js/main.js` les transforme en HTML sûr.
 - Versionnage : `VERSION`, `CHANGELOG.md` et étiquettes Git `vMAJOR.MINOR.PATCH` (voir README).
 
 ## 15. Licence

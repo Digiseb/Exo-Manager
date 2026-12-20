@@ -10,7 +10,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.3.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.4.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -45,6 +45,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Vier Planeten mit eigenen Vorkommen, eigenem Wasserweg und eigener Optik.
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
 - Drei Spielmodi für freies Spiel und Multiplayer: Schnell (8 Runden), Standard (16 Runden) und Schwer (24 Runden) mit eigenen Startvorräten und eigenem Verbrauch.
+- Spielanleitung direkt im Spiel: Der Knopf „Anleitung“ oben im Header öffnet die Anleitung in der gewählten Sprache.
 - 16 Gebäude, Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
 - Bevölkerung mit Wohnraum, Geburten, Arbeitskräften, Überbelegung und Hygiene.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
@@ -115,7 +116,7 @@ Die Website läuft auf Freebuff Sites:
 Für eine neue Veröffentlichung zuerst die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js site-assets/
+rsync -a --delete index.html styles.css LICENSE js docs site-assets/
 ```
 
 Dann `site-manifest.json` mit den Werkzeugen für Freebuff Sites veröffentlichen. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
@@ -152,7 +153,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.3.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.4.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** English, Deutsch, Français, Español
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -187,6 +188,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Four planets with their own deposits, water source and look.
 - Campaign with three missions and free play (sandbox).
 - Three game modes for free play and multiplayer: Fast (8 rounds), Standard (16 rounds) and Hard (24 rounds) with their own starting resources and consumption.
+- Game guide directly in the game: the "Guide" button at the top of the header opens the guide in the selected language.
 - 16 buildings, connections and fence; buildings connect automatically when they stand next to each other.
 - Population with housing, births, workers, overcrowding and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
@@ -257,7 +259,7 @@ The website runs on Freebuff Sites:
 For a new deployment, first copy the public files into the unversioned folder `site-assets/`:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js site-assets/
+rsync -a --delete index.html styles.css LICENSE js docs site-assets/
 ```
 
 Then deploy `site-manifest.json` with the Freebuff Sites tools. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.

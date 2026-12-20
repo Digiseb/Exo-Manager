@@ -314,6 +314,7 @@
             <span class="sr-only" data-i18n="Language">Language</span>
             <select id="lang-select-game" aria-label="Language" data-i18n-aria-label="Language"></select>
           </label>
+          <button id="open-guide" class="mini-btn" type="button" title="Open the game guide" data-i18n-title="Open the game guide" aria-label="Open the game guide" data-i18n-aria-label="Open the game guide"><svg class="icon" viewBox="0 0 24 24"><use href="#i-info"/></svg><span data-i18n="Guide">Guide</span></button>
           <button id="save-game" class="mini-btn" type="button" title="Save the current game" data-i18n-title="Save the current game"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="Save">Save</span></button>
           <button id="to-start" class="mini-btn" type="button" title="Back to the start page (the game is saved automatically)" data-i18n-title="Back to the start page (the game is saved automatically)"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-i18n="Start page">Start page</span></button>
         </span>
@@ -518,6 +519,16 @@
         <button id="tutorial-button" class="btn btn-ghost" type="button" data-i18n="To the tutorial">To the tutorial</button>
         <button id="to-start-end" class="btn btn-ghost" type="button" data-i18n="To start page">To start page</button>
       </div>
+    </div>
+  </div>
+
+  <div class="overlay guide-overlay" id="guide-overlay" hidden>
+    <div class="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title" tabindex="-1">
+      <div class="guide-head">
+        <h2 id="guide-title" data-i18n="Game guide">Game guide</h2>
+        <button id="guide-close" class="mini-btn" type="button" title="Close" data-i18n-title="Close" aria-label="Close" data-i18n-aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bad"/></svg><span data-i18n="Close">Close</span></button>
+      </div>
+      <div class="guide-body" id="guide-body" tabindex="0"></div>
     </div>
   </div>
 
