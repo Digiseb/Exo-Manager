@@ -1,0 +1,179 @@
+# Exo-Manager – Spielanleitung und Dokumentation
+
+Diese Anleitung beschreibt, wie du Exo-Manager spielst, welche Regeln gelten und wie die Oberfläche aufgebaut ist.
+
+## 1. Ziel des Spiels
+
+Du führst eine Kolonie auf einem fremden Planeten. Im Kampf gegen Hunger, Wassermangel, Sauerstoffmangel, Strommangel, Krankheiten und wilde Tiere wächst deine Siedlung von Runde zu Runde.
+
+- **Kampagne:** drei Missionen, die nacheinander freigeschaltet werden.
+  - **Landung** (Tutorial): Ziel 60 Bewohner, kleine Einführung in Gelände, Vorkommen und Anschlüsse.
+  - **Aufbruch:** Ziel 75 Bewohner, Start mit vorbereiteten Gebäuden und Zaun.
+  - **Beständigkeit:** Ziel 90 Bewohner, große Kolonie bei harten Bedingungen.
+- **Freies Spiel:** Sandkasten ohne Missionsziel. Ab 100 Bewohnern gilt das Ziel als erreicht, du kannst aber weiterbauen.
+- **Multiplayer:** 2–4 Spieler auf einem gemeinsamen Planeten. Nach 12 Runden gewinnt die größte Kolonie.
+
+Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist verloren, wenn kein Bewohner mehr lebt.
+
+## 2. Startseite
+
+Auf der Startseite legst du Name und Koloniename fest, wählst einen Planeten und startest die Kampagne oder das freie Spiel. Außerdem findest du dort:
+
+- **Konten:** Neuer Spieler anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg.
+- **Gespeicherte Spiele:** Autosave und bis zu 10 eigene Speicherplätze je Konto. Nach fast jeder Aktion speichert das Spiel automatisch. Mit „Speichern“ legst du einen eigenen Platz an.
+- **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
+- **Multiplayer:** Räume erstellen oder mit einem Raumcode beitreten. Multiplayer braucht den laufenden Server (`node server.js`).
+- **Sprache:** Umschaltung zwischen English, Deutsch, Français und Español, auch während des Spiels oben rechts.
+
+## 3. Die Planeten
+
+Jeder Planet hat ein eigenes Gelände, eigene Vorkommen und einen eigenen Wasserweg.
+
+| Planet | Atmosphäre | Wasser | Tiere | Besonderheiten |
+| --- | --- | --- | --- | --- |
+| Kepler-442 b | dünn, mit Sauerstoff | Eis | ja | Windräder laufen, Zaun nötig, ausgewogene Vorkommen |
+| Gaia-7 | atembar | Teiche | ja | Teichpumpen auf Teichfeldern, etwas reichere Vorkommen, weniger Krater |
+| Erebus-9 | dicht, ohne Sauerstoff | Tiefbrunnen | nein | Tiefbrunnenpumpen, viele Krater, reiche Erzvorkommen, kein Zaun nötig |
+| Nyx-4 | keine | Eis | nein | Windräder gesperrt, nur Solaranlagen liefern Strom, reiche Siliziumvorkommen, kein Zaun nötig |
+
+Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teich**. Krater sind immer gesperrt. Vorkommen sind **Erz**, **Silizium** und **Eis** (nur auf Eisplaneten). Jedes Vorkommen kann nur einmal bebaut werden und ist begrenzt.
+
+## 4. Steuerung
+
+- **Maus oder Finger:** Kategorie unten links wählen, dann eine Baukarte anklicken, dann ein Feld auf der Karte anklicken. Ein Klick auf ein bestehendes Gebäude öffnet die Gebäudeinfo.
+- **Abbrechen:** `Esc` oder erneuter Klick auf dieselbe Baukarte.
+- **Tastenkürzel:** `1` bis `6` wählen die Baukarten der geöffneten Kategorie. `N` startet die nächste Runde.
+- **Karte per Tastatur:** Mit `Tab` die Karte fokussieren, mit den Pfeiltasten den Cursor bewegen, mit `Eingabe` oder `Leertaste` auf dem Feld bauen oder auswählen.
+- Die Tastenkürzel wirken nur im laufenden Spiel und nicht, während du in einem Eingabefeld tippst.
+
+## 5. Ablauf einer Runde
+
+Eine Runde läuft in fester Reihenfolge ab, sobald du „Nächste Runde“ drückst oder `N` tippst:
+
+1. Gebäude produzieren und verbrauchen Rohstoffe, Energie und Wasser.
+2. Nahrung, Sauerstoff und Medizin werden verbraucht; Mangel senkt Zufriedenheit und Gesundheit.
+3. Ereignisse können eintreten (Tierangriffe, Infektionen, Glücksfälle).
+4. Geburten und Erwachsenwerden: Kinder werden nach 3 Runden erwachsen und gründen dann Familien.
+5. Wartung: Jedes zweite Gebäude bezahlt abwechselnd 1 Metall. Fehlt Metall, verschleißt das Gebäude und wird bei 0 % zur Ruine.
+6. Die Runde steigt um eins.
+
+Die **Prognose** und das **Gleichgewicht** rechts zeigen vor der Runde, was passieren wird. Die Hinweiszeile unter der Karte erklärt Fehler und Folgen.
+
+## 6. Rohstoffe und Anzeigen
+
+- **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde, jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
+- **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde. Mangel senkt Zufriedenheit und Gesundheit.
+- **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde. Wasser erreicht nur Bewohner in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
+- **Energie:** Die Basis liefert 20 Energie pro Runde. Bei Energiemangel arbeiten Anlagen mit halber Kraft.
+- **Medizin und Gesundheit:** Die Klinik stellt Medizin her und hebt die Gesundheit. Medizin schützt bei Infektionen.
+- **Erz, Silizium, Eis:** Werden in Minen und im Eisextraktor gefördert und in Schmelze, Halbleiterwerk und Wasserwerk verarbeitet.
+- **Metall und Halbleiter:** Baumaterial für fast alle Gebäude und für Reparaturen.
+- **Abwasser und Müll:** Abwasser entsteht durch Menschen und Wohnungen, Müll durch Menschen und laufende Anlagen. Zu viel Abwasser erhöht das Infektionsrisiko, zu viel Müll senkt die Hygiene.
+
+## 7. Gebäude
+
+Alle Gebäude brauchen eine Verbindung zur Basis, außer die Basis selbst. Gebäude direkt neben der Basis oder neben einem angeschlossenen Gebäude sind automatisch verbunden. Für Lücken verlegst du **Anschlussfelder** (2 Metall). Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam. Gebäude reichen den Anschluss weiter. Gebäude werden nie abgerissen; bei 0 % Zustand sind sie Ruinen und können repariert werden.
+
+Werte gelten pro Runde. „Mangel“ bedeutet Energiemangel (halbe Kraft).
+
+| Gebäude | Kosten | Arbeiter | Wirkung | Verbrauch | Gelände |
+| --- | --- | --- | --- | --- | --- |
+| Wohnhabitat | 6 Metall, 1 Halbleiter | 0 | +15 Energie, +10 Wohnraum, +2 Zufriedenheit | 1 O₂, 1 Wasser | Fels, Geröll |
+| Sauerstoff-Habitat | 6 Metall, 2 Halbleiter | 2 | +40 O₂ (Mangel: +20) | 6 Energie | Fels |
+| Gewächshaus | 5 Metall, 1 Halbleiter | 2 | +40 Nahrung, +3 O₂ (Mangel: +20, +0) | 10 Wasser, 6 Energie | Geröll, Sand |
+| Klinik & Labor | 8 Metall, 2 Halbleiter | 2 | +2 Medizin, +3 Gesundheit (Mangel: +0) | 4 Wasser, 4 Energie | Fels, Geröll |
+| Solaranlage | 4 Metall, 2 Halbleiter | 1 | +25 Energie | – | Sand, Geröll |
+| Windrad | 5 Metall, 1 Halbleiter | 1 | +20 Energie (nur mit Atmosphäre) | – | Fels, Geröll |
+| Erzmine | 6 Metall | 2 | +8 Erz (Mangel: +4) | 6 Energie | Fels, Geröll mit Erz |
+| Siliziumbruch | 6 Metall | 2 | +3 Silizium (Mangel: +2) | 6 Energie | Sand, Geröll mit Silizium |
+| Eisextraktor | 5 Metall | 2 | +4 Eis (Mangel: +2) | 6 Energie | Fels, Geröll mit Eis |
+| Schmelze | 6 Metall | 2 | bis 5 Durchläufe: 4 Erz → 6 Metall (Mangel: 2 Erz → 3 Metall) | 6 Energie | Fels, Geröll |
+| Halbleiterwerk | 8 Metall | 2 | bis 5 Durchläufe: 4 Silizium → 1 Halbleiter | 6 Energie | Fels, Geröll |
+| Wasserwerk | 6 Metall, 1 Halbleiter | 2 | bis 5 Durchläufe: +20 Wasser je Durchlauf (Mangel: +10); Eis: 2 Eis je Durchlauf; flüssige Planeten: 1 Durchlauf je Pumpe | 6 Energie | Fels, Geröll |
+| Tiefbrunnenpumpe | 5 Metall | 2 | liefert 1 Durchlauf Rohwasser für ein Wasserwerk | 6 Energie | Fels, Geröll, Sand (Erebus-9) |
+| Teichpumpe | 5 Metall | 2 | liefert 1 Durchlauf Rohwasser für ein Wasserwerk | 6 Energie | nur Teichfeld (Gaia-7) |
+| Kläranlage | 8 Metall, 1 Halbleiter | 2 | reinigt 120 Abwasser → 80 Wasser (Mangel: 60 → 40) | 6 Energie | Fels |
+| Recycling-Station | 8 Metall, 1 Halbleiter | 2 | reinigt 60 Müll → 2 Metall (Mangel: 30 Müll) | 6 Energie | Fels, Geröll |
+| Anschluss | 2 Metall | 0 | Weg, Kabel und Rohr auf einem Feld | – | kein Krater, kein Teich |
+| Sicherheitszaun | 4 Metall | 0 | schließt die Kolonie mit Zaunfeldern, Gebäuden und Feldrand | – | freies Feld oder Gebäude, kein Krater, kein Teich |
+
+Wartung: Jedes betriebsbereite Gebäude bezahlt alle zwei Runden 1 Metall. Ohne Metall steigt der Verschleiß. Reparatur kostet 1 Metall je angefangene 20 % fehlendem Zustand, höchstens 5 Metall.
+
+### Zaunregeln
+
+- Zaunfelder schließen sich an benachbarte Zaunfelder und an Gebäude an.
+- Ein Zaun auf einem Gebäude und ein Gebäude auf einem Zaunfeld sind erlaubt. Beides zählt als Mauer.
+- Ein Zaun, der am Feldrand endet, ist dort geschlossen.
+- Die Kolonie ist sicher, wenn Basis und alle Gebäude innerhalb eines geschlossenen Bereichs liegen und es noch freies Land außerhalb gibt. Ein einzelner Zaun an einer Ecke schließt nichts ab.
+- Auf Planeten ohne Tiere (Erebus-9, Nyx-4) wird kein Zaun gebraucht.
+
+## 8. Bevölkerung und Arbeitskräfte
+
+- **Wohnraum:** Die Basis bietet 50 Wohnplätze, jedes Wohnhabitat +10. Die Anzeige zeigt Belegung und Hygiene. 80–100 % der versorgten Kapazität gelten als optimal und bringen Zufriedenheit. Darüber ist Überbelegung und senkt Zufriedenheit, Gesundheit und Hygiene.
+- **Wasser und Wohnraum:** Ein nicht angeschlossenes Wohnhabitat zählt nicht als versorgt. Der Wasserbedarf der Bewohner richtet sich nach den versorgten Personen.
+- **Kinder und Geburten:** Erwachsene erhöhen den Geburtenfortschritt, wenn freier Wohnraum da ist. Bei vollem Wohnraum bleibt der Fortschritt bei höchstens 95 % stehen. Kinder werden nach 3 Runden erwachsen.
+- **Arbeitskräfte:** Jedes Gebäude braucht Arbeiter (siehe Tabelle). Reichen die Erwachsenen nicht für alle Arbeitsplätze, arbeiten alle Anlagen anteilig schwächer (Effizienz = Erwachsene ÷ Arbeitsplätze). Die Gebäudeinfo zeigt den tatsächlichen Ertrag und den Prozentwert.
+- **Müll und Hygiene:** Menschen und laufende Anlagen erzeugen Müll. Die Recycling-Station reinigt ihn. Über 100 Müll sinkt die Hygiene und damit die Gesundheit.
+
+## 9. Schwerpunkte
+
+Du wählst jederzeit einen Schwerpunkt. Er gilt sofort für die nächste Runde.
+
+| Schwerpunkt | Wirkung |
+| --- | --- |
+| Ausgeglichen | Keine Vor- oder Nachteile |
+| Versorgung | +2 Nahrung, +2 Wasser, +1 O₂ pro Runde |
+| Ausbau | +25 % Erz, Silizium, Eis, Metall und Halbleiter (aufgerundet) |
+| Sicherheit | +2 Gesundheit, Tierangriffe 2 Stufen schwächer, Infektionen brauchen 1 Medizin weniger (mindestens 1) |
+| Familie | +50 % Geburtenfortschritt, +1 Zufriedenheit pro Runde |
+
+## 10. Ereignisse
+
+Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält sie fern. Infektionen kosten Medizin und Gesundheit; Kliniken und Hygiene helfen. Glücksfälle bringen zusätzliche Rohstoffe. Die Missionen haben feste Ereignisse in bestimmten Runden; die Prognose zeigt, was in der aktuellen Runde droht.
+
+## 11. Multiplayer
+
+1. Server starten: `node server.js`, dann das Spiel über die Serveradresse öffnen (z. B. `http://localhost:3000`).
+2. Auf der Startseite unter „Multiplayer“ Namen eingeben, Planet und Spielerzahl (2–4) wählen und „Raum erstellen“ drücken. Du bekommst einen 5-stelligen Raumcode.
+3. Die anderen Spieler treten mit dem Raumcode bei.
+4. Der Host startet das Spiel.
+
+Regeln im Multiplayer:
+
+- Alle spielen auf demselben Planeten. Jedes Feld und jedes Vorkommen kann nur ein Spieler nutzen. Vorkommen haben einen gemeinsamen Vorrat und werden von allen Spielern zusammen abgebaut.
+- Jeder Spieler hat eine eigene Basis und einen eigenen Spielstand. Gebaut wird auf dem eigenen Zug, der Server prüft jede Aktion.
+- **Handel:** Biete Rohstoffe an oder nimm ein Angebot an. Pro Spieler sind bis zu 5 offene Angebote möglich.
+- **Runden:** Bist du fertig, drückst du „Bereit für die nächste Runde“. Die Runde beginnt, sobald alle bereit sind. Wer länger als 15 Sekunden kein Lebenszeichen sendet (z. B. weil der Browser geschlossen ist), gilt als bereit und blockiert die Runde nicht. Sind alle Spieler abwesend, läuft keine Runde weiter.
+- Nach 12 Runden endet das Spiel. Die Kolonie mit den meisten Bewohnern gewinnt.
+- Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen kannst du in denselben Raum zurückkehren, solange das Spiel läuft.
+
+## 12. Speichern und Konten
+
+- Das Spiel speichert automatisch nach jeder Aktion im Browser.
+- Mit „Speichern“ legst du zusätzlich einen eigenen Spielstand an (bis zu 10 Stück).
+- Konten sind lokal an den Browser gebunden: Benutzername und 8-stelliger Code (Format `XXXX-XXXX`). Der Code wird als Passwort behandelt und nur einmal angezeigt.
+- Multiplayer wird nicht im Browser gespeichert, sondern auf dem Server im Ordner `data/`.
+
+## 13. Tipps für den Start
+
+1. Baue zuerst ein Wohnhabitat für mehr Wohnraum und Zufriedenheit.
+2. Sorge für Strom (Solaranlage oder Windrad) und eine Wasserquelle mit Wasserwerk.
+3. Baue ein Gewächshaus für Nahrung und ein Sauerstoff-Habitat, bevor die Vorräte knapp werden.
+4. Verbinde Gebäude in einer Kette oder setze sie direkt nebeneinander.
+5. Halte Metall für Wartung und Reparaturen zurück.
+6. Baue auf Planeten mit Tieren einen geschlossenen Zaun um Basis und alle Gebäude, bevor die ersten Tierangriffe kommen.
+7. Prüfe vor jeder Runde die Prognose und die Hinweiszeile.
+
+## 14. Technischer Aufbau (für Entwickler)
+
+- `js/logic.js` enthält Regeln und Berechnungen und läuft auch in Node (für Server und Tests).
+- `js/render.js` zeichnet die Karte. Langsame Animationen laufen über einen Timer statt über jeden Frame.
+- `js/main.js` verbindet Oberfläche, Eingabe, Spielstand und Multiplayer.
+- `server.js` nutzt nur Node-Bordmittel (`http`, `fs`, `path`, `crypto`) und liefert Sicherheits-Header inklusive Content-Security-Policy.
+- Multiplayer-Endpunkte: `/api/mp/ping`, `/api/mp/rooms`, `/api/mp/rooms/<CODE>/join|start|action|leave|state|events`. Nachrichten für Live-Aktualisierung laufen über Server-Sent Events (Stream), das Token geht im `Authorization`-Header mit.
+- Speicherort der Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
+- Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
+
+## 15. Lizenz
+
+Exo-Manager – Copyright © 2026 Digiseb. Freie Software unter der GNU General Public License, Version 3 (`GPL-3.0-only`). Siehe [`LICENSE`](../LICENSE).

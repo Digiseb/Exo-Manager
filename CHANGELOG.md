@@ -1,0 +1,56 @@
+# Changelog
+
+Alle wichtigen Änderungen an Exo-Manager stehen in dieser Datei.
+
+Das Projekt folgt [Semantic Versioning](https://semver.org/lang/de/): `MAJOR.MINOR.PATCH`.
+Jede Änderung erhöht die Version in [`VERSION`](VERSION), bekommt einen Eintrag hier und einen Git-Tag `vMAJOR.MINOR.PATCH`.
+Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible Änderungen `MAJOR`.
+
+## [Unreleased]
+
+Noch keine Änderungen.
+
+## [1.0.0] – 2026-12-20
+
+Erste versionierte Ausgabe von Exo-Manager.
+
+### Hinzugefügt
+
+- Browser-Aufbauspiel mit Canvas-Karte (16 × 12 Felder), Rundenlogik und Speicherung im Browser.
+- Vier Planeten mit eigener Optik, eigenem Wasserweg und eigenen Vorkommen: Kepler-442 b (Eis), Gaia-7 (Teiche), Erebus-9 (Tiefbrunnen), Nyx-4 (Eis, keine Atmosphäre).
+- Kampagne mit drei Missionen (Landung, Aufbruch, Beständigkeit) und freies Spiel als Sandkasten.
+- Gebäude: Wohnhabitat, Sauerstoff-Habitat, Gewächshaus, Klinik & Labor, Solaranlage, Windrad, Erzmine, Siliziumbruch, Eisextraktor, Schmelze, Halbleiterwerk, Wasserwerk, Tiefbrunnenpumpe, Teichpumpe, Kläranlage, Recycling-Station, Anschluss und Zaun.
+- Schwerpunkte (ausgeglichen, Versorgung, Ausbau, Sicherheit, Familie).
+- Bevölkerung mit Wohnraum, optimaler Belegung, Überbelegung, Kindern, Geburten und Arbeitskräften.
+- Arbeitskräfte-Effizienz über alle Arbeitsplätze, Müll und Hygiene, Abwasser, Medizin, Gesundheit und Zufriedenheit.
+- Zufallsereignisse (Tierangriffe, Infektionen, Glücksfälle) und feste Ereignisse in Missionen.
+- Zaunregeln: Gebäude wirken als Zaunmauer, Zaun auf Gebäuden und am Feldrand schließt die Kolonie.
+- Wartung und Verschleiß alle zwei Runden; Reparatur in der Gebäudeinfo, Ruinen.
+- Benutzerkonten mit Benutzername und persönlichem Code (lokal im Browser), bis zu 10 Speicherplätze und Autosave.
+- Multiplayer über `server.js`: 2–4 Spieler auf einem Planeten, 5-stelliger Raumcode, gemeinsame Vorkommen, Ressourcenhandel, 12 Runden.
+- Vier Sprachen: English, Deutsch, Français, Español.
+- Tastaturbedienung der Karte, Tastenkürzel 1–6 für Baukarten, `N` für die nächste Runde, Fokusführung, reduzierte Bewegung.
+- Sicherheits-Header und Content-Security-Policy im Server, Token nur im Authorization-Header.
+
+### Geändert
+
+- Wasserwerk verarbeitet bis zu 5 Durchläufe pro Runde (Eis oder Pumpen); Pumpen liefern Rohwasser für das Wasserwerk.
+- Halbleiter sind knapp: Siliziumbruch liefert 3 Silizium, das Halbleiterwerk braucht 4 Silizium je Halbleiter.
+- Erzmine liefert 6 Erz pro Runde; Wasserwerk und Pumpen liefern 10 Wasser je Durchlauf, später auf 20 erhöht.
+- Gebäudepanel zeigt tatsächliche Erträge mit Arbeitskräfte-Effizienz und Durchläufen.
+- Wasserbedarf der Bewohner richtet sich nach den versorgten Personen, nicht nach der Wohnfläche.
+- Lizenz auf GNU GPL v3 umgestellt (SPDX `GPL-3.0-only`), Copyright © 2026 Digiseb.
+
+### Behoben
+
+- Ein einzelner Zaun an einer Feldecke schließt die Kolonie nicht mehr.
+- Tastenkürzel wirken nicht mehr auf ein verstecktes Spiel auf der Startseite.
+- Server stürzt nicht mehr bei Pfaden mit Null-Byte ab (`/%00`).
+- Prototyp-Schlüssel wie `__proto__` oder `toString` werden als Werkzeug und Fokus abgelehnt.
+- Geländeerzeugung überschreibt feste Startfelder der Missionen nicht mehr.
+- Die Arbeitskräfte-Effizienz wird im Gebäudepanel nicht mehr doppelt angewendet.
+- Ein Zaun lässt sich auf einer Teichpumpe setzen.
+- Die sechste Industriekarte hat die Taste `6`.
+- Offline-Spieler blockieren den Rundenfortschritt im Multiplayer nicht mehr dauerhaft.
+- Speicherstände mit ungültigen Werten werden beim Laden bereinigt; defekte Fokuswerte werden zurückgesetzt.
+- Fokusverlust nach dem Reparieren, veraltete Sprachlisten im Handel, doppelte Tastenwiederholung und weitere Punkte aus dem Code-Review behoben.
