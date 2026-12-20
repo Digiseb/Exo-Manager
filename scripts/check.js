@@ -20,7 +20,7 @@ const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const failures = [];
-const stats = { files: 0, packs: 0, keys: 0, used: 0, guides: 0 };
+const stats = { files: 0, packs: 0, keys: 0, loadTests: 0, used: 0, guides: 0 };
 
 function fail(group, message) {
   failures.push('[' + group + '] ' + message);
@@ -369,10 +369,125 @@ else {
 }
 
 // ---------------------------------------------------------------------------
+// 7. Sprachwahl und Nachladen (automatischer Test mit simuliertem Browser)
+// ---------------------------------------------------------------------------
+
+function wait(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+
+// Baut eine frische i18n-Umgebung mit gefälschtem Dokument. script-Tags werden
+// wie im Browser geladen: js/lang/<code>.js wird ausgeführt, oder onerror bei Fehler.
+function createLoaderEnv(failures) {
+  const requests = [];
+  const consoleErrors = [];
+  const env = { requests: requests, consoleErrors: consoleErrors };
+  const sandbox = {
+    document: {
+      createElement: function () { return { src: '', async: false, onload: null, onerror: null }; },
+      head: { appendChild: function (script) {
+        requests.push(script.src);
+        const match = /^js\/lang\/([a-z]+)\.js(?:\?v=.*)?$/.exec(script.src);
+        const code = match ? match[1] : '';
+        setTimeout(function () {
+          if (!code || failures.indexOf(code) !== -1) {
+            if (typeof script.onerror === 'function') script.onerror();
+            return;
+          }
+          const file = 'js/lang/' + code + '.js';
+          if (!exists(file)) {
+            consoleErrors.push('Sprachdatei fehlt: ' + file);
+            if (typeof script.onerror === 'function') script.onerror();
+            return;
+          }
+          try {
+            vm.runInContext(read(file), sandbox, { filename: file });
+          } catch (error) {
+            consoleErrors.push(file + ': ' + error.message);
+            if (typeof script.onerror === 'function') script.onerror();
+            return;
+          }
+          if (typeof script.onload === 'function') script.onload();
+        }, 0);
+      } },
+      documentElement: { appendChild: function () {} },
+    },
+    localStorage: { getItem: function () { return null; }, setItem: function () {}, removeItem: function () {} },
+    console: {
+      log: function () {}, info: function () {}, debug: function () {},
+      warn: function () { consoleErrors.push('warn: ' + Array.prototype.join.call(arguments, ' ')); },
+      error: function () { consoleErrors.push('error: ' + Array.prototype.join.call(arguments, ' ')); },
+    },
+    setTimeout: setTimeout,
+    clearTimeout: clearTimeout,
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(read('js/i18n.js'), sandbox, { filename: 'js/i18n.js' });
+  env.i18n = sandbox.Exo && sandbox.Exo.i18n;
+  env.loadedLangs = function () { return env.i18n.LANGS.map(function (l) { return l.id; }).filter(function (id) { return env.i18n.isLoaded(id); }); };
+  return env;
+}
+
+async function runLanguageLoadTests() {
+  // Test 1: Beim Start wird nur das gewählte Sprachpaket angefordert.
+  const boot = createLoaderEnv([]);
+  if (!boot.i18n) { fail('load', 'i18n.js lässt sich in der Testumgebung nicht laden.'); return; }
+  const startLang = boot.i18n.normalizeLanguage('de');
+  const loadedStart = await boot.i18n.loadOrFallback(startLang, 'test');
+  boot.i18n.setLanguage(loadedStart);
+  stats.loadTests += 1;
+  if (loadedStart !== 'de') fail('load', 'Start: erwartet de, erhalten ' + JSON.stringify(loadedStart));
+  if (!sameList(boot.requests, ['js/lang/de.js?v=test'])) fail('load', 'Start: es wurde nicht nur de angefordert: ' + JSON.stringify(boot.requests));
+  if (!sameList(boot.loadedLangs(), ['de'])) fail('load', 'Start: geladen sind nicht nur de: ' + JSON.stringify(boot.loadedLangs()));
+  if (boot.i18n.t('Read the game guide') !== 'Spielanleitung lesen') fail('load', 'Start: deutscher Text fehlt: ' + JSON.stringify(boot.i18n.t('Read the game guide')));
+  if (boot.consoleErrors.length) fail('load', 'Start: Konsolenfehler: ' + boot.consoleErrors.join(' | '));
+
+  // Test 2: Ein Wechsel lädt nur das neue Paket nach, ohne Konsolenfehler.
+  const beforeSwitch = boot.requests.length;
+  const switched = await boot.i18n.loadOrFallback('ru', 'test');
+  boot.i18n.setLanguage(switched);
+  stats.loadTests += 1;
+  const added = boot.requests.slice(beforeSwitch);
+  if (switched !== 'ru') fail('load', 'Wechsel: erwartet ru, erhalten ' + JSON.stringify(switched));
+  if (!sameList(added, ['js/lang/ru.js?v=test'])) fail('load', 'Wechsel: es wurde nicht nur ru nachgeladen: ' + JSON.stringify(added));
+  if (!sameList(boot.loadedLangs().sort(), ['de', 'ru'])) fail('load', 'Wechsel: geladen sind nicht de und ru: ' + JSON.stringify(boot.loadedLangs()));
+  if (boot.i18n.t('{n} inhabitants', { n: 2 }) !== '2 жителя') fail('load', 'Wechsel: russische Pluralform fehlt: ' + JSON.stringify(boot.i18n.t('{n} inhabitants', { n: 2 })));
+  if (boot.consoleErrors.length) fail('load', 'Wechsel: Konsolenfehler: ' + boot.consoleErrors.join(' | '));
+
+  // Test 3: Ein absichtlich fehlschlagender Ladevorgang fällt auf Englisch zurück.
+  const fallback = createLoaderEnv(['fr']);
+  const first = await fallback.i18n.loadOrFallback('de', 'test');
+  if (first !== 'de') fail('load', 'Fallback-Vorbereitung: de wurde nicht geladen.');
+  const beforeFail = fallback.requests.length;
+  const resolved = await fallback.i18n.loadOrFallback('fr', 'test');
+  fallback.i18n.setLanguage(resolved);
+  stats.loadTests += 1;
+  const failRequests = fallback.requests.slice(beforeFail);
+  if (resolved !== 'en') fail('load', 'Fallback: erwartet en, erhalten ' + JSON.stringify(resolved));
+  if (!sameList(failRequests, ['js/lang/fr.js?v=test', 'js/lang/en.js?v=test'])) fail('load', 'Fallback: unerwartete Anforderungen: ' + JSON.stringify(failRequests));
+  if (fallback.i18n.isLoaded('fr')) fail('load', 'Fallback: fr darf nicht als geladen gelten.');
+  if (!fallback.i18n.isLoaded('en')) fail('load', 'Fallback: englisches Paket wurde nicht geladen.');
+  if (fallback.i18n.t('{n} inhabitants', { n: 1 }) !== '1 inhabitant') fail('load', 'Fallback: englischer Text fehlt: ' + JSON.stringify(fallback.i18n.t('{n} inhabitants', { n: 1 })));
+  if (fallback.consoleErrors.length) fail('load', 'Fallback: Konsolenfehler: ' + fallback.consoleErrors.join(' | '));
+
+  // Test 4: Auch ein Fehlschlag direkt beim Start fällt auf Englisch zurück.
+  const bootFail = createLoaderEnv(['ar']);
+  const startFallback = await bootFail.i18n.loadOrFallback('ar', 'test');
+  bootFail.i18n.setLanguage(startFallback);
+  stats.loadTests += 1;
+  if (startFallback !== 'en') fail('load', 'Start-Fallback: erwartet en, erhalten ' + JSON.stringify(startFallback));
+  if (!sameList(bootFail.requests, ['js/lang/ar.js?v=test', 'js/lang/en.js?v=test'])) fail('load', 'Start-Fallback: unerwartete Anforderungen: ' + JSON.stringify(bootFail.requests));
+  if (bootFail.i18n.t('Read the game guide') !== 'Read the game guide') fail('load', 'Start-Fallback: englischer Text fehlt: ' + JSON.stringify(bootFail.i18n.t('Read the game guide')));
+  if (bootFail.consoleErrors.length) fail('load', 'Start-Fallback: Konsolenfehler: ' + bootFail.consoleErrors.join(' | '));
+}
+
+// ---------------------------------------------------------------------------
 // Ergebnis
 // ---------------------------------------------------------------------------
 
-failures.forEach(function (line) { console.log('FAIL ' + line); });
-console.log('check: files=' + stats.files + ' packs=' + stats.packs + ' keys=' + stats.keys + ' plurals=' + pluralKeys + ' used=' + stats.used +
-  ' guides=' + stats.guides + ' fail=' + failures.length);
-process.exit(failures.length ? 1 : 0);
+runLanguageLoadTests().catch(function (error) {
+  fail('load', 'Test abgebrochen: ' + (error && error.message ? error.message : String(error)));
+}).then(function () {
+  failures.forEach(function (line) { console.log('FAIL ' + line); });
+  console.log('check: files=' + stats.files + ' packs=' + stats.packs + ' keys=' + stats.keys + ' plurals=' + pluralKeys +
+    ' loadtests=' + stats.loadTests + ' used=' + stats.used + ' guides=' + stats.guides + ' fail=' + failures.length);
+  process.exit(failures.length ? 1 : 0);
+});

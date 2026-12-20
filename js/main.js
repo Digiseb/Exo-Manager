@@ -17,7 +17,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.20.0';
+  const APP_VERSION = '1.20.1';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -748,13 +748,14 @@
   }
 
   // Sprache wechseln: Paket bei Bedarf nachladen, dann alle Texte neu beschriften.
+  // Schlägt das Laden fehl, wechselt das Spiel auf Englisch.
   let languageRequest = 0;
   function changeLanguage(id) {
     const target = T.normalizeLanguage(id);
     const ticket = ++languageRequest;
     if (T.isLoaded(target)) return applyLanguage(target);
-    T.load(target, APP_VERSION).then(function (ok) {
-      if (ok && ticket === languageRequest) applyLanguage(target);
+    T.loadOrFallback(target, APP_VERSION).then(function (lang) {
+      if (ticket === languageRequest) applyLanguage(lang);
     });
     return target;
   }
@@ -2654,10 +2655,10 @@
 
     // Sprache aus Profil, Speicher oder Browser übernehmen, nur dieses Paket laden und feste Texte übersetzen.
     const initialLang = T.normalizeLanguage(profile.lang || T.detectLanguage());
-    const finishInit = function () {
-      T.setLanguage(initialLang);
-      if (profile.lang !== initialLang) {
-        profile.lang = initialLang;
+    const finishInit = function (lang) {
+      T.setLanguage(lang);
+      if (profile.lang !== lang) {
+        profile.lang = lang;
         profile = P.saveProfile(profile);
       }
       T.apply(document);
@@ -2683,8 +2684,8 @@
       });
       fitCanvas();
     };
-    // Bei Ladefehler startet das Spiel mit den englischen Texten aus dem Code weiter.
-    T.load(initialLang, APP_VERSION).then(finishInit, finishInit);
+    // Bei Ladefehler startet das Spiel auf Englisch (loadOrFallback).
+    T.loadOrFallback(initialLang, APP_VERSION).then(function (lang) { finishInit(lang); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

@@ -131,6 +131,16 @@
     return pending[id];
   }
 
+  // Lädt die Sprache; schlägt das fehl, fällt es auf Englisch zurück.
+  function loadOrFallback(lang, version) {
+    const id = normalizeLanguage(lang);
+    return load(id, version).then(function (ok) {
+      if (ok) return id;
+      if (id === 'en') return 'en';
+      return load('en', version).then(function () { return 'en'; }, function () { return 'en'; });
+    });
+  }
+
   function getLanguage() { return current; }
 
   function isRtl(lang) {
@@ -266,7 +276,7 @@
   }
 
   return {
-    LANGS, STORAGE_KEY, add, isLoaded, load, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
+    LANGS, STORAGE_KEY, add, isLoaded, load, loadOrFallback, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
     t, has, apply, formatWhen, formatNumber, onChange, coverage, pluralCategory,
   };
 });

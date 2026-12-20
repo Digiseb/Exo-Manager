@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js`. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.20.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.20.1`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -108,7 +108,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 - Texte mit Zahlen können statt eines Textes ein Pluralobjekt `{ one, few, many, other, … }` sein. `js/i18n.js` wählt die Form mit `Intl.PluralRules` nach der Zahl in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
-- `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel und Platzhalter sowie die Struktur aller 26 Anleitungen. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
+- `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel, Pluralformen und Platzhalter sowie die Struktur aller 26 Anleitungen. Ein automatischer Test mit simuliertem Browser prüft das Nachladen der Sprachpakete: nur das gewählte Paket beim Start, nur das neue Paket beim Wechsel, Rückfall auf Englisch bei einem Fehler und keine Konsolenfehler. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
 
 ### Veröffentlichung
@@ -161,7 +161,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.20.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.20.1`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -257,7 +257,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 - Texts with numbers can be a plural object `{ one, few, many, other, … }` instead of a string. `js/i18n.js` picks the form with `Intl.PluralRules` from the number in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
-- `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys and placeholders and the structure of all 26 guides. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
+- `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys, plural forms and placeholders and the structure of all 26 guides. An automatic test with a simulated browser checks language pack loading: only the selected pack at start, only the new pack on a switch, fallback to English on a failed load and no console errors. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
 - Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.
 
 ### Deployment

@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.20.1] – 2026-12-20
+
+### Geändert
+- Schlägt das Laden eines Sprachpakets fehl, wechselt das Spiel jetzt auf Englisch (mit `lang="en"` und englischen Texten) statt auf der alten oder einer unvollständigen Sprache stehen zu bleiben.
+- `scripts/check.js` testet automatisch mit simuliertem Browser: Beim Start wird nur das gewählte Sprachpaket geladen, ein Sprachwechsel lädt nur das neue Paket nach, ein absichtlich fehlschlagender Ladevorgang fällt auf Englisch zurück, und es gibt keine Konsolenfehler.
+
 ## [1.20.0] – 2026-12-20
 
 ### Neu

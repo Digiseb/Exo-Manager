@@ -1,4 +1,4 @@
-/* Exo-Manager 1.20.0 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
+/* Exo-Manager 1.20.1 – gebündelte Browser-Skripte (erzeugt von scripts/build.js) */
 /* ---- js/i18n.js ---- */
 /*
  * Exo-Manager – Sprachen (i18n)
@@ -131,6 +131,16 @@
       (doc.head || doc.documentElement).appendChild(script);
     });
     return pending[id];
+  }
+
+  // Lädt die Sprache; schlägt das fehl, fällt es auf Englisch zurück.
+  function loadOrFallback(lang, version) {
+    const id = normalizeLanguage(lang);
+    return load(id, version).then(function (ok) {
+      if (ok) return id;
+      if (id === 'en') return 'en';
+      return load('en', version).then(function () { return 'en'; }, function () { return 'en'; });
+    });
   }
 
   function getLanguage() { return current; }
@@ -268,7 +278,7 @@
   }
 
   return {
-    LANGS, STORAGE_KEY, add, isLoaded, load, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
+    LANGS, STORAGE_KEY, add, isLoaded, load, loadOrFallback, getLanguage, setLanguage, normalizeLanguage, detectLanguage, langLabel, isRtl,
     t, has, apply, formatWhen, formatNumber, onChange, coverage, pluralCategory,
   };
 });
@@ -5761,7 +5771,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.20.0';
+  const APP_VERSION = '1.20.1';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -6492,13 +6502,14 @@
   }
 
   // Sprache wechseln: Paket bei Bedarf nachladen, dann alle Texte neu beschriften.
+  // Schlägt das Laden fehl, wechselt das Spiel auf Englisch.
   let languageRequest = 0;
   function changeLanguage(id) {
     const target = T.normalizeLanguage(id);
     const ticket = ++languageRequest;
     if (T.isLoaded(target)) return applyLanguage(target);
-    T.load(target, APP_VERSION).then(function (ok) {
-      if (ok && ticket === languageRequest) applyLanguage(target);
+    T.loadOrFallback(target, APP_VERSION).then(function (lang) {
+      if (ticket === languageRequest) applyLanguage(lang);
     });
     return target;
   }
@@ -8398,10 +8409,10 @@
 
     // Sprache aus Profil, Speicher oder Browser übernehmen, nur dieses Paket laden und feste Texte übersetzen.
     const initialLang = T.normalizeLanguage(profile.lang || T.detectLanguage());
-    const finishInit = function () {
-      T.setLanguage(initialLang);
-      if (profile.lang !== initialLang) {
-        profile.lang = initialLang;
+    const finishInit = function (lang) {
+      T.setLanguage(lang);
+      if (profile.lang !== lang) {
+        profile.lang = lang;
         profile = P.saveProfile(profile);
       }
       T.apply(document);
@@ -8427,8 +8438,8 @@
       });
       fitCanvas();
     };
-    // Bei Ladefehler startet das Spiel mit den englischen Texten aus dem Code weiter.
-    T.load(initialLang, APP_VERSION).then(finishInit, finishInit);
+    // Bei Ladefehler startet das Spiel auf Englisch (loadOrFallback).
+    T.loadOrFallback(initialLang, APP_VERSION).then(function (lang) { finishInit(lang); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
