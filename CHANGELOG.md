@@ -10,6 +10,19 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.22.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Linux-AppImage `Exo-Manager-<Version>-x86_64.AppImage`: eine einzelne Datei, die das Spiel in einem eigenen Fenster öffnet. Node.js muss auf dem Rechner nicht installiert sein.
+- Desktop-Hülle in `desktop/` (Electron): `desktop/main.js` startet den mitgelieferten `server.js` auf `127.0.0.1` an einem freien Port, legt die Multiplayer-Daten im App-Profil ab und öffnet das Spiel im Fenster. Links nach außen öffnen im Standardbrowser; eine zweite Instanz holt das laufende Fenster nach vorn.
+- `scripts/build-appimage.js` kopiert die Spieldateien nach `desktop/game`, gleicht die Version in `desktop/package.json` an und baut die AppImage mit electron-builder.
+- `scripts/check.js` prüft zusätzlich `desktop/main.js` und die Version in `desktop/package.json`.
+
+### Geändert
+
+- README nennt die AppImage als Startweg für Linux (Deutsch und Englisch).
+
 ## [1.21.1] – 2026-12-20
 
 ### Geändert

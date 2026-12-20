@@ -1,2 +1,5 @@
 data/
 site-assets/
+desktop/node_modules/
+desktop/game/
+desktop/dist/

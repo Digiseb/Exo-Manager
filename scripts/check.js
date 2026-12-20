@@ -74,7 +74,7 @@ function decodeHtml(text) {
 // 1. Syntax
 // ---------------------------------------------------------------------------
 
-const jsFiles = ['server.js', 'worker.js'].concat(listJs('js'), listJs('scripts'));
+const jsFiles = ['server.js', 'worker.js'].concat(listJs('js'), listJs('scripts'), exists('desktop/main.js') ? ['desktop/main.js'] : []);
 jsFiles.forEach(function (rel) {
   stats.files += 1;
   const res = spawnSync(process.execPath, ['--check', path.join(ROOT, rel)], { encoding: 'utf8' });
@@ -340,6 +340,18 @@ let gm;
 while ((gm = langRe.exec(html))) htmlLangs.push(gm[1]);
 if (!sameList(htmlLangs, langIds)) {
   fail('consistency', 'index.html: Sprachknöpfe (data-lang) stimmen nicht mit LANGS überein (' + htmlLangs.length + ' statt ' + langIds.length + ').');
+}
+
+if (exists('desktop/package.json')) {
+  try {
+    const desktopPkg = JSON.parse(read('desktop/package.json'));
+    const version = read('VERSION').trim();
+    if (desktopPkg.version !== version) {
+      fail('consistency', 'desktop/package.json: Version ist ' + JSON.stringify(desktopPkg.version) + ', erwartet ' + JSON.stringify(version) + '.');
+    }
+  } catch (error) {
+    fail('consistency', 'desktop/package.json lässt sich nicht lesen: ' + error.message);
+  }
 }
 
 const profileSrc = read('js/profile.js');

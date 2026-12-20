@@ -1,0 +1,54 @@
+{
+  "name": "exo-manager-desktop",
+  "productName": "Exo-Manager",
+  "version": "1.22.0",
+  "description": "Exo-Manager – Aufbau- und Koloniespiel als Linux-App",
+  "author": "Digiseb",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "homepage": "https://github.com/Digiseb/Exo-Manager",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Digiseb/Exo-Manager.git"
+  },
+  "desktopName": "exo-manager.desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "de.digiseb.exo-manager",
+    "productName": "Exo-Manager",
+    "artifactName": "Exo-Manager-${version}-${arch}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "game",
+        "to": "game"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game",
+      "executableName": "exo-manager",
+      "syncDesktopName": true,
+      "icon": "icon.png",
+      "synopsis": "Aufbau- und Koloniespiel",
+      "description": "Exo-Manager ist ein Aufbau- und Koloniespiel. Die App startet den lokalen Spielserver und öffnet das Spiel in einem eigenen Fenster."
+    }
+  }
+}
