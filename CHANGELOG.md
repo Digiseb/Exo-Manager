@@ -10,6 +10,20 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.5.0] – 2026-12-20
+
+### Hinzugefügt
+
+- Barrierefreiheit nach WCAG-Grundsätzen (orientiert am Leitfaden von Aktion Mensch): Sprunglink zum Hauptinhalt, sichtbarer Fokus für alle Bedienelemente, Tastatursteuerung für Planetwahl (Pfeiltasten) und Baukategorien (Pfeiltasten, Home/End), beschriftete Fortschrittsbalken, Screenreader-Hilfe für die Karte mit Feldansage bei Tastaturfokus, beschriftete Mengenfelder im Handel und `aria-label` für reine Symbolknöpfe.
+- Mobile: Die Bauleiste steht direkt unter der Karte; Bilanz und Seitenleiste folgen danach. Größere Schrift, größere Touch-Ziele, zwei Baukarten pro Zeile (eine auf sehr schmalen Geräten) und 16-px-Eingabefelder gegen automatischen Zoom.
+- Reduzierte Bewegung: Auch die Start-Landeanimation wird bei `prefers-reduced-motion` übersprungen.
+
+### Geändert
+
+- Kontraste und Lesbarkeit verbessert: hellere Platzhalter, weniger Transparenz bei gesperrten oder erledigten Einträgen, Fokusrahmen auch für Links und Formularfelder.
+- Die Bauleiste liegt jetzt im Hauptbereich (`main`), damit die Landmarke auf Mobilgeräten erhalten bleibt.
+- Anleitungen in vier Sprachen um Screenreader-, Tastatur- und Mobil-Hinweise ergänzt.
+
 ## [1.4.0] – 2026-12-20
 
 ### Hinzugefügt

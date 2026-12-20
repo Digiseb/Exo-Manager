@@ -48,6 +48,8 @@ Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teic
 - **Abbrechen:** `Esc` oder erneuter Klick auf dieselbe Baukarte.
 - **Tastenkürzel:** `1` bis `6` wählen die Baukarten der geöffneten Kategorie. `N` startet die nächste Runde.
 - **Karte per Tastatur:** Mit `Tab` die Karte fokussieren, mit den Pfeiltasten den Cursor bewegen, mit `Eingabe` oder `Leertaste` auf dem Feld bauen oder auswählen.
+- **Screenreader und Fokus:** Mit `Tab` erreichst du alle Knöpfe, Felder und die Karte; der erste Fokus ist „Zum Hauptinhalt springen“. Sichtbare Fokusrahmen zeigen die aktuelle Position. Fortschrittsbalken, Statusmeldungen und das Feld unter dem Karten-Cursor sind für Screenreader ausgezeichnet. Planet und Baukategorien lassen sich mit den Pfeiltasten wechseln.
+- **Mobil:** Auf schmalen Bildschirmen steht die Bauleiste direkt unter der Karte; Bilanz und Seitenleiste folgen darunter. Schriften und Schaltflächen sind größer für bessere Lesbarkeit und Bedienung mit dem Finger.
 - Die Tastenkürzel wirken nur im laufenden Spiel und nicht, während du in einem Eingabefeld tippst.
 
 ## 5. Ablauf einer Runde

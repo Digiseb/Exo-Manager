@@ -10,7 +10,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken, keine Schriftarten von außen und keine Build-Werkzeuge.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.4.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.5.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** English, Deutsch, Français, Español
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -46,6 +46,7 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
 - Drei Spielmodi für freies Spiel und Multiplayer: Schnell (8 Runden), Standard (16 Runden) und Schwer (24 Runden) mit eigenen Startvorräten und eigenem Verbrauch.
 - Spielanleitung direkt im Spiel: Der Knopf „Anleitung“ oben im Header öffnet die Anleitung in der gewählten Sprache.
+- Barrierefreie Bedienung: Tastatur- und Screenreader-Unterstützung, sichtbarer Fokus, Sprung zum Hauptinhalt, beschriftete Fortschrittsbalken und Formulare sowie größere Schrift und Touch-Ziele auf Mobilgeräten. Die Bauleiste steht mobil direkt unter der Karte.
 - 16 Gebäude, Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
 - Bevölkerung mit Wohnraum, Geburten, Arbeitskräften, Überbelegung und Hygiene.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
@@ -153,7 +154,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries, no external fonts and no build tools.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.4.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.5.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** English, Deutsch, Français, Español
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -189,6 +190,7 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 - Campaign with three missions and free play (sandbox).
 - Three game modes for free play and multiplayer: Fast (8 rounds), Standard (16 rounds) and Hard (24 rounds) with their own starting resources and consumption.
 - Game guide directly in the game: the "Guide" button at the top of the header opens the guide in the selected language.
+- Accessible controls: keyboard and screen reader support, visible focus, skip link to the main content, labelled progress bars and forms, and larger text and touch targets on mobile. On mobile, the build bar sits directly below the map.
 - 16 buildings, connections and fence; buildings connect automatically when they stand next to each other.
 - Population with housing, births, workers, overcrowding and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.

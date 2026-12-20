@@ -277,8 +277,10 @@
 
   function renderCategories() {
     el.catTabs.innerHTML = L.CATEGORIES.map(function (cat) {
-      return '<button type="button" class="cat-btn' + (cat.id === activeCategory ? ' is-active' : '') + '" data-category="' + cat.id + '" role="tab" aria-selected="' + (cat.id === activeCategory) + '">' + escapeHtml(tr(cat.name)) + '</button>';
+      const active = cat.id === activeCategory;
+      return '<button type="button" id="cat-tab-' + cat.id + '" class="cat-btn' + (active ? ' is-active' : '') + '" data-category="' + cat.id + '" role="tab" aria-selected="' + active + '" aria-controls="build-cards" tabindex="' + (active ? '0' : '-1') + '">' + escapeHtml(tr(cat.name)) + '</button>';
     }).join('');
+    if (el.buildCards) el.buildCards.setAttribute('aria-labelledby', 'cat-tab-' + activeCategory);
   }
 
   function connectionLabel(id) {
@@ -326,6 +328,8 @@
     renderBuildCards();
     scheduleDraw();
     if (fromUser) {
+      const tab = el.catTabs.querySelector('[data-category="' + categoryId + '"]');
+      if (tab) tab.focus();
       const cat = L.CATEGORIES.find(function (c) { return c.id === categoryId; });
       setHint('info', tr('Category "{name}" opened.', { name: tr(cat.name) }), tr('Pick a building and click an empty tile on the map.'));
     }
@@ -783,6 +787,7 @@
   // Startanimation: Landekapsel auf der Basis (nur bei neuen Spielen, nicht beim Laden).
   function startLandingAnimation() {
     if (!state) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     landing = { start: (typeof performance !== 'undefined' ? performance.now() : Date.now()), x: state.base.x, y: state.base.y };
     scheduleDraw();
   }
@@ -854,7 +859,7 @@
   function renderPlanets() {
     el.planetCards.innerHTML = L.PLANETS.map(function (planet) {
       const selected = planet.id === profile.planetId;
-      return '<button type="button" class="planet-card' + (selected ? ' is-selected' : '') + '" data-planet="' + planet.id + '" role="radio" aria-checked="' + selected + '" style="--planet:' + planet.color + '">' +
+      return '<button type="button" class="planet-card' + (selected ? ' is-selected' : '') + '" data-planet="' + planet.id + '" role="radio" aria-checked="' + selected + '" tabindex="' + (selected ? '0' : '-1') + '" style="--planet:' + planet.color + '">' +
         '<span class="planet-visual" aria-hidden="true"><span class="planet-orb"></span></span>' +
         '<span class="planet-info">' +
           '<span class="planet-name">' + escapeHtml(planet.name) + '</span>' +
@@ -1669,8 +1674,11 @@
   function setBar(id, pct, low) {
     const bar = $(id);
     if (!bar) return;
-    bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    const value = Math.max(0, Math.min(100, pct));
+    bar.style.width = value + '%';
     bar.classList.toggle('low', Boolean(low));
+    const track = bar.parentElement;
+    if (track && track.getAttribute('role') === 'progressbar') track.setAttribute('aria-valuenow', String(Math.round(value)));
   }
 
   function updateUI() {
@@ -2057,6 +2065,9 @@
 
     // Startseite
     el.app = $('app');
+    el.skipLink = $('skip-link');
+    el.startWrap = $('start-main');
+    el.workspace = $('main-content');
     el.startScreen = $('start-screen');
     el.startGrid = $('start-grid');
     el.startFoot = $('start-foot');
@@ -2135,12 +2146,65 @@
       select.addEventListener('change', function () { changeLanguage(select.value); });
     });
 
+    // Barrierefreiheit: Sprung zum Hauptinhalt, Tastatur für Planetwahl und Kategorien.
+    if (el.skipLink) {
+      el.skipLink.addEventListener('click', function (e) {
+        const target = el.startScreen && !el.startScreen.hidden ? el.startWrap : el.workspace;
+        if (!target) return;
+        e.preventDefault();
+        target.focus();
+        if (target.scrollIntoView) target.scrollIntoView({ block: 'start' });
+      });
+    }
+    if (el.planetCards) {
+      el.planetCards.addEventListener('keydown', function (e) {
+        const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+        if (keys.indexOf(e.key) === -1) return;
+        const ids = L.PLANETS.map(function (p) { return p.id; });
+        let idx = ids.indexOf(profile.planetId);
+        if (idx < 0) idx = 0;
+        if (e.key === 'Home') idx = 0;
+        else if (e.key === 'End') idx = ids.length - 1;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') idx = (idx - 1 + ids.length) % ids.length;
+        else idx = (idx + 1) % ids.length;
+        e.preventDefault();
+        profile.planetId = ids[idx];
+        hideStartError();
+        renderPlanets();
+        const next = el.planetCards.querySelector('[data-planet="' + ids[idx] + '"]');
+        if (next) next.focus();
+      });
+    }
+    if (el.catTabs) {
+      el.catTabs.addEventListener('keydown', function (e) {
+        const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+        if (keys.indexOf(e.key) === -1) return;
+        const ids = L.CATEGORIES.map(function (c) { return c.id; });
+        let idx = ids.indexOf(activeCategory);
+        if (idx < 0) idx = 0;
+        if (e.key === 'Home') idx = 0;
+        else if (e.key === 'End') idx = ids.length - 1;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') idx = (idx - 1 + ids.length) % ids.length;
+        else idx = (idx + 1) % ids.length;
+        e.preventDefault();
+        selectCategory(ids[idx], true);
+        const next = el.catTabs.querySelector('[data-category="' + ids[idx] + '"]');
+        if (next) next.focus();
+      });
+    }
+    if (el.canvas && el.readout) {
+      el.canvas.addEventListener('focus', function () { el.readout.setAttribute('aria-live', 'polite'); });
+      el.canvas.addEventListener('blur', function () { el.readout.setAttribute('aria-live', 'off'); });
+    }
+
     el.planetCards.addEventListener('click', function (e) {
       const card = e.target.closest ? e.target.closest('[data-planet]') : null;
       if (!card) return;
       profile.planetId = card.getAttribute('data-planet');
       hideStartError();
       renderPlanets();
+      const next = el.planetCards.querySelector('[data-planet="' + profile.planetId + '"]');
+      if (next) next.focus();
     });
     el.campaignList.addEventListener('click', function (e) {
       const btn = e.target.closest ? e.target.closest('[data-campaign]') : null;

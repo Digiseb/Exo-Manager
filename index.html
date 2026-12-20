@@ -98,10 +98,11 @@
   </svg>
 
   <div class="space-bg" aria-hidden="true"></div>
+  <a class="skip-link" id="skip-link" href="#main-content" data-i18n="Skip to main content">Skip to main content</a>
 
   <!-- Startseite: Profil, Planet, Kampagne, Sandkasten, gespeicherte Spiele -->
   <div class="start-screen" id="start-screen" hidden>
-    <div class="start-wrap">
+    <main class="start-wrap" id="start-main" tabindex="-1">
       <header class="start-hero">
         <div class="hero-copy">
           <div class="hero-top">
@@ -287,7 +288,7 @@
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
       <p class="start-copyright"><span data-i18n="© 2026 Digiseb · Exo-Manager is open source software.">© 2026 Digiseb · Exo-Manager is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
-    </div>
+    </main>
   </div>
 
   <div class="app" id="app" hidden>
@@ -315,8 +316,8 @@
             <select id="lang-select-game" aria-label="Language" data-i18n-aria-label="Language"></select>
           </label>
           <button id="open-guide" class="mini-btn" type="button" title="Open the game guide" data-i18n-title="Open the game guide" aria-label="Open the game guide" data-i18n-aria-label="Open the game guide"><svg class="icon" viewBox="0 0 24 24"><use href="#i-info"/></svg><span data-i18n="Guide">Guide</span></button>
-          <button id="save-game" class="mini-btn" type="button" title="Save the current game" data-i18n-title="Save the current game"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="Save">Save</span></button>
-          <button id="to-start" class="mini-btn" type="button" title="Back to the start page (the game is saved automatically)" data-i18n-title="Back to the start page (the game is saved automatically)"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-i18n="Start page">Start page</span></button>
+          <button id="save-game" class="mini-btn" type="button" title="Save the current game" data-i18n-title="Save the current game" aria-label="Save the current game" data-i18n-aria-label="Save the current game"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="Save">Save</span></button>
+          <button id="to-start" class="mini-btn" type="button" title="Back to the start page (the game is saved automatically)" data-i18n-title="Back to the start page (the game is saved automatically)" aria-label="Back to the start page (the game is saved automatically)" data-i18n-aria-label="Back to the start page (the game is saved automatically)"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-i18n="Start page">Start page</span></button>
         </span>
       </div>
       <div class="stock-strip" aria-label="Stock" data-i18n-aria-label="Stock">
@@ -333,7 +334,7 @@
       </div>
     </header>
 
-    <main class="workspace">
+    <main class="workspace" id="main-content" tabindex="-1">
       <section class="board-panel" aria-label="Map and hints" data-i18n-aria-label="Map and hints">
         <div class="board-head">
           <div class="board-title">
@@ -353,11 +354,12 @@
         </div>
         <div class="board-stage" id="board-stage">
           <div class="canvas-shell" id="canvas-shell">
-            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows"></canvas>
+            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows" aria-describedby="map-help"></canvas>
             <div class="map-tag map-tag-left"><span class="live-dot"></span><span id="sector-label" data-i18n="Sector 7G · Surface">Sector 7G · Surface</span></div>
-            <div class="map-tag map-tag-right" id="tile-readout">Field —</div>
+            <div class="map-tag map-tag-right" id="tile-readout" role="status" aria-live="off" aria-atomic="true">Field —</div>
           </div>
         </div>
+        <p class="sr-only" id="map-help" data-i18n="Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.">Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile.</p>
         <div class="hint-bar" id="hint-bar" data-tone="info" role="status" aria-live="polite">
           <span class="hint-icon"><svg class="icon" viewBox="0 0 24 24"><use id="hint-icon" href="#i-info"/></svg></span>
           <p class="hint-copy"><strong id="hint-text">Welcome, colony leader.</strong><span id="hint-detail"></span></p>
@@ -385,8 +387,8 @@
           <h3 class="card-title"><span data-i18n="Trade">Trade</span> <span class="card-note" id="trade-note"></span></h3>
           <div class="trade-list" id="trade-list"></div>
           <div class="trade-form">
-            <label class="trade-field"><span data-i18n="Give">Give</span><span class="trade-line"><select id="trade-give"></select><input id="trade-give-amt" type="number" min="1" max="99" step="1" value="5"></span></label>
-            <label class="trade-field"><span data-i18n="Want">Want</span><span class="trade-line"><select id="trade-want"></select><input id="trade-want-amt" type="number" min="1" max="99" step="1" value="5"></span></label>
+            <label class="trade-field"><span data-i18n="Give">Give</span><span class="trade-line"><select id="trade-give"></select><input id="trade-give-amt" type="number" min="1" max="99" step="1" value="5" aria-label="Amount" data-i18n-aria-label="Amount"></span></label>
+            <label class="trade-field"><span data-i18n="Want">Want</span><span class="trade-line"><select id="trade-want"></select><input id="trade-want-amt" type="number" min="1" max="99" step="1" value="5" aria-label="Amount" data-i18n-aria-label="Amount"></span></label>
             <button id="trade-offer" class="btn btn-secondary trade-offer" type="button" data-i18n="Offer">Offer</button>
           </div>
           <p class="start-error" id="trade-error" role="alert" hidden></p>
@@ -408,7 +410,7 @@
         </section>
 
         <section class="card mission-card">
-          <div class="level-tabs" id="level-tabs" role="tablist" aria-label="Missions" data-i18n-aria-label="Missions"></div>
+          <div class="level-tabs" id="level-tabs" aria-label="Missions" data-i18n-aria-label="Missions"></div>
           <div class="mission-head">
             <div>
               <span class="eyebrow" id="mission-eyebrow">Mission 1 · Tutorial</span>
@@ -421,11 +423,11 @@
             <span data-i18n="Target population">Target population</span>
             <span class="goal-remain" id="goal-remain">5 more inhabitants</span>
           </div>
-          <div class="bar goal-bar"><span id="goal-fill"></span></div>
+          <div class="bar goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Target population" data-i18n-aria-label="Target population"><span id="goal-fill"></span></div>
           <div class="tutorial-box" id="tutorial-box">
             <div class="tutorial-head">
               <span class="tutorial-count" id="tutorial-count">Step – / –</span>
-              <button class="link-btn" id="tutorial-toggle" type="button" aria-expanded="false" data-i18n="Show all steps">Show all steps</button>
+              <button class="link-btn" id="tutorial-toggle" type="button" aria-expanded="false" aria-controls="tutorial-list" data-i18n="Show all steps">Show all steps</button>
             </div>
             <div class="helper-row">
               <div class="helper-laptop" id="helper-laptop" aria-hidden="true">
@@ -455,11 +457,11 @@
           <h3 class="card-title"><span data-i18n="Colony">Colony</span> <span class="card-note" data-i18n="Mood &amp; health">Mood &amp; health</span></h3>
           <div class="gauge-row">
             <div class="gauge-head"><span><svg class="icon" viewBox="0 0 24 24"><use href="#i-satisfaction"/></svg><span data-i18n="Satisfaction">Satisfaction</span></span><strong><span id="val-satisfaction">0</span><small id="delta-satisfaction"></small></strong></div>
-            <div class="bar"><span id="fill-satisfaction" class="fill-sat"></span></div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Satisfaction" data-i18n-aria-label="Satisfaction"><span id="fill-satisfaction" class="fill-sat"></span></div>
           </div>
           <div class="gauge-row">
             <div class="gauge-head"><span><svg class="icon" viewBox="0 0 24 24"><use href="#i-health"/></svg><span data-i18n="Health">Health</span></span><strong><span id="val-health">0</span><small id="delta-health"></small></strong></div>
-            <div class="bar"><span id="fill-health" class="fill-health"></span></div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Health" data-i18n-aria-label="Health"><span id="fill-health" class="fill-health"></span></div>
           </div>
           <div class="stat-grid">
             <div><span data-i18n="Housing">Housing</span><b id="val-housing">50 / 50</b></div>
@@ -474,7 +476,7 @@
               <span><svg class="icon" viewBox="0 0 24 24"><use href="#i-birth"/></svg><span id="birth-label">Birth progress</span></span>
               <strong id="birth-pct">0 %</strong>
             </div>
-            <div class="bar"><span id="fill-birth" class="fill-birth"></span></div>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Birth progress" data-i18n-aria-label="Birth progress"><span id="fill-birth" class="fill-birth"></span></div>
             <p class="birth-note" id="birth-note"></p>
           </div>
         </section>
@@ -490,20 +492,20 @@
           <ul class="log-list" id="log-list"></ul>
         </section>
       </aside>
-    </main>
 
-    <footer class="build-bar" aria-label="Build bar and round controls" data-i18n-aria-label="Build bar and round controls">
+      <footer class="build-bar" aria-label="Build bar and round controls" data-i18n-aria-label="Build bar and round controls">
       <div class="cat-col">
         <span class="eyebrow" data-i18n="Build">Build</span>
         <div class="cat-tabs" id="category-tabs" role="tablist" aria-label="Building categories" data-i18n-aria-label="Building categories"></div>
       </div>
-      <div class="build-cards" id="build-cards" aria-live="polite"></div>
+              <div class="build-cards" id="build-cards" role="tabpanel" aria-labelledby="cat-tab-basis"></div>
       <div class="round-col">
         <button id="next-round" class="next-btn" type="button"><span class="next-label" data-i18n="Next round">Next round</span><kbd>N</kbd></button>
         <p class="round-sub" id="round-sub">Round – · Goal: – inhabitants</p>
         <p class="round-copy"><span data-i18n="© 2026 Digiseb · GPLv3 License">© 2026 Digiseb · GPLv3 License</span> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
       </div>
-    </footer>
+      </footer>
+    </main>
   </div>
 
   <div class="overlay" id="end-overlay" hidden>

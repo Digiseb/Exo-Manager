@@ -48,6 +48,8 @@ Types de terrain : **roche**, **régolithe**, **sable**, **cratère** et, sur Ga
 - **Annuler :** `Échap` ou un nouveau clic sur la même carte de construction.
 - **Raccourcis :** `1` à `6` sélectionnent les cartes de construction de la catégorie ouverte. `N` lance le tour suivant.
 - **Carte au clavier :** avec `Tab`, donne le focus à la carte, déplace le curseur avec les flèches, puis construis ou sélectionne la case avec `Entrée` ou `Espace`.
+- **Lecteur d'écran et focus :** `Tab` atteint tous les boutons, champs et la carte ; le premier focus est « Aller au contenu principal ». Des contours de focus visibles montrent la position actuelle. Les barres de progression, les messages d'état et la case sous le curseur de la carte sont étiquetés pour les lecteurs d'écran. La planète et les catégories de construction se changent avec les flèches.
+- **Mobile :** sur les écrans étroits, la barre de construction se trouve directement sous la carte ; le bilan et la barre latérale suivent en dessous. Les textes et les boutons sont plus grands pour une meilleure lisibilité et l'utilisation au doigt.
 - Les raccourcis ne s'appliquent que pendant une partie en cours et pas pendant que tu tapes dans un champ de saisie.
 
 ## 5. Déroulement d'un tour
