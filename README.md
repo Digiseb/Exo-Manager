@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.28.0`
+- **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.27.0` (nächste Version auf `dev`: `1.28.0`)
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -178,7 +178,7 @@ rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 
 Dann `site-manifest.json` mit dem Freebuff-Sites-Werkzeug veröffentlichen: Aktion `deploy`, `manifestPath: "site-manifest.json"`, `environment: "production"` und die Site-ID der gewünschten Seite. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
 
-**Regel für die Live-Seite:** Die Live-Seite zeigt immer genau den Stand, der auf GitHub in `main` gepusht ist. Nach jedem Push auf `main` wird die Live-Seite aus genau diesem Commit neu gebaut und veröffentlicht. Danach mit `curl` prüfen, dass die Seite die neue Versionsnummer liefert:
+**Regel für die Live-Seite:** Die Live-Seite zeigt immer genau den Stand, der auf GitHub in `main` gepusht ist. `main` wächst nur bei einem Release (siehe „Branch- und Testseiten-Regel“). Nach jedem Push auf `main` wird die Live-Seite aus genau diesem Commit neu gebaut und veröffentlicht. Danach mit `curl` prüfen, dass die Seite die neue Versionsnummer liefert:
 
 ```bash
 curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
@@ -186,13 +186,17 @@ curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<
 
 ### Branch- und Testseiten-Regel
 
-Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Testseite. Der Branch `dev` zweigt von `main` ab.
+Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Testseite. Der Branch `dev` zweigt von `main` ab. `main` und die Live-Seite bleiben auf dem letzten Release, während `dev` weiterwächst.
 
 1. Auf `dev` entwickeln und normal committen. Auf `dev` gibt es keinen Tag und kein GitHub-Release.
 2. Die Version aus `dev` auf der Testseite veröffentlichen (Anleitung unten). Die Live-Seite bleibt dabei unberührt.
 3. Der Besitzer probiert die Änderung auf der Testseite aus.
-4. Erst wenn der Besitzer die Änderung auf der Testseite gesehen und freigegeben hat, wird `dev` nach `main` gemergt: Version in [`VERSION`](VERSION) erhöhen (für die Testseite darf sie auf `dev` schon gesetzt sein), Eintrag in [`CHANGELOG.md`](CHANGELOG.md), `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
-5. Danach die Live-Seite aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
+4. Änderungen und Bugfixes sammeln: Es gibt nicht für jede Änderung ein Release. Erst wenn der Besitzer ein Release möchte oder sich genug Änderungen angesammelt haben, wird `dev` nach `main` gemergt.
+5. Für ein Release: Version in [`VERSION`](VERSION) nach Semantic Versioning setzen (für die Testseite darf sie auf `dev` schon gesetzt sein), die Einträge in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` zu einem Release-Eintrag mit Datum zusammenfassen, `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, `dev` nach `main` mergen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
+6. Danach die Live-Seite aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
+7. Desktop-Pakete bauen (`node scripts/build-desktop.js linux+win`), ein GitHub-Release für den Tag mit den Paketen anlegen und danach alle älteren GitHub-Releases löschen, sodass nur das neueste Release zum Download steht (die Git-Tags bleiben als Versionshistorie erhalten).
+
+**Nur das neueste Release auf GitHub:** Auf der Releases-Seite steht immer nur das aktuelle Release mit seinen Download-Dateien (AppImage, EXE). Ältere Releases werden beim nächsten Release gelöscht. Die alten Git-Tags bleiben bestehen.
 
 Die Testseite neu veröffentlichen (Branch `dev`, Site-ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):
 
@@ -211,12 +215,12 @@ curl -s https://exo-manager-dev-coy2i8.freebuff.site/ | grep -o '<span id="app-v
 
 ### Versionierung
 
-Jede Weiterentwicklung wird versioniert. Die Version wird erst beim Merge von `dev` nach `main` erhöht (siehe „Branch- und Testseiten-Regel“):
+Jede Weiterentwicklung wird versioniert, aber nicht jede Änderung bekommt sofort ein Release. Die Version wird erst beim Merge von `dev` nach `main` erhöht (siehe „Branch- und Testseiten-Regel“):
 
-1. Auf `dev` entwickeln und committen, ohne Tag und Release.
-2. Beim Merge nach `main` die Version nach Semantic Versioning in [`VERSION`](VERSION) erhöhen und die Änderung in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` oder einer neuen Version eintragen.
+1. Auf `dev` entwickeln und committen, ohne Tag und Release. Jede Änderung bekommt einen Eintrag unter `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md).
+2. Beim Release die Version nach Semantic Versioning in [`VERSION`](VERSION) setzen und die Einträge unter `Unreleased` als Release-Eintrag mit Datum eintragen.
 3. Den Merge auf `main` mit einem Tag `vMAJOR.MINOR.PATCH` versehen, zum Beispiel `git tag v1.0.0`.
-4. Commit und Tag auf `main` pushen und die Live-Seite aus `main` veröffentlichen.
+4. Commit und Tag auf `main` pushen, die Live-Seite aus `main` veröffentlichen und das GitHub-Release mit den Desktop-Paketen anlegen. Ältere GitHub-Releases werden dabei gelöscht.
 
 Neue Funktionen erhöhen die MINOR-Version, Fehlerbehebungen die PATCH-Version, inkompatible Änderungen die MAJOR-Version.
 
@@ -241,7 +245,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.28.0`
+- **Version:** see [`VERSION`](VERSION) – last released `1.27.0` (next version on `dev`: `1.28.0`)
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -407,7 +411,7 @@ rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 
 Then deploy `site-manifest.json` with the Freebuff Sites tool: action `deploy`, `manifestPath: "site-manifest.json"`, `environment: "production"` and the site ID of the page you want. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
 
-**Rule for the live site:** the live site always shows exactly the state that is pushed to `main` on GitHub. After every push to `main`, rebuild and publish the live site from exactly that commit. Then use `curl` to check that the page returns the new version number:
+**Rule for the live site:** the live site always shows exactly the state that is pushed to `main` on GitHub. `main` only grows at a release (see "Branch and test site rule"). After every push to `main`, rebuild and publish the live site from exactly that commit. Then use `curl` to check that the page returns the new version number:
 
 ```bash
 curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
@@ -415,13 +419,17 @@ curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<
 
 ### Branch and test site rule
 
-New changes and features go through the branch `dev` and the test site first. The `dev` branch starts from `main`.
+New changes and features go through the branch `dev` and the test site first. The `dev` branch starts from `main`. `main` and the live site stay on the last release while `dev` keeps growing.
 
 1. Develop on `dev` and commit as usual. There is no tag and no GitHub release on `dev`.
 2. Publish the version from `dev` to the test site (instructions below). The live site stays untouched.
 3. The owner tries the change on the test site.
-4. Only after the owner has seen and approved the change on the test site, merge `dev` into `main`: increase the version in [`VERSION`](VERSION) (it may already be set on `dev` for the test site), add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
-5. Then publish the live site from `main` and check the version number with `curl`.
+4. Collect changes and bug fixes: there is no release for every change. Only when the owner wants a release or enough changes have piled up is `dev` merged into `main`.
+5. For a release: set the version in [`VERSION`](VERSION) according to Semantic Versioning (it may already be set on `dev` for the test site), turn the entries under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md) into one release entry with a date, update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, merge `dev` into `main`, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
+6. Then publish the live site from `main` and check the version number with `curl`.
+7. Build the desktop packages (`node scripts/build-desktop.js linux+win`), create a GitHub release for the tag with the packages, and then delete all older GitHub releases so that only the newest release is available for download (the git tags stay as version history).
+
+**Only the newest release on GitHub:** the releases page always shows only the current release with its download files (AppImage, EXE). Older releases are deleted with the next release. The old git tags stay.
 
 Publish the test site again (branch `dev`, site ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):
 
@@ -440,12 +448,12 @@ curl -s https://exo-manager-dev-coy2i8.freebuff.site/ | grep -o '<span id="app-v
 
 ### Versioning
 
-Every further development is versioned. The version is increased only when `dev` is merged into `main` (see "Branch and test site rule"):
+Every further development is versioned, but not every change gets a release right away. The version is increased only when `dev` is merged into `main` (see "Branch and test site rule"):
 
-1. Develop and commit on `dev`, without a tag or release.
-2. When merging into `main`, increase the version in [`VERSION`](VERSION) according to Semantic Versioning and add the change to [`CHANGELOG.md`](CHANGELOG.md) under `Unreleased` or a new version.
+1. Develop and commit on `dev`, without a tag or release. Every change gets an entry under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md).
+2. At a release, set the version in [`VERSION`](VERSION) according to Semantic Versioning and turn the entries under `Unreleased` into a release entry with a date.
 3. Add a tag `vMAJOR.MINOR.PATCH` to the merge on `main`, for example `git tag v1.0.0`.
-4. Push the commit and tag to `main` and publish the live site from `main`.
+4. Push the commit and tag to `main`, publish the live site from `main` and create the GitHub release with the desktop packages. Older GitHub releases are deleted in the process.
 
 New features increase the MINOR version, bug fixes the PATCH version, incompatible changes the MAJOR version.
 

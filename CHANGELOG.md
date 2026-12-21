@@ -8,9 +8,7 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 ## [Unreleased]
 
-Noch keine Änderungen.
-
-## [1.28.0] – 2026-12-21
+Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden sie zu einem Eintrag mit Version und Datum.
 
 ### Neu
 
