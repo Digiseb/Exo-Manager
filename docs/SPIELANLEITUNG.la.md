@@ -60,6 +60,7 @@ Genera terrae: **saxum**, **regolithum**, **harena**, **crater** et, in Gaia-7, 
 - **Lector scaenae et focus:** `Tab` ad omnes claves, campos et tabulam pervenit; primus focus est "Ad contentum praecipuum transire". Lineae focus visibiles locum praesentem ostendunt. Virgae progressus, nuntii status et campus sub cursuore tabulae lectori scaenae titulantur. Ubi tabula focusing accipit et in omni motu cursoris, tessera per nuntium separatum legitur. Planetae et genera aedificiorum clavis sagittarum mutari possunt.
 - **Mobilis:** in scaenis angustis tabula aedificandi directe sub tabula iacet; ratio et columna lateralis infra sequuntur. Textus et claves maiores sunt ad meliorem legendi facilitatem et tactum regendum.
 - Claves breves tantum in ludo currenti funguntur, neque dum in campo initus scribis.
+- **Magnitudo tabulae:** Rota muris, digitis duobus aut clavibus `+` et `−` tabulam in propius atque longius spectas (usque ad 300 %). Tabulam trahendo (sinistro, dextro, medio muris punctione aut uno digito) partem auctam move. Bullae in imo dextro angulo tabulae magnitudinem ostendunt et eam uno pulsu ad 100 % restituunt (clavis `0`).
 
 ## 5. Ordo orbis
 

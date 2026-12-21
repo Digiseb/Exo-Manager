@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Солнечные панели не дают энергии — колонию снабжают только ветряки и жилища. Ветрякам нужна атмосфера.",
     "darkened": "Затемнено",
     "Comet dust: solar arrays produce no power": "Пыль от кометы: солнечные панели не дают энергии",
+    "Zoom in": "Приблизить",
+    "Zoom out": "Отдалить",
+    "Reset zoom": "Сбросить масштаб",
+    "Map zoom": "Масштаб карты",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Масштаб карты: колесо мыши, жест двумя пальцами или клавиши + и − приближают и отдаляют карту. Перетащите карту, чтобы сдвинуть видимый участок. Клавиша 0 сбрасывает масштаб.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

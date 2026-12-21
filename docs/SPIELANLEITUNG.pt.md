@@ -60,6 +60,7 @@ Tipos de terreno: **rocha**, **regolito**, **areia**, **cratera** e, em Gaia-7, 
 - **Leitor de ecrã e foco:** `Tab` alcança todos os botões, campos e o mapa; o primeiro foco é «Saltar para o conteúdo principal». Contornos de foco visíveis mostram a posição atual. Barras de progresso, mensagens de estado e a célula sob o cursor do mapa estão etiquetadas para leitores de ecrã. Quando o mapa recebe foco e em cada movimento do cursor, a célula é lida através de um anúncio separado. O planeta e as categorias de edifícios podem ser mudados com as setas.
 - **Telemóvel:** em ecrãs estreitos a barra de construção fica diretamente por baixo do mapa; o balanço e a barra lateral vêm a seguir. O texto e os botões são maiores para melhor legibilidade e controlo ao toque.
 - As teclas de atalho só funcionam durante um jogo em curso e não enquanto escreves num campo de texto.
+- **Zoom do mapa:** Use a roda do mouse, um gesto de pinça ou as teclas `+` e `−` para ampliar e reduzir o mapa (até 300 %). Arraste o mapa com o botão esquerdo, direito ou do meio do mouse (ou com um dedo) para mover a vista ampliada. Os botões no canto inferior direito do mapa mostram o zoom e o redefinem para 100 % com um clique (tecla `0`).
 
 ## 5. Sequência de uma ronda
 

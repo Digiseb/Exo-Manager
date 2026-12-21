@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Güneş panelleri elektrik üretmiyor – sadece rüzgar türbinleri ve yaşam modülleri koloniye enerji veriyor. Rüzgar türbinleri bir atmosfere ihtiyaç duyar.",
     "darkened": "Karardı",
     "Comet dust: solar arrays produce no power": "Kuyruklu yıldız tozu: güneş panelleri elektrik üretmiyor",
+    "Zoom in": "Yakınlaştır",
+    "Zoom out": "Uzaklaştır",
+    "Reset zoom": "Yakınlaştırmayı sıfırla",
+    "Map zoom": "Harita yakınlaştırma",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Harita yakınlaştırma: Yakınlaştırmak ve uzaklaştırmak için fare tekerleğini, iki parmak hareketini veya + ve − tuşlarını kullanın. Haritayı kaydırmak için sürükleyin. Yakınlaştırmayı sıfırlamak için 0 tuşuna basın.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

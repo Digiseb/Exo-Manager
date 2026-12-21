@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Os painéis solares não produzem eletricidade – só as turbinas eólicas e os habitats alimentam a colónia. As turbinas eólicas precisam de uma atmosfera.",
     "darkened": "escurecido",
     "Comet dust: solar arrays produce no power": "Poeira de cometa: os painéis solares não produzem eletricidade",
+    "Zoom in": "Ampliar",
+    "Zoom out": "Reduzir",
+    "Reset zoom": "Redefinir zoom",
+    "Map zoom": "Zoom do mapa",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom do mapa: use a roda do mouse, um gesto de pinça ou as teclas + e − para ampliar e reduzir. Arraste o mapa para deslocar a vista. Pressione 0 para redefinir o zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

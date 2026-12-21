@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Panel Surya tidak menghasilkan daya – hanya Turbin Angin dan Habitat yang memasok energi. Turbin Angin membutuhkan atmosfer.",
     "darkened": "gelap",
     "Comet dust: solar arrays produce no power": "Debu komet: Panel Surya tidak menghasilkan daya",
+    "Zoom in": "Perbesar",
+    "Zoom out": "Perkecil",
+    "Reset zoom": "Atur ulang zoom",
+    "Map zoom": "Zoom peta",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom peta: gunakan roda mouse, gerakan dua jari, atau tombol + dan − untuk memperbesar dan memperkecil peta. Seret peta untuk menggeser. Tekan 0 untuk mengatur ulang zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -60,6 +60,7 @@ Ngā momo whenua: **kōhatu**, **regolith**, **onepū**, **rua** me te **roto** 
 - **Pānui mata me te arotahi:** ka tae te `Tab` ki ngā pā, ngā āpure me te mahere katoa; ko te arotahi tuatahi ko "Titau ki te ihirangi matua". Ka whakaatu ngā whakahuā o te arotahi i tō wāhi. Kua tapaina ngā pae whakamua, ngā karere tūnga me te tapuwae i raro i te pehu mō ngā pānui mata. Ina whiwhi te mahere i te arotahi, ā, ia neke o te pehu, ka pānuitia te tapuwae mā tētahi pānui motuhake. Ka taea te huri i ngā aorangi me ngā kāwai whare mā ngā pere.
 - **Waea pūkoro:** i ngā mata whāiti ka tū te pae hanga i raro tonu i te mahere; ka whai mai te taurite me te taha. He nui ake ngā tuhinga me ngā pā mō te pānui me te whakahaere mā te matimati.
 - Ka mahi ngā pātuhi tere i te kēmu e rere ana anake, ā, kāore i te wā e tuhia ana e koe ki tētahi āpure.
+- **Zoom o te mapi:** Whakamahia te wīra kiore, te tohu matimati e rua, ngā pātuhi rānei `+` me `−` ki te zoom ki roto, ki waho hoki i te mapi (tae noa ki te 300 %). Tōia te mapi mā te pātene mauī, matau, waenga rānei o te kiore (mā te matimati kotahi rānei) kia nekehia te tirohanga kua whakarahitia. Ko ngā pātene kei raro i te taha matau o te mapi e whakaatu ana i te zoom, ā, mā te pāriki kotahi ka tautuhia anō ki te 100 % (pātuhi `0`).
 
 ## 5. Te raupapa o tētahi rauna
 

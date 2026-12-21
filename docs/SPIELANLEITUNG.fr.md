@@ -60,6 +60,7 @@ Types de terrain : **roche**, **régolithe**, **sable**, **cratère** et, sur Ga
 - **Lecteur d'écran et focus :** `Tab` atteint tous les boutons, champs et la carte ; le premier focus est « Aller au contenu principal ». Des contours de focus visibles montrent la position actuelle. Les barres de progression, les messages d'état et la case sous le curseur de la carte sont étiquetés pour les lecteurs d'écran. Quand la carte reçoit le focus et à chaque déplacement du curseur, la case est lue par une annonce séparée. La planète et les catégories de construction se changent avec les flèches.
 - **Mobile :** sur les écrans étroits, la barre de construction se trouve directement sous la carte ; le bilan et la barre latérale suivent en dessous. Les textes et les boutons sont plus grands pour une meilleure lisibilité et l'utilisation au doigt.
 - Les raccourcis ne s'appliquent que pendant une partie en cours et pas pendant que tu tapes dans un champ de saisie.
+- **Zoom de la carte :** Utilisez la molette de la souris, un geste à deux doigts ou les touches `+` et `−` pour zoomer sur la carte et dézoomer (jusqu’à 300 %). Maintenez le bouton gauche, droit ou central de la souris (ou un doigt) enfoncé pour déplacer la zone agrandie. Les boutons en bas à droite de la carte affichent le zoom et le ramènent à 100 % d’un clic (touche `0`).
 
 ## 5. Déroulement d'un tour
 

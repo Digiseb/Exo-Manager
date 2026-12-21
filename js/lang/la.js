@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Ordines solares nullam energiam praebent – solum turbinae ventosae et habitationes energiam praebent. Turbinae ventosae atmosphaera egent.",
     "darkened": "Obscuratum",
     "Comet dust: solar arrays produce no power": "Pulvis cometae: ordines solares nullam energiam praebent",
+    "Zoom in": "Augere",
+    "Zoom out": "Minuere",
+    "Reset zoom": "Magnitudinem restituere",
+    "Map zoom": "Magnitudo tabulae",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Magnitudo tabulae: rota muris, digitis duobus aut clavibus + et − tabulam augere vel minuere potes. Tabulam trahe, ut partem aliam spectes. Clave 0 magnitudinem restitues.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

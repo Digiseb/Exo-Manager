@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα – μόνο οι ανεμογεννήτριες και οι κατοικίες τροφοδοτούν την αποικία με ενέργεια. Οι ανεμογεννήτριες χρειάζονται ατμόσφαιρα.",
     "darkened": "Σκοτεινιασμένο",
     "Comet dust: solar arrays produce no power": "Σκόνη κομήτη: οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα",
+    "Zoom in": "Μεγέθυνση",
+    "Zoom out": "Σμίκρυνση",
+    "Reset zoom": "Επαναφορά ζουμ",
+    "Map zoom": "Ζουμ χάρτη",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Ζουμ χάρτη: χρησιμοποίησε τη ρόδα του ποντικιού, μια χειρονομία με δύο δάχτυλα ή τα πλήκτρα + και − για μεγέθυνση και σμίκρυνση του χάρτη. Σύρε τον χάρτη για να μετακινηθείς. Πάτησε 0 για επαναφορά του ζουμ.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

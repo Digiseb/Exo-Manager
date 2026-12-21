@@ -60,6 +60,7 @@ Tipi di terreno: **roccia**, **regolite**, **sabbia**, **cratere** e, su Gaia-7,
 - **Lettore di schermo e focus:** `Tab` raggiunge tutti i pulsanti, i campi e la mappa; il primo focus è "Vai al contenuto principale". Contorni di focus visibili mostrano la posizione attuale. Barre di avanzamento, messaggi di stato e la casella sotto il cursore della mappa sono etichettati per i lettori di schermo. Quando la mappa riceve il focus e a ogni spostamento del cursore, la casella viene letta tramite un annuncio separato. Pianeti e categorie di edifici si cambiano con i tasti freccia.
 - **Mobile:** sugli schermi stretti la barra di costruzione sta direttamente sotto la mappa; bilancio e barra laterale seguono sotto. Testi e pulsanti sono più grandi per una migliore leggibilità e per il controllo tattile.
 - I tasti rapidi funzionano solo durante una partita in corso e non mentre si digita in un campo di testo.
+- **Zoom della mappa:** Con la rotellina del mouse, un gesto con due dita o i tasti `+` e `−` ingrandisci e riduci la mappa (fino al 300 %). Trascina la mappa con il pulsante sinistro, destro o centrale del mouse (o con un dito) per spostare la visuale ingrandita. I pulsanti in basso a destra sulla mappa mostrano lo zoom e lo riportano a 100 % con un clic (tasto `0`).
 
 ## 5. Svolgimento di un turno
 

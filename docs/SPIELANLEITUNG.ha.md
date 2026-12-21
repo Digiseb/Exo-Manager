@@ -60,6 +60,7 @@ Nau'in ƙasa: **dutse**, **regolith**, **yashi**, **rami** da kuma, a Gaia-7, **
 - **Mai karanta allo da hankali:** `Tab` yana isa dukkan maɓallai, filaye da taswirar; farkon hankali shi ne "Tsallaka zuwa babban abun ciki". Layukan hankali da ake gani suna nuna wurin da kake yanzu. Sandunan ci gaba, saƙonnin matsayi da filin da ke ƙarƙashin siginan taswirar ana yi musu lakabi don masu karanta allo. Lokacin da taswirar ta sami hankali da kowane motsi na siginan, ana karanta filin ta sanarwa daban. Ana iya canza duniya da rukunin gine-gine da maɓallan kibiya.
 - **Waya:** a kan ƴan ƙananan allo mashin gini yana kai tsaye ƙarƙashin taswirar; ma'auni da gefen gefe suna biyo baya a ƙasa. Rubutu da maɓallai sun fi girma don kyakkyawan karatu da sarrafawa da yatsa.
 - Maɓallan gaggawa suna aiki ne kawai yayin wasan da ke gudana, ba kuma yayin da kake rubutu a filin shigarwa ba.
+- **Girman taswira:** Da ƙwallin linzamin kwamfuta, alamar yatsu biyu ko maɓallan `+` da `−` za ka ƙara da rage girman taswirar (har zuwa 300 %). Riƙe maɓallin hagu, dama ko tsakiyar linzamin kwamfuta (ko yatsa ɗaya) ka ja taswirar don matsar da yankin da aka ƙara girma. Maɓallan da ke ƙasa dama na taswirar suna nuna girma kuma ɗaya danna zai mayar da shi 100 % (maɓalli `0`).
 
 ## 5. Yadda zagaye ke tafiya
 

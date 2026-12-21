@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Paneli za jua hazitoi nishati – turbine za upepo na nyumba za makazi pekee hutoa nishati. Turbine za upepo zinahitaji angahewa.",
     "darkened": "Giza",
     "Comet dust: solar arrays produce no power": "Vumbi la kometi: paneli za jua hazitoi nishati",
+    "Zoom in": "Kuza",
+    "Zoom out": "Punguza ukubwa",
+    "Reset zoom": "Rejesha ukubwa",
+    "Map zoom": "Ukubwa wa ramani",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Ukubwa wa ramani: Tumia gurudumu la kipanya, ishara ya vidole viwili, au vitufe vya + na − ili kukuza au kupunguza ramani. Buruta ramani ili kuhamisha sehemu inayoonekana. Bonyeza 0 ili kurejesha ukubwa.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

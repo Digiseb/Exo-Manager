@@ -60,6 +60,7 @@ Jenis medan: **batu**, **regolit**, **pasir**, **kawah**, dan di Gaia-7 **kolam*
 - **Pembaca layar dan fokus:** `Tab` menjangkau semua tombol, kolom, dan peta; fokus pertama adalah "Lewati ke konten utama". Garis fokus yang terlihat menunjukkan posisi saat ini. Bilah kemajuan, pesan status, dan petak di bawah kursor peta diberi label untuk pembaca layar. Saat peta mendapat fokus dan setiap kursor bergerak, petak dibacakan lewat pengumuman terpisah. Kategori planet dan bangunan bisa diganti dengan tombol panah.
 - **Ponsel:** di layar sempit bilah bangunan berada tepat di bawah peta; neraca dan bilah sisi menyusul di bawahnya. Teks dan tombol lebih besar agar mudah dibaca dan disentuh.
 - Tombol pintas hanya bekerja saat permainan berjalan dan tidak saat kamu mengetik di kolom masukan.
+- **Zoom peta:** Gunakan roda mouse, gerakan dua jari, atau tombol `+` dan `−` untuk memperbesar dan memperkecil peta (hingga 300 %). Seret peta dengan tombol kiri, kanan, atau tengah mouse (atau satu jari) untuk menggeser tampilan yang diperbesar. Tombol di kanan bawah peta menampilkan tingkat zoom dan mengatur ulangnya ke 100 % dengan satu klik (tombol `0`).
 
 ## 5. Urutan satu ronde
 

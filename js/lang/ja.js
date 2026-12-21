@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "太陽光発電は発電しません – 風力タービンと居住区だけがエネルギーを供給します。風力タービンには大気が必要です。",
     "darkened": "暗い",
     "Comet dust: solar arrays produce no power": "彗星の塵: 太陽光発電は発電しません",
+    "Zoom in": "拡大",
+    "Zoom out": "縮小",
+    "Reset zoom": "ズームをリセット",
+    "Map zoom": "マップのズーム",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "マップのズーム：マウスホイール、2本指ジェスチャー、または + と − キーでマップを拡大・縮小できます。マップをドラッグすると表示範囲を移動できます。0 キーでズームをリセットします。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,4 +1,4 @@
-/* Exo-Manager 1.27.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.28.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -2496,6 +2496,9 @@ return i18n && typeof i18n.t === 'function' ? i18n.t(text) : String(text);
 const W = 960;
 const H = 720;
 const CELL = 60;
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 3;
+const TERRAIN_MAX_RES = 3;
 const TAU = Math.PI * 2;
 const POP_MS = 460;
 const LANDING_MS = 1850;
@@ -4495,6 +4498,9 @@ let dpr = 1;
 let terrainLayer = null;
 let terrainDirty = true;
 const particles = [];
+let zoom = 1;
+let panX = 0;
+let panY = 0;
 function burst(tileX, tileY, color, count) {
 if (prefersReducedMotion() || typeof document === 'undefined') return;
 const cx = tileX * CELL + CELL / 2, cy = tileY * CELL + CELL / 2;
@@ -4547,11 +4553,12 @@ terrainDirty = true;
 }
 }
 function buildTerrainLayer(state) {
+const res = Math.min(dpr * zoom, TERRAIN_MAX_RES);
 const layer = document.createElement('canvas');
-layer.width = Math.round(W * dpr);
-layer.height = Math.round(H * dpr);
+layer.width = Math.round(W * res);
+layer.height = Math.round(H * res);
 const lctx = layer.getContext('2d');
-lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+lctx.setTransform(res, 0, 0, res, 0, 0);
 drawTerrain(lctx, state);
 terrainLayer = layer;
 terrainDirty = false;
@@ -4575,6 +4582,7 @@ const env = environmentFor(state, now);
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.globalAlpha = 1;
 ctx.clearRect(0, 0, W, H);
+ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, -panX * dpr * zoom, -panY * dpr * zoom);
 ctx.drawImage(terrainLayer, 0, 0, W, H);
 const world = view ? view.world : null;
 const others = world && Array.isArray(world.others) ? world.others : [];
@@ -4659,18 +4667,64 @@ animating = true;
 }
 if (drawParticles(now)) animating = true;
 const ambientOn = ambient && !reducedMotion;
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.globalAlpha = 1;
 return { fast: animating, ambient: ambientOn, env: env };
 }
-function getTileAtPoint(clientX, clientY) {
+function screenToWorld(clientX, clientY) {
 const rect = canvas.getBoundingClientRect();
 if (rect.width <= 0 || rect.height <= 0) return null;
-const gx = ((clientX - rect.left) / rect.width) * W;
-const gy = ((clientY - rect.top) / rect.height) * H;
-const x = Math.floor(gx / CELL);
-const y = Math.floor(gy / CELL);
+const sx = ((clientX - rect.left) / rect.width) * W;
+const sy = ((clientY - rect.top) / rect.height) * H;
+return { x: panX + sx / zoom, y: panY + sy / zoom, sx: sx, sy: sy };
+}
+function getTileAtPoint(clientX, clientY) {
+const p = screenToWorld(clientX, clientY);
+if (!p) return null;
+const x = Math.floor(p.x / CELL);
+const y = Math.floor(p.y / CELL);
 if (x < 0 || y < 0 || x >= W / CELL || y >= H / CELL) return null;
 return { x, y };
+}
+function clampPan() {
+panX = clamp(panX, 0, Math.max(0, W - W / zoom));
+panY = clamp(panY, 0, Math.max(0, H - H / zoom));
+}
+function setZoom(nextZoom, anchorClientX, anchorClientY) {
+const z = clamp(Number(nextZoom) || 1, MIN_ZOOM, MAX_ZOOM);
+if (Math.abs(z - zoom) < 0.0001) return zoom;
+let ax = W / 2, ay = H / 2;
+if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number') {
+const p = screenToWorld(anchorClientX, anchorClientY);
+if (p) { ax = p.sx; ay = p.sy; }
+}
+const wx = panX + ax / zoom;
+const wy = panY + ay / zoom;
+zoom = z;
+panX = wx - ax / zoom;
+panY = wy - ay / zoom;
+clampPan();
+terrainDirty = true;
+return zoom;
+}
+function zoomBy(factor, anchorClientX, anchorClientY) {
+return setZoom(zoom * (Number(factor) || 1), anchorClientX, anchorClientY);
+}
+function panByScreen(dx, dy) {
+if (zoom <= MIN_ZOOM) return;
+panX -= (Number(dx) || 0) / zoom;
+panY -= (Number(dy) || 0) / zoom;
+clampPan();
+}
+function resetView() {
+if (zoom === 1 && panX === 0 && panY === 0) return;
+zoom = 1;
+panX = 0;
+panY = 0;
+terrainDirty = true;
+}
+function getView() {
+return { zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM };
 }
 syncDpr();
 return {
@@ -4679,6 +4733,11 @@ burst,
 celebrate,
 invalidateTerrain,
 getTileAtPoint,
+setZoom,
+zoomBy,
+panByScreen,
+resetView,
+getView,
 width: W,
 height: H,
 cell: CELL,
@@ -4710,6 +4769,10 @@ let lastHover = null;
 let touchClearTimer = 0;
 let cursor = null;
 let pointerFocus = false;
+const activePointers = new Map();
+let drag = null;
+let pinch = null;
+const DRAG_THRESHOLD = 6;
 function interactive() { return Boolean(options.canInteract && options.canInteract()); }
 function updateHover(x, y) {
 const tile = options.toTile(x, y);
@@ -4727,31 +4790,123 @@ if (!interactive()) return;
 const current = options.getSelectedTool();
 options.onSelectTool(current === tool ? null : tool);
 }
-function onPointerMove(e) { if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY); }
 function clearTouchTimer() { if (touchClearTimer) { window.clearTimeout(touchClearTimer); touchClearTimer = 0; } }
+function scheduleTouchClear() {
+clearTouchTimer();
+touchClearTimer = window.setTimeout(function () { touchClearTimer = 0; if (!cursor) clearHover(); }, 220);
+}
+function touchMetrics() {
+const pair = [];
+activePointers.forEach(function (p) { pair.push(p); });
+const dx = pair[0].x - pair[1].x, dy = pair[0].y - pair[1].y;
+return { dist: Math.max(1, Math.hypot(dx, dy)), midX: (pair[0].x + pair[1].x) / 2, midY: (pair[0].y + pair[1].y) / 2 };
+}
+function updatePinch() {
+if (activePointers.size < 2) return;
+const m = touchMetrics();
+if (!pinch) {
+pinch = { startDist: m.dist, lastMidX: m.midX, lastMidY: m.midY, startZoom: options.getZoom ? options.getZoom() : 1 };
+return;
+}
+if (options.onPan) options.onPan(m.midX - pinch.lastMidX, m.midY - pinch.lastMidY);
+if (options.onZoomTo) options.onZoomTo(pinch.startZoom * (m.dist / pinch.startDist), m.midX, m.midY);
+pinch.lastMidX = m.midX;
+pinch.lastMidY = m.midY;
+}
+function onPointerMove(e) {
+if (e.pointerType === 'touch' && activePointers.has(e.pointerId)) {
+activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+if (activePointers.size >= 2) { updatePinch(); return; }
+}
+if (drag) {
+if (!drag.moved && Math.abs(e.clientX - drag.startX) < DRAG_THRESHOLD && Math.abs(e.clientY - drag.startY) < DRAG_THRESHOLD) {
+if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+return;
+}
+const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY;
+if (!drag.moved) { drag.moved = true; clearHover(); }
+drag.lastX = e.clientX;
+drag.lastY = e.clientY;
+if (options.onPan) options.onPan(dx, dy);
+if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+return;
+}
+if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+}
+function capturePointer(pointerId) {
+if (!canvas.setPointerCapture || pointerId === undefined) return;
+try { canvas.setPointerCapture(pointerId); } catch (error) {   }
+}
+function releasePointer(pointerId) {
+if (!canvas.releasePointerCapture || pointerId === undefined) return;
+try { canvas.releasePointerCapture(pointerId); } catch (error) {   }
+}
 function onPointerDown(e) {
-if (e.button !== undefined && e.button !== 0) return;
+if (e.pointerType === 'touch') {
+activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+if (activePointers.size >= 2) {
+drag = null;
+pinch = null;
+clearHover();
+updatePinch();
+if (e.cancelable) e.preventDefault();
+return;
+}
+} else if (e.button !== undefined && e.button !== 0) {
+if (options.onPan) {
+drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: true, button: e.button };
+capturePointer(e.pointerId);
+if (e.cancelable) e.preventDefault();
+}
+return;
+}
 pointerFocus = true;
 window.setTimeout(function () { pointerFocus = false; }, 0);
+drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, button: 0 };
+capturePointer(e.pointerId);
 const tile = options.toTile(e.clientX, e.clientY);
 if (!tile) return;
 if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
 if (e.pointerType === 'touch') { clearTouchTimer(); lastHover = tile; options.onHoverChange(tile); }
 else updateHover(e.clientX, e.clientY);
-if (interactive()) options.onTileClick(tile);
-if (e.pointerType === 'touch') e.preventDefault();
+if (e.pointerType === 'touch' && e.cancelable) e.preventDefault();
 }
 function onPointerUp(e) {
-if (e.pointerType !== 'touch') return;
-clearTouchTimer();
-touchClearTimer = window.setTimeout(function () { touchClearTimer = 0; if (!cursor) clearHover(); }, 220);
+if (e.pointerType === 'touch') activePointers.delete(e.pointerId);
+if (activePointers.size < 2) pinch = null;
+const d = drag;
+if (!d || (e.pointerId !== undefined && d.id !== e.pointerId)) {
+if (e.pointerType === 'touch') scheduleTouchClear();
+return;
+}
+drag = null;
+releasePointer(e.pointerId);
+if (!d.moved && d.button === 0) {
+const tile = options.toTile(e.clientX, e.clientY);
+if (tile) {
+if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
+if (e.pointerType === 'touch') { clearTouchTimer(); lastHover = tile; options.onHoverChange(tile); }
+else updateHover(e.clientX, e.clientY);
+if (interactive()) options.onTileClick(tile);
+}
+}
+if (e.pointerType === 'touch') scheduleTouchClear();
 }
 function onPointerCancel(e) {
-if (e.pointerType === 'touch') clearTouchTimer();
+if (e.pointerType === 'touch') { activePointers.delete(e.pointerId); clearTouchTimer(); }
+if (drag && (e.pointerId === undefined || drag.id === e.pointerId)) drag = null;
+if (activePointers.size < 2) pinch = null;
 clearHover();
 }
 function onPointerLeave(e) {
-if (e.pointerType !== 'touch' && !cursor) clearHover();
+if (e.pointerType !== 'touch' && !cursor && !drag) clearHover();
+}
+function onWheel(e) {
+if (!options.onZoomBy) return;
+if (e.cancelable) e.preventDefault();
+const unit = e.deltaMode === 1 ? 0.045 : 0.0015;
+const factor = Math.exp(-e.deltaY * unit);
+options.onZoomBy(factor, e.clientX, e.clientY);
 }
 function mapSize() { return options.mapSize ? options.mapSize() : { cols: 16, rows: 12 }; }
 function ensureCursor() {
@@ -4805,6 +4960,21 @@ if (e.repeat) return;
 if (e.key === 'Escape') { if (interactive()) options.onSelectTool(null); return; }
 if (e.target === canvas) {
 const size = mapSize();
+if ((e.key === '+' || e.key === '=') && options.onZoomBy) {
+e.preventDefault();
+options.onZoomBy(1.25);
+return;
+}
+if ((e.key === '-' || e.key === '_') && options.onZoomBy) {
+e.preventDefault();
+options.onZoomBy(0.8);
+return;
+}
+if (e.key === '0' && options.onZoomReset) {
+e.preventDefault();
+options.onZoomReset();
+return;
+}
 let dx = 0, dy = 0;
 if (e.key === 'ArrowLeft') dx = -1;
 else if (e.key === 'ArrowRight') dx = 1;
@@ -4833,6 +5003,7 @@ canvas.addEventListener('pointerdown', onPointerDown);
 canvas.addEventListener('pointerleave', onPointerLeave);
 canvas.addEventListener('pointerup', onPointerUp);
 canvas.addEventListener('pointercancel', onPointerCancel);
+canvas.addEventListener('wheel', onWheel, { passive: false });
 canvas.addEventListener('focus', onCanvasFocus);
 canvas.addEventListener('blur', onCanvasBlur);
 canvas.addEventListener('contextmenu', onContextMenu);
@@ -4851,6 +5022,7 @@ canvas.removeEventListener('pointerdown', onPointerDown);
 canvas.removeEventListener('pointerleave', onPointerLeave);
 canvas.removeEventListener('pointerup', onPointerUp);
 canvas.removeEventListener('pointercancel', onPointerCancel);
+canvas.removeEventListener('wheel', onWheel);
 canvas.removeEventListener('focus', onCanvasFocus);
 canvas.removeEventListener('blur', onCanvasBlur);
 canvas.removeEventListener('contextmenu', onContextMenu);
@@ -5522,7 +5694,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.27.0';
+const APP_VERSION = '1.28.0';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -6417,7 +6589,11 @@ if (el.guideOverlay) el.guideOverlay.hidden = true;
 if (el.eventOverlay) el.eventOverlay.hidden = true;
 weatherKey = '';
 renderBuildingInfo();
-if (renderer) renderer.invalidateTerrain();
+if (renderer) {
+renderer.resetView();
+renderer.invalidateTerrain();
+}
+updateZoomUI();
 el.tutorialList.hidden = true;
 el.tutorialToggle.setAttribute('aria-expanded', 'false');
 el.tutorialToggle.textContent = tr('Show all steps');
@@ -7646,6 +7822,25 @@ function setReadout(text) {
 if (el.readout) el.readout.textContent = text;
 if (document.activeElement === el.canvas) announceMap(text, false);
 }
+function updateZoomUI() {
+if (!renderer) return;
+const view = renderer.getView();
+if (el.zoomReset) el.zoomReset.textContent = Math.round(view.zoom * 100) + ' %';
+if (el.zoomOut) el.zoomOut.disabled = view.zoom <= view.minZoom + 0.0001;
+if (el.zoomIn) el.zoomIn.disabled = view.zoom >= view.maxZoom - 0.0001;
+}
+function zoomMap(factor) {
+if (!renderer) return;
+renderer.zoomBy(factor);
+updateZoomUI();
+scheduleDraw();
+}
+function resetMapZoom() {
+if (!renderer) return;
+renderer.resetView();
+updateZoomUI();
+scheduleDraw();
+}
 function focusMap() {
 if (!state || state.phase !== 'playing' || !el.canvas || !el.startScreen.hidden) return;
 if (el.guideOverlay && !el.guideOverlay.hidden) return;
@@ -7739,6 +7934,9 @@ el.stage = $('board-stage');
 el.canvas = $('map');
 el.readout = $('tile-readout');
 el.mapAnnouncer = $('map-announcer');
+el.zoomIn = $('zoom-in');
+el.zoomOut = $('zoom-out');
+el.zoomReset = $('zoom-reset');
 el.overlay = $('end-overlay');
 el.dialog = el.overlay.querySelector('.end-dialog');
 el.openGuide = $('open-guide');
@@ -8089,7 +8287,30 @@ onNextRound: handleNextRound,
 onRestart: restartCurrent,
 mapFocusKey: 'm',
 onFocusMap: focusMap,
+onZoomBy: function (factor, clientX, clientY) {
+if (!renderer) return;
+renderer.zoomBy(factor, clientX, clientY);
+updateZoomUI();
+scheduleDraw();
+},
+onZoomTo: function (value, clientX, clientY) {
+if (!renderer) return;
+renderer.setZoom(value, clientX, clientY);
+updateZoomUI();
+scheduleDraw();
+},
+onZoomReset: resetMapZoom,
+onPan: function (dx, dy) {
+if (!renderer) return;
+renderer.panByScreen(dx, dy);
+scheduleDraw();
+},
+getZoom: function () { return renderer ? renderer.getView().zoom : 1; },
 });
+if (el.zoomIn) el.zoomIn.addEventListener('click', function () { zoomMap(1.25); });
+if (el.zoomOut) el.zoomOut.addEventListener('click', function () { zoomMap(0.8); });
+if (el.zoomReset) el.zoomReset.addEventListener('click', resetMapZoom);
+updateZoomUI();
 window.addEventListener('resize', function () { fitCanvas(); scheduleDraw(); });
 if (typeof ResizeObserver !== 'undefined') {
 const ro = new ResizeObserver(function () { fitCanvas(); scheduleDraw(); });
@@ -8099,6 +8320,10 @@ window.Exo.app = {
 getState: function () { return state; },
 getForecast: function () { return L.forecast(state); },
 getSelectedTool: function () { return selectedTool; },
+getView: function () { return renderer ? renderer.getView() : null; },
+zoomBy: zoomMap,
+setZoom: function (value) { if (renderer) { renderer.setZoom(value); updateZoomUI(); scheduleDraw(); } },
+resetZoom: resetMapZoom,
 getSelectedBuilding: function () { const b = findSelectedBuilding(); return b ? b.id : null; },
 selectBuilding: function (id) { selectedBuildingId = (id === undefined ? null : id); renderBuildingInfo(); scheduleDraw(); },
 getBuildingInfo: function (id) { return L.buildingInfo(state, id === undefined ? selectedBuildingId : id); },

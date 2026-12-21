@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "সৌরপ্যানেল বিদ্যুৎ দেয় না – শুধু বায়ুচালিত টার্বাইন ও আবাসভবন শক্তি জোগায়। বায়ুচালিত টার্বাইনের বায়ুমণ্ডল দরকার।",
     "darkened": "অন্ধকার",
     "Comet dust: solar arrays produce no power": "ধূমকেতুর ধুলো: সৌরপ্যানেল বিদ্যুৎ দেয় না",
+    "Zoom in": "জুম ইন",
+    "Zoom out": "জুম আউট",
+    "Reset zoom": "জুম রিসেট",
+    "Map zoom": "ম্যাপ জুম",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "ম্যাপ জুম: মাউসের চাকা, দুই আঙুলের অঙ্গভঙ্গি বা + ও − কী ব্যবহার করে ম্যাপ বড় ও ছোট করুন। সরাতে ম্যাপ টেনে নিন। জুম রিসেট করতে 0 চাপুন।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

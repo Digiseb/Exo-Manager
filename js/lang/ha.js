@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Tsarin hasken rana ba ya samar da wuta – injin iska da gidaje ne kawai ke ba da makamashi. Injin iska na bukatar iska.",
     "darkened": "Duhu",
     "Comet dust: solar arrays produce no power": "Ƙurar tauraro mai wutsiya: tsarin hasken rana ba ya samar da wuta",
+    "Zoom in": "Ƙara girma",
+    "Zoom out": "Rage girma",
+    "Reset zoom": "Mayar da girma",
+    "Map zoom": "Girman taswira",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Girman taswira: Yi amfani da ƙwallin linzamin kwamfuta, alamar yatsu biyu, ko maɓallan + da − don ƙara ko rage girman taswirar. Ja taswirar don matsar da abin da ake gani. Danna 0 don mayar da girma.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

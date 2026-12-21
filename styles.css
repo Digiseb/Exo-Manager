@@ -217,6 +217,21 @@ button { font-family: inherit; }
 }
 .map-tag-left { left: 10px; }
 .map-tag-right { right: 10px; left: auto; color: #ffe0b0; border-color: rgba(255, 190, 110, 0.28); }
+.map-zoom {
+  position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 4px;
+  padding: 3px; border-radius: 10px; background: rgba(6, 11, 21, 0.72);
+  border: 1px solid rgba(170, 195, 230, 0.24); backdrop-filter: blur(6px);
+}
+.map-zoom-btn {
+  display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px;
+  border-radius: 7px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 800; color: #e9f1ff;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(170, 195, 230, 0.22);
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.map-zoom-btn:hover:not(:disabled) { color: #fff; border-color: rgba(255, 200, 120, 0.75); background: rgba(255, 180, 84, 0.2); }
+.map-zoom-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+.map-zoom-btn:disabled { opacity: 0.4; cursor: default; }
+.map-zoom-btn.map-zoom-level { min-width: 52px; font-size: 10.5px; font-variant-numeric: tabular-nums; color: #ffe0b0; }
 .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(141, 226, 141, 0.16); }
 
 .hint-bar {
@@ -711,6 +726,9 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
   .board-panel { padding: 9px; }
   .map-tag { font-size: 8px; padding: 3px 7px; top: 6px; }
   .map-tag-left { left: 6px; } .map-tag-right { right: 6px; }
+  .map-zoom { right: 6px; bottom: 6px; }
+  .map-zoom-btn { min-width: 32px; height: 32px; }
+  .map-zoom-btn.map-zoom-level { min-width: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

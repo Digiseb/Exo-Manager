@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.27.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.28.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -77,6 +77,7 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 - Spielanleitung direkt im Spiel und auf der Startseite: Der Knopf „Spielanleitung lesen“ auf der Startseite (zwischen Sprachauswahl und Spieloptionen) und der Knopf „Anleitung“ oben im Header öffnen die Anleitung in der gewählten Sprache.
 - Barrierefreie Bedienung: Tastatur- und Screenreader-Unterstützung, sichtbarer Fokus, Sprung zum Hauptinhalt, beschriftete Fortschrittsbalken und Formulare sowie größere Schrift und Touch-Ziele auf Mobilgeräten. Die Bauleiste steht mobil direkt unter der Karte.
 - 17 Gebäude (neu: Forschungslabor), Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
+- Kartenzoom: Mit Mausrad, Zwei-Finger-Geste oder den Tasten `+` und `−` zoomst du die Karte bis 300 % hinein und wieder heraus. Ziehe die Karte mit der Maus oder einem Finger, um den vergrößerten Ausschnitt zu verschieben; die Knöpfe unten rechts auf der Karte setzen den Zoom zurück. Bauen, Auswählen und die Feldanzeige bleiben dabei voll bedienbar.
 - Pepp auf der Karte: Klänge mit Ton-Schalter, Bau-Funken und Konfetti, Tageszeit und Wetter, ein Rover auf den Verbindungen, Ereigniskarten mit Entscheidungen im Einzelspieler sowie Erfolge und Statistik im Benutzerbereich (angemeldet, oben rechts neben dem Namen). Nachrichten oder Emotes zwischen Spielern gibt es nicht.
 - Bevölkerung mit Wohnraum, Geburten, Alterssterblichkeit, Arbeitskräften, Überbelegung und Hygiene: Geburten laufen auch ohne freien Wohnraum weiter und führen zu Überbelegung, die Zufriedenheit, Gesundheit und Hygiene kostet.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
@@ -190,7 +191,7 @@ Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Tes
 1. Auf `dev` entwickeln und normal committen. Auf `dev` gibt es keinen Tag und kein GitHub-Release.
 2. Die Version aus `dev` auf der Testseite veröffentlichen (Anleitung unten). Die Live-Seite bleibt dabei unberührt.
 3. Der Besitzer probiert die Änderung auf der Testseite aus.
-4. Erst wenn der Besitzer die Änderung auf der Testseite gesehen und freigegeben hat, wird `dev` nach `main` gemergt: Version in [`VERSION`](VERSION) erhöhen, Eintrag in [`CHANGELOG.md`](CHANGELOG.md), `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
+4. Erst wenn der Besitzer die Änderung auf der Testseite gesehen und freigegeben hat, wird `dev` nach `main` gemergt: Version in [`VERSION`](VERSION) erhöhen (für die Testseite darf sie auf `dev` schon gesetzt sein), Eintrag in [`CHANGELOG.md`](CHANGELOG.md), `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
 5. Danach die Live-Seite aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
 
 Die Testseite neu veröffentlichen (Branch `dev`, Site-ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):
@@ -240,7 +241,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.27.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.28.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -305,6 +306,7 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 - Game guide directly in the game and on the start screen: the "Read the game guide" button on the start screen (between the language choice and the play options) and the "Guide" button at the top of the header open the guide in the selected language.
 - Accessible controls: keyboard and screen reader support, visible focus, skip link to the main content, labelled progress bars and forms, and larger text and touch targets on mobile. On mobile, the build bar sits directly below the map.
 - 17 buildings (new: Research Lab), connections and fence; buildings connect automatically when they stand next to each other.
+- Map zoom: use the mouse wheel, a two-finger gesture, or the `+` and `−` keys to zoom the map in and out up to 300 %. Drag the map with the mouse or one finger to move the enlarged view; the buttons at the bottom right of the map reset the zoom. Building, selecting and the tile readout stay fully usable.
 - Extra polish on the map: sounds with a sound switch, build sparks and confetti, time of day and weather, a rover on the connections, event cards with choices in single player, plus achievements and statistics in the user area (signed in, at the top right next to your name). There are no messages or emotes between players.
 - Population with housing, births, deaths of old age, workers, overcrowding and hygiene: births continue even without free housing and cause overcrowding, which costs satisfaction, health and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
@@ -418,7 +420,7 @@ New changes and features go through the branch `dev` and the test site first. Th
 1. Develop on `dev` and commit as usual. There is no tag and no GitHub release on `dev`.
 2. Publish the version from `dev` to the test site (instructions below). The live site stays untouched.
 3. The owner tries the change on the test site.
-4. Only after the owner has seen and approved the change on the test site, merge `dev` into `main`: increase the version in [`VERSION`](VERSION), add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
+4. Only after the owner has seen and approved the change on the test site, merge `dev` into `main`: increase the version in [`VERSION`](VERSION) (it may already be set on `dev` for the test site), add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
 5. Then publish the live site from `main` and check the version number with `curl`.
 
 Publish the test site again (branch `dev`, site ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):

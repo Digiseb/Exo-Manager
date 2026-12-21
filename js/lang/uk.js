@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Сонячні панелі не дають енергії — колонію забезпечують лише вітрові турбіни й житла. Вітровим турбінам потрібна атмосфера.",
     "darkened": "Затемнено",
     "Comet dust: solar arrays produce no power": "Пил від комети: сонячні панелі не дають енергії",
+    "Zoom in": "Збільшити",
+    "Zoom out": "Зменшити",
+    "Reset zoom": "Скинути масштаб",
+    "Map zoom": "Масштаб карти",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Масштаб карти: збільшуйте та зменшуйте карту колесом миші, жестом двома пальцями або клавішами + і −. Перетягуйте карту, щоб змінити ділянку. Натисніть 0, щоб скинути масштаб.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "የሶላር ፓነሎች ኃይል አያመነጩም – የንፋስ ተርባይኖችና መኖሪያ ቤቶች ብቻ ኃይል ያቀርባሉ። የንፋስ ተርባይኖች አየር ያስፈልጋቸዋል።",
     "darkened": "ጨለማ",
     "Comet dust: solar arrays produce no power": "የኮሜት አቧራ፦ የሶላር ፓነሎች ኃይል አያመነጩም",
+    "Zoom in": "ማጉላት",
+    "Zoom out": "ማሳነስ",
+    "Reset zoom": "ማጉላቱን ዳግም አስጀምር",
+    "Map zoom": "የካርታ ማጉላት",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "የካርታ ማጉላት፦ በመዳፊት ጎማ፣ በሁለት ጣት ምልክት ወይም በ + እና − ቁልፎች ካርታውን አጉሉ ወይም አሳንሱ። ካርታውን ጎትተው እይታውን ያንቀሳቅሱ። ማጉላቱን ዳግም ለማስጀመር 0 ይጭበቱ።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

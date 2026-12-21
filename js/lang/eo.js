@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Sunpanelaroj produktas nenian energion – nur ventoturbinoj kaj loĝejoj provizas energion. Ventoturbinoj bezonas atmosferon.",
     "darkened": "Malheligita",
     "Comet dust: solar arrays produce no power": "Kometa polvo: sunpanelaroj produktas nenian energion",
+    "Zoom in": "Zomi en",
+    "Zoom out": "Zomi el",
+    "Reset zoom": "Restarigi zomon",
+    "Map zoom": "Zomo de la mapo",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zomo de la mapo: uzu la musradon, dufingran geston aŭ la klavojn + kaj − por zomi la mapon enen kaj elen. Trenu la mapon por movi la vidatan parton. Premu 0 por restarigi la zomon.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -60,6 +60,7 @@ Terrain types: **rock**, **regolith**, **sand**, **crater** and, on Gaia-7, **po
 - **Screen reader and focus:** `Tab` reaches all buttons, fields and the map; the first focus is "Skip to main content". Visible focus outlines show the current position. Progress bars, status messages and the field under the map cursor are labelled for screen readers. When the map receives focus and on every cursor move, the tile is read through a separate announcement. Planet and building categories can be changed with the arrow keys.
 - **Mobile:** on narrow screens the build bar sits directly below the map; balance and sidebar follow below. Text and buttons are larger for better readability and touch control.
 - Hotkeys work only during a running game and not while you type in an input field.
+- **Map zoom:** Use the mouse wheel, a two-finger gesture, or the `+` and `−` keys to zoom into and out of the map (up to 300 %). Drag the map with the left, right, or middle mouse button (or one finger) to move the enlarged view. The buttons at the bottom right of the map show the zoom level and reset it to 100 % with one click (key `0`).
 
 ## 5. Sequence of a round
 

@@ -60,6 +60,7 @@ Arazi türleri: **kaya**, **regolit**, **kum**, **krater** ve Gaia-7'de **gölet
 - **Ekran okuyucu ve odak:** `Tab` tüm düğmelere, alanlara ve haritaya ulaşır; ilk odak „Ana içeriğe geç“tir. Görünür odak çerçeveleri mevcut konumu gösterir. İlerleme çubukları, durum iletileri ve harita imlecinin altındaki kare ekran okuyucular için etiketlenmiştir. Harita odak aldığında ve her imleç hareketinde kare ayrı bir duyuruyla okunur. Gezegen ve bina kategorileri ok tuşlarıyla değiştirilebilir.
 - **Mobil:** dar ekranlarda inşa çubuğu doğrudan haritanın altında durur; denge ve kenar çubuğu onun altında gelir. Metinler ve düğmeler daha iyi okunabilirlik ve dokunmatik kullanım için daha büyüktür.
 - Kısayol tuşları yalnızca süren bir oyunda çalışır ve bir giriş alanına yazarken çalışmaz.
+- **Harita yakınlaştırma:** Fare tekerleği, iki parmak hareketi veya `+` ve `−` tuşlarıyla haritaya yakınlaşıp uzaklaşabilirsin (300 %'e kadar). Büyütülmüş alanı taşımak için farenin sol, sağ veya orta tuşunu (ya da bir parmağını) basılı tutarak sürükle. Haritanın sağ alt köşesindeki düğmeler yakınlaştırmayı gösterir ve bir tıklamayla 100 %'e döndürür (`0` tuşu).
 
 ## 5. Bir turun sırası
 

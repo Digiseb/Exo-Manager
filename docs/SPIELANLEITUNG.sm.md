@@ -60,6 +60,7 @@ Ituaiga o fanua: **ma'a**, **regolith**, **oneone**, **lua** ma, i Gaia-7, **vai
 - **Faitau lau ma le fa'atonuga:** `Tab` e o'o i fa'amau uma, fanua ma le fa'afanua; o le muamua e fa'atonuina o le „Sopo i le anotusi autu“. O fa'ailoga manino o lo'o i ai nei e fa'aalia ai le tulaga. O pa o le alualu i luma, savali tulaga ma le fasi i lalo o le fa'ailoga o le fa'afanua e fa'ailogaina mo tagata faitau lau. Pe a maua e le fa'afanua le fa'atonuga ma i sau gaioiga uma o le fa'ailoga, e faitauina le fasi e ala i se fa'asalalauga ese. E mafai ona suia paneta ma vaega o fale i ki aū.
 - **Telefoni:** i pupuni vaapiapi o lo'o i lalo tonu o le fa'afanua le fasi fau; e soso'o ai i lalo le paleni ma le itu. E tetele atu tusitusiga ma fa'amau mo le faitau lelei ma le pa'i.
 - E galue ki fa'avave na'o le taimi o se ta'aloga, ae le o le taimi e te tusitusi ai i se fanua.
+- **Zoom o le fa'afanua:** Fa'aoga le uili o le isumu, se fa'agaioiga i tamatamailima e lua, po'o ki `+` ma `−` e fa'atele ai pe fa'aitiiti ai le fa'afanua (e o'o i le 300 %). Toso le fa'afanua i le ki agavale, ki taumatau po'o le ki ogatotonu o le isumu (po'o le tamatamailima e tasi) e fe'avea'i ai le vaaiga fa'atele. O fa'amau i le pito i lalo i le itu taumatau o le fa'afanua e fa'aalia ai le zoom ma toe seti ai i le 100 % i le kiliki e tasi (ki `0`).
 
 ## 5. Fa'asologa o se ta'amilosaga
 

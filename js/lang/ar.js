@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "المصفوفات الشمسية لا تنتج طاقة – فقط توربينات الرياح والمساكن توفّر الطاقة. توربينات الرياح تحتاج إلى غلاف جوي.",
     "darkened": "مُعتِم",
     "Comet dust: solar arrays produce no power": "غبار المذنّب: المصفوفات الشمسية لا تنتج طاقة",
+    "Zoom in": "تكبير",
+    "Zoom out": "تصغير",
+    "Reset zoom": "إعادة تعيين التكبير",
+    "Map zoom": "تكبير الخريطة",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "تكبير الخريطة: استخدم عجلة الماوس أو إيماءة بإصبعين أو مفتاحي + و− للتكبير والتصغير. اسحب الخريطة للتنقل. اضغط 0 لإعادة تعيين التكبير.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

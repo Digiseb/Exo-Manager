@@ -24,6 +24,9 @@
   const W = 960;
   const H = 720;
   const CELL = 60;
+  const MIN_ZOOM = 1;
+  const MAX_ZOOM = 3;
+  const TERRAIN_MAX_RES = 3;
   const TAU = Math.PI * 2;
   const POP_MS = 460;
   const LANDING_MS = 1850;
@@ -2338,6 +2341,12 @@
     let terrainDirty = true;
     const particles = [];
 
+    // Kartenausschnitt: zoom = Vergrößerung (1 = ganze Karte), panX/panY = linke obere
+    // Ecke des sichtbaren Ausschnitts in Weltkoordinaten (0..W bzw. 0..H).
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+
     // Kleiner Funkenregen an einem Feld (z. B. nach dem Bau).
     function burst(tileX, tileY, color, count) {
       if (prefersReducedMotion() || typeof document === 'undefined') return;
@@ -2397,11 +2406,14 @@
     }
 
     function buildTerrainLayer(state) {
+      // Beim Hineinzoomen mit höherer Auflösung zeichnen, damit das Gelände scharf bleibt.
+      // Die Auflösung ist gedeckelt, damit der Speicherbedarf nicht zu groß wird.
+      const res = Math.min(dpr * zoom, TERRAIN_MAX_RES);
       const layer = document.createElement('canvas');
-      layer.width = Math.round(W * dpr);
-      layer.height = Math.round(H * dpr);
+      layer.width = Math.round(W * res);
+      layer.height = Math.round(H * res);
       const lctx = layer.getContext('2d');
-      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.setTransform(res, 0, 0, res, 0, 0);
       drawTerrain(lctx, state);
       terrainLayer = layer;
       terrainDirty = false;
@@ -2435,6 +2447,8 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, W, H);
+      // Weltkoordinaten auf den sichtbaren Ausschnitt abbilden (Zoom und Verschiebung).
+      ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, -panX * dpr * zoom, -panY * dpr * zoom);
       ctx.drawImage(terrainLayer, 0, 0, W, H);
 
       // Multiplayer: zuerst die Kolonien anderer Spieler, dann die eigene darüber.
@@ -2553,19 +2567,76 @@
       // Sanfte Dauer-Animation läuft nur ohne reduzierte Bewegung.
       const ambientOn = ambient && !reducedMotion;
 
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
       return { fast: animating, ambient: ambientOn, env: env };
     }
 
-    function getTileAtPoint(clientX, clientY) {
+    // Bildschirmpunkt (CSS-Pixel im Kartenrahmen) in Weltkoordinaten umrechnen.
+    function screenToWorld(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return null;
-      const gx = ((clientX - rect.left) / rect.width) * W;
-      const gy = ((clientY - rect.top) / rect.height) * H;
-      const x = Math.floor(gx / CELL);
-      const y = Math.floor(gy / CELL);
+      const sx = ((clientX - rect.left) / rect.width) * W;
+      const sy = ((clientY - rect.top) / rect.height) * H;
+      return { x: panX + sx / zoom, y: panY + sy / zoom, sx: sx, sy: sy };
+    }
+
+    function getTileAtPoint(clientX, clientY) {
+      const p = screenToWorld(clientX, clientY);
+      if (!p) return null;
+      const x = Math.floor(p.x / CELL);
+      const y = Math.floor(p.y / CELL);
       if (x < 0 || y < 0 || x >= W / CELL || y >= H / CELL) return null;
       return { x, y };
+    }
+
+    function clampPan() {
+      panX = clamp(panX, 0, Math.max(0, W - W / zoom));
+      panY = clamp(panY, 0, Math.max(0, H - H / zoom));
+    }
+
+    // Zoom auf einen Wert setzen; der Punkt unter (anchorClientX, anchorClientY) bleibt stehen.
+    // Ohne Ankerpunkt wird um die Kartenmitte gezoomt.
+    function setZoom(nextZoom, anchorClientX, anchorClientY) {
+      const z = clamp(Number(nextZoom) || 1, MIN_ZOOM, MAX_ZOOM);
+      if (Math.abs(z - zoom) < 0.0001) return zoom;
+      let ax = W / 2, ay = H / 2;
+      if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number') {
+        const p = screenToWorld(anchorClientX, anchorClientY);
+        if (p) { ax = p.sx; ay = p.sy; }
+      }
+      const wx = panX + ax / zoom;
+      const wy = panY + ay / zoom;
+      zoom = z;
+      panX = wx - ax / zoom;
+      panY = wy - ay / zoom;
+      clampPan();
+      terrainDirty = true;
+      return zoom;
+    }
+
+    function zoomBy(factor, anchorClientX, anchorClientY) {
+      return setZoom(zoom * (Number(factor) || 1), anchorClientX, anchorClientY);
+    }
+
+    // Verschiebung in Bildschirm-Pixeln (positiv = Inhalt nach rechts bzw. unten ziehen).
+    function panByScreen(dx, dy) {
+      if (zoom <= MIN_ZOOM) return;
+      panX -= (Number(dx) || 0) / zoom;
+      panY -= (Number(dy) || 0) / zoom;
+      clampPan();
+    }
+
+    function resetView() {
+      if (zoom === 1 && panX === 0 && panY === 0) return;
+      zoom = 1;
+      panX = 0;
+      panY = 0;
+      terrainDirty = true;
+    }
+
+    function getView() {
+      return { zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM };
     }
 
     syncDpr();
@@ -2576,6 +2647,11 @@
       celebrate,
       invalidateTerrain,
       getTileAtPoint,
+      setZoom,
+      zoomBy,
+      panByScreen,
+      resetView,
+      getView,
       width: W,
       height: H,
       cell: CELL,

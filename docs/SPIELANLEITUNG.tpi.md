@@ -60,6 +60,7 @@ Ol kain graun: **ston**, **regolit**, **wesan**, **kreta** na, long Gaia-7, **po
 - **Skrin rida na fokas:** `Tab` i go long olgeta buten, ol field na long map; first fokas i "Kalap i go long main content". Ol fokas autlain i soim ples yu stap long en. Ol progres ba, ol tok bilong stet na field aninit long kasa bilong map i gat label bilong skrin rida. Long taim map i kisim fokas na long olgeta muv bilong kasa, tile i rit long wanpela narapela toksave. Ol planet na ol kategori bilong bilding yu inap senisim wantaim ol aro ki.
 - **Mobail:** long ol liklik skrin, ban bilong wokim i stap stret aninit long map; balans na saedba i bihain daunbilo. Ol tok na buten i bikpela moa inap yu rit gut na tatsim gut.
 - Ol hatki i wok tasol long taim gem i ran na i no long taim yu raitim insait long field.
+- **Zoom bilong map:** Yusim wil bilong maus, tufala pinga gesto, o ol ki `+` na `−` bilong zoom i go insait na ausait long map (i go inap 300 %). Pulim map long lep, rait, o namel baten bilong maus (o long wanpela pinga) bilong muvim bikpela lukluk. Ol baten long daunbilo rait long map i soim zoom na i resetim long 100 % long wanpela klik (ki `0`).
 
 ## 5. Olo bilong wanpela raun
 

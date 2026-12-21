@@ -60,6 +60,7 @@ Geländearten: **Fels**, **Geröll**, **Sand**, **Krater** und auf Gaia-7 **Teic
 - **Screenreader und Fokus:** Mit `Tab` erreichst du alle Knöpfe, Felder und die Karte; der erste Fokus ist „Zum Hauptinhalt springen“. Sichtbare Fokusrahmen zeigen die aktuelle Position. Fortschrittsbalken, Statusmeldungen und das Feld unter dem Karten-Cursor sind für Screenreader ausgezeichnet. Beim Fokus auf die Karte und bei jeder Cursor-Bewegung wird das Feld über eine eigene Ansage vorgelesen. Planet und Baukategorien lassen sich mit den Pfeiltasten wechseln.
 - **Mobil:** Auf schmalen Bildschirmen steht die Bauleiste direkt unter der Karte; Bilanz und Seitenleiste folgen darunter. Schriften und Schaltflächen sind größer für bessere Lesbarkeit und Bedienung mit dem Finger.
 - Die Tastenkürzel wirken nur im laufenden Spiel und nicht, während du in einem Eingabefeld tippst.
+- **Kartenzoom:** Mit dem Mausrad, einer Zwei-Finger-Geste oder den Tasten `+` und `−` zoomst du in die Karte hinein und wieder heraus (bis 300 %). Mit gedrückter linker, rechter oder mittlerer Maustaste (oder einem Finger) verschiebst du den vergrößerten Ausschnitt. Die Knöpfe unten rechts auf der Karte zeigen den Zoom und setzen ihn mit einem Klick auf 100 % zurück (Taste `0`).
 
 ## 5. Ablauf einer Runde
 

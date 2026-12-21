@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.27.0';
+  const APP_VERSION = '1.28.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -994,7 +994,11 @@
     if (el.eventOverlay) el.eventOverlay.hidden = true;
     weatherKey = '';
     renderBuildingInfo();
-    if (renderer) renderer.invalidateTerrain();
+    if (renderer) {
+      renderer.resetView();
+      renderer.invalidateTerrain();
+    }
+    updateZoomUI();
     el.tutorialList.hidden = true;
     el.tutorialToggle.setAttribute('aria-expanded', 'false');
     el.tutorialToggle.textContent = tr('Show all steps');
@@ -2352,6 +2356,29 @@
     if (document.activeElement === el.canvas) announceMap(text, false);
   }
 
+  // Zoom-Anzeige und Knöpfe der Karte aktualisieren.
+  function updateZoomUI() {
+    if (!renderer) return;
+    const view = renderer.getView();
+    if (el.zoomReset) el.zoomReset.textContent = Math.round(view.zoom * 100) + ' %';
+    if (el.zoomOut) el.zoomOut.disabled = view.zoom <= view.minZoom + 0.0001;
+    if (el.zoomIn) el.zoomIn.disabled = view.zoom >= view.maxZoom - 0.0001;
+  }
+
+  function zoomMap(factor) {
+    if (!renderer) return;
+    renderer.zoomBy(factor);
+    updateZoomUI();
+    scheduleDraw();
+  }
+
+  function resetMapZoom() {
+    if (!renderer) return;
+    renderer.resetView();
+    updateZoomUI();
+    scheduleDraw();
+  }
+
   function focusMap() {
     if (!state || state.phase !== 'playing' || !el.canvas || !el.startScreen.hidden) return;
     if (el.guideOverlay && !el.guideOverlay.hidden) return;
@@ -2458,6 +2485,9 @@
     el.canvas = $('map');
     el.readout = $('tile-readout');
     el.mapAnnouncer = $('map-announcer');
+    el.zoomIn = $('zoom-in');
+    el.zoomOut = $('zoom-out');
+    el.zoomReset = $('zoom-reset');
     el.overlay = $('end-overlay');
     el.dialog = el.overlay.querySelector('.end-dialog');
     el.openGuide = $('open-guide');
@@ -2839,7 +2869,30 @@
       onRestart: restartCurrent,
       mapFocusKey: 'm',
       onFocusMap: focusMap,
+      onZoomBy: function (factor, clientX, clientY) {
+        if (!renderer) return;
+        renderer.zoomBy(factor, clientX, clientY);
+        updateZoomUI();
+        scheduleDraw();
+      },
+      onZoomTo: function (value, clientX, clientY) {
+        if (!renderer) return;
+        renderer.setZoom(value, clientX, clientY);
+        updateZoomUI();
+        scheduleDraw();
+      },
+      onZoomReset: resetMapZoom,
+      onPan: function (dx, dy) {
+        if (!renderer) return;
+        renderer.panByScreen(dx, dy);
+        scheduleDraw();
+      },
+      getZoom: function () { return renderer ? renderer.getView().zoom : 1; },
     });
+    if (el.zoomIn) el.zoomIn.addEventListener('click', function () { zoomMap(1.25); });
+    if (el.zoomOut) el.zoomOut.addEventListener('click', function () { zoomMap(0.8); });
+    if (el.zoomReset) el.zoomReset.addEventListener('click', resetMapZoom);
+    updateZoomUI();
 
     window.addEventListener('resize', function () { fitCanvas(); scheduleDraw(); });
     if (typeof ResizeObserver !== 'undefined') {
@@ -2852,6 +2905,10 @@
       getState: function () { return state; },
       getForecast: function () { return L.forecast(state); },
       getSelectedTool: function () { return selectedTool; },
+      getView: function () { return renderer ? renderer.getView() : null; },
+      zoomBy: zoomMap,
+      setZoom: function (value) { if (renderer) { renderer.setZoom(value); updateZoomUI(); scheduleDraw(); } },
+      resetZoom: resetMapZoom,
       getSelectedBuilding: function () { const b = findSelectedBuilding(); return b ? b.id : null; },
       selectBuilding: function (id) { selectedBuildingId = (id === undefined ? null : id); renderBuildingInfo(); scheduleDraw(); },
       getBuildingInfo: function (id) { return L.buildingInfo(state, id === undefined ? selectedBuildingId : id); },

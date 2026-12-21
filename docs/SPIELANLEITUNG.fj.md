@@ -60,6 +60,7 @@ Na mataqali vanua: **vatu**, **regolith**, **nuku**, **crater** kei na, ena Gaia
 - **Screen reader kei na focus:** `Tab` e yacova na buto kece, na bola kei na mapa; na imatai ni focus o "Laka ki na ka bibi". Na focus outline e vakaraitaka na yavu o tiko kina. Na progress bar, na itukutuku ni itutu kei na yavu ena ruku ni cursor ni mapa era sa vakatikitikaki vei na screen reader. Ena gauna e taura kina na mapa na focus kei na veisiga kece ni cursor, na yavu e wiliki ena dua na itukutuku vakatikitiki. Na vuravura kei na wasewase ni vale era rawa ni veisautaki ena taviladevade ni mata.
 - **Mobile:** ena scereni lailai na nono ni tara e tiko sara ena ruku ni mapa; na balase kei na sidebar era muri ena ruku. Na matanivosa kei na buto era levu cake me rawa ni wilika vinaka ka tara ena yatsana.
 - Na hotkey e cakacaka walega ena loma ni qito ka sega ena gauna o volavola kina ena bola ni input.
+- **Zoom ni mape:** Vakayagataka na wili ni mouse, dua na gesture ni yatuvatukana, se na ki `+` kei `−` me zoom ki loma se ki tuba na mape (me yacova na 300 %). Dreta na mape ena ki ni mouse ni mawi, matau, se duadua (se dua na yatuvatukana) me toso na rai vakalevu. Na ki ena yasa ni mape ena tokalau ena soqo ni rai na zoom ka vakalesui ki 100 % ena dua na kilika (ki `0`).
 
 ## 5. Kena caka na rauni
 

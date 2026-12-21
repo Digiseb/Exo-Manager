@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Solaranlagen liefern keinen Strom – nur Windräder und Wohnhabitate versorgen die Kolonie. Windräder brauchen eine Atmosphäre.",
     "darkened": "Verdunkelt",
     "Comet dust: solar arrays produce no power": "Kometenstaub: Solaranlagen liefern keinen Strom",
+    "Zoom in": "Hineinzoomen",
+    "Zoom out": "Herauszoomen",
+    "Reset zoom": "Zoom zurücksetzen",
+    "Map zoom": "Kartenzoom",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Kartenzoom: Mit dem Mausrad, einer Zwei-Finger-Geste oder den Tasten + und − zoomst du in die Karte hinein und wieder heraus. Ziehe die Karte, um den Ausschnitt zu verschieben. Mit 0 setzt du den Zoom zurück.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "सौर पैनल बिजली नहीं बनाते – केवल पवन टर्बाइन और आवास ही ऊर्जा देते हैं. पवन टर्बाइन को वायुमंडल चाहिए.",
     "darkened": "अंधेरा",
     "Comet dust: solar arrays produce no power": "धूमकेतु की धूल: सौर पैनल बिजली नहीं बनाते",
+    "Zoom in": "ज़ूम इन करें",
+    "Zoom out": "ज़ूम आउट करें",
+    "Reset zoom": "ज़ूम रीसेट करें",
+    "Map zoom": "मैप ज़ूम",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "मैप ज़ूम: मैप को ज़ूम इन और ज़ूम आउट करने के लिए माउस व्हील, दो उंगलियों का इशारा या + और − कुंजियाँ इस्तेमाल करें। नज़ारा खिसकाने के लिए मैप को खींचें। ज़ूम रीसेट करने के लिए 0 दबाएँ।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

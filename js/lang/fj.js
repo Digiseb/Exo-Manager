@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Na Solar Array e sega ni solia na enerji – na Wind Turbine kei na Habitat ga era solia na enerji. Na Wind Turbine e gadreva na cagi.",
     "darkened": "butobuto",
     "Comet dust: solar arrays produce no power": "Kabukabu ni komet: na Solar Array e sega ni solia na enerji",
+    "Zoom in": "Zoom ki loma",
+    "Zoom out": "Zoom ki tuba",
+    "Reset zoom": "Vakalesuya na zoom",
+    "Map zoom": "Zoom ni mape",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom ni mape: vakayagataka na wili ni mouse, na dua na gesture ni yatuvatukana, se na ki + kei − me zoom ki loma se ki tuba. Dreta na mape me vakayagataki kina na pan. Kilika na 0 me vakalesui kina na zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

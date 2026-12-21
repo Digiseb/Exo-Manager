@@ -818,5 +818,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Kāore ngā raupapa rā e whakaputa hiko – ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana. Me haurehu ngā pūrere hau.",
     "darkened": "Kua whakapouritia",
     "Comet dust: solar arrays produce no power": "Puehu komete: kāore ngā raupapa rā e whakaputa hiko",
+    "Zoom in": "Whakarahi",
+    "Zoom out": "Whakaiti",
+    "Reset zoom": "Tautuhi anō te zoom",
+    "Map zoom": "Zoom o te mapi",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom o te mapi: whakamahia te wīra kiore, te tohu matimati e rua, ngā pātuhi + me − rānei ki te zoom ki roto, ki waho hoki o te mapi. Tōia te mapi kia neke ai. Pēhia te 0 ki te tautuhi anō i te zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

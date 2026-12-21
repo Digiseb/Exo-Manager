@@ -60,6 +60,7 @@ Aina za ardhi: **mwamba**, **regolith**, **mchanga**, **lindi** na, kwenye Gaia-
 - **Kisomaji cha skrini na lengo:** `Tab` hufikia vitufe vyote, sehemu za kuingiza na ramani; lengo la kwanza ni "Rukia hadi maudhui makuu". Mistari inayoonekana ya lengo huonyesha mahali ulipo. Upau wa maendeleo, ujumbe wa hali na uwanja chini ya kielekezi cha ramani vimeandikwa kwa ajili ya visomaji vya skrini. Ramani inapopata lengo na kila kielekezi kinaposogea, tile husomwa kupitia tangazo tofauti. Sayari na makundi ya majengo yanaweza kubadilishwa kwa vitufe vya mishale.
 - **Simu ya mkononi:** kwenye skrini nyembamba upau wa kujenga uko chini kabisa ya ramani; mizani na upau wa pembeni hufuata chini. Maandishi na vitufe ni vikubwa kwa ajili ya kusoma vizuri na kudhibiti kwa kugusa.
 - Vitufe vya mkato hufanya kazi tu wakati mchezo unaendelea na si unapoandika kwenye sehemu ya kuingiza.
+- **Ukubwa wa ramani:** Kwa gurudumu la kipanya, ishara ya vidole viwili au vitufe vya `+` na `−` unakuza na kupunguza ramani (hadi 300 %). Shikilia kitufe cha kushoto, kulia au cha kati cha kipanya (au kidole kimoja) na uvute ili kuhamisha sehemu iliyokuzwa. Vitufe vilivyo chini kulia kwenye ramani vinaonyesha ukubwa na kurejesha kuwa 100 % kwa kubofya mara moja (kitufe `0`).
 
 ## 5. Mfuatano wa raundi
 

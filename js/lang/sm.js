@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "E leai se malosi mai Solar Array – na'o Wind Turbine ma Habitat e sapalaiina le malosi. E mana'omia e Wind Turbine se ea.",
     "darkened": "pogisa",
     "Comet dust: solar arrays produce no power": "Efuefu o le kometa: e leai se malosi mai Solar Array",
+    "Zoom in": "Fa'atele",
+    "Zoom out": "Fa'aitiiti",
+    "Reset zoom": "Toe seti le zoom",
+    "Map zoom": "Zoom o le fa'afanua",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom o le fa'afanua: fa'aoga le uili o le isumu, se fa'agaioiga i tamatamailima e lua, po'o ki + ma − e fa'atele ai le fa'afanua. Toso le fa'afanua e fe'avea'i ai. Oomi le 0 e toe seti ai le zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

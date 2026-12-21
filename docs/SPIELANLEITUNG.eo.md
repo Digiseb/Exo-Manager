@@ -60,6 +60,7 @@ Terspecoj: **roko**, **regolito**, **sablo**, **kratero** kaj, sur Gaia-7, **lag
 - **Ekranlegilo kaj fokuso:** `Tab` atingas ĉiujn butonojn, kampojn kaj la mapon; la unua fokuso estas "Salti al ĉefa enhavo". Videblaj fokusaj konturoj montras la nunan pozicion. Progresstangoj, statusmesaĝoj kaj la kampo sub la mapa kursoro estas etikeditaj por ekranlegiloj. Kiam la mapo ricevas fokuson kaj ĉe ĉiu kursora movo, la kahelo estas legata per aparta anonco. Planedo kaj konstruaĵaj kategorioj povas esti ŝanĝitaj per la sago-klavoj.
 - **Poŝtelefono:** sur mallarĝaj ekranoj la konstrua breto sidas rekte sub la mapo; bilanco kaj flankbreto sekvas sube. Teksto kaj butonoj estas pli grandaj por pli bona legebleco kaj tuŝregado.
 - Fulmoklavoj funkcias nur dum funkcianta ludo kaj ne dum vi tajpas en eniga kampo.
+- **Zomo de la mapo:** Per la musrado, dufingra gesto aŭ la klavoj `+` kaj `−` vi zomas la mapon enen kaj elen (ĝis 300 %). Tenante la maldekstran, dekstran aŭ mezan musbutonon (aŭ unu fingron), vi movas la pligrandigitan parton. La butonoj malsupre dekstre sur la mapo montras la zomon kaj restarigas ĝin al 100 % per unu alklako (klavo `0`).
 
 ## 5. Sinsekvo de rondo
 

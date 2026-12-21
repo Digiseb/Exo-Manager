@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Ol Solar Are i nogat pawa – ol Win Turbain na ol Habitat tasol i givim energi. Ol Win Turbain i nid atmosfia.",
     "darkened": "tudak",
     "Comet dust: solar arrays produce no power": "Das bilong komet: ol Solar Are i nogat pawa",
+    "Zoom in": "Zoom i go insait",
+    "Zoom out": "Zoom i go ausait",
+    "Reset zoom": "Resetim zoom",
+    "Map zoom": "Zoom bilong map",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Zoom bilong map: yusim wil bilong maus, tufala pinga gesto, o ol ki + na − bilong zoom i go insait na ausait. Pulim map bilong muvim lukluk. Presim 0 bilong resetim zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

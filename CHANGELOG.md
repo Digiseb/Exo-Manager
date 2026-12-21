@@ -10,6 +10,16 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.28.0] – 2026-12-21
+
+### Neu
+
+- Kartenzoom und Verschieben: Mit dem Mausrad, einer Zwei-Finger-Geste oder den Tasten `+` und `−` zoomst du die Karte bis 300 % hinein und wieder heraus. Den vergrößerten Ausschnitt verschiebst du per Ziehen mit der linken, rechten oder mittleren Maustaste oder mit einem Finger. Knöpfe unten rechts auf der Karte zeigen den Zoom und setzen ihn auf 100 % zurück (auch Taste `0`). Bauen, Auswählen und die Feldanzeige passen sich dem Zoom an.
+
+### Geändert
+
+- Anleitungen in allen 26 Sprachen (Abschnitt Steuerung), README und Version aktualisiert.
+
 ## [1.27.0] – 2026-12-21
 
 ### Neu

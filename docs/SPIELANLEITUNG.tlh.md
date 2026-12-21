@@ -60,6 +60,7 @@ Terrain types: **nagh**, **regolith**, **sand**, **crater**, 'ej Gaia-7Daq **pon
 - **Screen reader focus je:** `Tab` Hoch buttonmey, fields, map je chel; wa'DIch focus "Skip to main content". Focus outlines 'ang nuqDaq SoH. Progress bars, status messages, map cursor bIngDaq field je screen readersvaD perlu'. map focus SamDI' 'ej cursor vIHDI' tile pIm announcement lo' 'e' laDlu'. Arrow keys lo' 'ej yuQ building categories DachoH.
 - **Mobile:** narrow screensDaq build bar map bIngDaq 'oH; balance sidebar je ret 'el. Text buttonmey je tIn law' readability touch control je Qa'.
 - Hotkeys game vumDI' neH vum, 'ej input field DagherDI' vumbe'.
+- **map zoom:** mouse wheel, two-finger gesture, pagh `+` 'ej `−` keys lo' 'ej map zoom (300 % poQ). left, right, pagh middle mouse button (pagh wa' finger) lo' 'ej map yIdrag; enlarged view vIH. map bottom rightDaq buttons zoom cha' 'ej wa' click 100 % chegh (key `0`).
 
 ## 5. Sequence of a round
 

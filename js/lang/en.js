@@ -818,5 +818,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.",
     "darkened": "darkened",
     "Comet dust: solar arrays produce no power": "Comet dust: solar arrays produce no power",
+    "Zoom in": "Zoom in",
+    "Zoom out": "Zoom out",
+    "Reset zoom": "Reset zoom",
+    "Map zoom": "Map zoom",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

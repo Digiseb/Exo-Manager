@@ -23,6 +23,10 @@
     let touchClearTimer = 0;
     let cursor = null; // Tastatur-Cursor auf der Karte: { x, y }
     let pointerFocus = false; // Mausklick auf die Karte soll keinen Tastatur-Cursor setzen.
+    const activePointers = new Map(); // aktive Finger (für Zwei-Finger-Zoom)
+    let drag = null; // laufender Zeiger: { id, startX, startY, lastX, lastY, moved, button }
+    let pinch = null; // laufende Zwei-Finger-Geste: { startDist, lastMidX, lastMidY, startZoom }
+    const DRAG_THRESHOLD = 6; // Pixel, ab denen ein Ziehen die Karte verschiebt statt zu klicken
 
     function interactive() { return Boolean(options.canInteract && options.canInteract()); }
 
@@ -43,32 +47,134 @@
       options.onSelectTool(current === tool ? null : tool);
     }
 
-    function onPointerMove(e) { if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY); }
     function clearTouchTimer() { if (touchClearTimer) { window.clearTimeout(touchClearTimer); touchClearTimer = 0; } }
+    function scheduleTouchClear() {
+      clearTouchTimer();
+      touchClearTimer = window.setTimeout(function () { touchClearTimer = 0; if (!cursor) clearHover(); }, 220);
+    }
+
+    function touchMetrics() {
+      const pair = [];
+      activePointers.forEach(function (p) { pair.push(p); });
+      const dx = pair[0].x - pair[1].x, dy = pair[0].y - pair[1].y;
+      return { dist: Math.max(1, Math.hypot(dx, dy)), midX: (pair[0].x + pair[1].x) / 2, midY: (pair[0].y + pair[1].y) / 2 };
+    }
+    function updatePinch() {
+      if (activePointers.size < 2) return;
+      const m = touchMetrics();
+      if (!pinch) {
+        pinch = { startDist: m.dist, lastMidX: m.midX, lastMidY: m.midY, startZoom: options.getZoom ? options.getZoom() : 1 };
+        return;
+      }
+      if (options.onPan) options.onPan(m.midX - pinch.lastMidX, m.midY - pinch.lastMidY);
+      if (options.onZoomTo) options.onZoomTo(pinch.startZoom * (m.dist / pinch.startDist), m.midX, m.midY);
+      pinch.lastMidX = m.midX;
+      pinch.lastMidY = m.midY;
+    }
+
+    function onPointerMove(e) {
+      if (e.pointerType === 'touch' && activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size >= 2) { updatePinch(); return; }
+      }
+      if (drag) {
+        if (!drag.moved && Math.abs(e.clientX - drag.startX) < DRAG_THRESHOLD && Math.abs(e.clientY - drag.startY) < DRAG_THRESHOLD) {
+          if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+          return;
+        }
+        const dx = e.clientX - drag.lastX, dy = e.clientY - drag.lastY;
+        if (!drag.moved) { drag.moved = true; clearHover(); }
+        drag.lastX = e.clientX;
+        drag.lastY = e.clientY;
+        if (options.onPan) options.onPan(dx, dy);
+        if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+        return;
+      }
+      if (e.pointerType !== 'touch') updateHover(e.clientX, e.clientY);
+    }
+
+    function capturePointer(pointerId) {
+      if (!canvas.setPointerCapture || pointerId === undefined) return;
+      try { canvas.setPointerCapture(pointerId); } catch (error) { /* egal */ }
+    }
+    function releasePointer(pointerId) {
+      if (!canvas.releasePointerCapture || pointerId === undefined) return;
+      try { canvas.releasePointerCapture(pointerId); } catch (error) { /* egal */ }
+    }
+
     function onPointerDown(e) {
-      if (e.button !== undefined && e.button !== 0) return;
+      if (e.pointerType === 'touch') {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size >= 2) {
+          // Zwei Finger: zoomen und verschieben statt klicken.
+          drag = null;
+          pinch = null;
+          clearHover();
+          updatePinch();
+          if (e.cancelable) e.preventDefault();
+          return;
+        }
+      } else if (e.button !== undefined && e.button !== 0) {
+        // Rechte oder mittlere Maustaste: Karte verschieben.
+        if (options.onPan) {
+          drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: true, button: e.button };
+          capturePointer(e.pointerId);
+          if (e.cancelable) e.preventDefault();
+        }
+        return;
+      }
       pointerFocus = true;
       window.setTimeout(function () { pointerFocus = false; }, 0);
+      drag = { id: e.pointerId, startX: e.clientX, startY: e.clientY, lastX: e.clientX, lastY: e.clientY, moved: false, button: 0 };
+      capturePointer(e.pointerId);
       const tile = options.toTile(e.clientX, e.clientY);
       if (!tile) return;
       if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
       if (e.pointerType === 'touch') { clearTouchTimer(); lastHover = tile; options.onHoverChange(tile); }
       else updateHover(e.clientX, e.clientY);
-      if (interactive()) options.onTileClick(tile);
-      if (e.pointerType === 'touch') e.preventDefault();
+      if (e.pointerType === 'touch' && e.cancelable) e.preventDefault();
     }
-    // Touch-Hover erst nach dem Loslassen des Fingers löschen, nicht schon während des Haltens.
+
+    // Klick erst beim Loslassen auslösen, damit Ziehen die Karte verschiebt und nicht baut.
     function onPointerUp(e) {
-      if (e.pointerType !== 'touch') return;
-      clearTouchTimer();
-      touchClearTimer = window.setTimeout(function () { touchClearTimer = 0; if (!cursor) clearHover(); }, 220);
+      if (e.pointerType === 'touch') activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinch = null;
+      const d = drag;
+      if (!d || (e.pointerId !== undefined && d.id !== e.pointerId)) {
+        if (e.pointerType === 'touch') scheduleTouchClear();
+        return;
+      }
+      drag = null;
+      releasePointer(e.pointerId);
+      if (!d.moved && d.button === 0) {
+        const tile = options.toTile(e.clientX, e.clientY);
+        if (tile) {
+          if (cursor) { cursor.x = tile.x; cursor.y = tile.y; }
+          if (e.pointerType === 'touch') { clearTouchTimer(); lastHover = tile; options.onHoverChange(tile); }
+          else updateHover(e.clientX, e.clientY);
+          if (interactive()) options.onTileClick(tile);
+        }
+      }
+      // Touch-Hover erst nach dem Loslassen des Fingers löschen, nicht schon während des Haltens.
+      if (e.pointerType === 'touch') scheduleTouchClear();
     }
     function onPointerCancel(e) {
-      if (e.pointerType === 'touch') clearTouchTimer();
+      if (e.pointerType === 'touch') { activePointers.delete(e.pointerId); clearTouchTimer(); }
+      if (drag && (e.pointerId === undefined || drag.id === e.pointerId)) drag = null;
+      if (activePointers.size < 2) pinch = null;
       clearHover();
     }
     function onPointerLeave(e) {
-      if (e.pointerType !== 'touch' && !cursor) clearHover();
+      if (e.pointerType !== 'touch' && !cursor && !drag) clearHover();
+    }
+
+    // Mausrad oder Trackpad: um den Zeiger herum zoomen.
+    function onWheel(e) {
+      if (!options.onZoomBy) return;
+      if (e.cancelable) e.preventDefault();
+      const unit = e.deltaMode === 1 ? 0.045 : 0.0015;
+      const factor = Math.exp(-e.deltaY * unit);
+      options.onZoomBy(factor, e.clientX, e.clientY);
     }
 
     // Tastaturbedienung der Karte: Pfeiltasten bewegen den Cursor, Eingabe/Leertaste wirkt auf das Feld.
@@ -126,6 +232,21 @@
       if (e.key === 'Escape') { if (interactive()) options.onSelectTool(null); return; }
       if (e.target === canvas) {
         const size = mapSize();
+        if ((e.key === '+' || e.key === '=') && options.onZoomBy) {
+          e.preventDefault();
+          options.onZoomBy(1.25);
+          return;
+        }
+        if ((e.key === '-' || e.key === '_') && options.onZoomBy) {
+          e.preventDefault();
+          options.onZoomBy(0.8);
+          return;
+        }
+        if (e.key === '0' && options.onZoomReset) {
+          e.preventDefault();
+          options.onZoomReset();
+          return;
+        }
         let dx = 0, dy = 0;
         if (e.key === 'ArrowLeft') dx = -1;
         else if (e.key === 'ArrowRight') dx = 1;
@@ -155,6 +276,7 @@
     canvas.addEventListener('pointerleave', onPointerLeave);
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerCancel);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
     canvas.addEventListener('focus', onCanvasFocus);
     canvas.addEventListener('blur', onCanvasBlur);
     canvas.addEventListener('contextmenu', onContextMenu);
@@ -174,6 +296,7 @@
         canvas.removeEventListener('pointerleave', onPointerLeave);
         canvas.removeEventListener('pointerup', onPointerUp);
         canvas.removeEventListener('pointercancel', onPointerCancel);
+        canvas.removeEventListener('wheel', onWheel);
         canvas.removeEventListener('focus', onCanvasFocus);
         canvas.removeEventListener('blur', onCanvasBlur);
         canvas.removeEventListener('contextmenu', onContextMenu);

@@ -819,5 +819,10 @@
     "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "太阳能阵列不再发电——只有风力涡轮机和居住舱供应能源。风力涡轮机需要大气层。",
     "darkened": "昏暗",
     "Comet dust: solar arrays produce no power": "彗星尘埃：太阳能阵列不发电",
+    "Zoom in": "放大",
+    "Zoom out": "缩小",
+    "Reset zoom": "重置缩放",
+    "Map zoom": "地图缩放",
+    "Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.": "地图缩放：使用鼠标滚轮、双指手势或 + 和 − 键放大或缩小地图。拖动地图可平移画面。按 0 重置缩放。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
