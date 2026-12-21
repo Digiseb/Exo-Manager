@@ -1,7 +1,7 @@
 {
   "name": "exo-manager-desktop",
   "productName": "Exo-Manager",
-  "version": "1.25.0",
+  "version": "1.26.0",
   "description": "Exo-Manager – Aufbau- und Koloniespiel als Desktop-App (Linux, Windows, macOS)",
   "author": "Digiseb",
   "license": "GPL-3.0-only",

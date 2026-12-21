@@ -153,10 +153,13 @@ reH policy wa' wIv. next rondvaD SIbI' lo'.
 | Family | +50 % birth progress, +1 satisfaction rondDaq |
 | Gender Segregation | −50 % birth progress, −2 satisfaction rondDaq (Family counterpart) |
 | Birth Control | −75 % births · −3 satisfaction |
+| Quarantine | −55 % output, −4 satisfaction; pandemics slows 'ej outbreaks shortens |
 
 ## 10. Events
 
 animalmey ghajbogh yuQDaq animalmey HIvlaH. SoQ veH animalmey bot. Infections medIson health je lo'; QelI' qachmey hygiene je Qa'. Windfalls extra raw materials qem. Missions certain rondmeyDaq fixed events ghaj; forecast current rondDaq nuq ghuH 'e' 'ang.
+
+Small stories colony HIvlaH nIteb: workplace accident, dangerous game, murderer, exploding building pagh oxygen leak. Some residents luHoH. Safety policy incident risk down, 'ej guards murderer catch. Pandemic vaccine Hutlh outbreak, 'ej several rounds lasts. Isolation Hutlh pandemic rondDaq Hoch ghotpu' HoH. Quarantine policy spread slows, outbreak shortens 'ej deaths fraction down – 'ach facilities Hoch 45 % output neH work (−55 % productivity) 'ej satisfaction rondDaq 4 down. Pandemic during births pause.
 
 ## 11. Multiplayer
 

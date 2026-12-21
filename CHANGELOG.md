@@ -10,6 +10,20 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.26.0] – 2026-12-21
+
+### Neu
+
+- Zwischenfälle als kleine Geschichten aus der Kolonie: Arbeitsunfall, gefährliches Spiel mit tödlichem Ausgang, Mord in der Kolonie, explodierendes Gebäude (wird zur Ruine) und Sauerstoffleck (kostet O₂). Sie können jede Runde eintreten, manche kosten Bewohner das Leben. Die Politik Sicherheit senkt das Risiko und lässt die Wachen einen Mörder fassen. Tutorial bleibt frei davon.
+- Pandemie ohne Impfstoff: Bricht aus, dauert 4 Runden und fordert jede Runde Tote, solange keine Isolation angeordnet ist. Überbelegung und schlechte Hygiene erhöhen das Risiko. Während einer Pandemie pausieren Geburten. Die Prognose und die Gefahrenlage zeigen Ausbruch, Runden und erwartete Tote.
+- Neue Politik „Quarantäne“: Alle Anlagen laufen nur mit 45 % Leistung (−55 % Produktion), −4 Zufriedenheit pro Runde; dafür breitet sich eine Pandemie viel langsamer aus, die Todesfälle sinken auf einen Bruchteil und der Ausbruch endet nach 2 statt 4 Runden. Ein politisches Mittel gegen Seuchen mit massiven Kosten für die Produktivität.
+- Rundenmeldungen, Chronik und Gefahrenlage nennen Zwischenfälle, Pandemie und Quarantäne; die Prognose zeigt zusätzlich die erwartete Leistung in Quarantäne.
+
+### Geändert
+
+- Spielstand-Migration: Alte Spielstände starten ohne Pandemie; ungültige Pandemiedaten werden bereinigt.
+- Anleitungen in allen 26 Sprachen (Politik-Tabelle und Abschnitt zu Ereignissen), README und Version aktualisiert.
+
 ## [1.25.0] – 2026-12-21
 
 ### Neu

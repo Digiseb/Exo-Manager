@@ -153,10 +153,13 @@ E te filifilia se faiga fa'avae e tasi i so'o se taimi. E fa'atino loa mo le ta'
 | Aiga | +50 % fa'agasolo fanau, +1 fiafia i ta'amilosaga |
 | Vavae'ese o Ali'i ma Fafine | −50 % fa'agasolo fanau, −2 fiafia i ta'amilosaga (fa'afeagai ma le Aiga) |
 | Pulea Fanau | −75 % fanau · −3 fiafia |
+| Kuarentini | −55 % gaosiga, −4 fiafia; fa'agesegese le pandemiki ma fa'apu'upu'u le fa'ama'i |
 
 ## 10. Mea tutupu
 
 I paneta e iai manu, e mafai e manu ona osofa'i. O se pa tapuni e taofia ai. O fa'ama'i e fa'aaoga ai vaila'au ma le soifua; e fesoasoani falema'i ma le tumama. O fua fa'afuase'i e aumai ai mea mata fa'aopoopo. O misiona e iai mea tutupu tumau i nisi o ta'amilosaga; e fa'aalia e le va'aiga mea e lamatia i le ta'amilosaga nei.
+
+E mafai ona taunu'u so'o se taimi i le koloni ni tala laiti: se fa'alavelave i le galuega, se ta'aloga mata'utia, se fasioti tagata, se fale e pa po'o se savini okesene. O nisi e maliliu ai tagata. O le faiga fa'avae Saogalemu e fa'aitiitia le lamatiaga o fa'alavelave, ma e pu'e e leoleo le fasioti tagata. E tupu se pandemiki e aunoa ma se tui puipui ma tumau mo ni nai ta'amilosaga. A aunoa ma le tu'ufua, e maliliu ai tagata i ta'amilosaga ta'itasi. O le faiga fa'avae Kuarentini e fa'agesegese le sosolo, fa'apu'upu'u le fa'ama'i ma fa'aitiitia tele le maliliu – ae e fa'agaioi fale uma i le 45 % gaosiga (−55 % produktiviti) ma pa'u le fiafia i le 4 i ta'amilosaga. E taofia le fanau i le taimi o se pandemiki.
 
 ## 11. Multiplayer
 

@@ -153,10 +153,13 @@ Vi elektas unu politikon en ajna momento. Ĝi validas tuj por la sekva rondo.
 | Familio | +50 % naskoprogresso, +1 kontento por rondo |
 | Seksa apartigo | −50 % naskoprogresso, −2 kontento por rondo (kontraŭparto al Familio) |
 | Naskokontrolo | −75 % naskitoj · −3 kontento |
+| Kvaranteno | −55 % produkto, −4 kontento; malrapidigas pandemiojn kaj mallongigas erupojn |
 
 ## 10. Eventoj
 
 Sur planedoj kun bestoj, bestoj povas ataki. Fermita barilo tenas ilin ekstere. Infektoj kostas medikamenton kaj sanon; klinikoj kaj higieno helpas. Bonŝancoj alportas pliajn krudmaterialojn. La misioj havas fiksajn eventojn en certaj rondoj; la prognozo montras, kio minacas en la nuna rondo.
+
+Malgrandaj rakontoj povas trafi la kolonion iam ajn: laborakcidento, danĝera ludo, murdisto, eksplodanta konstruaĵo aŭ oksigena liko. Iuj el ili mortigas loĝantojn. La politiko Sekureco malaltigas la riskon de incidentoj, kaj la gardistoj kaptas murdiston. Pandemio erupcias sen vakcino kaj daŭras plurajn raŭndojn. Sen izolado ĝi mortigas loĝantojn ĉiun raŭndon. La politiko Kvaranteno malrapidigas la disvastiĝon, mallongigas la erupon kaj reduktas la mortojn al frakcio – sed ĉiuj instalaĵoj tiam laboras nur je 45 % produkto (−55 % produktiveco) kaj la kontento malaltiĝas je 4 por raŭndo. Dum pandemio naskoj paŭzas.
 
 ## 11. Plurludado
 

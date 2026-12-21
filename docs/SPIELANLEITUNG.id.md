@@ -153,10 +153,13 @@ Kamu memilih satu kebijakan kapan saja. Kebijakan berlaku langsung untuk ronde b
 | Keluarga | +50 % kemajuan kelahiran, +1 kepuasan per ronde |
 | Pemisahan Gender | −50 % kemajuan kelahiran, −2 kepuasan per ronde (pasangan dari Keluarga) |
 | Kontrol Kelahiran | −75 % kelahiran · −3 kepuasan |
+| Karantina | −55 % hasil, −4 kepuasan; memperlambat pandemi dan memperpendek wabah |
 
 ## 10. Peristiwa
 
 Di planet berhewan, hewan bisa menyerang. Pagar yang tertutup menjauhkan mereka. Infeksi memakan obat dan kesehatan; klinik dan kebersihan membantu. Rezeki nomplok membawa bahan mentah tambahan. Misi punya peristiwa tetap di ronde tertentu; prakiraan menunjukkan apa yang mengancam di ronde saat ini.
+
+Cerita kecil dapat menimpa koloni kapan saja: kecelakaan kerja, permainan berbahaya, pembunuh, bangunan yang meledak, atau kebocoran oksigen. Sebagian menewaskan penduduk. Kebijakan Keamanan menurunkan risiko insiden, dan penjaga menangkap pembunuh. Pandemi mewabah tanpa vaksin dan berlangsung beberapa ronde. Tanpa isolasi, pandemi menewaskan penduduk setiap ronde. Kebijakan Karantina memperlambat penyebaran, memperpendek wabah, dan menekan kematian menjadi sebagian kecil – tetapi semua fasilitas hanya bekerja dengan 45 % hasil (−55 % produktivitas) dan kepuasan turun 4 per ronde. Kelahiran berhenti selama pandemi.
 
 ## 11. Multipemain
 

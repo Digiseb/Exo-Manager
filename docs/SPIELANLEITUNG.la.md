@@ -153,10 +153,13 @@ Unam politicam quolibet tempore eligis. Statim in orbem proximum valet.
 | Familia | +50 % progressus partus, +1 satisfactio per orbem |
 | Separatio sexuum | −50 % progressus partus, −2 satisfactio per orbem (respondens Familiae) |
 | Natalium moderatio | −75 % partus · −3 satisfactio |
+| Quarantena | −55 % effectus, −4 satisfactio; pandemias tardat et pestilentias breviat |
 
 ## 10. Eventus
 
 In planetis cum animalibus, animalia oppugnare possunt. Saepes clausa ea arce. Infectiones medicinam et valetudinem constant; clinicae et hygiena iuvant. Lucra materias primas extra afferunt. Missiones eventus fixos certis orbibus habent; praedictio ostendit quid in orbe praesenti minetur.
+
+Fabulae parvae coloniam quolibet tempore ferire possunt: casus in opere, ludus periculosus, homicida, aedificium explodens aut lapsus oxygenii. Quaedam incolas necant. Politica Salus periculum casuum minuit et custodes homicidam capiunt. Pandemia sine vaccino oritur et plures orbes durat. Sine solitudine incolas singulis orbibus necat. Politica Quarantena propaginem tardat, pestilentiam breviat et mortes ad partem exiguam minuit – sed omnia aedificia tum tantum 45 % effectu laborant (−55 % productivitas) et satisfactio 4 per orbem decrescit. Durante pandemia partus cessant.
 
 ## 11. Ludus multorum
 

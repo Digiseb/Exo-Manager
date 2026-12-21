@@ -1,4 +1,4 @@
-/* Exo-Manager 1.25.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.26.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -276,6 +276,8 @@ return start;
 const CHILDHOOD_ROUNDS = 3;
 const BASE_BIRTH_RATE = 0.06;
 const ADULT_LIFESPAN = 30;
+const PANDEMIC_ROUNDS = 4;
+const INCIDENT_ORDER = Object.freeze(['accident', 'murder', 'game', 'explosion', 'leak']);
 const WASTE_NOTICE = 80;
 const WASTE_LIMIT = 100;
 const OPTIMAL_OCCUPANCY_MIN = 0.8;
@@ -294,7 +296,7 @@ const CATEGORIES = Object.freeze([
 { id: 'industrie', name: 'Industry' },
 { id: 'schutz', name: 'Protection' },
 ]);
-const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family', 'separation', 'population']);
+const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family', 'separation', 'population', 'quarantine']);
 const FOCUSES = Object.freeze({
 balanced: Object.freeze({ id: 'balanced', name: 'Balanced', short: 'No bonuses', description: 'No advantages or disadvantages. The colony runs as normal.' }),
 supply: Object.freeze({ id: 'supply', name: 'Supply', short: '+2 food · +2 water · +1 O₂', description: 'Better logistics: +2 food, +2 water and +1 O₂ per round.', supply: Object.freeze({ food: 2, water: 2, oxygen: 1 }) }),
@@ -303,6 +305,7 @@ safety: Object.freeze({ id: 'safety', name: 'Safety', short: '+2 health · bette
 family: Object.freeze({ id: 'family', name: 'Family', short: '+50 % births · +1 satisfaction', description: 'Child support: birth progress +50 % and +1 satisfaction per round.', birthMult: 1.5, satisfactionBonus: 1 }),
 separation: Object.freeze({ id: 'separation', name: 'Gender Segregation', short: '−50 % births · −2 satisfaction', description: 'Separate living areas for men and women: birth progress falls by 50 % and satisfaction drops by 2 per round.', birthMult: 0.5, satisfactionBonus: -2 }),
 population: Object.freeze({ id: 'population', name: 'Birth Control', short: '−75 % births · −3 satisfaction', description: 'Strict family planning: birth progress falls by 75 % and satisfaction drops by 3 per round. A political tool against overpopulation.', birthMult: 0.25, satisfactionBonus: -3 }),
+quarantine: Object.freeze({ id: 'quarantine', name: 'Quarantine', short: '−55 % output · −4 satisfaction', description: 'Isolation and quarantine: all facilities work at only 45 % output (−55 % productivity) and satisfaction drops by 4 per round. A pandemic spreads much more slowly and causes far fewer deaths. A political tool against epidemics.', workMult: 0.45, pandemicMult: 0.25, satisfactionBonus: -4 }),
 });
 const BUILDINGS = Object.freeze({
 home: Object.freeze({ id: 'home', category: 'basis', name: 'Habitat', cost: { metal: 6, chips: 1 }, workers: 0, energyGen: 15, housing: 10, oxygenUse: 1, waterUse: 1, satisfaction: 2, icon: 'home', accent: '#ffb454', card: '+10 housing · +15 energy · +2 satisfaction', upkeep: '1 O₂ + 1 water', summary: 'Housing, solar power and satisfaction. Children grow up here.' }),
@@ -393,7 +396,7 @@ Object.freeze({
 id: 'landung', index: 0, name: 'Landing', subtitle: 'Tutorial', target: 60, tutorial: true,
 intro: 'Small colony, clear tasks. Get to know terrain, deposits and connections. Buildings next to each other connect automatically.',
 startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 8, ore: 2, silicon: 2, ice: 2, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
-beastsChance: 0, infectionChance: 0, windfallChance: 0.08,
+beastsChance: 0, infectionChance: 0, windfallChance: 0.08, incidentChance: 0, pandemicChance: 0,
 scriptedEvents: Object.freeze({ 14: 'infection' }),
 }),
 Object.freeze({
@@ -410,7 +413,7 @@ startTerrain: Object.freeze({
 '9,5': { kind: 'sand' }, '10,5': { kind: 'regolith' }, '10,6': { kind: 'basalt' }, '11,6': { kind: 'regolith' },
 '6,5': { kind: 'sand', deposit: 'silicon' }, '6,6': { kind: 'basalt', deposit: 'ore' }, '11,7': { kind: 'regolith', deposit: 'ice' }, '6,7': { kind: 'regolith' },
 }),
-beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.07,
+beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.07, incidentChance: 0.10, pandemicChance: 0.05,
 scriptedEvents: Object.freeze({ 5: 'beasts', 10: 'infection', 15: 'beasts', 20: 'infection', 25: 'beasts' }),
 }),
 Object.freeze({
@@ -437,7 +440,7 @@ startTerrain: Object.freeze({
 '5,7': { kind: 'sand', deposit: 'silicon' }, '6,7': { kind: 'basalt' }, '7,7': { kind: 'regolith' }, '8,7': { kind: 'basalt' }, '9,7': { kind: 'regolith' }, '10,7': { kind: 'basalt' }, '11,7': { kind: 'regolith', deposit: 'ice' },
 '7,8': { kind: 'regolith' }, '9,8': { kind: 'regolith' },
 }),
-beastsChance: 0.11, infectionChance: 0.09, windfallChance: 0.06,
+beastsChance: 0.11, infectionChance: 0.09, windfallChance: 0.06, incidentChance: 0.12, pandemicChance: 0.08,
 scriptedEvents: Object.freeze({ 4: 'beasts', 9: 'infection', 13: 'beasts', 17: 'infection', 21: 'beasts', 25: 'infection', 29: 'beasts', 33: 'infection' }),
 }),
 ]);
@@ -474,7 +477,7 @@ const SANDBOX_LEVEL = Object.freeze({
 id: 'sandbox', index: 3, name: 'Free Play', subtitle: 'Sandbox', target: 100, tutorial: false, sandbox: true,
 intro: 'Free sandbox with no mission constraints. Build at your own pace; from 100 residents the goal counts as reached, but you can keep building.',
 startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 6, ore: 4, silicon: 4, ice: 4, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
-beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08,
+beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08, incidentChance: 0.08, pandemicChance: 0.04,
 scriptedEvents: Object.freeze({}),
 });
 function getPlanet(planetId) {
@@ -720,7 +723,7 @@ base: { x: BASE_TILE.x, y: BASE_TILE.y },
 round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
 population: { adults: level.startAdults, children: level.startChildren.slice(), adultAges: spreadAdultAges(level.startAdults) },
 resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
-pendingEvent: null,
+pendingEvent: null, pandemic: null,
 satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
 focus: 'balanced', tutorialStep: 0, log: [],
 };
@@ -1161,6 +1164,11 @@ if (typeof state.oxygen !== 'boolean') state.oxygen = planet.oxygen !== false;
 }
 if (typeof state.birthProgress !== 'number' || !isFinite(state.birthProgress) || state.birthProgress < 0) state.birthProgress = 0;
 else state.birthProgress = Math.min(state.birthProgress, 0.999);
+if (!state.pandemic || typeof state.pandemic !== 'object' || typeof state.pandemic.roundsLeft !== 'number' || !isFinite(state.pandemic.roundsLeft) || state.pandemic.roundsLeft <= 0) {
+state.pandemic = null;
+} else {
+state.pandemic.roundsLeft = Math.min(PANDEMIC_ROUNDS, Math.ceil(state.pandemic.roundsLeft));
+}
 if (Array.isArray(state.buildings)) {
 let maxBuildingId = 0;
 for (let i = 0; i < state.buildings.length; i += 1) {
@@ -1313,16 +1321,21 @@ on[b.type] += 1;
 if (d.energyGen) { if (b.type === 'home') energyHome += d.energyGen; else energyVar += d.energyGen; }
 if (d.energyUse) energyDemand += d.energyUse;
 }
-work.efficiency = work.jobs > 0 ? Math.min(1, pop.adults / work.jobs) : 1;
+const staffEff = work.jobs > 0 ? Math.min(1, pop.adults / work.jobs) : 1;
+const quarantineMult = focus.workMult || 1;
+work.efficiency = staffEff * quarantineMult;
+work.staffEfficiency = staffEff;
+work.quarantineMult = quarantineMult;
 work.productivity = Math.round(work.efficiency * 100);
 work.shortage = work.jobs > pop.adults;
 work.staffedJobs = Math.min(work.jobs, pop.adults);
 work.idleAdults = Math.max(0, pop.adults - work.jobs);
 const eff = work.efficiency;
 const scale = (value) => Math.floor(value * eff + 1e-9);
+const scaleStaff = (value) => Math.floor(value * staffEff + 1e-9);
 const windIdle = state.atmosphere === false ? on.wind : 0;
 if (windIdle > 0) energyVar -= windIdle * BUILDINGS.wind.energyGen;
-energyGeneration = BASE_ENERGY + energyHome + scale(energyVar);
+energyGeneration = BASE_ENERGY + energyHome + scaleStaff(energyVar);
 const powerShortage = r.energy + energyGeneration < energyDemand;
 const mode = powerShortage ? 'unpowered' : 'powered';
 const rc = BUILDINGS.recycler;
@@ -1524,6 +1537,10 @@ if (flow.waste && flow.waste.hygienePenalty > 0) d -= Math.min(4, Math.floor(flo
 if (focus.healthBonus) d += focus.healthBonus;
 return clamp(d, -45, 45);
 }
+function pandemicDeathsFor(popTotal, tier, focus) {
+const base = Math.max(1, 1 + tier + Math.floor(popTotal / 30) - (focus && focus.id === 'safety' ? 1 : 0));
+return focus && focus.pandemicMult ? Math.max(0, Math.floor(base * focus.pandemicMult)) : base;
+}
 function eventInfoFor(state, flow) {
 const level = getLevel(state);
 const focus = FOCUSES[state.focus] || FOCUSES.balanced;
@@ -1548,11 +1565,21 @@ const wasteHygieneRisk = Math.min(0.15, (flow.waste ? flow.waste.hygienePenalty 
 const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0) + wasteHygieneRisk;
 const wasteRisk = Math.min(0.25, Math.max(0, flow.wastewater.after - WASTE_NOTICE) / 500);
 const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
+const incidentChance = level.tutorial ? 0 : clamp((level.incidentChance || 0) + Math.min(0.05, popTotal * 0.001), 0, 0.3) * (safety ? 0.6 : 1);
+const pandemicActive = Boolean(state.pandemic && state.pandemic.roundsLeft > 0);
+const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.5);
+const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus) : 0;
 return {
 scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
 beasts: { chance: scripted ? (scripted === 'beasts' && animals ? 1 : 0) : beastsChance, strength, enclosed, safe: !animals || enclosed, animals },
 infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed, hygieneRisk, hygiene: flow.housing.hygiene, wasteHygieneRisk },
 windfall: { chance: scripted ? 0 : level.windfallChance },
+incident: { chance: scripted ? 0 : incidentChance, kinds: INCIDENT_ORDER.slice(), safety },
+pandemic: {
+chance: pandemicActive ? 1 : (scripted ? 0 : pandemicChance), active: pandemicActive,
+roundsLeft: pandemicActive ? state.pandemic.roundsLeft : 0, deaths: pandemicDeaths,
+quarantined: Boolean(focus.pandemicMult), safe: pandemicActive ? pandemicDeaths === 0 : false,
+},
 wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
 wasteRisk,
 };
@@ -1566,7 +1593,8 @@ const satisfactionAfter = clamp(state.satisfaction + satisfactionDelta, 0, 100);
 const healthAfter = clamp(state.health + healthDelta, 0, 100);
 const events = eventInfoFor(state, flow);
 const deathRisk = Boolean((events.beasts.chance > 0 && !events.beasts.safe) || (events.infection.chance > 0 && !events.infection.safe));
-const birthReady = !deathRisk && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
+const pandemicActive = Boolean(state.pandemic && state.pandemic.roundsLeft > 0);
+const birthReady = !pandemicActive && !deathRisk && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
 const childrenAges = Array.isArray(state.population.children) ? state.population.children : [];
 let matured = 0;
 for (let i = 0; i < childrenAges.length; i += 1) if (childrenAges[i] <= 1) matured += 1;
@@ -1640,14 +1668,22 @@ medicine += breakthroughs * 1;
 let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
 let healthDelta = healthDeltaFor(flow, focus);
 const pop = { adults: state.population.adults, children: state.population.children.slice(), adultAges: adultAgesOf(state.population) };
-let eventType = level.scriptedEvents[round] || null;
+let eventType = null;
+if (state.pandemic && state.pandemic.roundsLeft > 0) {
+eventType = 'pandemic';
+} else {
+eventType = level.scriptedEvents[round] || null;
 if (eventType === 'beasts' && !animalsOn(state)) eventType = null;
 if (!eventType) {
 const roll = nextRandom(state);
 const p1 = info.beasts.chance, p2 = info.infection.chance, p3 = info.windfall.chance;
+const p4 = info.incident.chance, p5 = info.pandemic.chance;
 if (roll < p1) eventType = 'beasts';
 else if (roll < p1 + p2) eventType = 'infection';
 else if (roll < p1 + p2 + p3) eventType = 'windfall';
+else if (roll < p1 + p2 + p3 + p4) eventType = 'incident';
+else if (roll < p1 + p2 + p3 + p4 + p5) eventType = 'pandemic';
+}
 }
 let event = null;
 if (eventType === 'beasts') {
@@ -1677,6 +1713,65 @@ healthDelta -= 12; satisfactionDelta -= 8;
 const bonus = { metal: 20 + level.index * 10, chips: 3 + level.index * 2, medicine: 2 };
 metal += bonus.metal; chips += bonus.chips; medicine += bonus.medicine;
 event = { type: 'windfall', outcome: 'found', title: 'Supply capsule recovered', bonus, deaths: 0 };
+} else if (eventType === 'incident') {
+const pick = INCIDENT_ORDER[Math.floor(nextRandom(state) * INCIDENT_ORDER.length) % INCIDENT_ORDER.length];
+const safety = focus.id === 'safety';
+if (pick === 'murder') {
+if (safety) {
+event = { type: 'incident', kind: 'murder', outcome: 'caught', title: 'Murderer caught', deaths: 0 };
+satisfactionDelta -= 2;
+} else {
+const deaths = killFromPop(pop, 1);
+event = { type: 'incident', kind: 'murder', outcome: 'killed', title: 'Murder in the colony', deaths };
+satisfactionDelta -= 10; healthDelta -= 2;
+}
+} else if (pick === 'explosion') {
+const targets = state.buildings.filter(function (b) {
+const st = flow.network.status[b.id];
+return b && st && st.operational && !isRuin(b);
+});
+if (targets.length) {
+const victim = targets[Math.floor(nextRandom(state) * targets.length) % targets.length];
+victim.condition = 0; victim.neglect = 0;
+const deaths = killFromPop(pop, 1);
+event = { type: 'incident', kind: 'explosion', outcome: 'blown', title: 'Explosion', deaths, building: { id: victim.id, type: victim.type } };
+satisfactionDelta -= 7;
+} else {
+const deaths = killFromPop(pop, 1);
+event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
+satisfactionDelta -= 5;
+}
+} else if (pick === 'leak') {
+const tier = level.sandbox ? 0 : level.index;
+const loss = Math.min(oxygen, 20 + tier * 10);
+oxygen -= loss;
+event = { type: 'incident', kind: 'leak', outcome: 'leak', title: 'Oxygen leak', deaths: 0, loss };
+satisfactionDelta -= 4;
+} else if (pick === 'game') {
+const deaths = killFromPop(pop, 1);
+event = { type: 'incident', kind: 'game', outcome: 'deadly', title: 'Dangerous game', deaths };
+satisfactionDelta -= 6; healthDelta -= 3;
+} else {
+const deaths = killFromPop(pop, 1);
+event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
+satisfactionDelta -= 5;
+}
+} else if (eventType === 'pandemic') {
+const tier = level.sandbox ? 0 : level.index;
+const quarantined = Boolean(focus.pandemicMult);
+if (state.pandemic && state.pandemic.roundsLeft > 0) {
+const deaths = killFromPop(pop, pandemicDeathsFor(flow.population.total, tier, focus));
+state.pandemic.roundsLeft -= quarantined ? 2 : 1;
+if (quarantined) { healthDelta -= 2; satisfactionDelta -= 8; }
+else { healthDelta -= 8; satisfactionDelta -= 6; }
+let outcome = quarantined ? 'contained' : 'ongoing';
+if (state.pandemic.roundsLeft <= 0) { state.pandemic = null; outcome = 'over'; }
+event = { type: 'pandemic', outcome, title: 'Pandemic', deaths, quarantined, roundsLeft: state.pandemic ? state.pandemic.roundsLeft : 0 };
+} else {
+state.pandemic = { roundsLeft: PANDEMIC_ROUNDS };
+healthDelta -= 6; satisfactionDelta -= 6;
+event = { type: 'pandemic', outcome: 'outbreak', title: 'Pandemic outbreak', deaths: 0, quarantined, roundsLeft: PANDEMIC_ROUNDS };
+}
 }
 const eventDeaths = event ? event.deaths : 0;
 let oxygenDeaths = 0, healthDeaths = 0;
@@ -1704,7 +1799,7 @@ else agedAdults.push(age);
 }
 pop.adultAges = agedAdults;
 pop.adults = Math.max(0, pop.adults - oldAgeDeaths);
-const calm = totalDeaths === 0 && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0;
+const calm = totalDeaths === 0 && !state.pandemic && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0;
 const tutorialGate = level.tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1;
 let births = 0;
 let birthProgress = state.birthProgress;
@@ -1723,6 +1818,7 @@ for (let i = 0; i < state.buildings.length; i += 1) {
 const b = state.buildings[i];
 b.condition = conditionOf(b);
 if (typeof b.neglect !== 'number') b.neglect = 0;
+if (b.condition <= 0) { b.neglect = 0; continue; }
 const st = flow.network.status[b.id];
 if (!st || !st.operational || !maintenanceDue(state, b)) continue;
 if (flow.maintenance.unpaidIds.indexOf(b.id) === -1) { b.neglect = 0; continue; }
@@ -1825,6 +1921,8 @@ const extras = [];
 if (result.births > 0) extras.push(result.births === 1 ? tr('1 child born') : tr('{count} children born', { count: result.births }));
 if (result.matured > 0) extras.push(result.matured === 1 ? tr('1 child grown up') : tr('{count} children grown up', { count: result.matured }));
 if (result.oldAge > 0) extras.push(tr('{count} residents died of old age', { count: result.oldAge }));
+if (result.event && result.event.type === 'pandemic' && result.event.deaths > 0) extras.push(tr('{count} residents died of the disease', { count: result.event.deaths }));
+if (result.event && result.event.type === 'incident' && result.event.deaths > 0) extras.push(tr('{count} residents died in the incident', { count: result.event.deaths }));
 const mnt = result.maintenance || { decayed: [], ruined: [] };
 const maintenanceNames = (list) => {
 const names = [];
@@ -1844,6 +1942,48 @@ return roundMessage('bad', 'The colony is lost – nobody survived.', null, tr('
 }
 if (result.phase === 'won') {
 return roundMessage('good', 'Mission complete – {count} residents!', { count }, tr('Target population reached after {rounds} rounds. {balance}.', { rounds: result.roundsCompleted, balance }));
+}
+if (result.event && result.event.type === 'pandemic') {
+const pe = result.event;
+if (pe.outcome === 'outbreak') {
+return roundMessage('bad', 'Pandemic outbreak – no vaccine yet!', null,
+tr('A dangerous disease is spreading through the colony. There is no vaccine yet. Order the Quarantine policy to slow the spread (−55 % output), or keep production running and accept deaths. The outbreak lasts {rounds} rounds.', { rounds: pe.roundsLeft }) + extra);
+}
+if (pe.outcome === 'over') {
+return roundMessage('good', 'The pandemic is over!', null,
+tr('The disease has burnt out. High hygiene and clinics protect the colony.') + extra);
+}
+if (pe.outcome === 'contained') {
+return roundMessage('warn', 'Quarantine slows the pandemic.', null,
+tr('Quarantine reduces deaths and shortens the outbreak. {rounds} rounds left.', { rounds: pe.roundsLeft }) + extra);
+}
+return roundMessage('bad', 'Pandemic out of control!', null,
+tr('Order the Quarantine policy to slow the spread at −55 % output. {rounds} rounds left.', { rounds: pe.roundsLeft }) + extra);
+}
+if (result.event && result.event.type === 'incident') {
+const ie = result.event;
+if (ie.kind === 'murder' && ie.outcome === 'caught') {
+return roundMessage('good', 'Murderer caught!', null,
+tr('The guards caught the culprit before anyone else was hurt. The Safety policy protects the colony.') + extra);
+}
+if (ie.kind === 'murder') {
+return roundMessage('bad', 'Murder in the colony!', null,
+tr('A settler was killed in a quarrel. Choose the Safety policy: the guards catch a murderer before more people die.') + extra);
+}
+if (ie.kind === 'game') {
+return roundMessage('bad', 'A dangerous game ended in death!', null,
+tr('Young settlers played a dare game outside the base. One of them did not survive. More festivals lift the mood.') + extra);
+}
+if (ie.kind === 'explosion') {
+return roundMessage('bad', 'Explosion in a building!', null,
+tr('{name} exploded and is now a ruin. Repair it in its building panel. The Safety policy lowers the risk.', { name: tr(BUILDINGS[ie.building.type].name) }) + extra);
+}
+if (ie.kind === 'leak') {
+return roundMessage('warn', 'Oxygen leak!', null,
+tr('A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.', { loss: ie.loss }) + extra);
+}
+return roundMessage('bad', 'Workplace accident!', null,
+tr('A worker was killed in an accident on the surface. The Safety policy lowers the risk of accidents.') + extra);
 }
 if (result.event && result.event.deaths > 0) {
 const n = result.event.deaths;
@@ -2263,7 +2403,7 @@ return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { n
 return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
 }
 return {
-COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
 GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
 RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
 planetWater, toolAvailable, RUNS_PER_PROCESSOR,
@@ -5320,7 +5460,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.25.0';
+const APP_VERSION = '1.26.0';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -7276,7 +7416,8 @@ waiting = true;
 birthNote = tr('New arrivals start once basic supply is in place (connections, water, food, O₂, protection, clinic, wastewater plant).');
 } else if (!f.birthReady) {
 waiting = true;
-if (f.satisfactionAfter < 50) birthNote = tr('New arrivals need satisfaction of at least 50.');
+if (f.events.pandemic && f.events.pandemic.active) birthNote = tr('No births during a pandemic – end the outbreak first.');
+else if (f.satisfactionAfter < 50) birthNote = tr('New arrivals need satisfaction of at least 50.');
 else if (f.healthAfter < 40) birthNote = tr('New arrivals need health of at least 40.');
 else birthNote = tr('Fix shortages – without reliable supply the colony does not grow.');
 } else {
@@ -7330,7 +7471,8 @@ matRows.push(flowRow('i-recycle', tr('Waste'), '+' + f.waste.produced + ' / −'
 }
 if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
 el.flowList.innerHTML = rows.join('');
-$('flow-note').textContent = f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round });
+$('flow-note').textContent = (f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round })) +
+(f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '');
 function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
 const threats = [];
 const b = ev.beasts;
@@ -7352,6 +7494,25 @@ threats.push('<div class="threat-row ' + (inf.safe ? (iDanger ? 'warn' : 'safe')
 '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-virus"/></svg></span>' +
 '<span class="threat-main"><b>' + escapeHtml(tr('Infection · {chance}', { chance: pct(inf.chance) })) + '</b><small>' + escapeHtml(iLabel) + '</small></span>' +
 '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
+const inc = ev.incident || { chance: 0, safety: false };
+const incTone = inc.safety ? 'safe' : (inc.chance >= 0.15 ? 'warn' : 'safe');
+const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.');
+threats.push('<div class="threat-row ' + incTone + '">' +
+'<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' +
+'<span class="threat-main"><b>' + escapeHtml(tr('Incidents · {chance}', { chance: pct(inc.chance) })) + '</b><small>' + escapeHtml(incLabel) + '</small></span>' +
+'<span class="threat-pill">' + escapeHtml(inc.safety ? tr('protected') : tr('watch')) + '</span></div>');
+const pan = ev.pandemic || { chance: 0, active: false, roundsLeft: 0, deaths: 0, quarantined: false };
+const panTone = pan.active ? (pan.deaths > 0 ? 'danger' : 'warn') : (pan.chance >= 0.2 ? 'warn' : 'safe');
+const panTitle = pan.active ? tr('Pandemic · {rounds} rounds left', { rounds: pan.roundsLeft }) : tr('Pandemic · {chance}', { chance: pct(pan.chance) });
+const panLabel = pan.active
+? (pan.quarantined
+? tr('Quarantine slows the spread: {rounds} rounds left, {count} deaths threaten this round.', { rounds: pan.roundsLeft, count: pan.deaths })
+: tr('{rounds} rounds left – {count} deaths threaten this round. Quarantine slows the spread and shortens the outbreak.', { rounds: pan.roundsLeft, count: pan.deaths }))
+: tr('No vaccine yet: a pandemic can break out any time. Quarantine slows the spread at −55 % output.');
+threats.push('<div class="threat-row ' + panTone + '">' +
+'<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-warn"/></svg></span>' +
+'<span class="threat-main"><b>' + escapeHtml(panTitle) + '</b><small>' + escapeHtml(panLabel) + '</small></span>' +
+'<span class="threat-pill">' + escapeHtml(pan.active ? tr('outbreak') : tr('watch')) + '</span></div>');
 const w = f.wastewater;
 const wLevel = w.after > L.WASTE_NOTICE * 1.5 ? 'danger' : w.after > L.WASTE_NOTICE ? 'warn' : 'safe';
 const wp = w.plants || { built: 0, active: 0, unconnected: 0, ruins: 0 };

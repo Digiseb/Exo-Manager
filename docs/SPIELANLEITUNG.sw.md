@@ -153,10 +153,13 @@ Unachagua sera moja wakati wowote. Inatumika mara moja kwa raundi inayofuata.
 | Familia | +50 % maendeleo ya kuzaliwa, +1 kuridhika kwa raundi |
 | Utengano wa kijinsia | −50 % maendeleo ya kuzaliwa, −2 kuridhika kwa raundi (kinyume cha Familia) |
 | Udhibiti wa Uzazi | −75 % ya kuzaliwa · −3 kuridhika |
+| Karantini | −55 % uzalishaji, −4 kuridhika; hupunguza kasi ya majanga na kufupisha milipuko |
 
 ## 10. Matukio
 
 Kwenye sayari zenye wanyama, wanyama wanaweza kushambulia. Uzio uliofungwa huwazuia. Maambukizi yanagharimu dawa na afya; kliniki na usafi husaidia. Bahati nzuri huleta malighafi za ziada. Dhamira zina matukio maalum katika raundi fulani; utabiri unaonyesha nini kinatishia katika raundi ya sasa.
+
+Hadithi ndogo zinaweza kuipata koloni wakati wowote: ajali kazini, mchezo hatari, muuwaji, jengo linalolipuka au uvujaji wa oksijeni. Baadhi yao huuwa wakazi. Sera ya Usalama hupunguza hatari ya matukio, na walinzi humkamata muuwaji. Janga huzuka bila chanjo na hudumu raundi kadhaa. Bila kutengwa huua wakazi kila raundi. Sera ya Karantini hupunguza kasi ya kuenea, kufupisha mlipuko na kupunguza vifo hadi sehemu ndogo – lakini mitambo yote hufanya kazi kwa 45 % tu ya uzalishaji (−55 % tija) na kuridhika hupungua kwa 4 kwa raundi. Vizazi husimama wakati wa janga.
 
 ## 11. Wachezaji wengi
 

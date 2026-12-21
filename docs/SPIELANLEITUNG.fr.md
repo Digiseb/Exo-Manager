@@ -153,10 +153,13 @@ Tu choisis une politique à tout moment. Elle s'applique immédiatement pour le 
 | Famille | +50 % progression des naissances, +1 satisfaction par tour |
 | Séparation des sexes | −50 % progression des naissances, −2 satisfaction par tour (contrepartie de Famille) |
 | Contrôle des naissances | −75 % de naissances · −3 satisfaction |
+| Quarantaine | −55 % de rendement, −4 satisfaction ; ralentit les pandémies et raccourcit les épidémies |
 
 ## 10. Événements
 
 Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture fermée les tient à l'écart. Les infections coûtent des médicaments et de la santé ; les cliniques et l'hygiène aident. Les bonnes surprises apportent des matières premières en plus. Les missions ont des événements fixes à certains tours ; la prévision montre ce qui menace pendant le tour en cours.
+
+De petites histoires peuvent frapper la colonie à tout moment : un accident du travail, un jeu dangereux, un meurtrier, un bâtiment qui explose ou une fuite d'oxygène. Certaines tuent des habitants. La politique Sécurité réduit le risque d'incidents et les gardes arrêtent un meurtrier. Une pandémie éclate sans vaccin et dure plusieurs tours. Sans isolement, elle tue des habitants à chaque tour. La politique Quarantaine ralentit la propagation, raccourcit l'épidémie et réduit les morts à une fraction – mais toutes les installations ne tournent alors qu'à 45 % de leur rendement (−55 % de productivité) et la satisfaction baisse de 4 par tour. Les naissances sont suspendues pendant une pandémie.
 
 ## 11. Multijoueur
 

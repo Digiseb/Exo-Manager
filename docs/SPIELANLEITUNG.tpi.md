@@ -153,10 +153,13 @@ Yu makim wanpela polisi long wanem taim. Em i wok wantu long neks raun.
 | Famili | +50 % progres bilong bon, +1 amamas long raun |
 | Sepretim Man na Meri | −50 % progres bilong bon, −2 amamas long raun (narapela hap long Famili) |
 | Kontrol bilong bon | −75 % bon · −3 amamas |
+| Kwarantin | −55 % wok autput, −4 amamas; brekim ol pandemik na sotim ol ausbrak |
 
 ## 10. Ol samting i kamap
 
 Long ol planet i gat animal, ol animal i nap atak. Banis i pas pinis i banisim ol. Ol sik i kost marasin na helt; ol klinik na hijen i helpim. Ol windfal i bringim raw material moa. Ol misin i gat ol samting i stap strong long ol raun; forecast i soim wanem i laik kamap long dispela raun.
+
+Ol liklik stori inap kamap long koloni long wanem taim: aksiden long wok, pilai bilong dai, murdera, haus i eksplosen o oksijen lik. Sampela i kilim manmeri. Polisi Sefti i daunim risk bilong ol insiden, na ol gads i holim murdera. Wanpela pandemik i kamap wantaim nogat vaksin na i stap planti raun. Sapos nogat isolatesen, em i kilim manmeri long olgeta raun. Polisi Kwarantin i brekim spred, i sotim ausbrak na i daunim ol dai i go liklik tru – tasol olgeta haus i wok long 45 % output tasol (−55 % produktiviti) na amamas i daun 4 long raun. Long pandemik ol pikinini i no bon.
 
 ## 11. Multiplayer
 

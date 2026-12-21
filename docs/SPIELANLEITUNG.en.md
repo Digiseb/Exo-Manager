@@ -67,7 +67,7 @@ A round runs in a fixed order as soon as you press "Next round" or type `N`:
 
 1. Buildings produce and consume raw materials, energy and water.
 2. Food and oxygen are consumed; shortages lower satisfaction and health. Medicine is consumed only during infections.
-3. Events can happen (animal attacks, infections, windfalls).
+3. Events can happen (animal attacks, infections, windfalls, incidents and pandemics).
 4. Age and births: adults grow older and die of old age; children become adults after 3 rounds and then start families. Births continue even with full housing.
 5. Maintenance: every building pays 1 metal every two rounds, staggered: half of the buildings pay this round, the other half next round. Without metal, the building wears and becomes a ruin at 0 %.
 6. The round increases by one.
@@ -136,10 +136,10 @@ Maintenance: every operational building pays 1 metal every two rounds. Without m
 
 - **Housing:** the base offers 50 places, each habitat +10. The display shows occupancy and hygiene. 80–100 % of the supplied capacity count as optimal and give satisfaction. Above that is overcrowding and lowers satisfaction, health and hygiene.
 - **Water and housing:** an unconnected habitat does not count as supplied. The water demand of the inhabitants depends on the supplied people.
-- **Children, age and births:** adults age by 1 every round and die of old age after 30 rounds (the starting population is spread evenly over this span). Births always continue – even without free housing; housing does not limit them. Before each round the forecast shows how many births to expect and how many adults die of old age. Children become adults after 3 rounds. Births pause only during shortages, with satisfaction below 50 or health below 40.
+- **Children, age and births:** adults age by 1 every round and die of old age after 30 rounds (the starting population is spread evenly over this span). Births always continue – even without free housing; housing does not limit them. Before each round the forecast shows how many births to expect and how many adults die of old age. Children become adults after 3 rounds. Births pause only during shortages, with satisfaction below 50, health below 40 or during a pandemic.
 - **Overcrowding:** births without new housing cause overcrowding. It costs satisfaction, health and hygiene; extreme overpopulation leads to health collapse. New habitats or a policy that lowers births help.
 - **Balanced mortality:** the goal is a balance of births and deaths of old age. Family raises births; Gender Segregation and Birth Control lower them.
-- **Workers:** every building needs workers (see table). If the adults are not enough for all jobs, all facilities work proportionally weaker (efficiency = adults ÷ jobs). The building info shows the actual yield and the percentage.
+- **Workers:** every building needs workers (see table). If the adults are not enough for all jobs, all facilities work proportionally weaker (efficiency = adults ÷ jobs). The Quarantine policy lowers the output of all facilities to 45 %. The building info shows the actual yield and the percentage.
 - **Waste and hygiene:** people and running facilities produce waste. The recycling station cleans it. Above 100 waste, hygiene falls; with very much waste, health falls too.
 
 ## 9. Politics
@@ -155,10 +155,13 @@ You choose one policy at any time. It applies immediately for the next round.
 | Family | +50 % birth progress, +1 satisfaction per round |
 | Gender Segregation | −50 % birth progress, −2 satisfaction per round (counterpart to Family) |
 | Birth Control | −75 % birth progress, −3 satisfaction per round (political tool against overpopulation) |
+| Quarantine | −55 % output (all facilities run at 45 % output), −4 satisfaction per round; slows pandemics and shortens outbreaks |
 
 ## 10. Events
 
 On planets with animals, animals can attack. A closed fence keeps them out. Infections cost medicine and health; clinics and hygiene help. Windfalls bring extra raw materials. The missions have fixed events in certain rounds; the forecast shows what threatens in the current round.
+
+Small stories can hit the colony at any time: a workplace accident, a dangerous game, a murderer, an exploding building or an oxygen leak. Some of them kill residents. The Safety policy lowers the risk of incidents, and the guards catch a murderer. A pandemic breaks out without a vaccine and lasts several rounds. Without isolation it kills residents every round. The Quarantine policy slows the spread, shortens the outbreak and cuts the deaths to a fraction – but all facilities then work at only 45 % output (−55 % productivity) and satisfaction drops by 4 per round. Births pause during a pandemic.
 
 ## 11. Multiplayer
 
@@ -193,6 +196,7 @@ Rules in multiplayer:
 5. Keep metal for maintenance and repairs.
 6. On planets with animals, build a closed fence around the base and all buildings before the first animal attacks come.
 7. Check the forecast and the hint line before every round.
+8. Keep reserves for a pandemic: Quarantine slows the disease but costs a lot of production. The Safety policy lowers the risk of incidents.
 
 ## 14. Technical structure (for developers)
 

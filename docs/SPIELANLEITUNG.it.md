@@ -153,10 +153,13 @@ Scegli una politica in qualsiasi momento. Vale subito dal turno successivo.
 | Famiglia | +50 % progresso nascite, +1 soddisfazione per turno |
 | Separazione tra i sessi | −50 % progresso nascite, −2 soddisfazione per turno (contrario di Famiglia) |
 | Controllo delle nascite | −75 % nascite · −3 soddisfazione |
+| Quarantena | −55 % di produzione, −4 soddisfazione; rallenta le pandemie e accorcia le epidemie |
 
 ## 10. Eventi
 
 Sui pianeti con animali, gli animali possono attaccare. Una recinzione chiusa li tiene fuori. Le infezioni costano medicina e salute; cliniche e igiene aiutano. I colpi di fortuna portano materie prime in più. Le missioni hanno eventi fissi in determinati turni; la previsione mostra cosa minaccia nel turno attuale.
+
+Piccole storie possono colpire la colonia in qualsiasi momento: un infortunio sul lavoro, un gioco pericoloso, un assassino, un edificio che esplode o una perdita di ossigeno. Alcune uccidono abitanti. La politica Sicurezza riduce il rischio di incidenti e le guardie catturano un assassino. Una pandemia scoppia senza vaccino e dura diversi turni. Senza isolamento uccide abitanti ogni turno. La politica Quarantena rallenta la diffusione, accorcia l'epidemia e riduce i morti a una frazione – ma tutti gli impianti funzionano allora solo al 45 % della produzione (−55 % di produttività) e la soddisfazione scende di 4 per turno. Durante una pandemia le nascite sono sospese.
 
 ## 11. Multigiocatore
 

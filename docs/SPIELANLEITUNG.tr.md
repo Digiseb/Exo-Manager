@@ -153,10 +153,13 @@ Bakım: çalışan her bina iki turda bir 1 metal öder. Metal olmadan yıpranma
 | Aile | +%50 doğum ilerlemesi, tur başına +1 memnuniyet |
 | Cinsiyet Ayrımı | −%50 doğum ilerlemesi, tur başına −2 memnuniyet (Aile'nin karşıtı) |
 | Doğum Kontrolü | −%75 doğum · −3 memnuniyet |
+| Karantina | −55 % üretim, −4 memnuniyet; pandemileri yavaşlatır ve salgınları kısaltır |
 
 ## 10. Olaylar
 
 Hayvan olan gezegenlerde hayvanlar saldırabilir. Kapalı bir çit onları uzak tutar. Enfeksiyonlar ilaç ve sağlığa mal olur; klinikler ve hijyen yardımcı olur. Beklenmedik kazançlar fazladan hammadde getirir. Görevlerin belirli turlarda sabit olayları vardır; tahmin mevcut turda neyin tehdit ettiğini gösterir.
+
+Küçük hikâyeler kolonyayı her an vurabilir: bir iş kazası, tehlikeli bir oyun, bir katil, patlayan bir bina ya da oksijen sızıntısı. Bazıları sakinlerin hayatına mal olur. Güvenlik politikası olay riskini düşürür ve muhafızlar bir katili yakalar. Bir pandemi aşı olmadan patlak verir ve birkaç tur sürer. İzolasyon olmadan her tur sakinler ölür. Karantina politikası yayılımı yavaşlatır, salgını kısaltır ve ölümleri küçük bir kısmına indirir – ancak tüm tesisler o zaman yalnızca %45 kapasiteyle çalışır (−55 % verimlilik) ve memnuniyet her turda 4 düşer. Pandemi sırasında doğumlar durur.
 
 ## 11. Çok oyunculu
 

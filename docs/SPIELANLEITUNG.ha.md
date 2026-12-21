@@ -153,10 +153,13 @@ Kana zaɓar manufa ɗaya a kowane lokaci. Tana aiki nan take don zagaye na gaba.
 | Iyali | +50 % ci gaban haihuwa, +1 gamsuwa kowane zagaye |
 | Raba maza da mata | −50 % ci gaban haihuwa, −2 gamsuwa kowane zagaye (mashiga Iyali) |
 | Sarrafa Haihuwa | −75 % haihuwa · −3 gamsuwa |
+| Keɓewa | −55 % samarwa, −4 gamsuwa; tana rage saurin annoba kuma tana gajarta barkewar |
 
 ## 10. Ayyuka
 
 A duniyoyin da ke da dabbobi, dabbobi na iya kai hari. Rufaffen shinge yana hana su shiga. Cututtuka suna cin magani da lafiya; asibitoci da tsabta suna taimakawa. Kyautar abubuwa tana kawo ƙarin kayan danyo. Ayyukan suna da ƙayyadaddun abubuwan da suka faru a wasu zagayen; hasashe yana nuna abin da ke barazana a zagayen yanzu.
+
+Ƙananan labarai na iya samun mulkin kowane lokaci: hatsarin wurin aiki, wasa mai haɗari, mai kisa, gini mai fashewa ko zubar iskar oxygen. Wasu suna kashe mazauna. Manufar Tsaro tana rage haɗarin abubuwan da suka faru, masu gadi kuma suna kama mai kisa. Annoba tana barkewa ba tare da maganin rigakafi ba kuma tana ɗaukar zagaye da yawa. Idan ba a keɓe ba tana kashe mazauna kowane zagaye. Manufar Keɓewa tana rage saurin yaɗuwa, tana gajarta barkewar kuma tana rage mutuwa zuwa ɗan kaɗan – amma dukkanin cibiyoyi sai sun yi aiki da kashi 45 % na samarwa kawai (−55 % yawan samarwa) kuma gamsuwa na raguwa da 4 kowane zagaye. Haihuwa tana tsayawa a lokacin annoba.
 
 ## 11. Wasa tare
 

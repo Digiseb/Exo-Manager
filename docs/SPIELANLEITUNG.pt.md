@@ -153,10 +153,13 @@ Escolhes uma política em qualquer momento. Aplica-se de imediato à ronda segui
 | Família | +50 % progresso de natalidade, +1 satisfação por ronda |
 | Segregação de Género | −50 % progresso de natalidade, −2 satisfação por ronda (contrapartida de Família) |
 | Controlo da natalidade | −75 % nascimentos · −3 satisfação |
+| Quarentena | −55 % de produção, −4 satisfação; trava pandemias e encurta surtos |
 
 ## 10. Eventos
 
 Nos planetas com animais, os animais podem atacar. Uma vedação fechada mantém-nos de fora. As infeções custam medicamentos e saúde; as clínicas e a higiene ajudam. Os golpes de sorte trazem matérias-primas extra. As missões têm eventos fixos em certas rondas; a previsão mostra o que ameaça na ronda atual.
+
+Pequenas histórias podem atingir a colónia a qualquer momento: um acidente de trabalho, um jogo perigoso, um assassino, um edifício que explode ou uma fuga de oxigénio. Algumas matam habitantes. A política Segurança reduz o risco de incidentes e os guardas apanham um assassino. Uma pandemia rebenta sem vacina e dura várias rondas. Sem isolamento, mata habitantes em cada ronda. A política Quarentena trava a propagação, encurta o surto e reduz as mortes a uma fração – mas todas as instalações trabalham então apenas a 45 % da produção (−55 % de produtividade) e a satisfação desce 4 por ronda. Os nascimentos ficam em pausa durante uma pandemia.
 
 ## 11. Multijogador
 

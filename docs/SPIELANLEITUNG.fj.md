@@ -153,10 +153,13 @@ O digia e dua na nakinaki ena gauna kece. E cakacaka sara vei na rauni tarava.
 | Vuvale | +50 % tubu ni sucu, +1 marau ena rauni yadua |
 | Veisele ni Tagane kei na Yalewa | −50 % tubu ni sucu, −2 marau ena rauni yadua (veiqati kei na Vuvale) |
 | Tarova na Sucu | −75 % sucu · −3 marau |
+| Kuarentini | −55 % cakacaka, −4 marau; tarova na pandemiki ka vakalekaleka na basika |
 
 ## 10. Ka yaco
 
 Ena vuravura kei na manumanu, era rawa ni veivacu na manumanu. Na bā e tu e taqomaki. Na mate e kauta na wainimate kei na bula; na kliniki kei na savasava era veiqaravi. Na ilavo totoka e kauta mai e so na iyaya makawa. Na misioni e tu ga na ka yaco ena so na rauni; na iTatavu e vakaraitaka na ka ena rerevaki ena rauni oqo.
+
+E rawa ni yaco vei na koloni ena veigauna na veika lalai: na rusa ena cakacaka, na qito rerevaki, na bokona, na bomu ni vale se na luvuci ni oxijini. E so e vakamatea na lewenikoloni. Na nakinaki Taqomaki e vakalailai na rerevaki ni veika e yaco, ka qoli na welelei na bokona. E basika na pandemiki sega ni vaksini ka tiko ena vica na rauni. Kevaka e sega ni vakatikitiki, e vakamatea na lewenikoloni ena rauni yadua. Na nakinaki Kuarentini e tarova na kania, vakalekaleka na mate ka vakalailai na mate – ia na vale kece e cakacaka ena 45 % wale (−55 % produktiviti) ka luvuci na marau e 4 ena rauni yadua. E cegu na sucu ni gone ena gauna ni pandemiki.
 
 ## 11. Multiplayer
 

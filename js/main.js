@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.25.0';
+  const APP_VERSION = '1.26.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -2162,7 +2162,8 @@
       birthNote = tr('New arrivals start once basic supply is in place (connections, water, food, O₂, protection, clinic, wastewater plant).');
     } else if (!f.birthReady) {
       waiting = true;
-      if (f.satisfactionAfter < 50) birthNote = tr('New arrivals need satisfaction of at least 50.');
+      if (f.events.pandemic && f.events.pandemic.active) birthNote = tr('No births during a pandemic – end the outbreak first.');
+      else if (f.satisfactionAfter < 50) birthNote = tr('New arrivals need satisfaction of at least 50.');
       else if (f.healthAfter < 40) birthNote = tr('New arrivals need health of at least 40.');
       else birthNote = tr('Fix shortages – without reliable supply the colony does not grow.');
     } else {
@@ -2222,7 +2223,8 @@
     }
     if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
     el.flowList.innerHTML = rows.join('');
-    $('flow-note').textContent = f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round });
+    $('flow-note').textContent = (f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round })) +
+      (f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '');
 
     // Gefahrenlage
     function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
@@ -2246,6 +2248,27 @@
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-virus"/></svg></span>' +
       '<span class="threat-main"><b>' + escapeHtml(tr('Infection · {chance}', { chance: pct(inf.chance) })) + '</b><small>' + escapeHtml(iLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
+    // Zwischenfälle: Unfälle, Explosionen, Sauerstofflecks, tödliche Spiele, selten ein Mord.
+    const inc = ev.incident || { chance: 0, safety: false };
+    const incTone = inc.safety ? 'safe' : (inc.chance >= 0.15 ? 'warn' : 'safe');
+    const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.');
+    threats.push('<div class="threat-row ' + incTone + '">' +
+      '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' +
+      '<span class="threat-main"><b>' + escapeHtml(tr('Incidents · {chance}', { chance: pct(inc.chance) })) + '</b><small>' + escapeHtml(incLabel) + '</small></span>' +
+      '<span class="threat-pill">' + escapeHtml(inc.safety ? tr('protected') : tr('watch')) + '</span></div>');
+    // Pandemie: kein Impfstoff. Quarantäne senkt Todesfälle, kostet aber Produktivität.
+    const pan = ev.pandemic || { chance: 0, active: false, roundsLeft: 0, deaths: 0, quarantined: false };
+    const panTone = pan.active ? (pan.deaths > 0 ? 'danger' : 'warn') : (pan.chance >= 0.2 ? 'warn' : 'safe');
+    const panTitle = pan.active ? tr('Pandemic · {rounds} rounds left', { rounds: pan.roundsLeft }) : tr('Pandemic · {chance}', { chance: pct(pan.chance) });
+    const panLabel = pan.active
+      ? (pan.quarantined
+        ? tr('Quarantine slows the spread: {rounds} rounds left, {count} deaths threaten this round.', { rounds: pan.roundsLeft, count: pan.deaths })
+        : tr('{rounds} rounds left – {count} deaths threaten this round. Quarantine slows the spread and shortens the outbreak.', { rounds: pan.roundsLeft, count: pan.deaths }))
+      : tr('No vaccine yet: a pandemic can break out any time. Quarantine slows the spread at −55 % output.');
+    threats.push('<div class="threat-row ' + panTone + '">' +
+      '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-warn"/></svg></span>' +
+      '<span class="threat-main"><b>' + escapeHtml(panTitle) + '</b><small>' + escapeHtml(panLabel) + '</small></span>' +
+      '<span class="threat-pill">' + escapeHtml(pan.active ? tr('outbreak') : tr('watch')) + '</span></div>');
     const w = f.wastewater;
     const wLevel = w.after > L.WASTE_NOTICE * 1.5 ? 'danger' : w.after > L.WASTE_NOTICE ? 'warn' : 'safe';
     // Zeigt, welche Kläranlagen wirklich zählen: nicht angeschlossene, Ruinen, halbe
