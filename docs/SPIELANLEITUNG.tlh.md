@@ -158,11 +158,13 @@ reH policy wa' wIv. next rondvaD SIbI' lo'.
 
 ## 10. Events
 
-animalmey ghajbogh yuQDaq animalmey HIvlaH. SoQ veH animalmey bot. Infections medIson health je lo'; QelI' qachmey hygiene je Qa'. Windfalls extra raw materials qem. Missions certain rondmeyDaq fixed events ghaj; forecast current rondDaq nuq ghuH 'e' 'ang.
+animalmey ghajbogh yuQDaq animalmey HIvlaH. SoQ veH animalmey bot. Infections medIson health je lo'; QelI' qachmey hygiene je Qa'. Missions certain rondmeyDaq fixed events ghaj; forecast current rondDaq nuq ghuH 'e' 'ang.
 
 Small stories colony HIvlaH nIteb: workplace accident, dangerous game, murderer, exploding building pagh oxygen leak. Some residents luHoH. Safety policy incident risk down, 'ej guards murderer catch. Pandemic vaccine Hutlh outbreak, 'ej several rounds lasts. Isolation Hutlh pandemic rondDaq Hoch ghotpu' HoH. Quarantine policy spread slows, outbreak shortens 'ej deaths fraction down – 'ach facilities Hoch 45 % output neH work (−55 % productivity) 'ej satisfaction rondDaq 4 down. Pandemic during births pause.
 
 Comet impact sky 3 rondmey darkens: Solar Arraymey 'energI Hutlh 'ej neH Wind Turbinemey Habitat je 'energI supplI (no atmosphere ghajbogh yuQDaq neH basis Habitat je). Earthquake law' buildings QIH; some ruin moj 'ej tI'nIS. Safety policy risk puS.
+
+Good fortune events are positive events as counterpart to incidents. At most one good fortune per round, 'ej never same round as incident, animal attack, infection pagh pandemic. A freighter from Earth brings food, water and sweets – satisfaction rises. A harvest blessing brings more food. A meteor shower yields metal and semiconductors. A wedding boom lifts satisfaction and birth progress. A spontaneous festival raises satisfaction and costs some food. A medical team from Earth brings medicine and improves health. The threat panel shows the chance in its own entry; no good fortune in the tutorial.
 
 ## 11. Multiplayer
 

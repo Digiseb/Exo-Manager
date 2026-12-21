@@ -158,11 +158,13 @@ Kana zaɓar manufa ɗaya a kowane lokaci. Tana aiki nan take don zagaye na gaba.
 
 ## 10. Ayyuka
 
-A duniyoyin da ke da dabbobi, dabbobi na iya kai hari. Rufaffen shinge yana hana su shiga. Cututtuka suna cin magani da lafiya; asibitoci da tsabta suna taimakawa. Kyautar abubuwa tana kawo ƙarin kayan danyo. Ayyukan suna da ƙayyadaddun abubuwan da suka faru a wasu zagayen; hasashe yana nuna abin da ke barazana a zagayen yanzu.
+A duniyoyin da ke da dabbobi, dabbobi na iya kai hari. Rufaffen shinge yana hana su shiga. Cututtuka suna cin magani da lafiya; asibitoci da tsabta suna taimakawa. Ayyukan suna da ƙayyadaddun abubuwan da suka faru a wasu zagayen; hasashe yana nuna abin da ke barazana a zagayen yanzu.
 
 Ƙananan labarai na iya samun mulkin kowane lokaci: hatsarin wurin aiki, wasa mai haɗari, mai kisa, gini mai fashewa ko zubar iskar oxygen. Wasu suna kashe mazauna. Manufar Tsaro tana rage haɗarin abubuwan da suka faru, masu gadi kuma suna kama mai kisa. Annoba tana barkewa ba tare da maganin rigakafi ba kuma tana ɗaukar zagaye da yawa. Idan ba a keɓe ba tana kashe mazauna kowane zagaye. Manufar Keɓewa tana rage saurin yaɗuwa, tana gajarta barkewar kuma tana rage mutuwa zuwa ɗan kaɗan – amma dukkanin cibiyoyi sai sun yi aiki da kashi 45 % na samarwa kawai (−55 % yawan samarwa) kuma gamsuwa na raguwa da 4 kowane zagaye. Haihuwa tana tsayawa a lokacin annoba.
 
 Faɗuwar tauraro mai wutsiya na rufe sararin sama har zagaye 3: tsarin hasken rana ba ya samar da wuta, kuma injin iska da gidaje ne kawai ke ba da makamashi (a duniyoyin da ba su da iska, tushe da gidaje ne kawai). Girgizar ƙasa na lalata gine-gine da yawa a lokaci ɗaya; wasu na zama kangaye kuma dole a gyara su. Manufar Tsaro tana rage haɗarin duka biyun.
+
+Sa'a ita ce abin farin ciki a gaban abubuwan da suka faru. A kowane zagaye ana samun sa'a ɗaya kawai, kuma ba a samun ta a wannan zagaye da wani abu ya faru, dabba ta kai hari, cuta ko annoba. Jirgin dakon kaya daga Duniya na kawo abinci, ruwa da alewa – gamsuwa na ƙaruwa. Albarkar girbi na kawo ƙarin abinci. Zubar taurari na ba da ƙarfe da semiconductor. Yawan aure na ƙara gamsuwa da ci gaban haihuwa. Biki ba zato ba tsammani na ƙara gamsuwa kuma na cinye ɗan abinci. Tawagar lafiya daga Duniya na kawo magani kuma na inganta lafiya. Jerin barazana na nuna damar a nasa jeri; babu sa'a a koyarwar farko.
 
 ## 11. Wasa tare
 

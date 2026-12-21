@@ -158,11 +158,13 @@ E te filifilia se faiga fa'avae e tasi i so'o se taimi. E fa'atino loa mo le ta'
 
 ## 10. Mea tutupu
 
-I paneta e iai manu, e mafai e manu ona osofa'i. O se pa tapuni e taofia ai. O fa'ama'i e fa'aaoga ai vaila'au ma le soifua; e fesoasoani falema'i ma le tumama. O fua fa'afuase'i e aumai ai mea mata fa'aopoopo. O misiona e iai mea tutupu tumau i nisi o ta'amilosaga; e fa'aalia e le va'aiga mea e lamatia i le ta'amilosaga nei.
+I paneta e iai manu, e mafai e manu ona osofa'i. O se pa tapuni e taofia ai. O fa'ama'i e fa'aaoga ai vaila'au ma le soifua; e fesoasoani falema'i ma le tumama. O misiona e iai mea tutupu tumau i nisi o ta'amilosaga; e fa'aalia e le va'aiga mea e lamatia i le ta'amilosaga nei.
 
 E mafai ona taunu'u so'o se taimi i le koloni ni tala laiti: se fa'alavelave i le galuega, se ta'aloga mata'utia, se fasioti tagata, se fale e pa po'o se savini okesene. O nisi e maliliu ai tagata. O le faiga fa'avae Saogalemu e fa'aitiitia le lamatiaga o fa'alavelave, ma e pu'e e leoleo le fasioti tagata. E tupu se pandemiki e aunoa ma se tui puipui ma tumau mo ni nai ta'amilosaga. A aunoa ma le tu'ufua, e maliliu ai tagata i ta'amilosaga ta'itasi. O le faiga fa'avae Kuarentini e fa'agesegese le sosolo, fa'apu'upu'u le fa'ama'i ma fa'aitiitia tele le maliliu – ae e fa'agaioi fale uma i le 45 % gaosiga (−55 % produktiviti) ma pa'u le fiafia i le 4 i ta'amilosaga. E taofia le fanau i le taimi o se pandemiki.
 
 O le kometa e fa'apogisa le lagi mo le 3 ta'amilosaga: e leai se malosi mai Solar Array, na'o Wind Turbine ma Habitat e toe sapalaiina le malosi (i paneta e leai se ea, na'o le fa'avae ma Habitat). O le mofu o le eleele e fa'aleagaina ai le tele o fale i le taimi e tasi; o nisi e malepe ma tatau ona fa'aleleia. O le faiga fa'avae Saogalemu e fa'aitiitia ai le lamatiaga o ia mea uma e lua.
+
+O mea manuia fa'afuase'i o mea lelei ia e fa'afeagai ma fa'alavelave. E se tasi ma le tele o mea manuia fa'afuase'i i le ta'amilosaga, ma e le tupu fa'atasi ma se fa'alavelave, osofa'iga a manu, fa'ama'i po'o se pandemiki. E aumai e se va'a uta mai Lalolagi mea'ai, vai ma suamalie – e si'itia le fiafia. O le fa'amanuiaga o le seleselega e aumai ai nisi mea'ai. O le uaga o meteor e maua ai uamea ma semiconductor. O le fa'atupula'ia o fa'aipoipoga e si'itia ai le fiafia ma le fa'agasolo fanau. O se fa'afiafiaga fa'afuase'i e si'itia ai le fiafia ma fa'aaoga ai nisi mea'ai. O se 'au foma'i mai Lalolagi e aumai ai vaila'au ma fa'aleleia le soifua. E fa'aalia e le lisi o lamatiaga le avanoa i se laina mavae; e leai ni mea manuia fa'afuase'i i le tutorial.
 
 ## 11. Multiplayer
 

@@ -158,11 +158,13 @@ Tu choisis une politique à tout moment. Elle s'applique immédiatement pour le 
 
 ## 10. Événements
 
-Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture fermée les tient à l'écart. Les infections coûtent des médicaments et de la santé ; les cliniques et l'hygiène aident. Les bonnes surprises apportent des matières premières en plus. Les missions ont des événements fixes à certains tours ; la prévision montre ce qui menace pendant le tour en cours.
+Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture fermée les tient à l'écart. Les infections coûtent des médicaments et de la santé ; les cliniques et l'hygiène aident. Les missions ont des événements fixes à certains tours ; la prévision montre ce qui menace pendant le tour en cours.
 
 De petites histoires peuvent frapper la colonie à tout moment : un accident du travail, un jeu dangereux, un meurtrier, un bâtiment qui explose ou une fuite d'oxygène. Certaines tuent des habitants. La politique Sécurité réduit le risque d'incidents et les gardes arrêtent un meurtrier. Une pandémie éclate sans vaccin et dure plusieurs tours. Sans isolement, elle tue des habitants à chaque tour. La politique Quarantaine ralentit la propagation, raccourcit l'épidémie et réduit les morts à une fraction – mais toutes les installations ne tournent alors qu'à 45 % de leur rendement (−55 % de productivité) et la satisfaction baisse de 4 par tour. Les naissances sont suspendues pendant une pandémie.
 
 Un impact de comète obscurcit le ciel pendant 3 tours : les champs solaires ne produisent plus d'électricité et seules les éoliennes et les habitats alimentent encore la colonie (sur les planètes sans atmosphère, seuls la base et les habitats le font). Un tremblement de terre endommage de nombreux bâtiments d'un coup ; certains deviennent des ruines et doivent être réparés. La politique Sécurité réduit le risque des deux.
+
+Les coups de chance sont des événements positifs, le pendant des incidents. Il y a au plus un coup de chance par tour, et jamais lors du même tour qu'un incident, une attaque d'animaux, une infection ou une pandémie. Un cargo de la Terre apporte de la nourriture, de l'eau et des bonbons – la satisfaction monte. Une bénédiction des récoltes apporte plus de nourriture. Une pluie de météores fournit du métal et des semi-conducteurs. Une vague de mariages fait monter la satisfaction et la progression des naissances. Un festival spontané fait monter la satisfaction et coûte un peu de nourriture. Une équipe médicale de la Terre apporte des médicaments et améliore la santé. Le panneau des menaces indique la probabilité dans sa propre entrée ; il n'y a pas de coup de chance dans le tutoriel.
 
 ## 11. Multijoueur
 

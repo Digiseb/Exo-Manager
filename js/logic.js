@@ -62,6 +62,10 @@
   const PANDEMIC_ROUNDS = 4;
   // Zwischenfälle: kleine Geschichten aus der Kolonie, die auch tödlich enden können.
   const INCIDENT_ORDER = Object.freeze(['accident', 'murder', 'game', 'explosion', 'leak', 'comet', 'quake']);
+  // Glücksfälle: positive Ereignisse als Gegenstück zu den Zwischenfällen. Höchstens
+  // einer pro Runde und nie in derselben Runde wie ein Zwischenfall, Tierangriff,
+  // eine Infektion oder Pandemie.
+  const FORTUNE_ORDER = Object.freeze(['freighter', 'harvest', 'meteor', 'wedding', 'festival', 'medics']);
   // Kometenstaub verdunkelt den Himmel für einige Runden: Solaranlagen liefern keinen
   // Strom mehr, nur Windräder und Wohnhabitate speisen die Kolonie.
   const COMET_DUST_ROUNDS = 3;
@@ -222,7 +226,7 @@
       id: 'landung', index: 0, name: 'Landing', subtitle: 'Tutorial', target: 60, tutorial: true,
       intro: 'Small colony, clear tasks. Get to know terrain, deposits and connections. Buildings next to each other connect automatically.',
       startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 8, ore: 2, silicon: 2, ice: 2, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
-      beastsChance: 0, infectionChance: 0, windfallChance: 0.08, incidentChance: 0, pandemicChance: 0,
+      beastsChance: 0, infectionChance: 0, windfallChance: 0.08, incidentChance: 0, pandemicChance: 0, fortuneChance: 0,
       scriptedEvents: Object.freeze({ 14: 'infection' }),
     }),
     Object.freeze({
@@ -239,7 +243,7 @@
         '9,5': { kind: 'sand' }, '10,5': { kind: 'regolith' }, '10,6': { kind: 'basalt' }, '11,6': { kind: 'regolith' },
         '6,5': { kind: 'sand', deposit: 'silicon' }, '6,6': { kind: 'basalt', deposit: 'ore' }, '11,7': { kind: 'regolith', deposit: 'ice' }, '6,7': { kind: 'regolith' },
       }),
-      beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.07, incidentChance: 0.10, pandemicChance: 0.05,
+      beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.07, incidentChance: 0.10, pandemicChance: 0.05, fortuneChance: 0.10,
       scriptedEvents: Object.freeze({ 5: 'beasts', 10: 'infection', 15: 'beasts', 20: 'infection', 25: 'beasts' }),
     }),
     Object.freeze({
@@ -266,7 +270,7 @@
         '5,7': { kind: 'sand', deposit: 'silicon' }, '6,7': { kind: 'basalt' }, '7,7': { kind: 'regolith' }, '8,7': { kind: 'basalt' }, '9,7': { kind: 'regolith' }, '10,7': { kind: 'basalt' }, '11,7': { kind: 'regolith', deposit: 'ice' },
         '7,8': { kind: 'regolith' }, '9,8': { kind: 'regolith' },
       }),
-      beastsChance: 0.11, infectionChance: 0.09, windfallChance: 0.06, incidentChance: 0.12, pandemicChance: 0.08,
+      beastsChance: 0.11, infectionChance: 0.09, windfallChance: 0.06, incidentChance: 0.12, pandemicChance: 0.08, fortuneChance: 0.10,
       scriptedEvents: Object.freeze({ 4: 'beasts', 9: 'infection', 13: 'beasts', 17: 'infection', 21: 'beasts', 25: 'infection', 29: 'beasts', 33: 'infection' }),
     }),
   ]);
@@ -312,7 +316,7 @@
     id: 'sandbox', index: 3, name: 'Free Play', subtitle: 'Sandbox', target: 100, tutorial: false, sandbox: true,
     intro: 'Free sandbox with no mission constraints. Build at your own pace; from 100 residents the goal counts as reached, but you can keep building.',
     startAdults: 50, startChildren: [], start: { oxygen: 320, food: 480, water: 450, energy: 150, medicine: 6, ore: 4, silicon: 4, ice: 4, metal: 260, chips: 45, wastewater: 0 }, satisfaction: 76, health: 86,
-    beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08, incidentChance: 0.08, pandemicChance: 0.04,
+    beastsChance: 0.09, infectionChance: 0.07, windfallChance: 0.08, incidentChance: 0.08, pandemicChance: 0.04, fortuneChance: 0.10,
     scriptedEvents: Object.freeze({}),
   });
 
@@ -1625,6 +1629,9 @@
     // schlechte Hygiene erhöhen das Risiko. Die Politik Quarantäne senkt Todesfälle
     // und verkürzt den Ausbruch, kostet aber massiv Produktivität.
     const pandemicActive = Boolean(state.pandemic && state.pandemic.roundsLeft > 0);
+    // Glücksfälle: positives Gegenstück zu den Zwischenfällen. Kein Glücksfall im
+    // Tutorial, in Runden mit festem Ereignis oder während einer Pandemie.
+    const fortuneChance = level.tutorial ? 0 : (scripted || pandemicActive ? 0 : (level.fortuneChance || 0));
     const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.5);
     const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus) : 0;
     return {
@@ -1633,6 +1640,7 @@
       infection: { chance: scripted ? (scripted === 'infection' ? 1 : 0) : infectionChance, needed, available, safe: available >= needed, hygieneRisk, hygiene: flow.housing.hygiene, wasteHygieneRisk },
       windfall: { chance: scripted ? 0 : level.windfallChance },
       incident: { chance: scripted ? 0 : incidentChance, kinds: INCIDENT_ORDER.slice(), safety },
+      fortune: { chance: fortuneChance, kinds: FORTUNE_ORDER.slice() },
       pandemic: {
         chance: pandemicActive ? 1 : (scripted ? 0 : pandemicChance), active: pandemicActive,
         roundsLeft: pandemicActive ? state.pandemic.roundsLeft : 0, deaths: pandemicDeaths,
@@ -1740,6 +1748,7 @@
     }
     let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
     let healthDelta = healthDeltaFor(flow, focus);
+    let bonusBirths = 0;
     const pop = { adults: state.population.adults, children: state.population.children.slice(), adultAges: adultAgesOf(state.population) };
     const dustWasActive = Boolean(state.dust && state.dust.roundsLeft > 0);
 
@@ -1761,6 +1770,8 @@
         else if (roll < p1 + p2 + p3 + p4) eventType = 'incident';
         else if (roll < p1 + p2 + p3 + p4 + p5) eventType = 'pandemic';
       }
+      // Glücksfall nur in Runden ohne anderes Ereignis.
+      if (!eventType && info.fortune.chance > 0 && nextRandom(state) < info.fortune.chance) eventType = 'fortune';
     }
 
     let event = null;
@@ -1791,6 +1802,41 @@
       const bonus = { metal: 20 + level.index * 10, chips: 3 + level.index * 2, medicine: 2 };
       metal += bonus.metal; chips += bonus.chips; medicine += bonus.medicine;
       event = { type: 'windfall', outcome: 'found', title: 'Supply capsule recovered', bonus, deaths: 0 };
+    } else if (eventType === 'fortune') {
+      // Glücksfälle: positive Geschichten als Gegenstück zu den Zwischenfällen.
+      const tier = level.sandbox ? 0 : level.index;
+      const kind = FORTUNE_ORDER[Math.floor(nextRandom(state) * FORTUNE_ORDER.length) % FORTUNE_ORDER.length];
+      if (kind === 'freighter') {
+        const bonus = { food: 60 + tier * 20, water: 50 + tier * 20, medicine: 2, satisfaction: 6 };
+        food += bonus.food; water += bonus.water; medicine += bonus.medicine;
+        satisfactionDelta += bonus.satisfaction;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'A freighter from Earth has arrived!', bonus, deaths: 0 };
+      } else if (kind === 'harvest') {
+        const bonus = { food: 50 + tier * 20, satisfaction: 4 };
+        food += bonus.food;
+        satisfactionDelta += bonus.satisfaction;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'Harvest blessing!', bonus, deaths: 0 };
+      } else if (kind === 'meteor') {
+        const bonus = { metal: 25 + tier * 10, chips: 3 + tier * 2 };
+        metal += bonus.metal; chips += bonus.chips;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'Meteor shower!', bonus, deaths: 0 };
+      } else if (kind === 'wedding') {
+        bonusBirths += 2 + tier;
+        const bonus = { satisfaction: 8, births: 2 + tier };
+        satisfactionDelta += bonus.satisfaction;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'Wedding boom!', bonus, deaths: 0 };
+      } else if (kind === 'festival') {
+        const eaten = Math.min(Math.max(0, food), 15 + tier * 5);
+        food -= eaten;
+        const bonus = { satisfaction: 10 };
+        satisfactionDelta += bonus.satisfaction;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'Spontaneous festival!', bonus, foodUsed: eaten, deaths: 0 };
+      } else {
+        const bonus = { medicine: 3, health: 8 + tier * 2, satisfaction: 3 };
+        medicine += bonus.medicine; healthDelta += bonus.health;
+        satisfactionDelta += bonus.satisfaction;
+        event = { type: 'fortune', kind, outcome: 'bonus', title: 'Medical team from Earth!', bonus, deaths: 0 };
+      }
     } else if (eventType === 'incident') {
       // Zwischenfälle: kleine Geschichten aus der Kolonie. Manche enden tödlich.
       // Ein zweiter Kometeneinschlag während des Staubs wird zum Unfall.
@@ -1934,7 +1980,7 @@
     if (calm && !tutorialGate && satisfaction >= 50 && health >= 40) {
       const satFactor = 0.7 + satisfaction / 200;
       const healthFactor = 0.6 + health / 200;
-      let pool = birthProgress + pop.adults * BASE_BIRTH_RATE * (focus.birthMult || 1) * satFactor * healthFactor;
+      let pool = birthProgress + pop.adults * BASE_BIRTH_RATE * (focus.birthMult || 1) * satFactor * healthFactor + bonusBirths;
       births = Math.max(0, Math.floor(pool));
       pool -= births;
       for (let i = 0; i < births; i += 1) pop.children.push(CHILDHOOD_ROUNDS);
@@ -2190,6 +2236,31 @@
     if (result.event && result.event.type === 'windfall') {
       const b = result.event.bonus;
       return roundMessage('good', 'Supply capsule recovered!', null, tr('+{metal} metal, +{chips} semiconductors', { metal: b.metal, chips: b.chips }) + (b.medicine ? tr(', +{count} medicine', { count: b.medicine }) : '') + tr(' from old stockpiles.') + extra);
+    }
+    if (result.event && result.event.type === 'fortune') {
+      const fe = result.event, b = fe.bonus || {};
+      if (fe.kind === 'freighter') {
+        return roundMessage('good', 'A freighter from Earth has arrived!', null,
+          tr('It brings +{food} food and +{water} water – and sweets for everyone. Satisfaction rises by {mood}.', { food: b.food, water: b.water, mood: b.satisfaction }) + extra);
+      }
+      if (fe.kind === 'harvest') {
+        return roundMessage('good', 'Harvest blessing!', null,
+          tr('The greenhouses deliver a bumper crop: +{food} food. Satisfaction rises by {mood}.', { food: b.food, mood: b.satisfaction }) + extra);
+      }
+      if (fe.kind === 'meteor') {
+        return roundMessage('good', 'Meteor shower!', null,
+          tr('The colony collects valuable meteor dust: +{metal} metal and +{chips} semiconductors.', { metal: b.metal, chips: b.chips }) + extra);
+      }
+      if (fe.kind === 'wedding') {
+        return roundMessage('good', 'Wedding boom!', null,
+          tr('Couples in the colony are getting married. Satisfaction rises by {mood} – and the birth progress gets a boost.', { mood: b.satisfaction }) + extra);
+      }
+      if (fe.kind === 'festival') {
+        return roundMessage('good', 'Spontaneous festival!', null,
+          tr('The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.', { mood: b.satisfaction, food: fe.foodUsed || 0 }) + extra);
+      }
+      return roundMessage('good', 'Medical team from Earth!', null,
+        tr('The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.', { medicine: b.medicine, health: b.health }) + extra);
     }
 
     // Wartung: Ruinen und Verschleiß melden, wenn nichts Dringenderes vorliegt.
@@ -2627,7 +2698,7 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,

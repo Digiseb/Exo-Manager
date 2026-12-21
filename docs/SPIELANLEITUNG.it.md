@@ -158,11 +158,13 @@ Scegli una politica in qualsiasi momento. Vale subito dal turno successivo.
 
 ## 10. Eventi
 
-Sui pianeti con animali, gli animali possono attaccare. Una recinzione chiusa li tiene fuori. Le infezioni costano medicina e salute; cliniche e igiene aiutano. I colpi di fortuna portano materie prime in più. Le missioni hanno eventi fissi in determinati turni; la previsione mostra cosa minaccia nel turno attuale.
+Sui pianeti con animali, gli animali possono attaccare. Una recinzione chiusa li tiene fuori. Le infezioni costano medicina e salute; cliniche e igiene aiutano. Le missioni hanno eventi fissi in determinati turni; la previsione mostra cosa minaccia nel turno attuale.
 
 Piccole storie possono colpire la colonia in qualsiasi momento: un infortunio sul lavoro, un gioco pericoloso, un assassino, un edificio che esplode o una perdita di ossigeno. Alcune uccidono abitanti. La politica Sicurezza riduce il rischio di incidenti e le guardie catturano un assassino. Una pandemia scoppia senza vaccino e dura diversi turni. Senza isolamento uccide abitanti ogni turno. La politica Quarantena rallenta la diffusione, accorcia l'epidemia e riduce i morti a una frazione – ma tutti gli impianti funzionano allora solo al 45 % della produzione (−55 % di produttività) e la soddisfazione scende di 4 per turno. Durante una pandemia le nascite sono sospese.
 
 Un impatto di cometa oscura il cielo per 3 turni: i pannelli solari non producono energia e solo le turbine eoliche e gli habitat riforniscono ancora la colonia (sui pianeti senza atmosfera solo la base e gli habitat). Un terremoto danneggia molti edifici in una volta; alcuni diventano rovine e vanno riparati. La politica Sicurezza riduce il rischio di entrambi.
+
+I colpi di fortuna sono eventi positivi, il contrario degli incidenti. C'è al massimo un colpo di fortuna per turno, e mai nello stesso turno di un incidente, un attacco di animali, un'infezione o una pandemia. Una nave cargo dalla Terra porta cibo, acqua e dolci – la soddisfazione sale. Una benedizione del raccolto porta più cibo. Una pioggia di meteore fornisce metallo e semiconduttori. Un boom di matrimoni fa salire la soddisfazione e il progresso delle nascite. Un festival spontaneo fa salire la soddisfazione e costa un po' di cibo. Una squadra medica dalla Terra porta medicine e migliora la salute. Il pannello delle minacce mostra la probabilità in una voce dedicata; nel tutorial non ci sono colpi di fortuna.
 
 ## 11. Multigiocatore
 

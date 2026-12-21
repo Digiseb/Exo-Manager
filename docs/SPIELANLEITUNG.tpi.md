@@ -158,11 +158,13 @@ Yu makim wanpela polisi long wanem taim. Em i wok wantu long neks raun.
 
 ## 10. Ol samting i kamap
 
-Long ol planet i gat animal, ol animal i nap atak. Banis i pas pinis i banisim ol. Ol sik i kost marasin na helt; ol klinik na hijen i helpim. Ol windfal i bringim raw material moa. Ol misin i gat ol samting i stap strong long ol raun; forecast i soim wanem i laik kamap long dispela raun.
+Long ol planet i gat animal, ol animal i nap atak. Banis i pas pinis i banisim ol. Ol sik i kost marasin na helt; ol klinik na hijen i helpim. Ol misin i gat ol samting i stap strong long ol raun; forecast i soim wanem i laik kamap long dispela raun.
 
 Ol liklik stori inap kamap long koloni long wanem taim: aksiden long wok, pilai bilong dai, murdera, haus i eksplosen o oksijen lik. Sampela i kilim manmeri. Polisi Sefti i daunim risk bilong ol insiden, na ol gads i holim murdera. Wanpela pandemik i kamap wantaim nogat vaksin na i stap planti raun. Sapos nogat isolatesen, em i kilim manmeri long olgeta raun. Polisi Kwarantin i brekim spred, i sotim ausbrak na i daunim ol dai i go liklik tru – tasol olgeta haus i wok long 45 % output tasol (−55 % produktiviti) na amamas i daun 4 long raun. Long pandemik ol pikinini i no bon.
 
 Wanpela komet i pundaun na blokim san long 3 raun: ol Solar Are i no givim pawa, ol Win Turbain na ol Habitat tasol i givim energi (long ol planet i nogat atmosfia, base na ol Habitat tasol). Wanpela guria i bagarapim planti bilding long wanpela taim; sampla i kamap bagara na i mas ripia. Polisi Sefti i daunim risk bilong tupela.
+
+Ol gutpela taim i ol gutpela samting i kamap oposait long ol insiden. I gat wanpela gutpela taim tasol long wanpela raun, na i no kamap long wanpela raun wantaim insiden, atak bilong animal, sik o pandemik. Wanpela frakta bilong Graun i bringim kaikai, wara na switi samting – amamas i go antap. Wanpela blesing bilong haves i bringim planti kaikai moa. Wanpela meteor sawa i givim metal na semikondakta. Planti marit i apim amamas na progres bilong bon. Wanpela fet i kamap nating i apim amamas na i kostim sampela kaikai. Wanpela tim bilong marasin bilong Graun i bringim marasin na i apim helt. List bilong ol risk i soim sans bilong em long wanpela lain; long tutorial i no gat gutpela taim.
 
 ## 11. Multiplayer
 

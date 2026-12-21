@@ -158,11 +158,13 @@ Escolhes uma política em qualquer momento. Aplica-se de imediato à ronda segui
 
 ## 10. Eventos
 
-Nos planetas com animais, os animais podem atacar. Uma vedação fechada mantém-nos de fora. As infeções custam medicamentos e saúde; as clínicas e a higiene ajudam. Os golpes de sorte trazem matérias-primas extra. As missões têm eventos fixos em certas rondas; a previsão mostra o que ameaça na ronda atual.
+Nos planetas com animais, os animais podem atacar. Uma vedação fechada mantém-nos de fora. As infeções custam medicamentos e saúde; as clínicas e a higiene ajudam. As missões têm eventos fixos em certas rondas; a previsão mostra o que ameaça na ronda atual.
 
 Pequenas histórias podem atingir a colónia a qualquer momento: um acidente de trabalho, um jogo perigoso, um assassino, um edifício que explode ou uma fuga de oxigénio. Algumas matam habitantes. A política Segurança reduz o risco de incidentes e os guardas apanham um assassino. Uma pandemia rebenta sem vacina e dura várias rondas. Sem isolamento, mata habitantes em cada ronda. A política Quarentena trava a propagação, encurta o surto e reduz as mortes a uma fração – mas todas as instalações trabalham então apenas a 45 % da produção (−55 % de produtividade) e a satisfação desce 4 por ronda. Os nascimentos ficam em pausa durante uma pandemia.
 
 Um impacto de cometa escurece o céu durante 3 rondas: os painéis solares não produzem eletricidade e só as turbinas eólicas e os habitats continuam a alimentar a colónia (em planetas sem atmosfera, só a base e os habitats). Um terramoto danifica muitos edifícios de uma vez; alguns ficam em ruínas e têm de ser reparados. A política Segurança reduz o risco de ambos.
+
+Os golpes de sorte são eventos positivos, o contraponto dos incidentes. Há no máximo um golpe de sorte por ronda, e nunca na mesma ronda de um incidente, um ataque de animais, uma infeção ou uma pandemia. Um cargueiro da Terra traz comida, água e doces – a satisfação sobe. Uma bênção da colheita traz mais comida. Uma chuva de meteoros fornece metal e semicondutores. Um boom de casamentos faz subir a satisfação e o progresso dos nascimentos. Um festival espontâneo faz subir a satisfação e custa alguma comida. Uma equipa médica da Terra traz medicamentos e melhora a saúde. O painel de ameaças mostra a probabilidade numa entrada própria; no tutorial não há golpes de sorte.
 
 ## 11. Multijogador
 

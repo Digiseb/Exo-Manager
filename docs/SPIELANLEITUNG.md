@@ -160,11 +160,13 @@ Du wählst jederzeit eine Politik. Sie gilt sofort für die nächste Runde.
 
 ## 10. Ereignisse
 
-Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält sie fern. Infektionen kosten Medizin und Gesundheit; Kliniken und Hygiene helfen. Glücksfälle bringen zusätzliche Rohstoffe. Die Missionen haben feste Ereignisse in bestimmten Runden; die Prognose zeigt, was in der aktuellen Runde droht.
+Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält sie fern. Infektionen kosten Medizin und Gesundheit; Kliniken und Hygiene helfen. Die Missionen haben feste Ereignisse in bestimmten Runden; die Prognose zeigt, was in der aktuellen Runde droht.
 
 Kleine Geschichten können die Kolonie jederzeit treffen: ein Arbeitsunfall, ein gefährliches Spiel, ein Mörder, ein explodierendes Gebäude oder ein Sauerstoffleck. Manche kosten Bewohner das Leben. Die Politik Sicherheit senkt das Risiko und die Wachen fangen einen Mörder. Eine Pandemie bricht ohne Impfstoff aus und dauert mehrere Runden. Ohne Isolation fordert sie jede Runde Tote. Die Politik Quarantäne bremst die Ausbreitung, verkürzt den Ausbruch und senkt die Todesfälle auf einen Bruchteil – aber alle Anlagen arbeiten dann nur mit 45 % Leistung (−55 % Produktivität) und die Zufriedenheit sinkt um 4 pro Runde. Während einer Pandemie pausieren Geburten.
 
 Ein Kometeneinschlag verdunkelt den Himmel für 3 Runden: Solaranlagen liefern keinen Strom, nur Windräder und Wohnhabitate versorgen die Kolonie noch (auf Planeten ohne Atmosphäre nur Basis und Wohnhabitate). Ein Erdbeben beschädigt viele Gebäude auf einmal; manche werden zu Ruinen und müssen repariert werden. Die Politik Sicherheit senkt das Risiko für beides.
+
+Glücksfälle sind positive Ereignisse als Gegenstück zu den Zwischenfällen. Es gibt höchstens einen Glücksfall pro Runde, und nie in derselben Runde wie ein Zwischenfall, ein Tierangriff, eine Infektion oder eine Pandemie. Ein Frachter von der Erde bringt Nahrung, Wasser und Süßigkeiten – die Zufriedenheit steigt. Ein Ernte-Segen bringt mehr Nahrung. Ein Meteorschauer liefert Metall und Halbleiter. Ein Heiratsboom hebt die Zufriedenheit und den Geburtenfortschritt. Ein spontanes Fest steigert die Zufriedenheit und kostet etwas Nahrung. Ein Genesungstrupp von der Erde bringt Medikamente und verbessert die Gesundheit. Die Gefahrenlage zeigt die Chance als eigenen Eintrag „Glücksfall“; im Tutorial gibt es keine Glücksfälle.
 
 ## 11. Multiplayer
 

@@ -158,11 +158,13 @@ Unam politicam quolibet tempore eligis. Statim in orbem proximum valet.
 
 ## 10. Eventus
 
-In planetis cum animalibus, animalia oppugnare possunt. Saepes clausa ea arce. Infectiones medicinam et valetudinem constant; clinicae et hygiena iuvant. Lucra materias primas extra afferunt. Missiones eventus fixos certis orbibus habent; praedictio ostendit quid in orbe praesenti minetur.
+In planetis cum animalibus, animalia oppugnare possunt. Saepes clausa ea arce. Infectiones medicinam et valetudinem constant; clinicae et hygiena iuvant. Missiones eventus fixos certis orbibus habent; praedictio ostendit quid in orbe praesenti minetur.
 
 Fabulae parvae coloniam quolibet tempore ferire possunt: casus in opere, ludus periculosus, homicida, aedificium explodens aut lapsus oxygenii. Quaedam incolas necant. Politica Salus periculum casuum minuit et custodes homicidam capiunt. Pandemia sine vaccino oritur et plures orbes durat. Sine solitudine incolas singulis orbibus necat. Politica Quarantena propaginem tardat, pestilentiam breviat et mortes ad partem exiguam minuit – sed omnia aedificia tum tantum 45 % effectu laborant (−55 % productivitas) et satisfactio 4 per orbem decrescit. Durante pandemia partus cessant.
 
 Ictus cometae caelum per 3 orbes obscurat: ordines solares nullam energiam praebent et solum turbinae ventosae et habitationes energiam adhuc suppeditant (in planetis sine atmosphaera solum basis et habitationes). Terrae motus multa aedificia simul laedit; aliqua ruinae fiunt et reficienda sunt. Politica Salus periculum utriusque minuit.
+
+Fortunae eventus positivi sunt contra casus. Unam fortunam ad summum per orbem est, et numquam eodem orbe quo casus, oppugnatio animalium, infectio aut pandemia. Navis oneraria e Terra cibum, aquam et dulcia affert – satisfactio crescit. Benedictio messis plus cibi affert. Imber meteororum metallum et semiconductores praebet. Frequentia nuptiarum satisfactionem et progressum partus auget. Festum spontaneum satisfactionem auget et aliquid cibi consumit. Turma medica e Terra medicinam affert et valetudinem meliorem facit. Praedictio occasionem proprio loco ostendit; in disciplina nulla fortuna est.
 
 ## 11. Ludus multorum
 

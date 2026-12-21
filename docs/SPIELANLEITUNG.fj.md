@@ -158,11 +158,13 @@ O digia e dua na nakinaki ena gauna kece. E cakacaka sara vei na rauni tarava.
 
 ## 10. Ka yaco
 
-Ena vuravura kei na manumanu, era rawa ni veivacu na manumanu. Na bā e tu e taqomaki. Na mate e kauta na wainimate kei na bula; na kliniki kei na savasava era veiqaravi. Na ilavo totoka e kauta mai e so na iyaya makawa. Na misioni e tu ga na ka yaco ena so na rauni; na iTatavu e vakaraitaka na ka ena rerevaki ena rauni oqo.
+Ena vuravura kei na manumanu, era rawa ni veivacu na manumanu. Na bā e tu e taqomaki. Na mate e kauta na wainimate kei na bula; na kliniki kei na savasava era veiqaravi. Na misioni e tu ga na ka yaco ena so na rauni; na iTatavu e vakaraitaka na ka ena rerevaki ena rauni oqo.
 
 E rawa ni yaco vei na koloni ena veigauna na veika lalai: na rusa ena cakacaka, na qito rerevaki, na bokona, na bomu ni vale se na luvuci ni oxijini. E so e vakamatea na lewenikoloni. Na nakinaki Taqomaki e vakalailai na rerevaki ni veika e yaco, ka qoli na welelei na bokona. E basika na pandemiki sega ni vaksini ka tiko ena vica na rauni. Kevaka e sega ni vakatikitiki, e vakamatea na lewenikoloni ena rauni yadua. Na nakinaki Kuarentini e tarova na kania, vakalekaleka na mate ka vakalailai na mate – ia na vale kece e cakacaka ena 45 % wale (−55 % produktiviti) ka luvuci na marau e 4 ena rauni yadua. E cegu na sucu ni gone ena gauna ni pandemiki.
 
 Na komet e vakabutobuto na lomalagi ena 3 na rauni: na Solar Array e sega ni solia na enerji, na Wind Turbine kei na Habitat ga era solia na enerji (ena vuravura sega na cagi, na kambi kei na Habitat ga). Na yavuyavu ni vanua e vakarusataka e levu na vale ena gauna vata; eso e rusa ka gadrevi me vakadodonutaki. Na nakinaki Taqomaki e vakalailai na rerevaki ni ruarua.
+
+Na gauna vinaka (good fortune) e veika vinaka e rawa ni yaco, me veivakatautauvata kei na veika rerevaki. E rawa ni yaco e dua ga na gauna vinaka ena rauni yadua, ka e sega ni yaco ena rauni vata kei na dua na ka rerevaki, veivacu ni manumanu, mate se pandemiki. E kauta mai e dua na waqa ni ivurevure mai Vuravura na kakana, wai kei na loli – e coqa na marau. E kauta mai na veivakalougatataki ni kaukana e levu cake na kakana. Na meteor shower e solia na kaukamea kei na semiconductor. Na lavu ni vakamau e coqa na marau kei na tubu ni sucu. Na soqo vakasauri e coqa na marau ka vakayagataka e so na kakana. Na timi ni vuniwai mai Vuravura e kauta mai na wainimate ka vakavinakataka na bula. Na iTatavu e vakaraitaka na rerevaki ena dua na laini ga; ena tutorial e sega ni gauna vinaka.
 
 ## 11. Multiplayer
 

@@ -158,11 +158,13 @@ Eliges una política en cualquier momento. Se aplica de inmediato para la siguie
 
 ## 10. Eventos
 
-En planetas con animales, los animales pueden atacar. Una valla cerrada los mantiene fuera. Las infecciones cuestan medicamentos y salud; las clínicas y la higiene ayudan. Los golpes de suerte traen materias primas adicionales. Las misiones tienen eventos fijos en ciertas rondas; la previsión muestra lo que amenaza en la ronda actual.
+En planetas con animales, los animales pueden atacar. Una valla cerrada los mantiene fuera. Las infecciones cuestan medicamentos y salud; las clínicas y la higiene ayudan. Las misiones tienen eventos fijos en ciertas rondas; la previsión muestra lo que amenaza en la ronda actual.
 
 Pequeñas historias pueden golpear la colonia en cualquier momento: un accidente laboral, un juego peligroso, un asesino, un edificio que explota o una fuga de oxígeno. Algunas matan habitantes. La política Seguridad reduce el riesgo de incidentes y los guardias atrapan a un asesino. Una pandemia estalla sin vacuna y dura varias rondas. Sin aislamiento, mata habitantes cada ronda. La política Cuarentena frena la propagación, acorta el brote y reduce las muertes a una fracción, pero todas las instalaciones rinden entonces solo al 45 % (−55 % de productividad) y la satisfacción baja 4 por ronda. Los nacimientos se pausan durante una pandemia.
 
 Un impacto de cometa oscurece el cielo durante 3 rondas: los campos solares no producen electricidad y solo los aerogeneradores y los hábitats siguen abasteciendo a la colonia (en planetas sin atmósfera, solo la base y los hábitats). Un terremoto daña muchos edificios a la vez; algunos quedan en ruinas y hay que repararlos. La política Seguridad reduce el riesgo de ambos.
+
+Los golpes de suerte son eventos positivos, el contrapunto de los incidentes. Hay como máximo un golpe de suerte por ronda, y nunca en la misma ronda que un incidente, un ataque de animales, una infección o una pandemia. Un carguero de la Tierra trae comida, agua y dulces: la satisfacción sube. Una bendición de la cosecha trae más comida. Una lluvia de meteoros aporta metal y semiconductores. Un boom de bodas sube la satisfacción y el progreso de nacimientos. Un festival espontáneo sube la satisfacción y cuesta algo de comida. Un equipo médico de la Tierra trae medicamentos y mejora la salud. La previsión de peligros muestra la probabilidad en su propia entrada; en el tutorial no hay golpes de suerte.
 
 ## 11. Multijugador
 

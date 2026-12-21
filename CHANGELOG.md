@@ -13,10 +13,11 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 ### Neu
 
 - Kartenzoom und Verschieben: Mit dem Mausrad, einer Zwei-Finger-Geste oder den Tasten `+` und `−` zoomst du die Karte bis 300 % hinein und wieder heraus. Den vergrößerten Ausschnitt verschiebst du per Ziehen mit der linken, rechten oder mittleren Maustaste oder mit einem Finger. Knöpfe unten rechts auf der Karte zeigen den Zoom und setzen ihn auf 100 % zurück (auch Taste `0`). Bauen, Auswählen und die Feldanzeige passen sich dem Zoom an.
+- Glücksfälle als positive Ereignisse: Frachter von der Erde (Nahrung, Wasser, Süßigkeiten – Zufriedenheit steigt), Ernte-Segen (mehr Nahrung), Meteorschauer (Metall und Halbleiter), Heiratsboom (Zufriedenheit und Geburtenfortschritt), spontanes Fest (Zufriedenheit, kostet etwas Nahrung) und Genesungstrupp von der Erde (Medikamente und Gesundheit). Höchstens ein Glücksfall pro Runde und nie in derselben Runde wie ein Zwischenfall, Tierangriff, eine Infektion oder Pandemie. Die Gefahrenlage zeigt einen eigenen Eintrag „Glücksfall“ mit Chance, die Rundenmeldung nennt das Ereignis und seine Wirkung.
 
 ### Geändert
 
-- Anleitungen in allen 26 Sprachen (Abschnitt Steuerung), README und Version aktualisiert.
+- Anleitungen in allen 26 Sprachen (Abschnitte Steuerung und Ereignisse), README und Version aktualisiert.
 
 ## [1.27.0] – 2026-12-21
 

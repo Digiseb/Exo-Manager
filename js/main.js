@@ -2262,6 +2262,14 @@
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' +
       '<span class="threat-main"><b>' + escapeHtml(tr('Incidents · {chance}', { chance: pct(inc.chance) })) + '</b><small>' + escapeHtml(incLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(inc.safety ? tr('protected') : tr('watch')) + '</span></div>');
+    // Glücksfälle: positive Ereignisse als Gegenstück zu den Zwischenfällen.
+    const fort = ev.fortune || { chance: 0 };
+    if (fort.chance > 0) {
+      threats.push('<div class="threat-row safe">' +
+        '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-good"/></svg></span>' +
+        '<span class="threat-main"><b>' + escapeHtml(tr('Good fortune · {chance}', { chance: pct(fort.chance) })) + '</b><small>' + escapeHtml(tr('A positive event can happen this round: freighter, harvest blessing, meteor shower, wedding boom, festival or medical team.')) + '</small></span>' +
+        '<span class="threat-pill">' + escapeHtml(tr('possible')) + '</span></div>');
+    }
     // Kometenstaub: Solaranlagen sind dunkel, nur Windräder und Wohnhabitate liefern Strom.
     if (f.energy && f.energy.dust) {
       const dustLeft = state.dust && typeof state.dust.roundsLeft === 'number' ? state.dust.roundsLeft : 0;

@@ -160,11 +160,13 @@ You choose one policy at any time. It applies immediately for the next round.
 
 ## 10. Events
 
-On planets with animals, animals can attack. A closed fence keeps them out. Infections cost medicine and health; clinics and hygiene help. Windfalls bring extra raw materials. The missions have fixed events in certain rounds; the forecast shows what threatens in the current round.
+On planets with animals, animals can attack. A closed fence keeps them out. Infections cost medicine and health; clinics and hygiene help. The missions have fixed events in certain rounds; the forecast shows what threatens in the current round.
 
 Small stories can hit the colony at any time: a workplace accident, a dangerous game, a murderer, an exploding building or an oxygen leak. Some of them kill residents. The Safety policy lowers the risk of incidents, and the guards catch a murderer. A pandemic breaks out without a vaccine and lasts several rounds. Without isolation it kills residents every round. The Quarantine policy slows the spread, shortens the outbreak and cuts the deaths to a fraction – but all facilities then work at only 45 % output (−55 % productivity) and satisfaction drops by 4 per round. Births pause during a pandemic.
 
 A comet impact darkens the sky for 3 rounds: solar arrays produce no power and only wind turbines and habitats still supply energy (on planets without an atmosphere only the base and habitats do). An earthquake damages many buildings at once; some become ruins and must be repaired. The Safety policy lowers the risk of both.
+
+Good fortune events are the positive counterpart to incidents. There is at most one good fortune per round, and never in the same round as an incident, animal attack, infection or pandemic. A freighter from Earth brings food, water and sweets – satisfaction rises. A harvest blessing brings more food. A meteor shower yields metal and semiconductors. A wedding boom lifts satisfaction and birth progress. A spontaneous festival raises satisfaction and costs some food. A medical team from Earth brings medicine and improves health. The threat panel shows the chance in its own entry called good fortune; there is no good fortune in the tutorial.
 
 ## 11. Multiplayer
 

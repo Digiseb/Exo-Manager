@@ -158,11 +158,13 @@ Vi elektas unu politikon en ajna momento. Ĝi validas tuj por la sekva rondo.
 
 ## 10. Eventoj
 
-Sur planedoj kun bestoj, bestoj povas ataki. Fermita barilo tenas ilin ekstere. Infektoj kostas medikamenton kaj sanon; klinikoj kaj higieno helpas. Bonŝancoj alportas pliajn krudmaterialojn. La misioj havas fiksajn eventojn en certaj rondoj; la prognozo montras, kio minacas en la nuna rondo.
+Sur planedoj kun bestoj, bestoj povas ataki. Fermita barilo tenas ilin ekstere. Infektoj kostas medikamenton kaj sanon; klinikoj kaj higieno helpas. La misioj havas fiksajn eventojn en certaj rondoj; la prognozo montras, kio minacas en la nuna rondo.
 
 Malgrandaj rakontoj povas trafi la kolonion iam ajn: laborakcidento, danĝera ludo, murdisto, eksplodanta konstruaĵo aŭ oksigena liko. Iuj el ili mortigas loĝantojn. La politiko Sekureco malaltigas la riskon de incidentoj, kaj la gardistoj kaptas murdiston. Pandemio erupcias sen vakcino kaj daŭras plurajn raŭndojn. Sen izolado ĝi mortigas loĝantojn ĉiun raŭndon. La politiko Kvaranteno malrapidigas la disvastiĝon, mallongigas la erupon kaj reduktas la mortojn al frakcio – sed ĉiuj instalaĵoj tiam laboras nur je 45 % produkto (−55 % produktiveco) kaj la kontento malaltiĝas je 4 por raŭndo. Dum pandemio naskoj paŭzas.
 
 Kometa alfrapiĝo malheligas la ĉielon dum 3 rondoj: sunpanelaroj produktas nenian energion kaj nur ventoturbinoj kaj loĝejoj ankoraŭ provizas energion (sur planedoj sen atmosfero nur la bazo kaj loĝejoj). Tertremo difektas multajn konstruaĵojn samtempe; iuj iĝas ruinoj kaj devas esti riparitaj. La politiko Sekureco malaltigas la riskon de ambaŭ.
+
+Bonŝancoj estas pozitivaj eventoj kiel kontraŭaĵo al la incidentoj. Estas maksimume unu bonŝanco por raŭndo, kaj neniam en la sama raŭndo kiel incidento, bestatako, infekto aŭ pandemio. Varŝipo de la Tero alportas manĝaĵon, akvon kaj dolĉaĵojn – la kontento altiĝas. Rikolta beno alportas pli da manĝaĵo. Meteorfluo donas metalon kaj duonkonduktaĵojn. Geedziĝa ondo altigas la kontenton kaj la naskoprogresson. Spontanea festo altigas la kontenton kaj kostas iom da manĝaĵo. Saniga teamo de la Tero alportas medikamenton kaj plibonigas la sanon. La prognozo montras la ŝancon en propra ero; en la tutorialo ne estas bonŝancoj.
 
 ## 11. Plurludado
 

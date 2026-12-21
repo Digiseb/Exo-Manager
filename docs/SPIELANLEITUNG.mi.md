@@ -158,11 +158,13 @@ Ka kōwhiria e koe te kaupapa here kotahi i ngā wā katoa. Ka whai mana tonu m�
 
 ## 10. Ngā āhuatanga
 
-I ngā aorangi he kararehe, ka taea e ngā kararehe te whakaeke. Ka aukati te taiapa kati i a rātou. Ka pau rongoā me te hauora i ngā mate urutā; ka āwhina ngā whare hauora me te pokekore. Ka mauria mai ngā taonga ohunga i ētahi atu rawa māori. He āhuatanga pūmau ō ngā mīhana i ētahi rauna; ka whakaatu te matapae i ngā mea e whakatuma ana i tēnei rauna.
+I ngā aorangi he kararehe, ka taea e ngā kararehe te whakaeke. Ka aukati te taiapa kati i a rātou. Ka pau rongoā me te hauora i ngā mate urutā; ka āwhina ngā whare hauora me te pokekore. He āhuatanga pūmau ō ngā mīhana i ētahi rauna; ka whakaatu te matapae i ngā mea e whakatuma ana i tēnei rauna.
 
 Ka pā pea ki te kāhui ngā kōrero iti i ngā wā katoa: he aituā i te mahi, he tākaro mōrearea, he kōhuru, he whare e pahū ana, he pakaru hāora rānei. Ka mate ētahi kainoho i ēnei. Ka whakaiti te kaupapahere Haumaru i te mōrearea, ā, ka mau ngā kaitiaki i te kōhuru. Ka pahū he pandemi me te kore kano ārai mate, ā, ka roa mō ētahi rauna. Ki te kore he motuhaketanga, ka mate kainoho ia rauna. Ka whakapōturi te kaupapahere Kuaratene i te horapa, ka whakapoto i te pahūtanga, ka whakaiti i ngā mate ki tētahi wāhanga iti – engari ka mahi ngā whare katoa i te 45 % anake o te whakaputa (−55 % hua) ka heke te harikoa e 4 ia rauna. Ka mutu ngā whānau hou i te wā pandemi.
 
 Ka whakapouri te pānga komete i te rangi mō 3 rauna: kāore ngā raupapa rā e whakaputa hiko, ā, ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana (i ngā aorangi kore haurehu ko te pūtake me ngā whare noho anake). Ka pakaru ngā whare maha i te rū whenua; ka noho ētahi hei pakaru me whakatika. Ka whakaiti te kaupapahere Haumaru i te mōrearea o ēnei mea e rua.
+
+Ko ngā waimarie ngā āhuatanga pai, he whakamārama i ngā aituā. Kia kotahi anake te waimarie ia rauna, ā, kāore e puta i te rauna kotahi me te aituā, te whakaeke kararehe, te mate urutā rānei. Ka mauria mai e tētahi kaipuke utanga mai i Papatūānuku he kai, he wai, he māngai reka – ka piki te harikoa. Ka mauria mai e te manaaki kotinga ētahi atu kai. Ka hua i te ua kōtiri he maitai me te semiconductor. Ka piki te harikoa me te haere o te whānau i te pikinga mārena. Ka piki te harikoa, ka pau hoki ētahi kai i tētahi hākari ohorere. Ka mauria mai e tētahi rōpū rongoā mai i Papatūānuku he rongoā, ka whakapai ake i te hauora. Ka whakaatu te rārangi whakatuma i te tūponotanga i tētahi rārangi motuhake; kāore he waimarie i te akonga.
 
 ## 11. Tākaro takitini
 

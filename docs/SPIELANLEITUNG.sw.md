@@ -158,11 +158,13 @@ Unachagua sera moja wakati wowote. Inatumika mara moja kwa raundi inayofuata.
 
 ## 10. Matukio
 
-Kwenye sayari zenye wanyama, wanyama wanaweza kushambulia. Uzio uliofungwa huwazuia. Maambukizi yanagharimu dawa na afya; kliniki na usafi husaidia. Bahati nzuri huleta malighafi za ziada. Dhamira zina matukio maalum katika raundi fulani; utabiri unaonyesha nini kinatishia katika raundi ya sasa.
+Kwenye sayari zenye wanyama, wanyama wanaweza kushambulia. Uzio uliofungwa huwazuia. Maambukizi yanagharimu dawa na afya; kliniki na usafi husaidia. Dhamira zina matukio maalum katika raundi fulani; utabiri unaonyesha nini kinatishia katika raundi ya sasa.
 
 Hadithi ndogo zinaweza kuipata koloni wakati wowote: ajali kazini, mchezo hatari, muuwaji, jengo linalolipuka au uvujaji wa oksijeni. Baadhi yao huuwa wakazi. Sera ya Usalama hupunguza hatari ya matukio, na walinzi humkamata muuwaji. Janga huzuka bila chanjo na hudumu raundi kadhaa. Bila kutengwa huua wakazi kila raundi. Sera ya Karantini hupunguza kasi ya kuenea, kufupisha mlipuko na kupunguza vifo hadi sehemu ndogo – lakini mitambo yote hufanya kazi kwa 45 % tu ya uzalishaji (−55 % tija) na kuridhika hupungua kwa 4 kwa raundi. Vizazi husimama wakati wa janga.
 
 Kometi inapogonga uso wa sayari, vumbi hufunika anga kwa raundi 3: paneli za jua hazitoi nishati, na turbine za upepo pamoja na nyumba za makazi pekee hutoa nishati (kwenye sayari zisizo na angahewa ni kambi kuu na nyumba za makazi tu). Tetemeko la ardhi huharibu majengo mengi kwa mpigo; baadhi huwa magofu na lazima yakarabatiwe. Sera ya Usalama hupunguza hatari ya vyote viwili.
+
+Matukio ya bahati njema ni upande chanya wa matukio mabaya. Kuna bahati njema moja tu kwa raundi, na kamwe haitokei katika raundi moja na tukio baya, shambulio la wanyama, maambukizi au janga. Meli ya mizigo kutoka Dunia huleta chakula, maji na peremende – kuridhika huongezeka. Baraka ya mavuno huleta chakula zaidi. Mvua ya kimondo hutoa chuma na semikondakta. Wimbi la harusi huongeza kuridhika na maendeleo ya kuzaliwa. Sherehe ya ghafla huongeza kuridhika na hutumia chakula kidogo. Timu ya matibabu kutoka Dunia huleta dawa na kuboresha afya. Orodha ya hatari huonyesha nafasi hiyo katika kipengele chake; hakuna bahati njema katika mafunzo.
 
 ## 11. Wachezaji wengi
 
