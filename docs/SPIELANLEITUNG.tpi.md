@@ -161,6 +161,8 @@ Long ol planet i gat animal, ol animal i nap atak. Banis i pas pinis i banisim o
 
 Ol liklik stori inap kamap long koloni long wanem taim: aksiden long wok, pilai bilong dai, murdera, haus i eksplosen o oksijen lik. Sampela i kilim manmeri. Polisi Sefti i daunim risk bilong ol insiden, na ol gads i holim murdera. Wanpela pandemik i kamap wantaim nogat vaksin na i stap planti raun. Sapos nogat isolatesen, em i kilim manmeri long olgeta raun. Polisi Kwarantin i brekim spred, i sotim ausbrak na i daunim ol dai i go liklik tru – tasol olgeta haus i wok long 45 % output tasol (−55 % produktiviti) na amamas i daun 4 long raun. Long pandemik ol pikinini i no bon.
 
+Wanpela komet i pundaun na blokim san long 3 raun: ol Solar Are i no givim pawa, ol Win Turbain na ol Habitat tasol i givim energi (long ol planet i nogat atmosfia, base na ol Habitat tasol). Wanpela guria i bagarapim planti bilding long wanpela taim; sampla i kamap bagara na i mas ripia. Polisi Sefti i daunim risk bilong tupela.
+
 ## 11. Multiplayer
 
 1. Opim website <https://exo-manager.freebuff.site>. Seva bilong multiplayer i stap pinis long hap. Long lokal, statim wantaim `node server.js` na opim gem long adres bilong seva (olsem `http://localhost:3000`).

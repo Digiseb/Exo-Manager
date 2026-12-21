@@ -806,5 +806,18 @@
     "Oxygen leak!": "የኦክስጅን መፍሰስ!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "የፈሰሰ መስመር {loss} O₂ አጥቷል። የኦክስጅን ክምችትዎን ያረጋግጡ እና ክምችት ያስቀምጡ።",
     "{count} residents died in the incident": "{count} ነዋሪ በአጋጣሚው ሞቷል",
+    "Comet impact!": "የኮሜት ግጭት!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "አንድ ኮሜት በቅኝቱ አቅራቢያ መሬት ላይ ወድቋል። አቧራው ሰማዩን ለ{rounds} ዙር ያጨልማል፦ የሶላር ፓነሎች ኃይል አያመነጩም፣ የንፋስ ተርባይኖችና መኖሪያ ቤቶች ብቻ ኃይል ያቀርባሉ።",
+    "The dust has cleared – the sun is back.": "አቧራው ጠርጎ አለፈ – ፀሐይ ተመልሳለች።",
+    "Earthquake – {count} buildings damaged!": "የመሬት መንቀጥቀጥ – {count} ሕንፃዎች ተጎድተዋል!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "አንዳንድ ሕንፃዎች ተጎድተዋል ወይም ፈርሰዋል። ፍርስራሾች፦ {ruined}። በሕንፃ መረጃቸው ውስጥ ያጠግኗቸው። የደህንነት ፖሊሲ አደጋውን ይቀንሳል።",
+    "Dust darkens the sky – solar arrays are idle!": "አቧራው ሰማዩን አጨልሟል – የሶላር ፓነሎች ቆመዋል!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "የኮሜት አቧራ ፀሐይን ይከላክላል፦ {rounds} ዙር ቀርቷል። የሶላር ፓነሎች ኃይል አያመነጩም – የንፋስ ተርባይኖችና መኖሪያ ቤቶች ብቻ ኃይል ያቀርባሉ።",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "የኮሜት አቧራ ፀሐይን ይከላክላል፦ የንፋስ ተርባይኖችና መኖሪያ ቤቶች ብቻ ለ{rounds} ተጨማሪ ዙር ኃይል ያቀርባሉ።",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "የኮሜት ግጭት ሰማዩን ያጨልማል እና የሶላር ኃይልን ለብዙ ዙሮች ያቆማል። የመሬት መንቀጥቀጥ ሕንፃዎችን ያበላሻል።",
+    "Comet dust · {rounds} rounds left": "የኮሜት አቧራ · {rounds} ዙር ቀርቷል",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "የሶላር ፓነሎች ኃይል አያመነጩም – የንፋስ ተርባይኖችና መኖሪያ ቤቶች ብቻ ኃይል ያቀርባሉ። የንፋስ ተርባይኖች አየር ያስፈልጋቸዋል።",
+    "darkened": "ጨለማ",
+    "Comet dust: solar arrays produce no power": "የኮሜት አቧራ፦ የሶላር ፓነሎች ኃይል አያመነጩም",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

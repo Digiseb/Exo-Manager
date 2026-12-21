@@ -806,5 +806,18 @@
     "Oxygen leak!": "Διαρροή οξυγόνου!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Μια γραμμή που είχε διαρροή έχασε {loss} O₂. Έλεγξε το απόθεμα οξυγόνου και κράτα απόθεμα.",
     "{count} residents died in the incident": "{count} άποικοι πέθαναν στο περιστατικό",
+    "Comet impact!": "Πρόσκρουση κομήτη!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Ένας κομήτης έπεσε στην επιφάνεια κοντά στην αποικία. Η σκόνη σκοτεινιάζει τον ουρανό για {rounds} γύρους: οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα, μόνο οι ανεμογεννήτριες και οι κατοικίες τροφοδοτούν ακόμα την αποικία με ενέργεια.",
+    "The dust has cleared – the sun is back.": "Η σκόνη κατακάθισε – ο ήλιος επέστρεψε.",
+    "Earthquake – {count} buildings damaged!": "Σεισμός – ζημιές σε {count} κτίρια!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Κάποια κτίρια υπέστησαν ζημιές ή καταστράφηκαν. Ερείπια: {ruined}. Επισκεύασέ τα στο πάνελ κάθε κτιρίου. Η πολιτική Ασφάλεια μειώνει τον κίνδυνο.",
+    "Dust darkens the sky – solar arrays are idle!": "Η σκόνη σκοτεινιάζει τον ουρανό – οι φωτοβολταϊκές συστοιχίες σταμάτησαν!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Η σκόνη του κομήτη κρύβει τον ήλιο: απομένουν {rounds} γύροι. Οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα – μόνο οι ανεμογεννήτριες και οι κατοικίες τροφοδοτούν την αποικία με ενέργεια.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Η σκόνη του κομήτη κρύβει τον ήλιο: μόνο οι ανεμογεννήτριες και οι κατοικίες θα δίνουν ενέργεια για {rounds} ακόμη γύρους.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Η πρόσκρουση κομήτη σκοτεινιάζει τον ουρανό και σταματά την ηλιακή ενέργεια για αρκετούς γύρους. Ένας σεισμός προκαλεί ζημιές σε κτίρια.",
+    "Comet dust · {rounds} rounds left": "Σκόνη κομήτη · απομένουν {rounds} γύροι",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα – μόνο οι ανεμογεννήτριες και οι κατοικίες τροφοδοτούν την αποικία με ενέργεια. Οι ανεμογεννήτριες χρειάζονται ατμόσφαιρα.",
+    "darkened": "Σκοτεινιασμένο",
+    "Comet dust: solar arrays produce no power": "Σκόνη κομήτη: οι φωτοβολταϊκές συστοιχίες δεν παράγουν ρεύμα",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -806,5 +806,18 @@
     "Oxygen leak!": "Oksijen sızıntısı!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Sızdıran bir hat {loss} O₂ kaybetti. Oksijen stokunu kontrol et ve yedek tut.",
     "{count} residents died in the incident": "Olayda {count} sakin öldü",
+    "Comet impact!": "Kuyruklu yıldız çarpması!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Koloni yakınına bir kuyruklu yıldız çarptı. Toz {rounds} tur boyunca gökyüzünü karartıyor: güneş panelleri elektrik üretmiyor, sadece rüzgar türbinleri ve yaşam modülleri koloniye enerji vermeye devam ediyor.",
+    "The dust has cleared – the sun is back.": "Toz dağıldı – güneş geri döndü.",
+    "Earthquake – {count} buildings damaged!": "Deprem – {count} bina hasar gördü!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Bazı binalar hasar gördü ya da yıkıldı. Harabeler: {ruined}. Onları bina panellerinden onar. Güvenlik politikası riski düşürür.",
+    "Dust darkens the sky – solar arrays are idle!": "Toz gökyüzünü karartıyor – güneş panelleri durdu!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Kuyruklu yıldız tozu güneşi engelliyor: {rounds} tur kaldı. Güneş panelleri elektrik üretmiyor – sadece rüzgar türbinleri ve yaşam modülleri koloniye enerji veriyor.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Kuyruklu yıldız tozu güneşi engelliyor: koloniye {rounds} tur daha yalnızca rüzgar türbinleri ve yaşam modülleri enerji verecek.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Kuyruklu yıldız çarpması gökyüzünü karartır ve güneş enerjisini birkaç tur durdurur. Deprem binalara hasar verir.",
+    "Comet dust · {rounds} rounds left": "Kuyruklu yıldız tozu · {rounds} tur kaldı",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Güneş panelleri elektrik üretmiyor – sadece rüzgar türbinleri ve yaşam modülleri koloniye enerji veriyor. Rüzgar türbinleri bir atmosfere ihtiyaç duyar.",
+    "darkened": "Karardı",
+    "Comet dust: solar arrays produce no power": "Kuyruklu yıldız tozu: güneş panelleri elektrik üretmiyor",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

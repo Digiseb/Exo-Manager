@@ -161,6 +161,8 @@ Sur les planètes avec animaux, les animaux peuvent attaquer. Une clôture ferm�
 
 De petites histoires peuvent frapper la colonie à tout moment : un accident du travail, un jeu dangereux, un meurtrier, un bâtiment qui explose ou une fuite d'oxygène. Certaines tuent des habitants. La politique Sécurité réduit le risque d'incidents et les gardes arrêtent un meurtrier. Une pandémie éclate sans vaccin et dure plusieurs tours. Sans isolement, elle tue des habitants à chaque tour. La politique Quarantaine ralentit la propagation, raccourcit l'épidémie et réduit les morts à une fraction – mais toutes les installations ne tournent alors qu'à 45 % de leur rendement (−55 % de productivité) et la satisfaction baisse de 4 par tour. Les naissances sont suspendues pendant une pandémie.
 
+Un impact de comète obscurcit le ciel pendant 3 tours : les champs solaires ne produisent plus d'électricité et seules les éoliennes et les habitats alimentent encore la colonie (sur les planètes sans atmosphère, seuls la base et les habitats le font). Un tremblement de terre endommage de nombreux bâtiments d'un coup ; certains deviennent des ruines et doivent être réparés. La politique Sécurité réduit le risque des deux.
+
 ## 11. Multijoueur
 
 1. Ouvre le site publié <https://exo-manager.freebuff.site>. Le serveur multijoueur y est déjà inclus. En local, lance-le avec `node server.js` et ouvre le jeu via l'adresse du serveur (par ex. `http://localhost:3000`).

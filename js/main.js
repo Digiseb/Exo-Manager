@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.26.0';
+  const APP_VERSION = '1.27.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -2224,7 +2224,8 @@
     if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
     el.flowList.innerHTML = rows.join('');
     $('flow-note').textContent = (f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round })) +
-      (f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '');
+      (f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '') +
+      (f.energy && f.energy.dust ? ' · ' + tr('Comet dust: solar arrays produce no power') : '');
 
     // Gefahrenlage
     function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
@@ -2251,11 +2252,20 @@
     // Zwischenfälle: Unfälle, Explosionen, Sauerstofflecks, tödliche Spiele, selten ein Mord.
     const inc = ev.incident || { chance: 0, safety: false };
     const incTone = inc.safety ? 'safe' : (inc.chance >= 0.15 ? 'warn' : 'safe');
-    const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.');
+    const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.') + ' ' +
+      tr('A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.');
     threats.push('<div class="threat-row ' + incTone + '">' +
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' +
       '<span class="threat-main"><b>' + escapeHtml(tr('Incidents · {chance}', { chance: pct(inc.chance) })) + '</b><small>' + escapeHtml(incLabel) + '</small></span>' +
       '<span class="threat-pill">' + escapeHtml(inc.safety ? tr('protected') : tr('watch')) + '</span></div>');
+    // Kometenstaub: Solaranlagen sind dunkel, nur Windräder und Wohnhabitate liefern Strom.
+    if (f.energy && f.energy.dust) {
+      const dustLeft = state.dust && typeof state.dust.roundsLeft === 'number' ? state.dust.roundsLeft : 0;
+      threats.push('<div class="threat-row warn">' +
+        '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-solar"/></svg></span>' +
+        '<span class="threat-main"><b>' + escapeHtml(tr('Comet dust · {rounds} rounds left', { rounds: dustLeft })) + '</b><small>' + escapeHtml(tr('Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.')) + '</small></span>' +
+        '<span class="threat-pill">' + escapeHtml(tr('darkened')) + '</span></div>');
+    }
     // Pandemie: kein Impfstoff. Quarantäne senkt Todesfälle, kostet aber Produktivität.
     const pan = ev.pandemic || { chance: 0, active: false, roundsLeft: 0, deaths: 0, quarantined: false };
     const panTone = pan.active ? (pan.deaths > 0 ? 'danger' : 'warn') : (pan.chance >= 0.2 ? 'warn' : 'safe');

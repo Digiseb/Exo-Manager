@@ -1,4 +1,4 @@
-/* Exo-Manager 1.26.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.27.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -277,7 +277,8 @@ const CHILDHOOD_ROUNDS = 3;
 const BASE_BIRTH_RATE = 0.06;
 const ADULT_LIFESPAN = 30;
 const PANDEMIC_ROUNDS = 4;
-const INCIDENT_ORDER = Object.freeze(['accident', 'murder', 'game', 'explosion', 'leak']);
+const INCIDENT_ORDER = Object.freeze(['accident', 'murder', 'game', 'explosion', 'leak', 'comet', 'quake']);
+const COMET_DUST_ROUNDS = 3;
 const WASTE_NOTICE = 80;
 const WASTE_LIMIT = 100;
 const OPTIMAL_OCCUPANCY_MIN = 0.8;
@@ -723,7 +724,7 @@ base: { x: BASE_TILE.x, y: BASE_TILE.y },
 round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
 population: { adults: level.startAdults, children: level.startChildren.slice(), adultAges: spreadAdultAges(level.startAdults) },
 resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
-pendingEvent: null, pandemic: null,
+pendingEvent: null, pandemic: null, dust: null,
 satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
 focus: 'balanced', tutorialStep: 0, log: [],
 };
@@ -1169,6 +1170,11 @@ state.pandemic = null;
 } else {
 state.pandemic.roundsLeft = Math.min(PANDEMIC_ROUNDS, Math.ceil(state.pandemic.roundsLeft));
 }
+if (!state.dust || typeof state.dust !== 'object' || typeof state.dust.roundsLeft !== 'number' || !isFinite(state.dust.roundsLeft) || state.dust.roundsLeft <= 0) {
+state.dust = null;
+} else {
+state.dust.roundsLeft = Math.min(COMET_DUST_ROUNDS, Math.ceil(state.dust.roundsLeft));
+}
 if (Array.isArray(state.buildings)) {
 let maxBuildingId = 0;
 for (let i = 0; i < state.buildings.length; i += 1) {
@@ -1335,6 +1341,9 @@ const scale = (value) => Math.floor(value * eff + 1e-9);
 const scaleStaff = (value) => Math.floor(value * staffEff + 1e-9);
 const windIdle = state.atmosphere === false ? on.wind : 0;
 if (windIdle > 0) energyVar -= windIdle * BUILDINGS.wind.energyGen;
+const dustActive = Boolean(state.dust && state.dust.roundsLeft > 0);
+const solarIdle = dustActive ? on.solar : 0;
+if (solarIdle > 0) energyVar -= solarIdle * BUILDINGS.solar.energyGen;
 energyGeneration = BASE_ENERGY + energyHome + scaleStaff(energyVar);
 const powerShortage = r.energy + energyGeneration < energyDemand;
 const mode = powerShortage ? 'unpowered' : 'powered';
@@ -1476,7 +1485,7 @@ network: {
 offlineCount: net.offlineCount, cutOffCount: cutOffHomes, disconnected: net.disconnected,
 connected: net.connected, status: status, tiles: state.networks.link.length,
 },
-energy: { generation: energyGeneration, demand: energyDemand, net: energyGeneration - energyDemand, stockBefore: r.energy, stockAfter: energyStockAfter, windIdle },
+energy: { generation: energyGeneration, demand: energyDemand, net: energyGeneration - energyDemand, stockBefore: r.energy, stockAfter: energyStockAfter, windIdle, solarIdle, dust: dustActive },
 oxygen: { production: oxygenProduction, consumption: oxygenConsumption, net: oxygenNet, raw: oxygenRaw, after: oxygenAfter, shortage: oxygenRaw <= 0 },
 food: { production: foodProduction, consumption: foodConsumption, net: foodNet, raw: foodRaw, after: foodAfter, shortage: foodRaw <= 0 },
 water: {
@@ -1668,6 +1677,7 @@ medicine += breakthroughs * 1;
 let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
 let healthDelta = healthDeltaFor(flow, focus);
 const pop = { adults: state.population.adults, children: state.population.children.slice(), adultAges: adultAgesOf(state.population) };
+const dustWasActive = Boolean(state.dust && state.dust.roundsLeft > 0);
 let eventType = null;
 if (state.pandemic && state.pandemic.roundsLeft > 0) {
 eventType = 'pandemic';
@@ -1714,7 +1724,9 @@ const bonus = { metal: 20 + level.index * 10, chips: 3 + level.index * 2, medici
 metal += bonus.metal; chips += bonus.chips; medicine += bonus.medicine;
 event = { type: 'windfall', outcome: 'found', title: 'Supply capsule recovered', bonus, deaths: 0 };
 } else if (eventType === 'incident') {
-const pick = INCIDENT_ORDER[Math.floor(nextRandom(state) * INCIDENT_ORDER.length) % INCIDENT_ORDER.length];
+let kinds = INCIDENT_ORDER;
+if (dustWasActive) kinds = INCIDENT_ORDER.filter(function (k) { return k !== 'comet'; });
+const pick = kinds[Math.floor(nextRandom(state) * kinds.length) % kinds.length];
 const safety = focus.id === 'safety';
 if (pick === 'murder') {
 if (safety) {
@@ -1747,6 +1759,36 @@ const loss = Math.min(oxygen, 20 + tier * 10);
 oxygen -= loss;
 event = { type: 'incident', kind: 'leak', outcome: 'leak', title: 'Oxygen leak', deaths: 0, loss };
 satisfactionDelta -= 4;
+} else if (pick === 'comet') {
+state.dust = { roundsLeft: COMET_DUST_ROUNDS };
+satisfactionDelta -= 6; healthDelta -= 3;
+event = { type: 'incident', kind: 'comet', outcome: 'impact', title: 'Comet impact', deaths: 0, roundsLeft: COMET_DUST_ROUNDS };
+} else if (pick === 'quake') {
+const damaged = [];
+for (let i = 0; i < state.buildings.length; i += 1) {
+const b = state.buildings[i];
+if (!b || isRuin(b)) continue;
+if (nextRandom(state) >= 0.55) continue;
+const dmg = 40 + Math.floor(nextRandom(state) * 55);
+b.condition = Math.max(0, conditionOf(b) - dmg);
+if (b.condition < 20) b.condition = 0;
+damaged.push({ id: b.id, type: b.type, ruined: b.condition <= 0 });
+}
+if (!damaged.length) {
+for (let i = 0; i < state.buildings.length; i += 1) {
+const b = state.buildings[i];
+if (!b || isRuin(b)) continue;
+b.condition = Math.max(0, conditionOf(b) - 60);
+if (b.condition < 20) b.condition = 0;
+damaged.push({ id: b.id, type: b.type, ruined: b.condition <= 0 });
+break;
+}
+}
+let ruinedCount = 0;
+for (let i = 0; i < damaged.length; i += 1) if (damaged[i].ruined) ruinedCount += 1;
+const deaths = killFromPop(pop, 1);
+satisfactionDelta -= 8; healthDelta -= 3;
+event = { type: 'incident', kind: 'quake', outcome: 'quake', title: 'Earthquake', deaths, damaged, ruined: ruinedCount };
 } else if (pick === 'game') {
 const deaths = killFromPop(pop, 1);
 event = { type: 'incident', kind: 'game', outcome: 'deadly', title: 'Dangerous game', deaths };
@@ -1828,6 +1870,11 @@ b.condition = Math.max(0, b.condition - wear);
 decayed.push({ id: b.id, type: b.type });
 if (b.condition <= 0) ruined.push({ id: b.id, type: b.type });
 }
+if (dustWasActive && state.dust) {
+state.dust.roundsLeft -= 1;
+if (state.dust.roundsLeft <= 0) state.dust = null;
+}
+const dustCleared = dustWasActive && !state.dust;
 state.resources = {
 oxygen, food, water, energy, medicine,
 ore: flow.ore.after, silicon: flow.silicon.after, ice: flow.ice.after, metal, chips,
@@ -1847,6 +1894,7 @@ state.phase = 'won';
 const result = {
 round, flow, before, after: Object.assign({}, state.resources), popBefore, popAfter,
 event, births, matured, birthProgress, oldAge: oldAgeDeaths,
+dust: state.dust ? { roundsLeft: state.dust.roundsLeft } : null, dustCleared,
 deaths: { total: totalDeaths + oldAgeDeaths, event: eventDeaths, oxygen: oxygenDeaths, health: healthDeaths, oldAge: oldAgeDeaths },
 oxygenShortage: flow.oxygen.shortage, foodShortage: flow.food.shortage, waterShortage: flow.water.shortagePeople,
 powerShortage: flow.powerShortage, healthCollapse,
@@ -1923,6 +1971,7 @@ if (result.matured > 0) extras.push(result.matured === 1 ? tr('1 child grown up'
 if (result.oldAge > 0) extras.push(tr('{count} residents died of old age', { count: result.oldAge }));
 if (result.event && result.event.type === 'pandemic' && result.event.deaths > 0) extras.push(tr('{count} residents died of the disease', { count: result.event.deaths }));
 if (result.event && result.event.type === 'incident' && result.event.deaths > 0) extras.push(tr('{count} residents died in the incident', { count: result.event.deaths }));
+if (result.dustCleared) extras.push(tr('The dust has cleared – the sun is back.').replace(/\.\s*$/, ''));
 const mnt = result.maintenance || { decayed: [], ruined: [] };
 const maintenanceNames = (list) => {
 const names = [];
@@ -1978,6 +2027,14 @@ if (ie.kind === 'explosion') {
 return roundMessage('bad', 'Explosion in a building!', null,
 tr('{name} exploded and is now a ruin. Repair it in its building panel. The Safety policy lowers the risk.', { name: tr(BUILDINGS[ie.building.type].name) }) + extra);
 }
+if (ie.kind === 'comet') {
+return roundMessage('bad', 'Comet impact!', null,
+tr('A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.', { rounds: ie.roundsLeft }) + extra);
+}
+if (ie.kind === 'quake') {
+return roundMessage('bad', 'Earthquake – {count} buildings damaged!', { count: ie.damaged.length },
+tr('Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.', { ruined: ie.ruined }) + extra);
+}
 if (ie.kind === 'leak') {
 return roundMessage('warn', 'Oxygen leak!', null,
 tr('A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.', { loss: ie.loss }) + extra);
@@ -2029,8 +2086,13 @@ offlineBuildings.slice(0, 3).forEach((d) => { const n = tr(BUILDINGS[d.type].nam
 return roundMessage('warn', offlineBuildings.length === 1 ? '{count} building is not connected!' : '{count} buildings are not connected!', { count: offlineBuildings.length },
 tr('Without a connection they do not work: {names}{more}. Pick a connection tile in the Basics category and lay tiles from the base to the building. Buildings that stand directly next to each other are connected automatically.', { names: names.join(', '), more: offlineBuildings.length > 3 ? ' …' : '' }) + extra);
 }
+if (result.energy && result.energy.dust && !result.powerShortage) {
+return roundMessage('warn', 'Dust darkens the sky – solar arrays are idle!', null,
+tr('Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.', { rounds: result.dust ? result.dust.roundsLeft : 0 }) + extra);
+}
 if (result.powerShortage) {
-return roundMessage('bad', 'Power shortage – many facilities only run at half power!', null, tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) + extra);
+return roundMessage('bad', 'Power shortage – many facilities only run at half power!', null, tr('{balance}. Check the connections and build a solar array, a wind turbine or a habitat.', { balance }) +
+(result.energy && result.energy.dust ? ' ' + tr('Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.', { rounds: result.dust ? result.dust.roundsLeft : 0 }) : '') + extra);
 }
 if (result.waterShortage) {
 return roundMessage('bad', 'Water shortage – satisfaction is falling!', null, tr('{balance}. Check the connections and build a water source with a water plant, or a wastewater plant.', { balance }) + extra);
@@ -2403,7 +2465,7 @@ return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { n
 return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
 }
 return {
-COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
 GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
 RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
 planetWater, toolAvailable, RUNS_PER_PROCESSOR,
@@ -5460,7 +5522,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.26.0';
+const APP_VERSION = '1.27.0';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -7472,7 +7534,8 @@ matRows.push(flowRow('i-recycle', tr('Waste'), '+' + f.waste.produced + ' / −'
 if (matRows.length) rows.push('<div class="flow-sep"></div>' + matRows.join(''));
 el.flowList.innerHTML = rows.join('');
 $('flow-note').textContent = (f.powerShortage ? tr('Energy shortage ahead') : tr('Forecast for round {round}', { round: state.round })) +
-(f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '');
+(f.work && f.work.quarantineMult && f.work.quarantineMult < 1 ? ' · ' + tr('Quarantine: facilities run at {percent} % output', { percent: f.work.productivity }) : '') +
+(f.energy && f.energy.dust ? ' · ' + tr('Comet dust: solar arrays produce no power') : '');
 function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
 const threats = [];
 const b = ev.beasts;
@@ -7496,11 +7559,19 @@ threats.push('<div class="threat-row ' + (inf.safe ? (iDanger ? 'warn' : 'safe')
 '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
 const inc = ev.incident || { chance: 0, safety: false };
 const incTone = inc.safety ? 'safe' : (inc.chance >= 0.15 ? 'warn' : 'safe');
-const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.');
+const incLabel = tr('Accidents, explosions, oxygen leaks, dangerous games and even a murderer can hit the colony. The Safety policy lowers the risk.') + ' ' +
+tr('A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.');
 threats.push('<div class="threat-row ' + incTone + '">' +
 '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flame"/></svg></span>' +
 '<span class="threat-main"><b>' + escapeHtml(tr('Incidents · {chance}', { chance: pct(inc.chance) })) + '</b><small>' + escapeHtml(incLabel) + '</small></span>' +
 '<span class="threat-pill">' + escapeHtml(inc.safety ? tr('protected') : tr('watch')) + '</span></div>');
+if (f.energy && f.energy.dust) {
+const dustLeft = state.dust && typeof state.dust.roundsLeft === 'number' ? state.dust.roundsLeft : 0;
+threats.push('<div class="threat-row warn">' +
+'<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-solar"/></svg></span>' +
+'<span class="threat-main"><b>' + escapeHtml(tr('Comet dust · {rounds} rounds left', { rounds: dustLeft })) + '</b><small>' + escapeHtml(tr('Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.')) + '</small></span>' +
+'<span class="threat-pill">' + escapeHtml(tr('darkened')) + '</span></div>');
+}
 const pan = ev.pandemic || { chance: 0, active: false, roundsLeft: 0, deaths: 0, quarantined: false };
 const panTone = pan.active ? (pan.deaths > 0 ? 'danger' : 'warn') : (pan.chance >= 0.2 ? 'warn' : 'safe');
 const panTitle = pan.active ? tr('Pandemic · {rounds} rounds left', { rounds: pan.roundsLeft }) : tr('Pandemic · {chance}', { chance: pct(pan.chance) });

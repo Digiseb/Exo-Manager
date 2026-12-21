@@ -161,6 +161,8 @@ Sui pianeti con animali, gli animali possono attaccare. Una recinzione chiusa li
 
 Piccole storie possono colpire la colonia in qualsiasi momento: un infortunio sul lavoro, un gioco pericoloso, un assassino, un edificio che esplode o una perdita di ossigeno. Alcune uccidono abitanti. La politica Sicurezza riduce il rischio di incidenti e le guardie catturano un assassino. Una pandemia scoppia senza vaccino e dura diversi turni. Senza isolamento uccide abitanti ogni turno. La politica Quarantena rallenta la diffusione, accorcia l'epidemia e riduce i morti a una frazione – ma tutti gli impianti funzionano allora solo al 45 % della produzione (−55 % di produttività) e la soddisfazione scende di 4 per turno. Durante una pandemia le nascite sono sospese.
 
+Un impatto di cometa oscura il cielo per 3 turni: i pannelli solari non producono energia e solo le turbine eoliche e gli habitat riforniscono ancora la colonia (sui pianeti senza atmosfera solo la base e gli habitat). Un terremoto danneggia molti edifici in una volta; alcuni diventano rovine e vanno riparati. La politica Sicurezza riduce il rischio di entrambi.
+
 ## 11. Multigiocatore
 
 1. Apri il sito pubblicato <https://exo-manager.freebuff.site>. Lì il server multigiocatore è già incluso. In locale avvialo con `node server.js` e apri il gioco tramite l'indirizzo del server (es. `http://localhost:3000`).

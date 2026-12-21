@@ -161,6 +161,8 @@ Sur planedoj kun bestoj, bestoj povas ataki. Fermita barilo tenas ilin ekstere. 
 
 Malgrandaj rakontoj povas trafi la kolonion iam ajn: laborakcidento, danĝera ludo, murdisto, eksplodanta konstruaĵo aŭ oksigena liko. Iuj el ili mortigas loĝantojn. La politiko Sekureco malaltigas la riskon de incidentoj, kaj la gardistoj kaptas murdiston. Pandemio erupcias sen vakcino kaj daŭras plurajn raŭndojn. Sen izolado ĝi mortigas loĝantojn ĉiun raŭndon. La politiko Kvaranteno malrapidigas la disvastiĝon, mallongigas la erupon kaj reduktas la mortojn al frakcio – sed ĉiuj instalaĵoj tiam laboras nur je 45 % produkto (−55 % produktiveco) kaj la kontento malaltiĝas je 4 por raŭndo. Dum pandemio naskoj paŭzas.
 
+Kometa alfrapiĝo malheligas la ĉielon dum 3 rondoj: sunpanelaroj produktas nenian energion kaj nur ventoturbinoj kaj loĝejoj ankoraŭ provizas energion (sur planedoj sen atmosfero nur la bazo kaj loĝejoj). Tertremo difektas multajn konstruaĵojn samtempe; iuj iĝas ruinoj kaj devas esti riparitaj. La politiko Sekureco malaltigas la riskon de ambaŭ.
+
 ## 11. Plurludado
 
 1. Malfermu la publikigitan retejon <https://exo-manager.freebuff.site>. La plurluda servilo jam estas inkluzivita tie. Loke startu ĝin per `node server.js` kaj malfermu la ludon per la servila adreso (ekz. `http://localhost:3000`).

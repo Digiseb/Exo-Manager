@@ -806,5 +806,18 @@
     "Oxygen leak!": "Kebocoran oksigen!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Pipa bocor menghilangkan {loss} O₂. Periksa stok oksigen dan sisakan cadangan.",
     "{count} residents died in the incident": "{count} penduduk meninggal dalam insiden",
+    "Comet impact!": "Tabrakan komet!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Sebuah komet menabrak permukaan dekat koloni. Debu menggelapkan langit selama {rounds} ronde: Panel Surya tidak menghasilkan daya, hanya Turbin Angin dan Habitat yang masih memasok energi.",
+    "The dust has cleared – the sun is back.": "Debu telah sirna – matahari kembali.",
+    "Earthquake – {count} buildings damaged!": "Gempa bumi – {count} bangunan rusak!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Beberapa bangunan rusak atau hancur. Reruntuhan: {ruined}. Perbaiki di panel bangunannya. Kebijakan Keamanan menurunkan risikonya.",
+    "Dust darkens the sky – solar arrays are idle!": "Debu menggelapkan langit – Panel Surya tidak beroperasi!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Debu komet menghalangi matahari: tersisa {rounds} ronde. Panel Surya tidak menghasilkan daya – hanya Turbin Angin dan Habitat yang masih memasok energi.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Debu komet menghalangi matahari: hanya Turbin Angin dan Habitat yang memasok daya selama {rounds} ronde lagi.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Tabrakan komet menggelapkan langit dan menghentikan tenaga surya selama beberapa ronde. Gempa bumi merusak bangunan.",
+    "Comet dust · {rounds} rounds left": "Debu komet · tersisa {rounds} ronde",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Panel Surya tidak menghasilkan daya – hanya Turbin Angin dan Habitat yang memasok energi. Turbin Angin membutuhkan atmosfer.",
+    "darkened": "gelap",
+    "Comet dust: solar arrays produce no power": "Debu komet: Panel Surya tidak menghasilkan daya",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

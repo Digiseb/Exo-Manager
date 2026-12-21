@@ -806,5 +806,18 @@
     "Oxygen leak!": "Zubar iskar oxygen!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Wata layi mai zuba ta yi asarar {loss} O₂. Duba ajiyarka ta iskar oxygen ka kuma ajiye ajiya.",
     "{count} residents died in the incident": "mazauna {count} sun mutu a lamarin",
+    "Comet impact!": "Faɗuwar tauraro mai wutsiya!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Wani tauraro mai wutsiya ya faɗo a saman duniya kusa da mulkin. Ƙura na rufe sararin sama har zagaye {rounds}: tsarin hasken rana ba ya samar da wuta, injin iska da gidaje ne kawai ke ba da makamashi.",
+    "The dust has cleared – the sun is back.": "Ƙurar ta watse – rana ta dawo.",
+    "Earthquake – {count} buildings damaged!": "Girgizar ƙasa – gine-gine {count} sun lalace!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Wasu gine-gine sun lalace ko sun rushe. Kangaye: {ruined}. Gyara su a cikin bayanin gininsu. Manufar Tsaro tana rage haɗarin.",
+    "Dust darkens the sky – solar arrays are idle!": "Ƙura ta rufe sararin sama – tsarin hasken rana ya tsaya!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Ƙurar tauraro mai wutsiya tana hana rana: saura zagaye {rounds}. Tsarin hasken rana ba ya samar da wuta – injin iska da gidaje ne kawai ke ba da makamashi.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Ƙurar tauraro mai wutsiya tana hana rana: injin iska da gidaje ne kawai ke ba da wuta har zagaye {rounds} masu zuwa.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Faɗuwar tauraro mai wutsiya tana rufe sararin sama kuma tana tsayar da wutar rana har zagaye da yawa. Girgizar ƙasa tana lalata gine-gine.",
+    "Comet dust · {rounds} rounds left": "Ƙurar tauraro mai wutsiya · saura zagaye {rounds}",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Tsarin hasken rana ba ya samar da wuta – injin iska da gidaje ne kawai ke ba da makamashi. Injin iska na bukatar iska.",
+    "darkened": "Duhu",
+    "Comet dust: solar arrays produce no power": "Ƙurar tauraro mai wutsiya: tsarin hasken rana ba ya samar da wuta",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

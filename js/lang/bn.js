@@ -806,5 +806,18 @@
     "Oxygen leak!": "অক্সিজেন লিক!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "একটি লাইন লিক হয়ে {loss} O₂ নষ্ট হয়েছে। অক্সিজেনের মজুত দেখো এবং রিজার্ভ রাখো।",
     "{count} residents died in the incident": "ঘটনায় {count} জন বাসিন্দার মৃত্যু হয়েছে",
+    "Comet impact!": "ধূমকেতুর আঘাত!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "উপনিবেশের কাছে মাটিতে একটি ধূমকেতু আছড়ে পড়েছে। ধুলো {rounds} রাউন্ড আকাশ অন্ধকার করে রাখে: সৌরপ্যানেল বিদ্যুৎ দেয় না, শুধু বায়ুচালিত টার্বাইন ও আবাসভবন শক্তি জোগায়।",
+    "The dust has cleared – the sun is back.": "ধুলো কেটে গেছে – সূর্য ফিরে এসেছে।",
+    "Earthquake – {count} buildings damaged!": "ভূমিকম্প – {count}টি ভবন ক্ষতিগ্রস্ত!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "কিছু ভবন ক্ষতিগ্রস্ত বা ধ্বংস হয়েছে। ধ্বংসাবশেষ: {ruined}। ভবন-প্যানেলে সেগুলো মেরামত করো। নিরাপত্তা নীতি ঝুঁকি কমায়।",
+    "Dust darkens the sky – solar arrays are idle!": "ধুলোয় আকাশ অন্ধকার – সৌরপ্যানেল বন্ধ!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "ধূমকেতুর ধুলো সূর্য আটকে রেখেছে: আরও {rounds} রাউন্ড বাকি। সৌরপ্যানেল বিদ্যুৎ দেয় না – শুধু বায়ুচালিত টার্বাইন ও আবাসভবন শক্তি জোগায়।",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "ধূমকেতুর ধুলো সূর্য আটকে রেখেছে: শুধু বায়ুচালিত টার্বাইন ও আবাসভবন আরও {rounds} রাউন্ড শক্তি জোগাবে।",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "ধূমকেতুর আঘাতে আকাশ অন্ধকার হয়ে কয়েক রাউন্ড সৌরবিদ্যুৎ বন্ধ থাকে। ভূমিকম্প ভবন ক্ষতিগ্রস্ত করে।",
+    "Comet dust · {rounds} rounds left": "ধূমকেতুর ধুলো · আরও {rounds} রাউন্ড বাকি",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "সৌরপ্যানেল বিদ্যুৎ দেয় না – শুধু বায়ুচালিত টার্বাইন ও আবাসভবন শক্তি জোগায়। বায়ুচালিত টার্বাইনের বায়ুমণ্ডল দরকার।",
+    "darkened": "অন্ধকার",
+    "Comet dust: solar arrays produce no power": "ধূমকেতুর ধুলো: সৌরপ্যানেল বিদ্যুৎ দেয় না",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

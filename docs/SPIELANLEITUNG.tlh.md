@@ -161,6 +161,8 @@ animalmey ghajbogh yuQDaq animalmey HIvlaH. SoQ veH animalmey bot. Infections me
 
 Small stories colony HIvlaH nIteb: workplace accident, dangerous game, murderer, exploding building pagh oxygen leak. Some residents luHoH. Safety policy incident risk down, 'ej guards murderer catch. Pandemic vaccine Hutlh outbreak, 'ej several rounds lasts. Isolation Hutlh pandemic rondDaq Hoch ghotpu' HoH. Quarantine policy spread slows, outbreak shortens 'ej deaths fraction down – 'ach facilities Hoch 45 % output neH work (−55 % productivity) 'ej satisfaction rondDaq 4 down. Pandemic during births pause.
 
+Comet impact sky 3 rondmey darkens: Solar Arraymey 'energI Hutlh 'ej neH Wind Turbinemey Habitat je 'energI supplI (no atmosphere ghajbogh yuQDaq neH basis Habitat je). Earthquake law' buildings QIH; some ruin moj 'ej tI'nIS. Safety policy risk puS.
+
 ## 11. Multiplayer
 
 1. published website <https://exo-manager.freebuff.site> yIpoSmoH. multiplayer server 'oHDaq 'oHpu'. Locally `node server.js` yItagh 'ej server address lo' 'ej game yIpoSmoH (e.g. `http://localhost:3000`).

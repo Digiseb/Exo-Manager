@@ -806,5 +806,18 @@
     "Oxygen leak!": "Savini okesene!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Ua savini se laina ma leiloa ai le {loss} O₂. Siaki le fa'aputu okesene ma tausia se fa'aputuga.",
     "{count} residents died in the incident": "E to'a {count} tagata o le koloni na maliliu i le fa'alavelave",
+    "Comet impact!": "Ua pa le kometa!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Ua pa se kometa i tafatafa o le koloni. Ua fa'apogisa e le efuefu le lagi mo {rounds} ta'amilosaga: e leai se malosi mai Solar Array, na'o Wind Turbine ma Habitat e toe sapalaiina le malosi.",
+    "The dust has cleared – the sun is back.": "Ua alu ese le efuefu – ua toe fo'i le la.",
+    "Earthquake – {count} buildings damaged!": "Mofu o le eleele – {count} fale ua fa'aleagaina!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "O nisi fale ua fa'aleagaina pe malepe. Mea malepe: {ruined}. Fa'aleleia i latou i le lau o le fale. O le faiga fa'avae Saogalemu e fa'aitiitia le lamatiaga.",
+    "Dust darkens the sky – solar arrays are idle!": "Ua fa'apogisa e le efuefu le lagi – ua le ola Solar Array!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Ua poloka e le efuefu o le kometa le la: e toe {rounds} ta'amilosaga. E leai se malosi mai Solar Array – na'o Wind Turbine ma Habitat e toe sapalaiina le malosi.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Ua poloka e le efuefu o le kometa le la: na'o Wind Turbine ma Habitat e sapalaiina le malosi mo le {rounds} ta'amilosaga o totoe.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "O se kometa e fa'apogisa le lagi ma taofia ai le malosi o Solar Array mo ni nai ta'amilosaga. O se mofu o le eleele e fa'aleagaina ai fale.",
+    "Comet dust · {rounds} rounds left": "Efuefu o le kometa · e toe {rounds} ta'amilosaga",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "E leai se malosi mai Solar Array – na'o Wind Turbine ma Habitat e sapalaiina le malosi. E mana'omia e Wind Turbine se ea.",
+    "darkened": "pogisa",
+    "Comet dust: solar arrays produce no power": "Efuefu o le kometa: e leai se malosi mai Solar Array",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

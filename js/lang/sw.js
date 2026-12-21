@@ -806,5 +806,18 @@
     "Oxygen leak!": "Uvujaji wa oksijeni!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Mstari uliovuja ulipoteza {loss} O₂. Angalia akiba yako ya oksijeni na uweke akiba ya ziada.",
     "{count} residents died in the incident": "wakazi {count} wamekufa katika tukio",
+    "Comet impact!": "Kometi imegonga!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Kometi imegonga uso wa sayari karibu na koloni. Vumbi hufunika anga kwa raundi {rounds}: paneli za jua hazitoi nishati, ni turbine za upepo na nyumba za makazi tu zinazotoa nishati.",
+    "The dust has cleared – the sun is back.": "Vumbi limetoweka – jua limerudi.",
+    "Earthquake – {count} buildings damaged!": "Tetemeko la ardhi – majengo {count} yameharibika!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Baadhi ya majengo yameharibika au kubomolewa. Magofu: {ruined}. Yakarabati katika paneli ya jengo lake. Sera ya Usalama hupunguza hatari.",
+    "Dust darkens the sky – solar arrays are idle!": "Vumbi hufunika anga – paneli za jua zimesimama!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Vumbi la kometi huzuia jua: raundi {rounds} zimebaki. Paneli za jua hazitoi nishati – ni turbine za upepo na nyumba za makazi tu zinazotoa nishati.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Vumbi la kometi huzuia jua: turbine za upepo na nyumba za makazi pekee hutoa nishati kwa raundi {rounds} zaidi.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Kugonga kwa kometi hufunika anga na kusimamisha nishati ya jua kwa raundi kadhaa. Tetemeko la ardhi huharibu majengo.",
+    "Comet dust · {rounds} rounds left": "Vumbi la kometi · raundi {rounds} zimebaki",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Paneli za jua hazitoi nishati – turbine za upepo na nyumba za makazi pekee hutoa nishati. Turbine za upepo zinahitaji angahewa.",
+    "darkened": "Giza",
+    "Comet dust: solar arrays produce no power": "Vumbi la kometi: paneli za jua hazitoi nishati",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

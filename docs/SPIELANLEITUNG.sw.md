@@ -161,6 +161,8 @@ Kwenye sayari zenye wanyama, wanyama wanaweza kushambulia. Uzio uliofungwa huwaz
 
 Hadithi ndogo zinaweza kuipata koloni wakati wowote: ajali kazini, mchezo hatari, muuwaji, jengo linalolipuka au uvujaji wa oksijeni. Baadhi yao huuwa wakazi. Sera ya Usalama hupunguza hatari ya matukio, na walinzi humkamata muuwaji. Janga huzuka bila chanjo na hudumu raundi kadhaa. Bila kutengwa huua wakazi kila raundi. Sera ya Karantini hupunguza kasi ya kuenea, kufupisha mlipuko na kupunguza vifo hadi sehemu ndogo – lakini mitambo yote hufanya kazi kwa 45 % tu ya uzalishaji (−55 % tija) na kuridhika hupungua kwa 4 kwa raundi. Vizazi husimama wakati wa janga.
 
+Kometi inapogonga uso wa sayari, vumbi hufunika anga kwa raundi 3: paneli za jua hazitoi nishati, na turbine za upepo pamoja na nyumba za makazi pekee hutoa nishati (kwenye sayari zisizo na angahewa ni kambi kuu na nyumba za makazi tu). Tetemeko la ardhi huharibu majengo mengi kwa mpigo; baadhi huwa magofu na lazima yakarabatiwe. Sera ya Usalama hupunguza hatari ya vyote viwili.
+
 ## 11. Wachezaji wengi
 
 1. Fungua tovuti iliyochapishwa <https://exo-manager.freebuff.site>. Seva ya wachezaji wengi tayari imejumuishwa hapo. Kwenye kompyuta yako, iwashe kwa `node server.js` na ufungue mchezo kupitia anwani ya seva (mf. `http://localhost:3000`).

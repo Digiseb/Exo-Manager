@@ -161,6 +161,8 @@ Di planet berhewan, hewan bisa menyerang. Pagar yang tertutup menjauhkan mereka.
 
 Cerita kecil dapat menimpa koloni kapan saja: kecelakaan kerja, permainan berbahaya, pembunuh, bangunan yang meledak, atau kebocoran oksigen. Sebagian menewaskan penduduk. Kebijakan Keamanan menurunkan risiko insiden, dan penjaga menangkap pembunuh. Pandemi mewabah tanpa vaksin dan berlangsung beberapa ronde. Tanpa isolasi, pandemi menewaskan penduduk setiap ronde. Kebijakan Karantina memperlambat penyebaran, memperpendek wabah, dan menekan kematian menjadi sebagian kecil – tetapi semua fasilitas hanya bekerja dengan 45 % hasil (−55 % produktivitas) dan kepuasan turun 4 per ronde. Kelahiran berhenti selama pandemi.
 
+Tabrakan komet menggelapkan langit selama 3 ronde: Panel Surya tidak menghasilkan daya dan hanya Turbin Angin serta Habitat yang masih memasok energi (di planet tanpa atmosfer hanya basis dan Habitat). Gempa bumi merusak banyak bangunan sekaligus; sebagian menjadi reruntuhan dan harus diperbaiki. Kebijakan Keamanan menurunkan risiko keduanya.
+
 ## 11. Multipemain
 
 1. Buka situs web resmi <https://exo-manager.freebuff.site>. Server multipemain sudah tersedia di sana. Secara lokal, jalankan dengan `node server.js` lalu buka permainan melalui alamat server (mis. `http://localhost:3000`).

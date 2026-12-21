@@ -806,5 +806,18 @@
     "Oxygen leak!": "Sauerstoffleck!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Eine undichte Leitung hat {loss} O₂ verloren. Prüfe deinen Sauerstoffvorrat und halte eine Reserve.",
     "{count} residents died in the incident": {"one": "{count} Bewohner ist bei dem Zwischenfall gestorben", "other": "{count} Bewohner sind bei dem Zwischenfall gestorben"},
+    "Comet impact!": "Kometeneinschlag!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Ein Komet ist in der Nähe der Kolonie eingeschlagen. Staub verdunkelt den Himmel für {rounds} Runden: Solaranlagen liefern keinen Strom, nur Windräder und Wohnhabitate versorgen die Kolonie noch mit Energie.",
+    "The dust has cleared – the sun is back.": "Der Staub hat sich gelegt – die Sonne ist zurück.",
+    "Earthquake – {count} buildings damaged!": {"one": "Erdbeben – {count} Gebäude beschädigt!", "other": "Erdbeben – {count} Gebäude beschädigt!"},
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Einige Gebäude sind beschädigt oder zerstört. Ruinen: {ruined}. Repariere sie in ihrer Gebäudeinfo. Die Politik Sicherheit senkt das Risiko.",
+    "Dust darkens the sky – solar arrays are idle!": "Staub verdunkelt den Himmel – Solaranlagen stehen still!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Kometenstaub blockiert die Sonne: noch {rounds} Runden. Solaranlagen liefern keinen Strom – nur Windräder und Wohnhabitate versorgen die Kolonie noch mit Energie.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": {"one": "Kometenstaub blockiert die Sonne: nur Windräder und Wohnhabitate liefern noch {rounds} Runde Strom.", "other": "Kometenstaub blockiert die Sonne: nur Windräder und Wohnhabitate liefern noch {rounds} Runden Strom."},
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Ein Kometeneinschlag verdunkelt den Himmel und stoppt den Solarstrom für mehrere Runden. Ein Erdbeben beschädigt Gebäude.",
+    "Comet dust · {rounds} rounds left": {"one": "Kometenstaub · noch {rounds} Runde", "other": "Kometenstaub · noch {rounds} Runden"},
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Solaranlagen liefern keinen Strom – nur Windräder und Wohnhabitate versorgen die Kolonie. Windräder brauchen eine Atmosphäre.",
+    "darkened": "Verdunkelt",
+    "Comet dust: solar arrays produce no power": "Kometenstaub: Solaranlagen liefern keinen Strom",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

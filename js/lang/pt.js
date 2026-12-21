@@ -806,5 +806,18 @@
     "Oxygen leak!": "Fuga de oxigénio!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Uma conduta com fuga perdeu {loss} O₂. Verifica o teu stock de oxigénio e guarda uma reserva.",
     "{count} residents died in the incident": "{count} habitantes morreram no incidente",
+    "Comet impact!": "Impacto de cometa!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Um cometa embateu perto da colónia. A poeira escurece o céu durante {rounds} rondas: os painéis solares não produzem eletricidade, só as turbinas eólicas e os habitats continuam a alimentar a colónia.",
+    "The dust has cleared – the sun is back.": "A poeira dissipou-se – o sol voltou.",
+    "Earthquake – {count} buildings damaged!": "Terramoto – {count} edifícios danificados!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Alguns edifícios estão danificados ou destruídos. Ruínas: {ruined}. Repara-os na respetiva ficha de edifício. A política Segurança reduz o risco.",
+    "Dust darkens the sky – solar arrays are idle!": "A poeira escurece o céu – os painéis solares estão parados!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "A poeira de cometa bloqueia o sol: faltam {rounds} rondas. Os painéis solares não produzem eletricidade – só as turbinas eólicas e os habitats continuam a alimentar a colónia.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "A poeira de cometa bloqueia o sol: só as turbinas eólicas e os habitats fornecem eletricidade durante mais {rounds} rondas.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Um impacto de cometa escurece o céu e pára a energia solar durante várias rondas. Um terramoto danifica edifícios.",
+    "Comet dust · {rounds} rounds left": "Poeira de cometa · faltam {rounds} rondas",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Os painéis solares não produzem eletricidade – só as turbinas eólicas e os habitats alimentam a colónia. As turbinas eólicas precisam de uma atmosfera.",
+    "darkened": "escurecido",
+    "Comet dust: solar arrays produce no power": "Poeira de cometa: os painéis solares não produzem eletricidade",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

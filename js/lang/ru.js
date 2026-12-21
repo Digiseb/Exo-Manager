@@ -806,5 +806,18 @@
     "Oxygen leak!": "Утечка кислорода!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Из протекающей трубы ушло {loss} O₂. Проверь запас кислорода и держи резерв.",
     "{count} residents died in the incident": "В инциденте погибло жителей: {count}",
+    "Comet impact!": "Падение кометы!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Комета упала на поверхность рядом с колонией. Пыль закрывает небо на {rounds} раунда: солнечные панели не дают энергии, колонию снабжают только ветряки и жилища.",
+    "The dust has cleared – the sun is back.": "Пыль рассеялась — солнце вернулось.",
+    "Earthquake – {count} buildings damaged!": "Землетрясение – повреждено зданий: {count}!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Часть зданий повреждена или разрушена. Руины: {ruined}. Восстанови их в панелях зданий. Политика «Безопасность» снижает риск.",
+    "Dust darkens the sky – solar arrays are idle!": "Пыль закрывает небо — солнечные панели не работают!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Пыль от кометы закрывает солнце: осталось раундов: {rounds}. Солнечные панели не дают энергии — колонию снабжают только ветряки и жилища.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Пыль от кометы закрывает солнце: колонию ещё {rounds} раунда снабжают только ветряки и жилища.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Падение кометы закрывает небо и останавливает солнечную энергию на несколько раундов. Землетрясение повреждает здания.",
+    "Comet dust · {rounds} rounds left": "Пыль от кометы · осталось раундов: {rounds}",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Солнечные панели не дают энергии — колонию снабжают только ветряки и жилища. Ветрякам нужна атмосфера.",
+    "darkened": "Затемнено",
+    "Comet dust: solar arrays produce no power": "Пыль от кометы: солнечные панели не дают энергии",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

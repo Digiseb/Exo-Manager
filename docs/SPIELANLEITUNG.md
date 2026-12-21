@@ -89,7 +89,7 @@ Der Faktor auf die Startvorräte gilt auch für Medizin, Erz, Silizium und Eis (
 - **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde (mal Modusfaktor), jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
 - **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde (mal Modusfaktor). Mangel senkt Zufriedenheit und Gesundheit.
 - **Wasser:** Erwachsene brauchen 2, Kinder 1 Wasser pro Runde (mal Modusfaktor). Wasser erreicht nur Bewohner in der Basis und in angeschlossenen Wohnhabitäten. Jedes Wohnhabitat braucht 1 Wasser, Gewächshäuser und Kliniken verbrauchen ebenfalls Wasser. Reicht das Wasser nicht, werden zuerst Menschen, dann Wohnungen, dann Gewächshäuser und Kliniken versorgt.
-- **Energie:** Die Basis liefert 20 Energie pro Runde. Bei Energiemangel arbeiten Anlagen mit halber Kraft.
+- **Energie:** Die Basis liefert 20 Energie pro Runde. Bei Energiemangel arbeiten Anlagen mit halber Kraft. Nach einem Kometeneinschlag verdunkelt Staub für 3 Runden den Himmel: Solaranlagen liefern dann keinen Strom, nur Windräder und Wohnhabitate versorgen die Kolonie (auf Planeten ohne Atmosphäre nur Basis und Wohnhabitate).
 - **Medizin und Gesundheit:** Die Klinik stellt Medizin her und hebt die Gesundheit. Medizin schützt bei Infektionen.
 - **Erz, Silizium, Eis:** Werden in Minen und im Eisextraktor gefördert und in Schmelze, Halbleiterwerk und Wasserwerk verarbeitet.
 - **Metall und Halbleiter:** Baumaterial für fast alle Gebäude und für Reparaturen.
@@ -163,6 +163,8 @@ Auf Planeten mit Tieren können Tiere angreifen. Ein geschlossener Zaun hält si
 
 Kleine Geschichten können die Kolonie jederzeit treffen: ein Arbeitsunfall, ein gefährliches Spiel, ein Mörder, ein explodierendes Gebäude oder ein Sauerstoffleck. Manche kosten Bewohner das Leben. Die Politik Sicherheit senkt das Risiko und die Wachen fangen einen Mörder. Eine Pandemie bricht ohne Impfstoff aus und dauert mehrere Runden. Ohne Isolation fordert sie jede Runde Tote. Die Politik Quarantäne bremst die Ausbreitung, verkürzt den Ausbruch und senkt die Todesfälle auf einen Bruchteil – aber alle Anlagen arbeiten dann nur mit 45 % Leistung (−55 % Produktivität) und die Zufriedenheit sinkt um 4 pro Runde. Während einer Pandemie pausieren Geburten.
 
+Ein Kometeneinschlag verdunkelt den Himmel für 3 Runden: Solaranlagen liefern keinen Strom, nur Windräder und Wohnhabitate versorgen die Kolonie noch (auf Planeten ohne Atmosphäre nur Basis und Wohnhabitate). Ein Erdbeben beschädigt viele Gebäude auf einmal; manche werden zu Ruinen und müssen repariert werden. Die Politik Sicherheit senkt das Risiko für beides.
+
 ## 11. Multiplayer
 
 1. Öffne die veröffentlichte Website <https://exo-manager.freebuff.site>. Dort ist der Multiplayer-Server schon dabei. Lokal startest du ihn mit `node server.js` und öffnest das Spiel über die Serveradresse (z. B. `http://localhost:3000`).
@@ -197,6 +199,7 @@ Regeln im Multiplayer:
 6. Baue auf Planeten mit Tieren einen geschlossenen Zaun um Basis und alle Gebäude, bevor die ersten Tierangriffe kommen.
 7. Prüfe vor jeder Runde die Prognose und die Hinweiszeile.
 8. Halte Vorräte für eine Pandemie bereit: Quarantäne bremst die Seuche, kostet aber viel Produktion. Die Politik Sicherheit senkt das Risiko von Zwischenfällen.
+9. Baue auf Planeten mit Atmosphäre Windräder als Stromreserve: Bei Kometenstaub sind Solaranlagen für 3 Runden still. Halte Metall für Reparaturen nach einem Erdbeben zurück.
 
 ## 14. Technischer Aufbau (für Entwickler)
 

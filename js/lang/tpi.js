@@ -806,5 +806,18 @@
     "Oxygen leak!": "Oksijen lik!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Wanpela lik long lain i lusim {loss} O₂. Lukluk long stok bilong oksijen na holim wanpela risep.",
     "{count} residents died in the incident": "{count} manmeri bilong koloni i dai long insiden",
+    "Comet impact!": "Komet i pundaun!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Wanpela komet i pundaun klostu long koloni. Das i blokim san long {rounds} raun: ol Solar Are i nogat pawa, ol Win Turbain na ol Habitat tasol i givim energi.",
+    "The dust has cleared – the sun is back.": "Das i pinis – san i kam bek.",
+    "Earthquake – {count} buildings damaged!": "Guria – {count} bilding i bagarap!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Sampla bilding i bagarap o bagarap pinis. Ol bagara: {ruined}. Ripiaim ol long panil bilong ol. Polisi Sefti i daunim risk.",
+    "Dust darkens the sky – solar arrays are idle!": "Das i blokim san – ol Solar Are i stap nating!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Das bilong komet i blokim san: {rounds} raun i stap yet. Ol Solar Are i nogat pawa – ol Win Turbain na ol Habitat tasol i givim energi.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Das bilong komet i blokim san: ol Win Turbain na ol Habitat tasol i givim pawa long {rounds} raun moa.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Komet i pundaun na blokim san long sampla raun, ol Solar Are i no givim pawa. Guria i bagarapim ol bilding.",
+    "Comet dust · {rounds} rounds left": "Das bilong komet · {rounds} raun i stap yet",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Ol Solar Are i nogat pawa – ol Win Turbain na ol Habitat tasol i givim energi. Ol Win Turbain i nid atmosfia.",
+    "darkened": "tudak",
+    "Comet dust: solar arrays produce no power": "Das bilong komet: ol Solar Are i nogat pawa",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

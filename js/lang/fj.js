@@ -806,5 +806,18 @@
     "Oxygen leak!": "Luvuci ni oxijini!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "E dua na sala ni oxijini e luvuci {loss} O₂. Raica na stoka ni oxijini ka maroroya e dua na stoka.",
     "{count} residents died in the incident": "{count} na lewenikoloni e mate ena veika e yaco",
+    "Comet impact!": "Sa sota na komet!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "E dua na komet e sota ena vanua volekati na koloni. Na kabukabu e vakabutobuto na lomalagi ena {rounds} na rauni: na Solar Array e sega ni solia na enerji, na Wind Turbine kei na Habitat ga era solia na enerji.",
+    "The dust has cleared – the sun is back.": "Sa boko na kabukabu – sa lesu mai na siga.",
+    "Earthquake – {count} buildings damaged!": "Yavuyavu ni vanua – {count} vale sa rusa!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Eso na vale sa vakararawataki se rusa. Na rusa: {ruined}. Vakadodonutaka na rusa ena pane ni vale. Na nakinaki Taqomaki e vakalailai na rerevaki.",
+    "Dust darkens the sky – solar arrays are idle!": "Na kabukabu e vakabutobuto na lomalagi – na Solar Array e sega ni cakacaka!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Na kabukabu ni komet e tarova na siga: {rounds} na rauni e vo. Na Solar Array e sega ni solia na enerji – na Wind Turbine kei na Habitat ga era solia na enerji.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Na kabukabu ni komet e tarova na siga: na Wind Turbine kei na Habitat ga era solia na enerji ena {rounds} na rauni tale.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Na komet e vakabutobuto na lomalagi ka vakacegu na enerji ni Solar Array ena vica na rauni. Na yavuyavu ni vanua e vakarusataka na vale.",
+    "Comet dust · {rounds} rounds left": "Kabukabu ni komet · {rounds} na rauni e vo",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Na Solar Array e sega ni solia na enerji – na Wind Turbine kei na Habitat ga era solia na enerji. Na Wind Turbine e gadreva na cagi.",
+    "darkened": "butobuto",
+    "Comet dust: solar arrays produce no power": "Kabukabu ni komet: na Solar Array e sega ni solia na enerji",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

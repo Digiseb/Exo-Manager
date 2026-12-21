@@ -161,6 +161,8 @@ A duniyoyin da ke da dabbobi, dabbobi na iya kai hari. Rufaffen shinge yana hana
 
 Ƙananan labarai na iya samun mulkin kowane lokaci: hatsarin wurin aiki, wasa mai haɗari, mai kisa, gini mai fashewa ko zubar iskar oxygen. Wasu suna kashe mazauna. Manufar Tsaro tana rage haɗarin abubuwan da suka faru, masu gadi kuma suna kama mai kisa. Annoba tana barkewa ba tare da maganin rigakafi ba kuma tana ɗaukar zagaye da yawa. Idan ba a keɓe ba tana kashe mazauna kowane zagaye. Manufar Keɓewa tana rage saurin yaɗuwa, tana gajarta barkewar kuma tana rage mutuwa zuwa ɗan kaɗan – amma dukkanin cibiyoyi sai sun yi aiki da kashi 45 % na samarwa kawai (−55 % yawan samarwa) kuma gamsuwa na raguwa da 4 kowane zagaye. Haihuwa tana tsayawa a lokacin annoba.
 
+Faɗuwar tauraro mai wutsiya na rufe sararin sama har zagaye 3: tsarin hasken rana ba ya samar da wuta, kuma injin iska da gidaje ne kawai ke ba da makamashi (a duniyoyin da ba su da iska, tushe da gidaje ne kawai). Girgizar ƙasa na lalata gine-gine da yawa a lokaci ɗaya; wasu na zama kangaye kuma dole a gyara su. Manufar Tsaro tana rage haɗarin duka biyun.
+
 ## 11. Wasa tare
 
 1. Buɗe shafin yanar gizo da aka wallafa <https://exo-manager.freebuff.site>. Uwar garken wasa tare yana riga yana cikinsa a can. A gida, fara shi da `node server.js` ka buɗe wasan ta adireshin uwar garken (misali `http://localhost:3000`).

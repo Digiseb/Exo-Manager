@@ -89,7 +89,7 @@ The starting resource factor also applies to medicine, ore, silicon and ice (Sta
 - **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round (times the mode factor), and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
 - **Food:** adults eat 2, children 1 food per round (times the mode factor). A shortage lowers satisfaction and health.
 - **Water:** adults need 2, children 1 water per round (times the mode factor). Water reaches only inhabitants in the base and in connected habitats. Each habitat needs 1 water, and greenhouses and clinics also consume water. If water is not enough, people are supplied first, then homes, then greenhouses and clinics.
-- **Energy:** the base supplies 20 energy per round. During an energy shortage, facilities work at half power.
+- **Energy:** the base supplies 20 energy per round. During an energy shortage, facilities work at half power. After a comet impact, dust darkens the sky for 3 rounds: solar arrays then produce no power, and only wind turbines and habitats supply the colony (on planets without an atmosphere only the base and habitats do).
 - **Medicine and health:** the clinic produces medicine and raises health. Medicine protects against infections.
 - **Ore, silicon, ice:** extracted in mines and in the ice extractor and processed in the smelter, semiconductor plant and water plant.
 - **Metal and semiconductors:** building material for almost all buildings and for repairs.
@@ -163,6 +163,8 @@ On planets with animals, animals can attack. A closed fence keeps them out. Infe
 
 Small stories can hit the colony at any time: a workplace accident, a dangerous game, a murderer, an exploding building or an oxygen leak. Some of them kill residents. The Safety policy lowers the risk of incidents, and the guards catch a murderer. A pandemic breaks out without a vaccine and lasts several rounds. Without isolation it kills residents every round. The Quarantine policy slows the spread, shortens the outbreak and cuts the deaths to a fraction – but all facilities then work at only 45 % output (−55 % productivity) and satisfaction drops by 4 per round. Births pause during a pandemic.
 
+A comet impact darkens the sky for 3 rounds: solar arrays produce no power and only wind turbines and habitats still supply energy (on planets without an atmosphere only the base and habitats do). An earthquake damages many buildings at once; some become ruins and must be repaired. The Safety policy lowers the risk of both.
+
 ## 11. Multiplayer
 
 1. Open the published website <https://exo-manager.freebuff.site>. The multiplayer server is already included there. Locally, start it with `node server.js` and open the game via the server address (e.g. `http://localhost:3000`).
@@ -197,6 +199,7 @@ Rules in multiplayer:
 6. On planets with animals, build a closed fence around the base and all buildings before the first animal attacks come.
 7. Check the forecast and the hint line before every round.
 8. Keep reserves for a pandemic: Quarantine slows the disease but costs a lot of production. The Safety policy lowers the risk of incidents.
+9. On planets with an atmosphere, build wind turbines as a power reserve: during comet dust solar arrays are idle for 3 rounds. Keep metal for repairs after an earthquake.
 
 ## 14. Technical structure (for developers)
 

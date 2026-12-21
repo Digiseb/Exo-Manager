@@ -10,6 +10,18 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.27.0] – 2026-12-21
+
+### Neu
+
+- Kometeneinschlag als Zwischenfall: Der Staub verdunkelt den Himmel für 3 Runden. Solaranlagen liefern in dieser Zeit keinen Strom; nur Windräder und Wohnhabitate versorgen die Kolonie (auf Planeten ohne Atmosphäre nur Basis und Wohnhabitate). Ein zweiter Komet während des Staubs wird zum Unfall. Die Gefahrenlage, der Bilanzhinweis und die Rundenmeldung zeigen Runden und Folgen; danach meldet die Runde „Der Staub hat sich gelegt“.
+- Erdbeben als Zwischenfall: Viele Gebäude werden auf einmal beschädigt, schwer getroffene stürzen ein und sind danach Ruinen. Sie müssen in ihrer Gebäudeinfo repariert werden. Ein Bewohner kommt ums Leben, Zufriedenheit und Gesundheit sinken. Die Gefahrenlage nennt Erdbeben und Kometeneinschlag; die Politik Sicherheit senkt das Risiko.
+
+### Geändert
+
+- Spielstand-Migration: Alte Spielstände starten ohne Kometenstaub; ungültige Staubdaten werden bereinigt.
+- Anleitungen in allen 26 Sprachen (Energie, Ereignisse und Tipps), README und Version aktualisiert.
+
 ## [1.26.0] – 2026-12-21
 
 ### Neu

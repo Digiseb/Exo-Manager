@@ -805,5 +805,18 @@
     "Oxygen leak!": "Pakaru hāora!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "I ngaro {loss} O₂ i tētahi paipa pakaru. Tirohia tō kete hāora, kia mau he rāhui.",
     "{count} residents died in the incident": "{count} kainoho i mate i te aituā",
+    "Comet impact!": "Pānga komete!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Kua tuki tētahi komete i te mata whenua tata ki te kāhui. Ka whakapouri te puehu i te rangi mō {rounds} rauna: kāore ngā raupapa rā e whakaputa hiko, ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana.",
+    "The dust has cleared – the sun is back.": "Kua mahea te puehu – kua hoki mai te rā.",
+    "Earthquake – {count} buildings damaged!": "Rū whenua – {count} whare kua pakaru!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Kua pakaru, kua ngaro rānei ētahi whare. Pakaru: {ruined}. Whakatikahia i roto i tō rātou whare. Ka whakaiti te kaupapahere Haumaru i te mōrearea.",
+    "Dust darkens the sky – solar arrays are idle!": "Ka whakapouri te puehu i te rangi – kua kore ngā raupapa rā e mahi!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Ka aukati te puehu komete i te rā: e toe ana {rounds} rauna. Kāore ngā raupapa rā e whakaputa hiko – ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Ka aukati te puehu komete i te rā: ko ngā pūrere hau me ngā whare noho anake e tuku hiko mō ētahi atu {rounds} rauna.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Ka whakapouri te pānga komete i te rangi ka mutu te hiko rā mō ētahi rauna. Ka pakaru ngā whare i te rū whenua.",
+    "Comet dust · {rounds} rounds left": "Puehu komete · e toe ana {rounds} rauna",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Kāore ngā raupapa rā e whakaputa hiko – ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana. Me haurehu ngā pūrere hau.",
+    "darkened": "Kua whakapouritia",
+    "Comet dust: solar arrays produce no power": "Puehu komete: kāore ngā raupapa rā e whakaputa hiko",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -806,5 +806,18 @@
     "Oxygen leak!": "Lapsus oxygenii!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Fistula lacerata {loss} O₂ amisit. Copiam oxygenii tuam inspice et reservam tene.",
     "{count} residents died in the incident": "{count} incolae in casu mortui sunt",
+    "Comet impact!": "Ictus cometae!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Cometes terram prope coloniam percussit. Pulvis caelum per {rounds} orbes obscurat: ordines solares nullam energiam praebent, solum turbinae ventosae et habitationes energiam adhuc suppeditant.",
+    "The dust has cleared – the sun is back.": "Pulvis discessit – sol rediit.",
+    "Earthquake – {count} buildings damaged!": "Terrae motus – {count} aedificia laesa!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Aliqua aedificia laesa vel deleta sunt. Ruinae: {ruined}. Ea in tabula aedificii refice. Politica Salus periculum minuit.",
+    "Dust darkens the sky – solar arrays are idle!": "Pulvis caelum obscurat – ordines solares otiosi sunt!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Pulvis cometae solem tegit: {rounds} orbes supersunt. Ordines solares nullam energiam praebent – solum turbinae ventosae et habitationes energiam adhuc suppeditant.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Pulvis cometae solem tegit: solum turbinae ventosae et habitationes per {rounds} orbes reliquos energiam praebent.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Ictus cometae caelum obscurat et energiam solarem per plures orbes sistit. Terrae motus aedificia laedit.",
+    "Comet dust · {rounds} rounds left": "Pulvis cometae · {rounds} orbes supersunt",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Ordines solares nullam energiam praebent – solum turbinae ventosae et habitationes energiam praebent. Turbinae ventosae atmosphaera egent.",
+    "darkened": "Obscuratum",
+    "Comet dust: solar arrays produce no power": "Pulvis cometae: ordines solares nullam energiam praebent",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

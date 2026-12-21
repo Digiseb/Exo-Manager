@@ -806,5 +806,18 @@
     "Oxygen leak!": "Fuite d'oxygène !",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Une conduite qui fuit a perdu {loss} O₂. Vérifie ton stock d'oxygène et garde une réserve.",
     "{count} residents died in the incident": "{count} habitants sont morts dans l'incident",
+    "Comet impact!": "Impact de comète !",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Une comète s'est écrasée près de la colonie. La poussière obscurcit le ciel pendant {rounds} tours : les champs solaires ne produisent plus d'électricité, seules les éoliennes et les habitats alimentent encore la colonie.",
+    "The dust has cleared – the sun is back.": "La poussière est retombée – le soleil est de retour.",
+    "Earthquake – {count} buildings damaged!": "Tremblement de terre – {count} bâtiments endommagés !",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Certains bâtiments sont endommagés ou détruits. Ruines : {ruined}. Répare-les dans leur fiche de bâtiment. La politique Sécurité réduit le risque.",
+    "Dust darkens the sky – solar arrays are idle!": "La poussière obscurcit le ciel – les champs solaires sont à l'arrêt !",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "La poussière de comète bloque le soleil : {rounds} tours restants. Les champs solaires ne produisent plus d'électricité – seules les éoliennes et les habitats alimentent encore la colonie.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "La poussière de comète bloque le soleil : seules les éoliennes et les habitats fournissent encore de l'électricité pendant {rounds} tours.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Un impact de comète obscurcit le ciel et coupe l'électricité solaire pendant plusieurs tours. Un tremblement de terre endommage des bâtiments.",
+    "Comet dust · {rounds} rounds left": "Poussière de comète · {rounds} tours restants",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Les champs solaires ne produisent plus d'électricité – seules les éoliennes et les habitats alimentent la colonie. Les éoliennes ont besoin d'une atmosphère.",
+    "darkened": "obscurci",
+    "Comet dust: solar arrays produce no power": "Poussière de comète : les champs solaires ne produisent plus d'électricité",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

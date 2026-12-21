@@ -161,6 +161,8 @@ Hayvan olan gezegenlerde hayvanlar saldırabilir. Kapalı bir çit onları uzak 
 
 Küçük hikâyeler kolonyayı her an vurabilir: bir iş kazası, tehlikeli bir oyun, bir katil, patlayan bir bina ya da oksijen sızıntısı. Bazıları sakinlerin hayatına mal olur. Güvenlik politikası olay riskini düşürür ve muhafızlar bir katili yakalar. Bir pandemi aşı olmadan patlak verir ve birkaç tur sürer. İzolasyon olmadan her tur sakinler ölür. Karantina politikası yayılımı yavaşlatır, salgını kısaltır ve ölümleri küçük bir kısmına indirir – ancak tüm tesisler o zaman yalnızca %45 kapasiteyle çalışır (−55 % verimlilik) ve memnuniyet her turda 4 düşer. Pandemi sırasında doğumlar durur.
 
+Bir kuyruklu yıldız çarpması gökyüzünü 3 tur boyunca karartır: güneş panelleri elektrik üretmez, koloniye yalnızca rüzgar türbinleri ve yaşam modülleri enerji verir (atmosferi olmayan gezegenlerde yalnızca üs ve yaşam modülleri). Bir deprem aynı anda birçok binaya hasar verir; bazıları harabeye dönüşür ve onarılmalıdır. Güvenlik politikası her ikisinin de riskini düşürür.
+
 ## 11. Çok oyunculu
 
 1. Yayımlanan web sitesini aç <https://exo-manager.freebuff.site>. Çok oyunculu sunucu orada zaten dahildir. Yerelde `node server.js` ile başlat ve oyunu sunucu adresi üzerinden aç (örn. `http://localhost:3000`).

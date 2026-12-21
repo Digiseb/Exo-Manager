@@ -806,5 +806,18 @@
     "Oxygen leak!": "氧气泄漏！",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "一条管道泄漏，损失了 {loss} O₂。请检查氧气储备并保留备用。",
     "{count} residents died in the incident": "有 {count} 人在意外事件中死亡",
+    "Comet impact!": "彗星撞击！",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "一颗彗星撞击了殖民地附近的地表。尘埃遮蔽天空 {rounds} 回合：太阳能阵列不再发电，只有风力涡轮机和居住舱继续供应能源。",
+    "The dust has cleared – the sun is back.": "尘埃已经散去——太阳又回来了。",
+    "Earthquake – {count} buildings damaged!": "地震——{count} 座建筑受损！",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "部分建筑受损或被毁。废墟：{ruined}。请在相应的建筑面板中修复它们。安全政策可降低风险。",
+    "Dust darkens the sky – solar arrays are idle!": "尘埃遮蔽天空——太阳能阵列停摆！",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "彗星尘埃遮挡阳光：还剩 {rounds} 回合。太阳能阵列不再发电——只有风力涡轮机和居住舱继续供应能源。",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "彗星尘埃遮挡阳光：接下来 {rounds} 回合只有风力涡轮机和居住舱供电。",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "彗星撞击会遮蔽天空并让太阳能发电停止数回合。地震会损坏建筑。",
+    "Comet dust · {rounds} rounds left": "彗星尘埃 · 还剩 {rounds} 回合",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "太阳能阵列不再发电——只有风力涡轮机和居住舱供应能源。风力涡轮机需要大气层。",
+    "darkened": "昏暗",
+    "Comet dust: solar arrays produce no power": "彗星尘埃：太阳能阵列不发电",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

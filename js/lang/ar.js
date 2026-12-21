@@ -806,5 +806,18 @@
     "Oxygen leak!": "تسرب أكسجين!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "فقد خط تسرب {loss} O₂. تحقق من مخزون الأكسجين واحتفظ باحتياطي.",
     "{count} residents died in the incident": "{count} من السكان ماتوا في الحادث",
+    "Comet impact!": "اصطدام مذنّب!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "اصطدم مذنّب بسطح الكوكب قرب المستعمرة. يغطي الغبار السماء لـ {rounds} جولات: لا تنتج المصفوفات الشمسية طاقة، ولا توفّر الطاقة إلا توربينات الرياح والمساكن.",
+    "The dust has cleared – the sun is back.": "تلاشى الغبار – عادت الشمس.",
+    "Earthquake – {count} buildings damaged!": "زلزال – تضرر {count} مبنى!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "تضررت أو دُمّرت بعض المباني. الخرائب: {ruined}. أصلحها من لوحة معلومات كل مبنى. سياسة الأمان تخفض الخطر.",
+    "Dust darkens the sky – solar arrays are idle!": "الغبار يظلم السماء – المصفوفات الشمسية متوقفة!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "غبار المذنّب يحجب الشمس: بقيت {rounds} جولات. لا تنتج المصفوفات الشمسية طاقة – فقط توربينات الرياح والمساكن توفّر الطاقة.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "غبار المذنّب يحجب الشمس: توفّر توربينات الرياح والمساكن فقط الطاقة لـ {rounds} جولات أخرى.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "اصطدام المذنّب يظلم السماء ويوقف الطاقة الشمسية لعدة جولات. الزلزال يتلف المباني.",
+    "Comet dust · {rounds} rounds left": "غبار المذنّب · بقيت {rounds} جولات",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "المصفوفات الشمسية لا تنتج طاقة – فقط توربينات الرياح والمساكن توفّر الطاقة. توربينات الرياح تحتاج إلى غلاف جوي.",
+    "darkened": "مُعتِم",
+    "Comet dust: solar arrays produce no power": "غبار المذنّب: المصفوفات الشمسية لا تنتج طاقة",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

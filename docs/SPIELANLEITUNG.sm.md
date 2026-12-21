@@ -161,6 +161,8 @@ I paneta e iai manu, e mafai e manu ona osofa'i. O se pa tapuni e taofia ai. O f
 
 E mafai ona taunu'u so'o se taimi i le koloni ni tala laiti: se fa'alavelave i le galuega, se ta'aloga mata'utia, se fasioti tagata, se fale e pa po'o se savini okesene. O nisi e maliliu ai tagata. O le faiga fa'avae Saogalemu e fa'aitiitia le lamatiaga o fa'alavelave, ma e pu'e e leoleo le fasioti tagata. E tupu se pandemiki e aunoa ma se tui puipui ma tumau mo ni nai ta'amilosaga. A aunoa ma le tu'ufua, e maliliu ai tagata i ta'amilosaga ta'itasi. O le faiga fa'avae Kuarentini e fa'agesegese le sosolo, fa'apu'upu'u le fa'ama'i ma fa'aitiitia tele le maliliu – ae e fa'agaioi fale uma i le 45 % gaosiga (−55 % produktiviti) ma pa'u le fiafia i le 4 i ta'amilosaga. E taofia le fanau i le taimi o se pandemiki.
 
+O le kometa e fa'apogisa le lagi mo le 3 ta'amilosaga: e leai se malosi mai Solar Array, na'o Wind Turbine ma Habitat e toe sapalaiina le malosi (i paneta e leai se ea, na'o le fa'avae ma Habitat). O le mofu o le eleele e fa'aleagaina ai le tele o fale i le taimi e tasi; o nisi e malepe ma tatau ona fa'aleleia. O le faiga fa'avae Saogalemu e fa'aitiitia ai le lamatiaga o ia mea uma e lua.
+
 ## 11. Multiplayer
 
 1. Tatala le upega tafa'ilagi fa'asalalau <https://exo-manager.freebuff.site>. O lo'o iai iina le server multiplayer. I totonu o le masini, amata i le `node server.js` ma tatala le ta'aloga e ala i le tuatusi o le server (fa'ata'ita'iga `http://localhost:3000`).

@@ -161,6 +161,8 @@ I ngā aorangi he kararehe, ka taea e ngā kararehe te whakaeke. Ka aukati te ta
 
 Ka pā pea ki te kāhui ngā kōrero iti i ngā wā katoa: he aituā i te mahi, he tākaro mōrearea, he kōhuru, he whare e pahū ana, he pakaru hāora rānei. Ka mate ētahi kainoho i ēnei. Ka whakaiti te kaupapahere Haumaru i te mōrearea, ā, ka mau ngā kaitiaki i te kōhuru. Ka pahū he pandemi me te kore kano ārai mate, ā, ka roa mō ētahi rauna. Ki te kore he motuhaketanga, ka mate kainoho ia rauna. Ka whakapōturi te kaupapahere Kuaratene i te horapa, ka whakapoto i te pahūtanga, ka whakaiti i ngā mate ki tētahi wāhanga iti – engari ka mahi ngā whare katoa i te 45 % anake o te whakaputa (−55 % hua) ka heke te harikoa e 4 ia rauna. Ka mutu ngā whānau hou i te wā pandemi.
 
+Ka whakapouri te pānga komete i te rangi mō 3 rauna: kāore ngā raupapa rā e whakaputa hiko, ā, ko ngā pūrere hau me ngā whare noho anake e tuku hiko ana (i ngā aorangi kore haurehu ko te pūtake me ngā whare noho anake). Ka pakaru ngā whare maha i te rū whenua; ka noho ētahi hei pakaru me whakatika. Ka whakaiti te kaupapahere Haumaru i te mōrearea o ēnei mea e rua.
+
 ## 11. Tākaro takitini
 
 1. Whakatuwheratia te paetukutuku kua whakaputaina <https://exo-manager.freebuff.site>. Kei roto kē te tūmau tākaro takitini i reira. I tō rorohiko, tīmatahia mā te `node server.js`, ā, whakatuwheratia te kēmu mā te wāhitau tūmau (hei tauira, `http://localhost:3000`).

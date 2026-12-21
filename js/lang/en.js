@@ -805,5 +805,18 @@
     "Oxygen leak!": "Oxygen leak!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.",
     "{count} residents died in the incident": {"one": "{count} resident died in the incident", "other": "{count} residents died in the incident"},
+    "Comet impact!": "Comet impact!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.",
+    "The dust has cleared – the sun is back.": "The dust has cleared – the sun is back.",
+    "Earthquake – {count} buildings damaged!": {"one": "Earthquake – {count} building damaged!", "other": "Earthquake – {count} buildings damaged!"},
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.",
+    "Dust darkens the sky – solar arrays are idle!": "Dust darkens the sky – solar arrays are idle!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": {"one": "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more round.", "other": "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds."},
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.",
+    "Comet dust · {rounds} rounds left": {"one": "Comet dust · {rounds} round left", "other": "Comet dust · {rounds} rounds left"},
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.",
+    "darkened": "darkened",
+    "Comet dust: solar arrays produce no power": "Comet dust: solar arrays produce no power",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -806,5 +806,18 @@
     "Oxygen leak!": "ऑक्सीजन रिसाव!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "एक लीक हुई पाइप से {loss} O₂ चला गया। अपना ऑक्सीजन भंडार जाँचें और एक बचत रखें।",
     "{count} residents died in the incident": "इस घटना में {count} निवासियों की मौत हुई",
+    "Comet impact!": "धूमकेतु का टकराव!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "एक धूमकेतु कॉलोनी के पास सतह से टकराया. धूल {rounds} राउंड तक आकाश को अंधेरा कर देती है: सौर पैनल बिजली नहीं बनाते, केवल पवन टर्बाइन और आवास ही ऊर्जा देते हैं.",
+    "The dust has cleared – the sun is back.": "धूल छँट गई – सूरज वापस आ गया.",
+    "Earthquake – {count} buildings damaged!": "भूकंप – {count} भवन क्षतिग्रस्त!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "कुछ भवन क्षतिग्रस्त या नष्ट हो गए. खंडहर: {ruined}. उन्हें उनके भवन पैनल में ठीक करें. सुरक्षा नीति जोखिम कम करती है.",
+    "Dust darkens the sky – solar arrays are idle!": "धूल आकाश को अंधेरा कर रही है – सौर पैनल बंद हैं!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "धूमकेतु की धूल सूरज को रोक रही है: {rounds} राउंड बाकी. सौर पैनल बिजली नहीं बनाते – केवल पवन टर्बाइन और आवास ही ऊर्जा देते हैं.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "धूमकेतु की धूल सूरज को रोक रही है: अगले {rounds} राउंड तक केवल पवन टर्बाइन और आवास ही बिजली देंगे.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "धूमकेतु का टकराव आकाश को अंधेरा करता है और कई राउंड तक सौर बिजली रोक देता है. भूकंप भवनों को नुकसान पहुँचाता है.",
+    "Comet dust · {rounds} rounds left": "धूमकेतु की धूल · {rounds} राउंड बाकी",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "सौर पैनल बिजली नहीं बनाते – केवल पवन टर्बाइन और आवास ही ऊर्जा देते हैं. पवन टर्बाइन को वायुमंडल चाहिए.",
+    "darkened": "अंधेरा",
+    "Comet dust: solar arrays produce no power": "धूमकेतु की धूल: सौर पैनल बिजली नहीं बनाते",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

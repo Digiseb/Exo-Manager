@@ -806,5 +806,18 @@
     "Oxygen leak!": "酸素漏れ！",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "配管の漏れで {loss} O₂ が失われました。酸素の備蓄を確認し、予備を残しましょう。",
     "{count} residents died in the incident": "{count} 人がこの出来事で死亡しました",
+    "Comet impact!": "彗星の衝突！",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "コロニーの近くに彗星が衝突しました。塵が {rounds} ラウンドにわたって空を暗くします: 太陽光発電は発電せず、風力タービンと居住区だけがエネルギーを供給します。",
+    "The dust has cleared – the sun is back.": "塵が晴れました – 太陽が戻ってきました。",
+    "Earthquake – {count} buildings damaged!": "地震 – {count} 棟の建物が損傷！",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "いくつかの建物が損傷または破壊されました。廃墟: {ruined}。建物パネルで修理してください。安全政策がリスクを下げます。",
+    "Dust darkens the sky – solar arrays are idle!": "塵が空を暗くしています – 太陽光発電が停止！",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "彗星の塵が太陽を遮っています: 残り {rounds} ラウンド。太陽光発電は発電せず、風力タービンと居住区だけがエネルギーを供給します。",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "彗星の塵が太陽を遮っています: あと {rounds} ラウンドは風力タービンと居住区だけが電力を供給します。",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "彗星の衝突は空を暗くし、数ラウンドにわたって太陽光発電を止めます。地震は建物を損傷させます。",
+    "Comet dust · {rounds} rounds left": "彗星の塵 · 残り {rounds} ラウンド",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "太陽光発電は発電しません – 風力タービンと居住区だけがエネルギーを供給します。風力タービンには大気が必要です。",
+    "darkened": "暗い",
+    "Comet dust: solar arrays produce no power": "彗星の塵: 太陽光発電は発電しません",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

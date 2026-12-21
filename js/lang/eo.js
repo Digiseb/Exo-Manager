@@ -806,5 +806,18 @@
     "Oxygen leak!": "Oksigena liko!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Likanta tubo perdis {loss} O₂. Kontrolu vian oksigenan provizon kaj tenu rezervon.",
     "{count} residents died in the incident": "{count} loĝantoj mortis en la incidento",
+    "Comet impact!": "Kometa alfrapiĝo!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Kometo frapis la surfacon apud la kolonio. Polvo malheligas la ĉielon dum {rounds} rondoj: sunpanelaroj produktas nenian energion, nur ventoturbinoj kaj loĝejoj ankoraŭ provizas energion.",
+    "The dust has cleared – the sun is back.": "La polvo foriĝis – la suno revenis.",
+    "Earthquake – {count} buildings damaged!": "Tertremo – {count} konstruaĵoj difektitaj!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Iuj konstruaĵoj estas difektitaj aŭ detruitaj. Ruinoj: {ruined}. Riparu ilin en ilia konstruaĵa panelo. La politiko Sekureco malaltigas la riskon.",
+    "Dust darkens the sky – solar arrays are idle!": "Polvo malheligas la ĉielon – sunpanelaroj ne funkcias!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Kometa polvo blokas la sunon: ankoraŭ {rounds} rondoj. Sunpanelaroj produktas nenian energion – nur ventoturbinoj kaj loĝejoj ankoraŭ provizas energion.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Kometa polvo blokas la sunon: nur ventoturbinoj kaj loĝejoj provizas energion dum ankoraŭ {rounds} rondoj.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Kometa alfrapiĝo malheligas la ĉielon kaj haltigas sunenergion dum pluraj rondoj. Tertremo difektas konstruaĵojn.",
+    "Comet dust · {rounds} rounds left": "Kometa polvo · ankoraŭ {rounds} rondoj",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Sunpanelaroj produktas nenian energion – nur ventoturbinoj kaj loĝejoj provizas energion. Ventoturbinoj bezonas atmosferon.",
+    "darkened": "Malheligita",
+    "Comet dust: solar arrays produce no power": "Kometa polvo: sunpanelaroj produktas nenian energion",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

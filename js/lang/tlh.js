@@ -807,5 +807,18 @@
     "Oxygen leak!": "Oxygen leak!",
     "A leaking line lost {loss} O₂. Check your oxygen stock and keep a reserve.": "Leaking line {loss} O₂ lost. Oxygen stock yIcheck 'ej reserve yIpol.",
     "{count} residents died in the incident": "{count} residents died in the incident",
+    "Comet impact!": "Comet impact!",
+    "A comet hit the surface near the colony. Dust darkens the sky for {rounds} rounds: solar arrays produce no power, only wind turbines and habitats still supply energy.": "Comet colony near surface QIH. Dust sky {rounds} rondmey darkens: Solar Arraymey 'energI Hutlh, neH Wind Turbinemey Habitat je 'energI supplI.",
+    "The dust has cleared – the sun is back.": "Dust cleared – sun back.",
+    "Earthquake – {count} buildings damaged!": "Earthquake – {count} buildings damaged!",
+    "Some buildings are damaged or destroyed. Ruins: {ruined}. Repair them in their building panels. The Safety policy lowers the risk.": "Some buildings damaged pagh destroyed. Ruins: {ruined}. building panelsDaq tI'. Safety policy risk puS.",
+    "Dust darkens the sky – solar arrays are idle!": "Dust sky darkens – Solar Arraymey idle!",
+    "Comet dust blocks the sun: {rounds} rounds left. Solar arrays produce no power – only wind turbines and habitats still supply energy.": "Comet dust sun blocks: {rounds} rondmey left. Solar Arraymey 'energI Hutlh – neH Wind Turbinemey Habitat je 'energI supplI.",
+    "Comet dust blocks the sun: only wind turbines and habitats supply power for {rounds} more rounds.": "Comet dust sun blocks: neH Wind Turbinemey Habitat je {rounds} more rondmey 'energI supplI.",
+    "A comet impact darkens the sky and stops solar power for several rounds. An earthquake damages buildings.": "Comet impact sky darkens 'ej solar power several rondmey stops. Earthquake buildings QIH.",
+    "Comet dust · {rounds} rounds left": "Comet dust · {rounds} rondmey left",
+    "Solar arrays produce no power – only wind turbines and habitats supply energy. Wind turbines need an atmosphere.": "Solar Arraymey 'energI Hutlh – neH Wind Turbinemey Habitat je 'energI supplI. Wind Turbinemey atmosphere po'.",
+    "darkened": "darkened",
+    "Comet dust: solar arrays produce no power": "Comet dust: Solar Arraymey 'energI Hutlh",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

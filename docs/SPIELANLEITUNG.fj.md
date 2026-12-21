@@ -161,6 +161,8 @@ Ena vuravura kei na manumanu, era rawa ni veivacu na manumanu. Na bā e tu e taq
 
 E rawa ni yaco vei na koloni ena veigauna na veika lalai: na rusa ena cakacaka, na qito rerevaki, na bokona, na bomu ni vale se na luvuci ni oxijini. E so e vakamatea na lewenikoloni. Na nakinaki Taqomaki e vakalailai na rerevaki ni veika e yaco, ka qoli na welelei na bokona. E basika na pandemiki sega ni vaksini ka tiko ena vica na rauni. Kevaka e sega ni vakatikitiki, e vakamatea na lewenikoloni ena rauni yadua. Na nakinaki Kuarentini e tarova na kania, vakalekaleka na mate ka vakalailai na mate – ia na vale kece e cakacaka ena 45 % wale (−55 % produktiviti) ka luvuci na marau e 4 ena rauni yadua. E cegu na sucu ni gone ena gauna ni pandemiki.
 
+Na komet e vakabutobuto na lomalagi ena 3 na rauni: na Solar Array e sega ni solia na enerji, na Wind Turbine kei na Habitat ga era solia na enerji (ena vuravura sega na cagi, na kambi kei na Habitat ga). Na yavuyavu ni vanua e vakarusataka e levu na vale ena gauna vata; eso e rusa ka gadrevi me vakadodonutaki. Na nakinaki Taqomaki e vakalailai na rerevaki ni ruarua.
+
 ## 11. Multiplayer
 
 1. Dolava na website e tabaki <https://exo-manager.freebuff.site>. Na server ni multiplayer e sa tiko oti e ke. Ena kena yaga, tekivutaka ena `node server.js` ka dolava na qito ena server address (vaka na `http://localhost:3000`).

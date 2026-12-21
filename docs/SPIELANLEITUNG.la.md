@@ -161,6 +161,8 @@ In planetis cum animalibus, animalia oppugnare possunt. Saepes clausa ea arce. I
 
 Fabulae parvae coloniam quolibet tempore ferire possunt: casus in opere, ludus periculosus, homicida, aedificium explodens aut lapsus oxygenii. Quaedam incolas necant. Politica Salus periculum casuum minuit et custodes homicidam capiunt. Pandemia sine vaccino oritur et plures orbes durat. Sine solitudine incolas singulis orbibus necat. Politica Quarantena propaginem tardat, pestilentiam breviat et mortes ad partem exiguam minuit – sed omnia aedificia tum tantum 45 % effectu laborant (−55 % productivitas) et satisfactio 4 per orbem decrescit. Durante pandemia partus cessant.
 
+Ictus cometae caelum per 3 orbes obscurat: ordines solares nullam energiam praebent et solum turbinae ventosae et habitationes energiam adhuc suppeditant (in planetis sine atmosphaera solum basis et habitationes). Terrae motus multa aedificia simul laedit; aliqua ruinae fiunt et reficienda sunt. Politica Salus periculum utriusque minuit.
+
 ## 11. Ludus multorum
 
 1. Aperi paginam publicam <https://exo-manager.freebuff.site>. Servus ludi multorum ibi iam inclusus est. Localiter eum `node server.js` incipe et ludum per inscriptionem servi aperi (ex. gr. `http://localhost:3000`).

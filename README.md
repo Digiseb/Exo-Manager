@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.26.0`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.27.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -80,7 +80,7 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 - Pepp auf der Karte: Klänge mit Ton-Schalter, Bau-Funken und Konfetti, Tageszeit und Wetter, ein Rover auf den Verbindungen, Ereigniskarten mit Entscheidungen im Einzelspieler sowie Erfolge und Statistik im Benutzerbereich (angemeldet, oben rechts neben dem Namen). Nachrichten oder Emotes zwischen Spielern gibt es nicht.
 - Bevölkerung mit Wohnraum, Geburten, Alterssterblichkeit, Arbeitskräften, Überbelegung und Hygiene: Geburten laufen auch ohne freien Wohnraum weiter und führen zu Überbelegung, die Zufriedenheit, Gesundheit und Hygiene kostet.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
-- Zwischenfälle und Pandemien: Arbeitsunfälle, gefährliche Spiele, ein Mörder, explodierende Gebäude und Sauerstofflecks treffen die Kolonie; eine Pandemie ohne Impfstoff dauert mehrere Runden und fordert Tote, bis Isolation (Quarantäne) die Ausbreitung bremst – auf Kosten der Produktivität.
+- Zwischenfälle und Pandemien: Arbeitsunfälle, gefährliche Spiele, ein Mörder, explodierende Gebäude, Sauerstofflecks, Kometeneinschläge (3 Runden Staub: Solaranlagen liefern keinen Strom, nur Windräder und Wohnhabitate) und Erdbeben (beschädigte oder zerstörte Gebäude) treffen die Kolonie; eine Pandemie ohne Impfstoff dauert mehrere Runden und fordert Tote, bis Isolation (Quarantäne) die Ausbreitung bremst – auf Kosten der Produktivität.
 - Politik mit acht Optionen für die Kolonie (darunter Familie, Geschlechtertrennung, Geburtenkontrolle gegen Überbevölkerung und Quarantäne gegen Pandemien).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
@@ -208,7 +208,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.26.0`
+- **Version:** see [`VERSION`](VERSION) – currently `1.27.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -276,7 +276,7 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 - Extra polish on the map: sounds with a sound switch, build sparks and confetti, time of day and weather, a rover on the connections, event cards with choices in single player, plus achievements and statistics in the user area (signed in, at the top right next to your name). There are no messages or emotes between players.
 - Population with housing, births, deaths of old age, workers, overcrowding and hygiene: births continue even without free housing and cause overcrowding, which costs satisfaction, health and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
-- Incidents and pandemics: workplace accidents, dangerous games, a murderer, exploding buildings and oxygen leaks hit the colony; a pandemic without a vaccine lasts several rounds and kills residents until isolation (Quarantine) slows the spread – at the cost of productivity.
+- Incidents and pandemics: workplace accidents, dangerous games, a murderer, exploding buildings, oxygen leaks, comet impacts (3 rounds of dust: solar arrays produce no power, only wind turbines and habitats do) and earthquakes (damaged or destroyed buildings) hit the colony; a pandemic without a vaccine lasts several rounds and kills residents until isolation (Quarantine) slows the spread – at the cost of productivity.
 - Politics with eight colony options (including family, gender segregation, birth control against overpopulation and quarantine against pandemics).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
