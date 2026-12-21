@@ -10,6 +10,12 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.24.3] – 2026-12-21
+
+### Geändert
+
+- Erfolge und Statistik stehen jetzt nur noch im Benutzerbereich: Der Knopf sitzt oben rechts beim angemeldeten Benutzer neben „Abmelden“ und öffnet die Ansicht wie bisher. Auf der Hauptstartseite gibt es den Knopf „Erfolge & Statistik“ nicht mehr. Ohne Anmeldung ist die Ansicht nicht erreichbar; die Erfolge gehören weiter zum Benutzerkonto.
+
 ## [1.24.2] – 2026-12-21
 
 ### Behoben

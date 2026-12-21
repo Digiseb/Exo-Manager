@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.24.2`
+- **Version:** siehe [`VERSION`](VERSION) – aktuell `1.24.3`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -77,7 +77,7 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 - Spielanleitung direkt im Spiel und auf der Startseite: Der Knopf „Spielanleitung lesen“ auf der Startseite (zwischen Sprachauswahl und Spieloptionen) und der Knopf „Anleitung“ oben im Header öffnen die Anleitung in der gewählten Sprache.
 - Barrierefreie Bedienung: Tastatur- und Screenreader-Unterstützung, sichtbarer Fokus, Sprung zum Hauptinhalt, beschriftete Fortschrittsbalken und Formulare sowie größere Schrift und Touch-Ziele auf Mobilgeräten. Die Bauleiste steht mobil direkt unter der Karte.
 - 17 Gebäude (neu: Forschungslabor), Anschluss und Zaun; Gebäude verbinden sich automatisch, wenn sie nebeneinander stehen.
-- Pepp auf der Karte: Klänge mit Ton-Schalter, Bau-Funken und Konfetti, Tageszeit und Wetter, ein Rover auf den Verbindungen, Ereigniskarten mit Entscheidungen im Einzelspieler sowie Erfolge und Statistik auf der Startseite. Nachrichten oder Emotes zwischen Spielern gibt es nicht.
+- Pepp auf der Karte: Klänge mit Ton-Schalter, Bau-Funken und Konfetti, Tageszeit und Wetter, ein Rover auf den Verbindungen, Ereigniskarten mit Entscheidungen im Einzelspieler sowie Erfolge und Statistik im Benutzerbereich (angemeldet, oben rechts neben dem Namen). Nachrichten oder Emotes zwischen Spielern gibt es nicht.
 - Bevölkerung mit Wohnraum, Geburten, Arbeitskräften, Überbelegung und Hygiene.
 - Rohstoffe, Energie, Wasser, Sauerstoff, Nahrung, Medizin, Abwasser, Müll, Wartung und Verschleiß.
 - Politik mit sechs Optionen für die Kolonie (darunter Familie und Geschlechtertrennung).
@@ -95,7 +95,7 @@ Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links st
 | <img src="screenshots/v1.24.1-event-1440.png" alt="Ereigniskarte mit zwei Entscheidungen" width="420"> | <img src="screenshots/v1.24.1-event-390.png" alt="Ereigniskarte auf dem Handy" width="160"> |
 | <img src="screenshots/v1.24.1-stats-1440.png" alt="Erfolge und Statistik auf der Startseite" width="420"> | <img src="screenshots/v1.24.1-stats-664.png" alt="Erfolge und Statistik bei 664 Pixeln Breite" width="220"> |
 
-Die Bilder zeigen die Oberfläche in der Version 1.24.1 (deutsch).
+Die Bilder zeigen die Oberfläche in der Version 1.24.1 (deutsch); Erfolge und Statistik stehen seit 1.24.3 im Benutzerbereich.
 
 ### Projektstruktur
 
@@ -207,7 +207,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – currently `1.24.2`
+- **Version:** see [`VERSION`](VERSION) – currently `1.24.3`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -272,7 +272,7 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 - Game guide directly in the game and on the start screen: the "Read the game guide" button on the start screen (between the language choice and the play options) and the "Guide" button at the top of the header open the guide in the selected language.
 - Accessible controls: keyboard and screen reader support, visible focus, skip link to the main content, labelled progress bars and forms, and larger text and touch targets on mobile. On mobile, the build bar sits directly below the map.
 - 17 buildings (new: Research Lab), connections and fence; buildings connect automatically when they stand next to each other.
-- Extra polish on the map: sounds with a sound switch, build sparks and confetti, time of day and weather, a rover on the connections, event cards with choices in single player, plus achievements and statistics on the start page. There are no messages or emotes between players.
+- Extra polish on the map: sounds with a sound switch, build sparks and confetti, time of day and weather, a rover on the connections, event cards with choices in single player, plus achievements and statistics in the user area (signed in, at the top right next to your name). There are no messages or emotes between players.
 - Population with housing, births, workers, overcrowding and hygiene.
 - Raw materials, energy, water, oxygen, food, medicine, wastewater, waste, maintenance and wear.
 - Politics with six colony options (including family and gender segregation).
@@ -290,7 +290,7 @@ The full guide is available in 26 languages in `docs/`; the links are above unde
 | <img src="screenshots/v1.24.1-event-1440.png" alt="Event card with two choices" width="420"> | <img src="screenshots/v1.24.1-event-390.png" alt="Event card on a phone" width="160"> |
 | <img src="screenshots/v1.24.1-stats-1440.png" alt="Achievements and statistics on the start page" width="420"> | <img src="screenshots/v1.24.1-stats-664.png" alt="Achievements and statistics at 664 pixels width" width="220"> |
 
-The screenshots show the interface in version 1.24.1 (German).
+The screenshots show the interface in version 1.24.1 (German); since 1.24.3, achievements and statistics are in the user area.
 
 ### Project structure
 

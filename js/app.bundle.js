@@ -1,4 +1,4 @@
-/* Exo-Manager 1.24.2 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.24.3 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -5256,7 +5256,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.24.2';
+const APP_VERSION = '1.24.3';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -6858,15 +6858,16 @@ hideAuthError();
 const user = P.currentUser();
 const mpStatus = mp && mp.view ? mp.view.room.status : '';
 if (mpStatus === 'lobby' || mpStatus === 'playing') startView = 'mp';
+if (startView === 'stats' && !user) startView = 'home';
 if (!user && (startView === 'new' || startView === 'saves')) startView = 'auth';
 el.startHome.hidden = startView !== 'home';
 el.authPanel.hidden = startView !== 'auth';
 el.startNew.hidden = !(user && startView === 'new');
 el.startSaves.hidden = !(user && startView === 'saves');
 el.mpPanel.hidden = startView !== 'mp';
-if (el.startStats) el.startStats.hidden = startView !== 'stats';
+if (el.startStats) el.startStats.hidden = !(user && startView === 'stats');
 el.startFoot.hidden = startView === 'home' || startView === 'mp' || startView === 'stats';
-if (startView === 'stats') renderStats();
+if (user && startView === 'stats') renderStats();
 renderAuth();
 renderMpStart();
 if (user && startView === 'new') {
@@ -6881,6 +6882,11 @@ mpKickSync();
 function openStartView(view, panel) {
 hideStartError();
 hideAuthError();
+if (view === 'stats' && !P.currentUser()) {
+startView = 'home';
+renderStart();
+return;
+}
 if ((view === 'new' || view === 'saves') && !P.currentUser()) {
 authIntent = view;
 startView = 'auth';
@@ -7554,7 +7560,7 @@ if (btn) changeLanguage(btn.getAttribute('data-lang'));
 if ($('home-new')) $('home-new').addEventListener('click', function () { openStartView('new', el.startNew); });
 if ($('home-continue')) $('home-continue').addEventListener('click', function () { openStartView('saves', el.startSaves); });
 if ($('home-mp')) $('home-mp').addEventListener('click', function () { openStartView('mp', el.mpPanel); });
-if ($('home-stats')) $('home-stats').addEventListener('click', function () { openStartView('stats', el.startStats); });
+if ($('user-stats')) $('user-stats').addEventListener('click', function () { openStartView('stats', el.startStats); });
 if ($('sound-toggle')) $('sound-toggle').addEventListener('click', toggleSound);
 if (el.eventChoices) el.eventChoices.addEventListener('click', function (e) {
 const btn = e.target.closest ? e.target.closest('[data-choice]') : null;

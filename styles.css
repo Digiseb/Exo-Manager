@@ -1365,6 +1365,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .stat-cell b { font-size: 21px; }
   .ach-item b { font-size: 13.5px; }
   .ach-item div span { font-size: 12px; }
+  /* Benutzerbereich mobil: Name in einer Zeile, Knöpfe darunter mittig. */
+  .user-chip { justify-content: center; row-gap: 6px; padding: 8px 10px; border-radius: 18px; }
+  .user-chip > .icon { display: none; }
+  .user-chip-name { flex: 1 1 100%; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .event-dialog, .toast { animation: none; }
