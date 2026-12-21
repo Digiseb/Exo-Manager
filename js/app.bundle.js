@@ -1,4 +1,4 @@
-/* Exo-Manager 1.24.1 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.24.2 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -1340,9 +1340,7 @@ const siliconUsed = fabRuns * fabIn;
 const chipsProduced = industry(fabRuns * fabOut, focus);
 const tr = BUILDINGS.treatment;
 const treatCap = scale(on.treatment * tr.treat[mode]);
-const treated = Math.min(r.wastewater, treatCap);
 const recycleCap = scale(on.treatment * tr.recycle[mode]);
-const recycledWater = treated <= 0 ? 0 : (treated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(treated * 0.6)));
 const wp = BUILDINGS.waterPlant;
 const wpIn = wp.inputPer[mode], wpOut = wp.outputPer[mode];
 const waterSource = planetWater(getPlanet(state.planetId));
@@ -1355,8 +1353,7 @@ const iceUsed = waterSource === 'ice' ? waterPlantRuns * wpIn : 0;
 const waterFromIce = waterSource === 'ice' ? waterPlantRuns * wpOut : 0;
 const waterFromPumps = waterSource === 'ice' ? 0 : waterPlantRuns * wpOut;
 const supplyBonus = focus.supply || { food: 0, water: 0, oxygen: 0 };
-const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
-let waterRemaining = r.water + waterProduction;
+const waterFromSources = waterFromIce + waterFromPumps + supplyBonus.water;
 const capacity = BASE_CAPACITY + counts.home * BUILDINGS.home.housing;
 const servedCapacity = BASE_CAPACITY + on.home * BUILDINGS.home.housing;
 const cutOffHomes = net.cutOffCount;
@@ -1377,16 +1374,36 @@ const ghWaterPer = BUILDINGS.greenhouse.waterUse[mode];
 const clinicWaterPer = BUILDINGS.clinic.waterUse[mode];
 const needGH = on.greenhouse * ghWaterPer;
 const needClinics = on.clinic * clinicWaterPer;
-const waterPeople = Math.min(waterRemaining, needPeopleServed); waterRemaining -= waterPeople;
-const waterHomes = Math.min(waterRemaining, needHomes); waterRemaining -= waterHomes;
-const fundedGH = Math.min(on.greenhouse, Math.floor(waterRemaining / ghWaterPer));
-const waterGH = fundedGH * ghWaterPer; waterRemaining -= waterGH;
-const fundedClinics = Math.min(on.clinic, Math.floor(waterRemaining / clinicWaterPer));
-const waterClinics = fundedClinics * clinicWaterPer; waterRemaining -= waterClinics;
+const allocateWater = (recycled) => {
+let rem = r.water + waterFromSources + recycled;
+const people = Math.min(rem, needPeopleServed); rem -= people;
+const homes = Math.min(rem, needHomes); rem -= homes;
+const fundedGreenhouses = Math.min(on.greenhouse, Math.floor(rem / ghWaterPer)); rem -= fundedGreenhouses * ghWaterPer;
+const fundedClinicCount = Math.min(on.clinic, Math.floor(rem / clinicWaterPer)); rem -= fundedClinicCount * clinicWaterPer;
+return { people, homes, fundedGreenhouses, fundedClinicCount, remaining: rem };
+};
+let recycledWater = 0, treated = 0;
+let allocation = allocateWater(0);
+for (let pass = 0; pass < 12; pass += 1) {
+const producedNow = allocation.people + allocation.homes;
+const nextTreated = Math.min(r.wastewater + producedNow, treatCap);
+const nextRecycled = nextTreated <= 0 ? 0 : (nextTreated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(nextTreated * 0.6)));
+if (nextTreated === treated && nextRecycled === recycledWater) break;
+treated = nextTreated;
+recycledWater = nextRecycled;
+allocation = allocateWater(recycledWater);
+}
+const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
+const waterPeople = allocation.people;
+const waterHomes = allocation.homes;
+const fundedGH = allocation.fundedGreenhouses;
+const waterGH = fundedGH * ghWaterPer;
+const fundedClinics = allocation.fundedClinicCount;
+const waterClinics = fundedClinics * clinicWaterPer;
 const waterUsed = waterPeople + waterHomes + waterGH + waterClinics;
-const waterAfter = waterRemaining;
+const waterAfter = allocation.remaining;
 const wastewaterProduced = waterPeople + waterHomes;
-const wastewaterAfter = r.wastewater - treated + wastewaterProduced;
+const wastewaterAfter = r.wastewater + wastewaterProduced - treated;
 const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
 const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
 const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
@@ -5239,7 +5256,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.24.1';
+const APP_VERSION = '1.24.2';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {

@@ -8,6 +8,16 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 ## [Unreleased]
 
+Noch keine Änderungen.
+
+## [1.24.2] – 2026-12-21
+
+### Behoben
+
+- Kläranlage und Abwasser: Die Kläranlage reinigt jetzt auch das Abwasser, das in derselben Runde entsteht – wie die Recycling-Station beim Müll –, bis zu ihrer Kapazität. Vorher reinigte sie nur den Bestand vom Rundenanfang. Dadurch widersprachen sich die Anzeigen: Die Kläranlage meldete „Kein Abwasser zu reinigen.“, während die Vorhersage denselben Zulauf als Überlauf zeigte und ein zusätzliches Infektionsrisiko berechnete. Ohne Kläranlage ändert sich nichts, das Abwasser bleibt dann wie bisher liegen.
+- Das zurückgewonnene Wasser der Kläranlage fließt weiter in die Wasserverteilung derselben Runde. Reicht es dort für mehr Bewohner, wird die Verteilung wiederholt, bis Wasser, Abwasser und Reinigung zusammenpassen.
+- Einen Überlauf zeigt die Vorhersage jetzt nur an, wenn die Kläranlagen wirklich zu wenig Kapazität haben. Reicht die Kapazität, steht der Vorrat auf 0 und die Kläranlage zeigt die tatsächlich gereinigte Menge.
+
 ### Dokumentation
 
 - Die README zeigt jetzt Screenshots der Oberfläche (Spielansicht, Ereigniskarte, Erfolge und Statistik) für Desktop und Handy in beiden Sprachfassungen. Die Bilder liegen in `screenshots/`.

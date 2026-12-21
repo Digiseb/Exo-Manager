@@ -1320,12 +1320,14 @@
     const siliconUsed = fabRuns * fabIn;
     const chipsProduced = industry(fabRuns * fabOut, focus);
 
-    // Abwasser reinigen (nur der Bestand vom Rundenanfang)
+    // Abwasser reinigen: Bestand plus Zulauf dieser Runde, höchstens die Kapazität.
+    // Wie bei der Recycling-Station wird also auch das Abwasser gereinigt, das in
+    // derselben Runde entsteht. Das zurückgewonnene Wasser fließt in die Verteilung
+    // dieser Runde; weil mehr Wasser mehr Abwasser erzeugen kann, wird die
+    // Verteilung wiederholt, bis sich die Werte nicht mehr ändern.
     const tr = BUILDINGS.treatment;
     const treatCap = scale(on.treatment * tr.treat[mode]);
-    const treated = Math.min(r.wastewater, treatCap);
     const recycleCap = scale(on.treatment * tr.recycle[mode]);
-    const recycledWater = treated <= 0 ? 0 : (treated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(treated * 0.6)));
 
     // Wasserwerk
     // Wasserwerk: bis zu RUNS_PER_PROCESSOR Durchläufe pro Runde. Auf Eisplaneten
@@ -1344,8 +1346,7 @@
     const waterFromPumps = waterSource === 'ice' ? 0 : waterPlantRuns * wpOut;
 
     const supplyBonus = focus.supply || { food: 0, water: 0, oxygen: 0 };
-    const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
-    let waterRemaining = r.water + waterProduction;
+    const waterFromSources = waterFromIce + waterFromPumps + supplyBonus.water;
 
     // Wasserzuteilung: Menschen zuerst, dann Wohnungen, Gewächshäuser, Kliniken.
     // Trinkwasser erreicht nur Bewohner in Wohnhabitäten, die über Weg und Rohr angeschlossen sind.
@@ -1374,19 +1375,41 @@
     const needGH = on.greenhouse * ghWaterPer;
     const needClinics = on.clinic * clinicWaterPer;
 
-    const waterPeople = Math.min(waterRemaining, needPeopleServed); waterRemaining -= waterPeople;
-    const waterHomes = Math.min(waterRemaining, needHomes); waterRemaining -= waterHomes;
-    const fundedGH = Math.min(on.greenhouse, Math.floor(waterRemaining / ghWaterPer));
-    const waterGH = fundedGH * ghWaterPer; waterRemaining -= waterGH;
-    const fundedClinics = Math.min(on.clinic, Math.floor(waterRemaining / clinicWaterPer));
-    const waterClinics = fundedClinics * clinicWaterPer; waterRemaining -= waterClinics;
+    // Wasserzuteilung: Menschen zuerst, dann Wohnungen, Gewächshäuser, Kliniken.
+    // Das zurückgewonnene Wasser der Kläranlage kommt zur Verfügbarkeit dazu.
+    const allocateWater = (recycled) => {
+      let rem = r.water + waterFromSources + recycled;
+      const people = Math.min(rem, needPeopleServed); rem -= people;
+      const homes = Math.min(rem, needHomes); rem -= homes;
+      const fundedGreenhouses = Math.min(on.greenhouse, Math.floor(rem / ghWaterPer)); rem -= fundedGreenhouses * ghWaterPer;
+      const fundedClinicCount = Math.min(on.clinic, Math.floor(rem / clinicWaterPer)); rem -= fundedClinicCount * clinicWaterPer;
+      return { people, homes, fundedGreenhouses, fundedClinicCount, remaining: rem };
+    };
+    let recycledWater = 0, treated = 0;
+    let allocation = allocateWater(0);
+    for (let pass = 0; pass < 12; pass += 1) {
+      const producedNow = allocation.people + allocation.homes;
+      const nextTreated = Math.min(r.wastewater + producedNow, treatCap);
+      const nextRecycled = nextTreated <= 0 ? 0 : (nextTreated >= treatCap ? recycleCap : Math.min(recycleCap, Math.floor(nextTreated * 0.6)));
+      if (nextTreated === treated && nextRecycled === recycledWater) break;
+      treated = nextTreated;
+      recycledWater = nextRecycled;
+      allocation = allocateWater(recycledWater);
+    }
+    const waterProduction = waterFromIce + waterFromPumps + recycledWater + supplyBonus.water;
+    const waterPeople = allocation.people;
+    const waterHomes = allocation.homes;
+    const fundedGH = allocation.fundedGreenhouses;
+    const waterGH = fundedGH * ghWaterPer;
+    const fundedClinics = allocation.fundedClinicCount;
+    const waterClinics = fundedClinics * clinicWaterPer;
 
     const waterUsed = waterPeople + waterHomes + waterGH + waterClinics;
-    const waterAfter = waterRemaining;
+    const waterAfter = allocation.remaining;
     // Abwasser entsteht nur durch Menschen und Wohnungen. Gewächshäuser und
     // Kliniken nutzen Wasser, das nicht in die Kanalisation fließt.
     const wastewaterProduced = waterPeople + waterHomes;
-    const wastewaterAfter = r.wastewater - treated + wastewaterProduced;
+    const wastewaterAfter = r.wastewater + wastewaterProduced - treated;
 
     const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
     const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
