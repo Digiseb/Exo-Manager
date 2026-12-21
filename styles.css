@@ -622,6 +622,11 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 }
 
 /* Responsive */
+@media (max-width: 1500px) {
+  /* Kopfleiste: Aktionen bleiben als Symbole sichtbar, damit die Ressourcen-Bezeichnungen lesbar bleiben. */
+  .top-actions .mini-btn span { display: none; }
+  .top-actions .mini-btn { padding: 6px 7px; }
+}
 @media (max-width: 1330px) {
   .brand { width: 214px; }
   .brand-text h1 { font-size: 17px; }
@@ -1291,6 +1296,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 /* Wetter- und Tageszeit-Anzeige auf der Karte */
 .map-tag-weather { left: 50%; transform: translateX(-50%); color: #cfe4ff; border-color: rgba(150, 190, 240, 0.28); }
 .map-tag-weather:empty { display: none; }
+@media (max-width: 1080px) {
+  /* Eigene Zeile unter "Sektor" und "Feld", damit sich die Anzeigen nicht überlappen. */
+  .map-tag-weather { top: 38px; }
+}
+@media (max-width: 700px) {
+  .map-tag-weather { top: 30px; }
+}
 
 /* Ereigniskarte */
 .event-overlay { z-index: 65; }
@@ -1330,17 +1342,30 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Erfolge und Statistik auf der Startseite */
 .home-guide + .home-guide { margin-top: 8px; }
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-bottom: 14px; }
-.stat-cell { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 170, 204, 0.14); }
-.stat-cell span { display: block; font-size: 9.5px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-bottom: 14px; }
+.stat-cell { padding: 10px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(148, 170, 204, 0.14); min-width: 0; }
+.stat-cell span { display: block; font-size: 9.5px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); overflow-wrap: anywhere; }
 .stat-cell b { display: block; margin-top: 3px; font-size: 19px; color: #fff; font-variant-numeric: tabular-nums; }
 .ach-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .ach-item { display: flex; align-items: flex-start; gap: 10px; padding: 9px 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(148, 170, 204, 0.12); opacity: 0.72; }
 .ach-item.is-done { opacity: 1; background: rgba(180, 140, 255, 0.1); border-color: rgba(190, 160, 255, 0.35); }
 .ach-mark { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: var(--muted); background: rgba(255, 255, 255, 0.06); }
 .ach-item.is-done .ach-mark { color: #241606; background: linear-gradient(135deg, #ffd58a, #ffab52); }
-.ach-item b { display: block; font-size: 12.5px; color: #fff; }
-.ach-item span { display: block; font-size: 11px; color: var(--muted-2); margin-top: 1px; }
+.ach-item b { display: block; font-size: 12.5px; color: #fff; overflow-wrap: anywhere; }
+.ach-item div span { display: block; font-size: 11px; line-height: 1.4; color: var(--muted-2); margin-top: 1px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  /* Mobil: etwas größere Schrift in Ereigniskarte und Statistik. */
+  .event-dialog { padding: 20px 16px 16px; }
+  .event-dialog h2 { font-size: 22px; }
+  .event-text { font-size: 14px; }
+  .event-choice { padding: 12px 13px; }
+  .event-choice b { font-size: 14px; }
+  .event-choice span { font-size: 12.5px; line-height: 1.4; }
+  .stat-cell span { font-size: 10.5px; }
+  .stat-cell b { font-size: 21px; }
+  .ach-item b { font-size: 13.5px; }
+  .ach-item div span { font-size: 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .event-dialog, .toast { animation: none; }
   .toast { transition: none; }

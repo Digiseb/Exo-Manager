@@ -1,4 +1,4 @@
-/* Exo-Manager 1.24.0 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.24.1 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -4183,6 +4183,7 @@ if (cycle >= 0.5) angle += Math.PI;
 ctx.save();
 ctx.translate(x, y);
 ctx.rotate(angle);
+ctx.scale(1.35, 1.35);
 ctx.fillStyle = 'rgba(0,0,0,0.25)';
 ctx.beginPath();
 ctx.ellipse(0, 6, 10, 3.5, 0, 0, TAU);
@@ -5238,7 +5239,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.24.0';
+const APP_VERSION = '1.24.1';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -6074,6 +6075,8 @@ const box = $(id);
 if (box && !box.hidden) { box.hidden = true; box.textContent = ''; }
 });
 syncLanguageSelects();
+updateSoundButton();
+weatherKey = '';
 renderFocusButtons();
 if (el.startScreen && !el.startScreen.hidden) {
 renderStart();

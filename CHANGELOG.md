@@ -10,6 +10,16 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.24.1] – 2026-12-21
+
+### Behoben
+
+- Wetteranzeige auf der Karte: Auf schmalen Bildschirmen (bis 1080 px, z. B. Tablet und Handy) steht die Anzeige jetzt in einer eigenen Zeile unter „Sektor“ und „Feld“ und überlappt nicht mehr mit den anderen Anzeigen.
+- Statistik auf der Startseite: Die Kacheln werden bei mittleren Breiten (ca. 640–700 px) nicht mehr zu schmal; lange Beschriftungen wie „Abgeschlossene Kampagnenmissionen“ laufen nicht mehr aus der Kachel heraus. Auf dem Handy sind die Texte in Ereigniskarte, Statistik und Erfolgen etwas größer.
+- Ton-Schalter: Beim Wechsel der Sprache auf der Startseite oder im Spiel ändert sich auch die Beschriftung des Ton-Knopfs. Die Wetteranzeige wechselt die Sprache ebenfalls.
+- Kopfleiste: Unter 1501 px zeigen die Aktionsknöpfe oben nur noch ihr Symbol (mit Tooltip). Dadurch bleiben die Namen der Ressourcen (z. B. „Sauerstoff“, „Bevölkerung“) bei 1280–1440 px lesbar; vorher wurden sie durch den zusätzlichen Ton-Knopf abgeschnitten.
+- Rover: Der Rover ist etwas größer und auf der Karte besser zu erkennen.
+
 ## [1.24.0] – 2026-12-20
 
 ### Hinzugefügt

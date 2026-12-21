@@ -2306,6 +2306,7 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(angle);
+    ctx.scale(1.35, 1.35);
     ctx.fillStyle = 'rgba(0,0,0,0.25)';
     ctx.beginPath();
     ctx.ellipse(0, 6, 10, 3.5, 0, 0, TAU);
