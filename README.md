@@ -160,30 +160,62 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 
 ### Veröffentlichung
 
-Die Website läuft auf Freebuff Sites:
+Die Website läuft auf zwei getrennten Freebuff-Sites. Beide werden aus `site-manifest.json` veröffentlicht; die statischen Dateien liegen im nicht versionierten Ordner `site-assets/`.
 
-- Adresse: <https://exo-manager.freebuff.site>
-- Vorschau: <https://exo-manager-3paeba-preview.freebuff.site>
-- Site-ID: `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`
-- Einstieg: `worker.js` (Cloudflare Worker, ESM)
-- Speicher: D1-Datenbank mit dem Binding `DB` (Tabelle `rooms` wird beim ersten Aufruf angelegt)
+| Seite | Branch | Adresse | Site-ID |
+| --- | --- | --- | --- |
+| Live | `main` | <https://exo-manager.freebuff.site> | `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10` |
+| Test | `dev` | <https://exo-manager-dev-coy2i8.freebuff.site> | `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c` |
 
-Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt die Skripte aus `js/` zu `js/app.bundle.js`, die Sprachdateien bleiben einzeln) und dann die öffentlichen Dateien in den nicht versionierten Ordner `site-assets/` kopieren:
+Vorschau der Live-Site: <https://exo-manager-3paeba-preview.freebuff.site>. Einstieg ist `worker.js` (Cloudflare Worker, ESM), Speicher eine D1-Datenbank mit dem Binding `DB` (Tabelle `rooms` wird beim ersten Aufruf angelegt). Die Testseite hat eine eigene D1-Datenbank, damit der Multiplayer dort getrennt läuft.
+
+Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt die Skripte aus `js/` zu `js/app.bundle.js`, die Sprachdateien bleiben einzeln) und dann die öffentlichen Dateien nach `site-assets/` kopieren:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 ```
 
-Dann `site-manifest.json` mit den Werkzeugen für Freebuff Sites veröffentlichen. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
+Dann `site-manifest.json` mit dem Freebuff-Sites-Werkzeug veröffentlichen: Aktion `deploy`, `manifestPath: "site-manifest.json"`, `environment: "production"` und die Site-ID der gewünschten Seite. `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
+
+**Regel für die Live-Seite:** Die Live-Seite zeigt immer genau den Stand, der auf GitHub in `main` gepusht ist. Nach jedem Push auf `main` wird die Live-Seite aus genau diesem Commit neu gebaut und veröffentlicht. Danach mit `curl` prüfen, dass die Seite die neue Versionsnummer liefert:
+
+```bash
+curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
+```
+
+### Branch- und Testseiten-Regel
+
+Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Testseite. Der Branch `dev` zweigt von `main` ab.
+
+1. Auf `dev` entwickeln und normal committen. Auf `dev` gibt es keinen Tag und kein GitHub-Release.
+2. Die Version aus `dev` auf der Testseite veröffentlichen (Anleitung unten). Die Live-Seite bleibt dabei unberührt.
+3. Der Besitzer probiert die Änderung auf der Testseite aus.
+4. Erst wenn der Besitzer die Änderung auf der Testseite gesehen und freigegeben hat, wird `dev` nach `main` gemergt: Version in [`VERSION`](VERSION) erhöhen, Eintrag in [`CHANGELOG.md`](CHANGELOG.md), `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
+5. Danach die Live-Seite aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
+
+Die Testseite neu veröffentlichen (Branch `dev`, Site-ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):
+
+```bash
+git checkout dev
+node scripts/build.js
+node scripts/check.js
+rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+```
+
+Danach im Freebuff-Sites-Werkzeug `deploy` mit `siteId: "9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c"`, `environment: "production"`, `manifestPath: "site-manifest.json"` und einer neuen `requestId` ausführen (die `requestId` muss bei jedem Deploy neu sein; nach einem Fehler dieselbe `requestId` erneut verwenden). Prüfen:
+
+```bash
+curl -s https://exo-manager-dev-coy2i8.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
+```
 
 ### Versionierung
 
-Jede Weiterentwicklung wird versioniert:
+Jede Weiterentwicklung wird versioniert. Die Version wird erst beim Merge von `dev` nach `main` erhöht (siehe „Branch- und Testseiten-Regel“):
 
-1. Version nach Semantic Versioning in [`VERSION`](VERSION) erhöhen.
-2. Änderung in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` oder einer neuen Version eintragen.
-3. Änderung committen und mit einem Tag `vMAJOR.MINOR.PATCH` versehen, zum Beispiel `git tag v1.0.0`.
-4. Commit und Tag auf `main` pushen.
+1. Auf `dev` entwickeln und committen, ohne Tag und Release.
+2. Beim Merge nach `main` die Version nach Semantic Versioning in [`VERSION`](VERSION) erhöhen und die Änderung in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` oder einer neuen Version eintragen.
+3. Den Merge auf `main` mit einem Tag `vMAJOR.MINOR.PATCH` versehen, zum Beispiel `git tag v1.0.0`.
+4. Commit und Tag auf `main` pushen und die Live-Seite aus `main` veröffentlichen.
 
 Neue Funktionen erhöhen die MINOR-Version, Fehlerbehebungen die PATCH-Version, inkompatible Änderungen die MAJOR-Version.
 
@@ -356,30 +388,62 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 
 ### Deployment
 
-The website runs on Freebuff Sites:
+The website runs on two separate Freebuff Sites. Both are deployed from `site-manifest.json`; the static files live in the unversioned folder `site-assets/`.
 
-- Address: <https://exo-manager.freebuff.site>
-- Preview: <https://exo-manager-3paeba-preview.freebuff.site>
-- Site ID: `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`
-- Entry point: `worker.js` (Cloudflare Worker, ESM)
-- Storage: D1 database with the binding `DB` (table `rooms` is created on the first request)
+| Page | Branch | Address | Site ID |
+| --- | --- | --- | --- |
+| Live | `main` | <https://exo-manager.freebuff.site> | `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10` |
+| Test | `dev` | <https://exo-manager-dev-coy2i8.freebuff.site> | `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c` |
 
-For a new deployment, first run `node scripts/build.js` (bundles the scripts from `js/` into `js/app.bundle.js`; the language files stay separate) and then copy the public files into the unversioned folder `site-assets/`:
+Preview of the live site: <https://exo-manager-3paeba-preview.freebuff.site>. The entry point is `worker.js` (Cloudflare Worker, ESM); storage is a D1 database with the binding `DB` (table `rooms` is created on the first request). The test site has its own D1 database so multiplayer runs separately there.
+
+For a new deployment, first run `node scripts/build.js` (bundles the scripts from `js/` into `js/app.bundle.js`; the language files stay separate) and then copy the public files into `site-assets/`:
 
 ```bash
 rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
 ```
 
-Then deploy `site-manifest.json` with the Freebuff Sites tools. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
+Then deploy `site-manifest.json` with the Freebuff Sites tool: action `deploy`, `manifestPath: "site-manifest.json"`, `environment: "production"` and the site ID of the page you want. `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
+
+**Rule for the live site:** the live site always shows exactly the state that is pushed to `main` on GitHub. After every push to `main`, rebuild and publish the live site from exactly that commit. Then use `curl` to check that the page returns the new version number:
+
+```bash
+curl -s https://exo-manager.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
+```
+
+### Branch and test site rule
+
+New changes and features go through the branch `dev` and the test site first. The `dev` branch starts from `main`.
+
+1. Develop on `dev` and commit as usual. There is no tag and no GitHub release on `dev`.
+2. Publish the version from `dev` to the test site (instructions below). The live site stays untouched.
+3. The owner tries the change on the test site.
+4. Only after the owner has seen and approved the change on the test site, merge `dev` into `main`: increase the version in [`VERSION`](VERSION), add an entry to [`CHANGELOG.md`](CHANGELOG.md), update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
+5. Then publish the live site from `main` and check the version number with `curl`.
+
+Publish the test site again (branch `dev`, site ID `9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c`):
+
+```bash
+git checkout dev
+node scripts/build.js
+node scripts/check.js
+rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+```
+
+Then run the Freebuff Sites tool `deploy` with `siteId: "9b3c7e21-4d5a-4f8e-a1c2-6e7d8f9a0b3c"`, `environment: "production"`, `manifestPath: "site-manifest.json"` and a new `requestId` (the `requestId` must be new for every deploy; after an error, use the same `requestId` again). Check:
+
+```bash
+curl -s https://exo-manager-dev-coy2i8.freebuff.site/ | grep -o '<span id="app-version">[^<]*' | head -1
+```
 
 ### Versioning
 
-Every further development is versioned:
+Every further development is versioned. The version is increased only when `dev` is merged into `main` (see "Branch and test site rule"):
 
-1. Increase the version in [`VERSION`](VERSION) according to Semantic Versioning.
-2. Add the change to [`CHANGELOG.md`](CHANGELOG.md) under `Unreleased` or a new version.
-3. Commit the change and add a tag `vMAJOR.MINOR.PATCH`, for example `git tag v1.0.0`.
-4. Push the commit and tag to `main`.
+1. Develop and commit on `dev`, without a tag or release.
+2. When merging into `main`, increase the version in [`VERSION`](VERSION) according to Semantic Versioning and add the change to [`CHANGELOG.md`](CHANGELOG.md) under `Unreleased` or a new version.
+3. Add a tag `vMAJOR.MINOR.PATCH` to the merge on `main`, for example `git tag v1.0.0`.
+4. Push the commit and tag to `main` and publish the live site from `main`.
 
 New features increase the MINOR version, bug fixes the PATCH version, incompatible changes the MAJOR version.
 
