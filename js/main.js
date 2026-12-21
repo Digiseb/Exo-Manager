@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.24.3';
+  const APP_VERSION = '1.24.4';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -2248,7 +2248,16 @@
       '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
     const w = f.wastewater;
     const wLevel = w.after > L.WASTE_NOTICE * 1.5 ? 'danger' : w.after > L.WASTE_NOTICE ? 'warn' : 'safe';
-    const wLabel = tr('Stock {before} → {after} · Treatment plants handle {capacity} per round', { before: r.wastewater, after: w.after, capacity: w.capacity });
+    // Zeigt, welche Kläranlagen wirklich zählen: nicht angeschlossene, Ruinen, halbe
+    // Kraft bei Strommangel und anteilige Leistung bei Personalmangel.
+    const wp = w.plants || { built: 0, active: 0, unconnected: 0, ruins: 0 };
+    const wNotes = [];
+    if (wp.unconnected > 0) wNotes.push(tr('{count} wastewater plants are not connected and do not count', { count: wp.unconnected }));
+    if (wp.ruins > 0) wNotes.push(tr('{count} wastewater plants are ruins and do not count', { count: wp.ruins }));
+    if (wp.active > 0 && f.powerShortage) wNotes.push(tr('Power shortage: treatment plants only run at half power'));
+    if (wp.active > 0 && f.work && f.work.shortage) wNotes.push(tr('Staff shortage: treatment plants only run at {percent} % output', { percent: f.work.productivity }));
+    if (w.before === w.after && w.produced > 0 && w.treated > 0) wNotes.push(tr('Treatment matches production – the stock stays at {stock}', { stock: w.after }));
+    const wLabel = tr('Stock {before} → {after} · Treatment plants handle {capacity} per round', { before: r.wastewater, after: w.after, capacity: w.capacity }) + wNotes.map(function (n) { return ' · ' + n; }).join('');
     threats.push('<div class="threat-row ' + wLevel + '">' +
       '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg></span>' +
       '<span class="threat-main"><b>' + escapeHtml(tr('Wastewater · {chance} extra risk', { chance: pct(ev.wasteRisk || 0) })) + '</b><small>' + escapeHtml(wLabel) + '</small></span>' +

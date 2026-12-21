@@ -1,4 +1,4 @@
-/* Exo-Manager 1.24.3 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
+/* Exo-Manager 1.24.4 | GPL-3.0-only | Copyright (C) 2026 Digiseb | erzeugt von scripts/build.js */
 (function (root, factory) {
 'use strict';
 const api = factory(root);
@@ -1138,11 +1138,14 @@ if (typeof state.oxygen !== 'boolean') state.oxygen = planet.oxygen !== false;
 if (typeof state.birthProgress !== 'number' || !isFinite(state.birthProgress) || state.birthProgress < 0) state.birthProgress = 0;
 else state.birthProgress = Math.min(state.birthProgress, 0.95);
 if (Array.isArray(state.buildings)) {
+let maxBuildingId = 0;
 for (let i = 0; i < state.buildings.length; i += 1) {
 const b = state.buildings[i];
 if (b && typeof b.condition !== 'number') b.condition = 100;
 if (b && typeof b.neglect !== 'number') b.neglect = 0;
+if (b && Number.isInteger(b.id) && b.id > maxBuildingId) maxBuildingId = b.id;
 }
+if (!Number.isInteger(state.nextBuildingId) || state.nextBuildingId <= maxBuildingId) state.nextBuildingId = maxBuildingId + 1;
 }
 return state;
 }
@@ -1404,6 +1407,15 @@ const waterUsed = waterPeople + waterHomes + waterGH + waterClinics;
 const waterAfter = allocation.remaining;
 const wastewaterProduced = waterPeople + waterHomes;
 const wastewaterAfter = r.wastewater + wastewaterProduced - treated;
+let plantsBuilt = 0, plantsUnconnected = 0, plantsRuins = 0;
+for (let i = 0; i < state.buildings.length; i += 1) {
+const b = state.buildings[i];
+if (!b || b.type !== 'treatment') continue;
+plantsBuilt += 1;
+const st = status[b.id];
+if (st && st.ruin) plantsRuins += 1;
+else if (!st || !st.operational) plantsUnconnected += 1;
+}
 const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
 const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
 const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
@@ -1437,7 +1449,8 @@ needPeople, needPeopleServed, after: waterAfter, net: waterAfter - r.water, shor
 greenhouseWaterMet: fundedGH === on.greenhouse, clinicsWaterMet: fundedClinics === on.clinic,
 peopleWater: waterPeople, run: waterPlantRuns, fundedGH, fundedClinics, cutOffHomes,
 },
-wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater },
+wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater,
+plants: { built: plantsBuilt, active: on.treatment, unconnected: plantsUnconnected, ruins: plantsRuins, fullPower: !powerShortage, staffed: work.efficiency } },
 waste: { before: r.waste, produced: wasteProduced, capacity: wasteCap, treated: wasteTreated, after: wasteAfter, net: wasteAfter - r.waste, metal: recycledMetal, limit: WASTE_LIMIT, hygienePenalty: wastePenalty, over: wasteOver },
 hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
 medicine: { produced: medicineProduced, clinics: fundedClinics },
@@ -5256,7 +5269,7 @@ getSession: function () { return null; }, setSession: function () {}, clearSessi
 subscribe: function () { return function () {}; },
 };
 const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-const APP_VERSION = '1.24.3';
+const APP_VERSION = '1.24.4';
 const $ = (id) => document.getElementById(id);
 function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
 const ICONS = {
@@ -7291,7 +7304,14 @@ threats.push('<div class="threat-row ' + (inf.safe ? (iDanger ? 'warn' : 'safe')
 '<span class="threat-pill">' + escapeHtml(inf.safe ? tr('covered') : tr('gap')) + '</span></div>');
 const w = f.wastewater;
 const wLevel = w.after > L.WASTE_NOTICE * 1.5 ? 'danger' : w.after > L.WASTE_NOTICE ? 'warn' : 'safe';
-const wLabel = tr('Stock {before} → {after} · Treatment plants handle {capacity} per round', { before: r.wastewater, after: w.after, capacity: w.capacity });
+const wp = w.plants || { built: 0, active: 0, unconnected: 0, ruins: 0 };
+const wNotes = [];
+if (wp.unconnected > 0) wNotes.push(tr('{count} wastewater plants are not connected and do not count', { count: wp.unconnected }));
+if (wp.ruins > 0) wNotes.push(tr('{count} wastewater plants are ruins and do not count', { count: wp.ruins }));
+if (wp.active > 0 && f.powerShortage) wNotes.push(tr('Power shortage: treatment plants only run at half power'));
+if (wp.active > 0 && f.work && f.work.shortage) wNotes.push(tr('Staff shortage: treatment plants only run at {percent} % output', { percent: f.work.productivity }));
+if (w.before === w.after && w.produced > 0 && w.treated > 0) wNotes.push(tr('Treatment matches production – the stock stays at {stock}', { stock: w.after }));
+const wLabel = tr('Stock {before} → {after} · Treatment plants handle {capacity} per round', { before: r.wastewater, after: w.after, capacity: w.capacity }) + wNotes.map(function (n) { return ' · ' + n; }).join('');
 threats.push('<div class="threat-row ' + wLevel + '">' +
 '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-recycle"/></svg></span>' +
 '<span class="threat-main"><b>' + escapeHtml(tr('Wastewater · {chance} extra risk', { chance: pct(ev.wasteRisk || 0) })) + '</b><small>' + escapeHtml(wLabel) + '</small></span>' +

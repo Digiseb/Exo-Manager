@@ -10,6 +10,13 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.24.4] – 2026-12-21
+
+### Behoben
+
+- Abwasser-Anzeige zeigt jetzt, welche Kläranlagen wirklich zählen: Die Zeile „Vorrat … · Kläranlagen schaffen … pro Runde“ nennt zusätzlich nicht angeschlossene Anlagen und Ruinen, den halben Ertrag bei Strommangel, die anteilige Leistung bei Personalmangel und den Fall „Reinigung = Neuanfall“ (Vorrat bleibt gleich). Bisher zählte nur die Summe, und zusätzliche Klärwerke ohne Anschluss oder bei Strommangel erhöhten die Kapazität nicht sichtbar.
+- Alte Spielstände ohne `nextBuildingId`: Die nächste Gebäude-id wird aus den vorhandenen Gebäuden abgeleitet, damit neue Gebäude keine doppelten ids bekommen.
+
 ## [1.24.3] – 2026-12-21
 
 ### Geändert

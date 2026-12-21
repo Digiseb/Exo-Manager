@@ -1068,13 +1068,17 @@
     // Alte Spielstände: Geburtsfortschritt nie über 95 % ansparen.
     if (typeof state.birthProgress !== 'number' || !isFinite(state.birthProgress) || state.birthProgress < 0) state.birthProgress = 0;
     else state.birthProgress = Math.min(state.birthProgress, 0.95);
-    // Alte Spielstände: Gebäude starten in gutem Zustand.
+    // Alte Spielstände: Gebäude starten in gutem Zustand. Fehlt nextBuildingId, wird sie
+    // aus den Gebäude-ids abgeleitet; sonst bekämen neue Gebäude doppelte ids.
     if (Array.isArray(state.buildings)) {
+      let maxBuildingId = 0;
       for (let i = 0; i < state.buildings.length; i += 1) {
         const b = state.buildings[i];
         if (b && typeof b.condition !== 'number') b.condition = 100;
         if (b && typeof b.neglect !== 'number') b.neglect = 0;
+        if (b && Number.isInteger(b.id) && b.id > maxBuildingId) maxBuildingId = b.id;
       }
+      if (!Number.isInteger(state.nextBuildingId) || state.nextBuildingId <= maxBuildingId) state.nextBuildingId = maxBuildingId + 1;
     }
     return state;
   }
@@ -1410,6 +1414,18 @@
     // Kliniken nutzen Wasser, das nicht in die Kanalisation fließt.
     const wastewaterProduced = waterPeople + waterHomes;
     const wastewaterAfter = r.wastewater + wastewaterProduced - treated;
+    // Kläranlagen einzeln zählen: Nur angeschlossene, keine Ruinen und mit Strom
+    // erhöhen die Kapazität. Die Aufschlüsselung zeigt, warum eine zusätzliche Anlage
+    // nichts bringt.
+    let plantsBuilt = 0, plantsUnconnected = 0, plantsRuins = 0;
+    for (let i = 0; i < state.buildings.length; i += 1) {
+      const b = state.buildings[i];
+      if (!b || b.type !== 'treatment') continue;
+      plantsBuilt += 1;
+      const st = status[b.id];
+      if (st && st.ruin) plantsRuins += 1;
+      else if (!st || !st.operational) plantsUnconnected += 1;
+    }
 
     const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
     const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
@@ -1447,7 +1463,8 @@
         greenhouseWaterMet: fundedGH === on.greenhouse, clinicsWaterMet: fundedClinics === on.clinic,
         peopleWater: waterPeople, run: waterPlantRuns, fundedGH, fundedClinics, cutOffHomes,
       },
-      wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater },
+      wastewater: { before: r.wastewater, produced: wastewaterProduced, capacity: treatCap, treated, recycled: recycledWater, after: wastewaterAfter, net: wastewaterAfter - r.wastewater,
+        plants: { built: plantsBuilt, active: on.treatment, unconnected: plantsUnconnected, ruins: plantsRuins, fullPower: !powerShortage, staffed: work.efficiency } },
       waste: { before: r.waste, produced: wasteProduced, capacity: wasteCap, treated: wasteTreated, after: wasteAfter, net: wasteAfter - r.waste, metal: recycledMetal, limit: WASTE_LIMIT, hygienePenalty: wastePenalty, over: wasteOver },
       hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
       medicine: { produced: medicineProduced, clinics: fundedClinics },
