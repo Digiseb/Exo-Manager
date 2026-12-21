@@ -136,7 +136,7 @@ Matengenezo: kila jengo linalofanya kazi hulipa chuma 1 kila raundi mbili. Bila 
 
 - **Makazi:** kambi kuu hutoa nafasi 50, kila nyumba ya makazi +10. Onyesho linaonyesha ukaaji na usafi. 80–100 % ya uwezo uliounganishwa huhesabiwa kama bora na hutoa kuridhika. Zaidi ya hapo ni msongamano na hupunguza kuridhika, afya na usafi.
 - **Maji na makazi:** nyumba ya makazi isiyounganishwa haihesabiwi kama iliyounganishwa. Mahitaji ya maji ya wakazi yanategemea watu wanaopata huduma.
-- **Watoto na kuzaliwa:** watu wazima huongeza maendeleo ya kuzaliwa wakati nafasi ya makazi ipo. Makazi yakijaa, maendeleo yanasimama hadi 95 % bila zaidi. Watoto huwa watu wazima baada ya raundi 3.
+- **Watoto, umri na kuzaliwa:** watu wazima huzeeka kwa 1 kwa raundi na hufa kwa uzee baada ya raundi 30 (idadi ya awali ya watu imegawanywa sawasawa). Kuzaliwa kunaendelea hata bila makazi ya bure na husababisha msongamano: hiyo hugharimu kuridhika, afya na usafi. Sera kama Udhibiti wa Uzazi husaidia dhidi ya msongamano wa watu. Watoto huwa watu wazima baada ya raundi 3.
 - **Wafanyakazi:** kila jengo linahitaji wafanyakazi (angalia jedwali). Watu wazima wasipotosha kwa kazi zote, vituo vyote hufanya kazi kwa kiwango kidogo sawia (ufanisi = watu wazima ÷ kazi). Maelezo ya jengo yanaonyesha pato halisi na asilimia.
 - **Taka na usafi:** watu na vituo vinavyoendeshwa huzalisha taka. Kituo cha kuchakata husafisha taka. Zaidi ya taka 100, usafi hushuka; taka nyingi sana, afya pia hushuka.
 
@@ -152,6 +152,7 @@ Unachagua sera moja wakati wowote. Inatumika mara moja kwa raundi inayofuata.
 | Usalama | +2 afya, mashambulizi ya wanyama ni dhaifu kwa hatua 2, maambukizi yanahitaji dawa 1 kidogo (angalau 1) |
 | Familia | +50 % maendeleo ya kuzaliwa, +1 kuridhika kwa raundi |
 | Utengano wa kijinsia | −50 % maendeleo ya kuzaliwa, −2 kuridhika kwa raundi (kinyume cha Familia) |
+| Udhibiti wa Uzazi | −75 % ya kuzaliwa · −3 kuridhika |
 
 ## 10. Matukio
 

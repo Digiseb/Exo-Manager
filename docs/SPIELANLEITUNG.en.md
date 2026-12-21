@@ -68,7 +68,7 @@ A round runs in a fixed order as soon as you press "Next round" or type `N`:
 1. Buildings produce and consume raw materials, energy and water.
 2. Food and oxygen are consumed; shortages lower satisfaction and health. Medicine is consumed only during infections.
 3. Events can happen (animal attacks, infections, windfalls).
-4. Births and coming of age: children become adults after 3 rounds and then start families.
+4. Age and births: adults grow older and die of old age; children become adults after 3 rounds and then start families. Births continue even with full housing.
 5. Maintenance: every building pays 1 metal every two rounds, staggered: half of the buildings pay this round, the other half next round. Without metal, the building wears and becomes a ruin at 0 %.
 6. The round increases by one.
 
@@ -136,7 +136,9 @@ Maintenance: every operational building pays 1 metal every two rounds. Without m
 
 - **Housing:** the base offers 50 places, each habitat +10. The display shows occupancy and hygiene. 80–100 % of the supplied capacity count as optimal and give satisfaction. Above that is overcrowding and lowers satisfaction, health and hygiene.
 - **Water and housing:** an unconnected habitat does not count as supplied. The water demand of the inhabitants depends on the supplied people.
-- **Children and births:** adults increase birth progress when free housing is available. With full housing, progress stops at 95 % at most. Children become adults after 3 rounds.
+- **Children, age and births:** adults age by 1 every round and die of old age after 30 rounds (the starting population is spread evenly over this span). Births always continue – even without free housing; housing does not limit them. Before each round the forecast shows how many births to expect and how many adults die of old age. Children become adults after 3 rounds. Births pause only during shortages, with satisfaction below 50 or health below 40.
+- **Overcrowding:** births without new housing cause overcrowding. It costs satisfaction, health and hygiene; extreme overpopulation leads to health collapse. New habitats or a policy that lowers births help.
+- **Balanced mortality:** the goal is a balance of births and deaths of old age. Family raises births; Gender Segregation and Birth Control lower them.
 - **Workers:** every building needs workers (see table). If the adults are not enough for all jobs, all facilities work proportionally weaker (efficiency = adults ÷ jobs). The building info shows the actual yield and the percentage.
 - **Waste and hygiene:** people and running facilities produce waste. The recycling station cleans it. Above 100 waste, hygiene falls; with very much waste, health falls too.
 
@@ -152,6 +154,7 @@ You choose one policy at any time. It applies immediately for the next round.
 | Safety | +2 health, animal attacks 2 levels weaker, infections need 1 medicine less (at least 1) |
 | Family | +50 % birth progress, +1 satisfaction per round |
 | Gender Segregation | −50 % birth progress, −2 satisfaction per round (counterpart to Family) |
+| Birth Control | −75 % birth progress, −3 satisfaction per round (political tool against overpopulation) |
 
 ## 10. Events
 

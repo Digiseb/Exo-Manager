@@ -136,7 +136,7 @@ Pemeliharaan: setiap bangunan yang beroperasi membayar 1 logam setiap dua ronde.
 
 - **Tempat tinggal:** pangkalan menyediakan 50 tempat, setiap habitat +10. Tampilan menunjukkan keterisian dan kebersihan. 80–100 % dari kapasitas terpasok dihitung optimal dan memberi kepuasan. Di atas itu terjadi kepenuhan berlebih yang menurunkan kepuasan, kesehatan, dan kebersihan.
 - **Air dan tempat tinggal:** habitat yang tidak tersambung tidak dihitung terpasok. Kebutuhan air penduduk bergantung pada orang yang terpasok.
-- **Anak dan kelahiran:** orang dewasa menaikkan kemajuan kelahiran bila tempat tinggal kosong tersedia. Dengan tempat tinggal penuh, kemajuan berhenti paling tinggi di 95 %. Anak menjadi dewasa setelah 3 ronde.
+- **Anak, usia, dan kelahiran:** orang dewasa bertambah usia 1 per ronde dan meninggal karena usia tua setelah 30 ronde (populasi awal tersebar merata). Kelahiran tetap berlanjut meski tempat tinggal penuh dan menyebabkan kepadatan berlebih: itu mengurangi kepuasan, kesehatan, dan kebersihan. Kebijakan seperti Kontrol Kelahiran membantu melawan ledakan penduduk. Anak menjadi dewasa setelah 3 ronde.
 - **Pekerja:** setiap bangunan butuh pekerja (lihat tabel). Jika orang dewasa tidak cukup untuk semua pekerjaan, semua fasilitas bekerja sebanding lebih lemah (efisiensi = orang dewasa ÷ pekerjaan). Info bangunan menunjukkan hasil nyata dan persentasenya.
 - **Sampah dan kebersihan:** orang dan fasilitas yang berjalan menghasilkan sampah. Stasiun daur ulang membersihkannya. Di atas 100 sampah, kebersihan turun; dengan sampah sangat banyak, kesehatan juga turun.
 
@@ -152,6 +152,7 @@ Kamu memilih satu kebijakan kapan saja. Kebijakan berlaku langsung untuk ronde b
 | Keamanan | +2 kesehatan, serangan hewan 2 tingkat lebih lemah, infeksi butuh 1 obat lebih sedikit (minimal 1) |
 | Keluarga | +50 % kemajuan kelahiran, +1 kepuasan per ronde |
 | Pemisahan Gender | −50 % kemajuan kelahiran, −2 kepuasan per ronde (pasangan dari Keluarga) |
+| Kontrol Kelahiran | −75 % kelahiran · −3 kepuasan |
 
 ## 10. Peristiwa
 

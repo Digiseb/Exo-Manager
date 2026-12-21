@@ -54,6 +54,9 @@
   }
   const CHILDHOOD_ROUNDS = 3;
   const BASE_BIRTH_RATE = 0.06;
+  // Erwachsene altern jede Runde um 1. Wer ADULT_LIFESPAN Runden alt wird, stirbt an
+  // Altersschwäche. Die Startbevölkerung ist gleichmäßig über diese Spanne verteilt.
+  const ADULT_LIFESPAN = 30;
   const WASTE_NOTICE = 80;
   const WASTE_LIMIT = 100;
   // Belegung: 80–100 % der Wohnkapazität gelten als optimal. Darüber ist Überbelegung.
@@ -82,7 +85,7 @@
     { id: 'schutz', name: 'Protection' },
   ]);
 
-  const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family', 'separation']);
+  const FOCUS_ORDER = Object.freeze(['balanced', 'supply', 'industry', 'safety', 'family', 'separation', 'population']);
   const FOCUSES = Object.freeze({
     balanced: Object.freeze({ id: 'balanced', name: 'Balanced', short: 'No bonuses', description: 'No advantages or disadvantages. The colony runs as normal.' }),
     supply: Object.freeze({ id: 'supply', name: 'Supply', short: '+2 food · +2 water · +1 O₂', description: 'Better logistics: +2 food, +2 water and +1 O₂ per round.', supply: Object.freeze({ food: 2, water: 2, oxygen: 1 }) }),
@@ -90,6 +93,7 @@
     safety: Object.freeze({ id: 'safety', name: 'Safety', short: '+2 health · better protection', description: 'Guards and prevention: +2 health per round. Wild animal attacks are 2 levels weaker, infections need 1 medicine less (min. 1).', healthBonus: 2, beastReduction: 2, medicineReduction: 1 }),
     family: Object.freeze({ id: 'family', name: 'Family', short: '+50 % births · +1 satisfaction', description: 'Child support: birth progress +50 % and +1 satisfaction per round.', birthMult: 1.5, satisfactionBonus: 1 }),
     separation: Object.freeze({ id: 'separation', name: 'Gender Segregation', short: '−50 % births · −2 satisfaction', description: 'Separate living areas for men and women: birth progress falls by 50 % and satisfaction drops by 2 per round.', birthMult: 0.5, satisfactionBonus: -2 }),
+    population: Object.freeze({ id: 'population', name: 'Birth Control', short: '−75 % births · −3 satisfaction', description: 'Strict family planning: birth progress falls by 75 % and satisfaction drops by 3 per round. A political tool against overpopulation.', birthMult: 0.25, satisfactionBonus: -3 }),
   });
 
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
@@ -579,7 +583,7 @@
       networks: { link: [], fence: [] },
       base: { x: BASE_TILE.x, y: BASE_TILE.y },
       round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
-      population: { adults: level.startAdults, children: level.startChildren.slice() },
+      population: { adults: level.startAdults, children: level.startChildren.slice(), adultAges: spreadAdultAges(level.startAdults) },
       resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
       pendingEvent: null,
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
@@ -622,6 +626,30 @@
     const adults = state.population.adults;
     const children = state.population.children.length;
     return { adults, children, total: adults + children };
+  }
+  // Alter der Erwachsenen in Runden. Fehlt die Liste (alte Spielstände), wird sie
+  // gleichmäßig über die Lebensspanne verteilt, damit alle Schichten vertreten sind.
+  function spreadAdultAges(adults) {
+    const count = Math.max(0, Math.floor(adults || 0));
+    const out = [];
+    for (let i = 0; i < count; i += 1) out.push(Math.floor(i * ADULT_LIFESPAN / Math.max(1, count)));
+    return out;
+  }
+  function adultAgesOf(pop) {
+    const adults = Math.max(0, Math.floor((pop && pop.adults) || 0));
+    const raw = pop && Array.isArray(pop.adultAges) ? pop.adultAges : null;
+    if (!raw || raw.length !== adults) {
+      const ages = spreadAdultAges(adults);
+      if (raw) {
+        // Vorhandene Alter übernehmen und fehlende Erwachsene mit verteilten Altern auffüllen.
+        const keep = Math.min(adults, raw.length);
+        for (let i = 0; i < keep; i += 1) {
+          if (typeof raw[i] === 'number' && isFinite(raw[i])) ages[i] = Math.max(0, Math.min(ADULT_LIFESPAN - 1, Math.floor(raw[i])));
+        }
+      }
+      return ages;
+    }
+    return raw.map(function (a) { return Math.max(0, Math.min(ADULT_LIFESPAN - 1, Math.floor(typeof a === 'number' && isFinite(a) ? a : 0))); });
   }
   function countBuildings(state) {
     const counts = { total: 0 };
@@ -1042,6 +1070,7 @@
     }
     if (state.population && typeof state.population === 'object') {
       state.population.adults = Math.floor(num(state.population.adults, 0, 1e6, 0));
+      state.population.adultAges = adultAgesOf(state.population);
     }
     // Alte Spielstände hatten Zäune als Gebäude. Sie werden zu Zaunfeldern.
     if (Array.isArray(state.buildings) && state.networks) {
@@ -1065,9 +1094,9 @@
       state.animals = planet.animals !== false;
       if (typeof state.oxygen !== 'boolean') state.oxygen = planet.oxygen !== false;
     }
-    // Alte Spielstände: Geburtsfortschritt nie über 95 % ansparen.
+    // Alte Spielstände: Geburtsfortschritt bleibt zwischen 0 und 1.
     if (typeof state.birthProgress !== 'number' || !isFinite(state.birthProgress) || state.birthProgress < 0) state.birthProgress = 0;
-    else state.birthProgress = Math.min(state.birthProgress, 0.95);
+    else state.birthProgress = Math.min(state.birthProgress, 0.999);
     // Alte Spielstände: Gebäude starten in gutem Zustand. Fehlt nextBuildingId, wird sie
     // aus den Gebäude-ids abgeleitet; sonst bekämen neue Gebäude doppelte ids.
     if (Array.isArray(state.buildings)) {
@@ -1498,7 +1527,8 @@
     if (flow.network.cutOffCount > 0) d -= 8;
     // Optimale Belegung hebt die Zufriedenheit, Überbelegung senkt sie massiv.
     if (flow.housing.optimal && calm && !flow.housing.overcrowded) d += 8;
-    if (flow.housing.overcrowded) d -= Math.min(58, Math.ceil(flow.housing.overcrowdRatio * 200));
+    // Überbelegung kostet Zufriedenheit; je mehr Menschen zu viel, desto stärker.
+    if (flow.housing.overcrowded) d -= Math.min(58, Math.ceil(flow.housing.overcrowdRatio * 180));
     if (focus.satisfactionBonus) d += focus.satisfactionBonus;
     return clamp(d, -60, 60);
   }
@@ -1513,7 +1543,9 @@
     if (flow.powerShortage) d -= 3;
     if (flow.network.cutOffCount > 0) d -= 2;
     // Schlechte Hygiene durch Überbelegung belastet die Gesundheit.
-    if (flow.housing.overcrowded) d -= Math.min(25, 8 + Math.ceil(flow.housing.overcrowdRatio * 40));
+    // Überbelegung belastet die Gesundheit; leichte Überbelegung ist erträglich,
+    // extreme Überbevölkerung führt in den Gesundheitskollaps.
+    if (flow.housing.overcrowded) d -= Math.min(25, 2 + Math.ceil(flow.housing.overcrowdRatio * 50));
     // Zu viel Müll belastet die Gesundheit zusätzlich.
     if (flow.waste && flow.waste.hygienePenalty > 0) d -= Math.min(4, Math.floor(flow.waste.hygienePenalty / 10));
     if (focus.healthBonus) d += focus.healthBonus;
@@ -1567,11 +1599,28 @@
     // In Runden mit möglichen Todesfällen durch Tiere oder Infektion wird nicht geboren.
     const deathRisk = Boolean((events.beasts.chance > 0 && !events.beasts.safe) || (events.infection.chance > 0 && !events.infection.safe));
     const birthReady = !deathRisk && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0 && satisfactionAfter >= 50 && healthAfter >= 40 && !(getLevel(state).tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1);
+    // Bevölkerungsvorschau: Wer erwachsen wird, wie viele Erwachsene an Altersschwäche
+    // sterben und wie viele Geburten zu erwarten sind (Geburten hängen nicht vom
+    // freien Wohnraum ab – Überbelegung ist möglich).
+    const childrenAges = Array.isArray(state.population.children) ? state.population.children : [];
+    let matured = 0;
+    for (let i = 0; i < childrenAges.length; i += 1) if (childrenAges[i] <= 1) matured += 1;
+    const ages = adultAgesOf(state.population);
+    let oldAge = 0;
+    for (let i = 0; i < ages.length; i += 1) if (ages[i] + 1 >= ADULT_LIFESPAN) oldAge += 1;
+    let expectedBirths = 0;
+    if (birthReady) {
+      const adultsNext = Math.max(0, flow.population.adults + matured - oldAge);
+      const satFactor = 0.7 + satisfactionAfter / 200;
+      const healthFactor = 0.6 + healthAfter / 200;
+      expectedBirths = Math.floor(state.birthProgress + adultsNext * BASE_BIRTH_RATE * (focus.birthMult || 1) * satFactor * healthFactor);
+    }
     return Object.assign({}, flow, {
       satisfactionDelta, healthDelta, satisfactionAfter, healthAfter,
       events,
       birthReady,
-      birthsPossible: birthReady && flow.housing.free > 0,
+      birthsPossible: birthReady,
+      demography: { births: expectedBirths, oldAge, matured },
       healthCollapse: healthAfter <= 0,
     });
   }
@@ -1600,6 +1649,10 @@
       childrenKilled = Math.min(pop.children.length, childrenKilled + over);
     }
     pop.adults -= adultsKilled;
+    if (Array.isArray(pop.adultAges)) {
+      const removed = Math.min(adultsKilled, pop.adultAges.length);
+      if (removed > 0) pop.adultAges.splice(pop.adultAges.length - removed, removed);
+    }
     pop.children.splice(pop.children.length - childrenKilled, childrenKilled);
     return adultsKilled + childrenKilled;
   }
@@ -1631,7 +1684,7 @@
     }
     let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
     let healthDelta = healthDeltaFor(flow, focus);
-    const pop = { adults: state.population.adults, children: state.population.children.slice() };
+    const pop = { adults: state.population.adults, children: state.population.children.slice(), adultAges: adultAgesOf(state.population) };
 
     // Ereignis würfeln
     let eventType = level.scriptedEvents[round] || null;
@@ -1694,25 +1747,34 @@
     }
     pop.children = nextChildren;
     pop.adults += matured;
+    for (let i = 0; i < matured; i += 1) pop.adultAges.push(0);
 
-    // Geburten
+    // Erwachsene altern. Wer ADULT_LIFESPAN erreicht, stirbt an Altersschwäche.
+    let oldAgeDeaths = 0;
+    const agedAdults = [];
+    for (let i = 0; i < pop.adultAges.length; i += 1) {
+      const age = pop.adultAges[i] + 1;
+      if (age >= ADULT_LIFESPAN) oldAgeDeaths += 1;
+      else agedAdults.push(age);
+    }
+    pop.adultAges = agedAdults;
+    pop.adults = Math.max(0, pop.adults - oldAgeDeaths);
+
+    // Geburten: Kinder werden immer geboren, auch ohne freien Wohnraum. Zu viele
+    // Geburten führen zu Überbelegung (Zufriedenheit, Gesundheit, Hygiene); dagegen
+    // hilft eine Politik wie Geburtenkontrolle.
     const calm = totalDeaths === 0 && !flow.oxygen.shortage && !flow.food.shortage && !flow.water.shortagePeople && !flow.powerShortage && flow.network.cutOffCount === 0;
     const tutorialGate = level.tutorial && state.tutorialStep < TUTORIAL_STEPS.length - 1; // Zuzug erst, wenn die Grundversorgung steht
-    const freeHousing = Math.max(0, flow.housing.servedCapacity - (pop.adults + pop.children.length));
     let births = 0;
     let birthProgress = state.birthProgress;
     if (calm && !tutorialGate && satisfaction >= 50 && health >= 40) {
       const satFactor = 0.7 + satisfaction / 200;
       const healthFactor = 0.6 + health / 200;
       let pool = birthProgress + pop.adults * BASE_BIRTH_RATE * (focus.birthMult || 1) * satFactor * healthFactor;
-      births = Math.min(freeHousing, Math.floor(pool));
+      births = Math.max(0, Math.floor(pool));
       pool -= births;
       for (let i = 0; i < births; i += 1) pop.children.push(CHILDHOOD_ROUNDS);
-      // Ohne freien Wohnraum wird der Fortschritt bei 95 % gehalten. So staut sich
-      // nichts an, das nach einem neuen Habitat auf einmal Geburten auslöst.
-      birthProgress = freeHousing === 0 ? Math.min(pool, 0.95) : pool;
-    } else if (freeHousing === 0) {
-      birthProgress = Math.min(birthProgress, 0.95);
+      birthProgress = pool;
     }
 
     const popAfter = { adults: pop.adults, children: pop.children.length, total: pop.adults + pop.children.length };
@@ -1755,8 +1817,8 @@
 
     const result = {
       round, flow, before, after: Object.assign({}, state.resources), popBefore, popAfter,
-      event, births, matured, birthProgress,
-      deaths: { total: totalDeaths, event: eventDeaths, oxygen: oxygenDeaths, health: healthDeaths },
+      event, births, matured, birthProgress, oldAge: oldAgeDeaths,
+      deaths: { total: totalDeaths + oldAgeDeaths, event: eventDeaths, oxygen: oxygenDeaths, health: healthDeaths, oldAge: oldAgeDeaths },
       oxygenShortage: flow.oxygen.shortage, foodShortage: flow.food.shortage, waterShortage: flow.water.shortagePeople,
       powerShortage: flow.powerShortage, healthCollapse,
       satisfactionDelta, healthDelta, satisfactionBefore: satBefore, healthBefore,
@@ -1843,6 +1905,7 @@
     const extras = [];
     if (result.births > 0) extras.push(result.births === 1 ? tr('1 child born') : tr('{count} children born', { count: result.births }));
     if (result.matured > 0) extras.push(result.matured === 1 ? tr('1 child grown up') : tr('{count} children grown up', { count: result.matured }));
+    if (result.oldAge > 0) extras.push(tr('{count} residents died of old age', { count: result.oldAge }));
     const mnt = result.maintenance || { decayed: [], ruined: [] };
     const maintenanceNames = (list) => {
       const names = [];
@@ -1959,7 +2022,8 @@
     if (dEnergy < 0) return roundMessage('info', 'Energy is falling.', null, tr('{balance} · Stock: {value} energy.', { balance, value: result.after.energy }));
 
     let growthNote = '';
-    if (result.popAfter.total >= result.capacity) growthNote = tr('Housing is full ({total} / {capacity}). Build a habitat.', { total: result.popAfter.total, capacity: result.capacity });
+    if (result.popAfter.total > result.capacity) growthNote = tr('Overcrowded ({total} / {capacity}) – build habitats or ease births with a policy.', { total: result.popAfter.total, capacity: result.capacity });
+    else if (result.popAfter.total >= result.capacity) growthNote = tr('Housing is full ({total} / {capacity}). Build a habitat.', { total: result.popAfter.total, capacity: result.capacity });
     else if (result.satisfactionAfter < 50) growthNote = tr('Growing the population needs satisfaction of at least 50.');
     else if (result.healthAfter < 40) growthNote = tr('Growing the population needs health of at least 40.');
     else growthNote = tr('Birth progress: {percent} %.', { percent: Math.floor(result.birthProgress * 100) });
@@ -2329,7 +2393,7 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, RUNS_PER_PROCESSOR,

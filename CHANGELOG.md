@@ -10,6 +10,20 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Noch keine Änderungen.
 
+## [1.25.0] – 2026-12-21
+
+### Neu
+
+- Erwachsene altern: Jeder Erwachsene wird jede Runde um 1 älter und stirbt nach 30 Runden an Altersschwäche. Die Startbevölkerung ist gleichmäßig über diese Spanne verteilt. Die Bevölkerungsprognose zeigt vor jeder Runde die erwarteten Geburten, Alterssterbefälle und den Zuwachs durch Erwachsenwerden; die Rundenmeldung nennt Alterssterbefälle.
+- Geburten ohne Wohnraumgrenze: Der Wohnraum begrenzt Geburten nicht mehr. Kinder werden auch bei vollem Wohnraum geboren (der Fortschritt wird nicht mehr bei 95 % gestoppt). Überbelegung ist damit erreichbar und kostet Zufriedenheit, Gesundheit und Hygiene; extreme Überbevölkerung führt in den Gesundheitskollaps.
+- Neue Politik „Geburtenkontrolle“: −75 % Geburtenfortschritt, −3 Zufriedenheit pro Runde – ein politisches Mittel gegen Überbevölkerung. Familie, Geschlechtertrennung und Geburtenkontrolle erlauben es, Geburten und Alterssterblichkeit auszubalancieren.
+- Überbelegungs-Strafen neu abgestuft: Leichte Überbelegung ist erträglich, extreme Überbevölkerung bleibt tödlich.
+
+### Geändert
+
+- Spielstand-Migration: Alte Spielstände erhalten eine gleichmäßig verteilte Altersliste (`population.adultAges`); der Geburtsfortschritt wird nicht mehr bei 95 % gedeckelt.
+- Anleitungen (Deutsch und Englisch vollständig, übrige Sprachen mit neuer Politik-Zeile und Absatz zu Geburten und Alter) und README aktualisiert.
+
 ## [1.24.4] – 2026-12-21
 
 ### Behoben

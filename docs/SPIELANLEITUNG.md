@@ -68,7 +68,7 @@ Eine Runde läuft in fester Reihenfolge ab, sobald du „Nächste Runde“ drüc
 1. Gebäude produzieren und verbrauchen Rohstoffe, Energie und Wasser.
 2. Nahrung und Sauerstoff werden verbraucht; Mangel senkt Zufriedenheit und Gesundheit. Medizin wird nur bei Infektionen verbraucht.
 3. Ereignisse können eintreten (Tierangriffe, Infektionen, Glücksfälle).
-4. Geburten und Erwachsenwerden: Kinder werden nach 3 Runden erwachsen und gründen dann Familien.
+4. Alter und Geburten: Erwachsene altern und sterben an Altersschwäche; Kinder werden nach 3 Runden erwachsen und gründen dann Familien. Geburten laufen auch bei vollem Wohnraum weiter.
 5. Wartung: Jedes Gebäude bezahlt alle zwei Runden 1 Metall – versetzt, also die eine Hälfte in dieser Runde und die andere in der nächsten. Fehlt Metall, verschleißt das Gebäude und wird bei 0 % zur Ruine.
 6. Die Runde steigt um eins.
 
@@ -136,7 +136,9 @@ Wartung: Jedes betriebsbereite Gebäude bezahlt alle zwei Runden 1 Metall. Ohne 
 
 - **Wohnraum:** Die Basis bietet 50 Wohnplätze, jedes Wohnhabitat +10. Die Anzeige zeigt Belegung und Hygiene. 80–100 % der versorgten Kapazität gelten als optimal und bringen Zufriedenheit. Darüber ist Überbelegung und senkt Zufriedenheit, Gesundheit und Hygiene.
 - **Wasser und Wohnraum:** Ein nicht angeschlossenes Wohnhabitat zählt nicht als versorgt. Der Wasserbedarf der Bewohner richtet sich nach den versorgten Personen.
-- **Kinder und Geburten:** Erwachsene erhöhen den Geburtenfortschritt, wenn freier Wohnraum da ist. Bei vollem Wohnraum bleibt der Fortschritt bei höchstens 95 % stehen. Kinder werden nach 3 Runden erwachsen.
+- **Kinder, Alter und Geburten:** Erwachsene altern jede Runde um 1 und sterben nach 30 Runden an Altersschwäche (die Startbevölkerung ist gleichmäßig über diese Spanne verteilt). Geburten laufen immer weiter – auch ohne freien Wohnraum; der Wohnraum begrenzt sie nicht. Die Prognose zeigt vor jeder Runde, wie viele Geburten zu erwarten sind und wie viele Erwachsene an Altersschwäche sterben. Kinder werden nach 3 Runden erwachsen. Geburten pausieren nur bei Mangel, Unzufriedenheit unter 50 oder Gesundheit unter 40.
+- **Überbelegung:** Geburten ohne neuen Wohnraum führen zu Überbelegung. Das kostet Zufriedenheit, Gesundheit und Hygiene; extreme Überbevölkerung führt in den Gesundheitskollaps. Dagegen helfen neue Wohnhabitate oder eine Politik, die Geburten senkt.
+- **Ausgeglichene Sterblichkeit:** Das Ziel ist ein Gleichgewicht aus Geburten und Alterssterbefällen. Familie erhöht die Geburten, Geschlechtertrennung und Geburtenkontrolle senken sie.
 - **Arbeitskräfte:** Jedes Gebäude braucht Arbeiter (siehe Tabelle). Reichen die Erwachsenen nicht für alle Arbeitsplätze, arbeiten alle Anlagen anteilig schwächer (Effizienz = Erwachsene ÷ Arbeitsplätze). Die Gebäudeinfo zeigt den tatsächlichen Ertrag und den Prozentwert.
 - **Müll und Hygiene:** Menschen und laufende Anlagen erzeugen Müll. Die Recycling-Station reinigt ihn. Über 100 Müll sinkt die Hygiene; bei sehr viel Müll sinkt auch die Gesundheit.
 
@@ -152,6 +154,7 @@ Du wählst jederzeit eine Politik. Sie gilt sofort für die nächste Runde.
 | Sicherheit | +2 Gesundheit, Tierangriffe 2 Stufen schwächer, Infektionen brauchen 1 Medizin weniger (mindestens 1) |
 | Familie | +50 % Geburtenfortschritt, +1 Zufriedenheit pro Runde |
 | Geschlechtertrennung | −50 % Geburtenfortschritt, −2 Zufriedenheit pro Runde (Gegenpunkt zu Familie) |
+| Geburtenkontrolle | −75 % Geburtenfortschritt, −3 Zufriedenheit pro Runde (politisches Mittel gegen Überbevölkerung) |
 
 ## 10. Ereignisse
 

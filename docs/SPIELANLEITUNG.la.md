@@ -136,7 +136,7 @@ Sustentatio: quodque aedificium in opere singulis duobus orbibus 1 metallum solv
 
 - **Domus:** basis 50 loca praebet, quaeque habitatio +10. Ostensio occupationem et hygienam monstrat. 80–100 % capacitatis provisae optima habentur et satisfactionem dant. Supra ea confertio est et satisfactionem, valetudinem et hygienam minuit.
 - **Aqua et domus:** habitatio non conexa provisa non habetur. Postulatio aquae incolarum ab hominibus provisis pendet.
-- **Liberi et partus:** adulti progressum partus augent cum domus liberae adsunt. Domibus plenis, progressus ad summum 95 % consistit. Liberi post 3 orbes adulti fiunt.
+- **Liberi, aetas et partus:** adulti singulis orbibus 1 anno senescunt et post 30 orbes senectute moriuntur (incolae primi aequaliter distributi sunt). Partus etiam sine domibus liberis pergunt et multitudinem nimiam efficiunt: ea satisfactionem, valetudinem et munditiam minuit. Politica ut natalium moderatio contra multitudinem nimiam adiuvat. Liberi post 3 orbes adulti fiunt.
 - **Operarii:** quodque aedificium operariis eget (vide tabulam). Si adulti ad omnia munera non sufficiunt, omnes officinae pro portione debilius funguntur (efficientia = adulti ÷ munera). Informatio aedificii proventum actualem et centesimam ostendit.
 - **Purgamenta et hygiena:** homines et officinae in opere purgamenta producunt. Statio rediviva ea purificat. Supra 100 purgamenta hygiena cadit; cum plurimis purgamentis valetudo quoque cadit.
 
@@ -152,6 +152,7 @@ Unam politicam quolibet tempore eligis. Statim in orbem proximum valet.
 | Salus | +2 valetudo, impetus animalium 2 gradibus debiliores, infectiones 1 medicina minus egent (saltem 1) |
 | Familia | +50 % progressus partus, +1 satisfactio per orbem |
 | Separatio sexuum | −50 % progressus partus, −2 satisfactio per orbem (respondens Familiae) |
+| Natalium moderatio | −75 % partus · −3 satisfactio |
 
 ## 10. Eventus
 

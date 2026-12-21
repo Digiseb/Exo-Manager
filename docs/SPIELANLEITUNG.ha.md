@@ -136,7 +136,7 @@ Kulawa: kowane gini mai aiki yana biya ƙarfe 1 kowane zagaye biyu. Idan babu ƙ
 
 - **Wurin zama:** tushen yana ba da wurare 50, kowane gida +10. Nuni yana nuna cikewa da tsabta. 80–100 % na iya karɓa da ke da haɗi ana ɗaukar su mafi kyau kuma suna ba da gamsuwa. Sama da haka cikas ne kuma yana rage gamsuwa, lafiya da tsabta.
 - **Ruwa da wurin zama:** gidan da ba shi da haɗi ba a ƙidaya shi a matsayin mai kawowa. Bukatar ruwa ta mazauna tana dogara da mutanen da ake kawowa.
-- **Yara da haihuwa:** manya suna ƙara ci gaban haihuwa idan akwai wurin zama maras cikas. Idan wurin zama ya cika, ci gaban yana tsayawa a 95 % aƙalla. Yara suna zama manya bayan zagaye 3.
+- **Yara, shekaru da haihuwa:** manya suna tsufa da 1 kowane zagaye kuma suna mutuwa saboda tsufa bayan zagaye 30 (yawan mutanen farko an rarraba su daidai). Haihuwa na ci gaba koda babu wurin zama maras cikas kuma suna haifar da cunkoso: wannan yana rage gamsuwa, lafiya da tsafta. Manufa kamar Sarrafa Haihuwa tana taimakawa wajen hana yawan jama'a. Yara suna zama manya bayan zagaye 3.
 - **Ma'aikata:** kowane gini yana bukatar ma'aikata (duba tebur). Idan manya ba su isa dukkan ayyuka ba, dukkan wuraren aiki suna aiki da rauni daidai gwargwado (inganci = manya ÷ ayyuka). Bayanin ginin yana nuna ainihin samarwa da kashi.
 - **Shara da tsabta:** mutane da wuraren aiki masu gudana suna haifar da shara. Tashar sake amfani tana tsabtace ta. Sama da shara 100, tsabta na raguwa; da shara mai yawa, lafiya ma na raguwa.
 
@@ -152,6 +152,7 @@ Kana zaɓar manufa ɗaya a kowane lokaci. Tana aiki nan take don zagaye na gaba.
 | Tsaro | +2 lafiya, harin dabbobi ya yi rauni da matakai 2, cututtuka suna bukatar magani 1 kaɗan (aƙalla 1) |
 | Iyali | +50 % ci gaban haihuwa, +1 gamsuwa kowane zagaye |
 | Raba maza da mata | −50 % ci gaban haihuwa, −2 gamsuwa kowane zagaye (mashiga Iyali) |
+| Sarrafa Haihuwa | −75 % haihuwa · −3 gamsuwa |
 
 ## 10. Ayyuka
 

@@ -136,7 +136,7 @@ Bakım: çalışan her bina iki turda bir 1 metal öder. Metal olmadan yıpranma
 
 - **Konut:** üs 50 yer sunar, her yaşam modülü +10. Gösterge doluluğu ve hijyeni gösterir. Beslenen kapasitenin %80–100'ü optimal sayılır ve memnuniyet verir. Bunun üzeri aşırı kalabalıktır ve memnuniyeti, sağlığı ve hijyeni düşürür.
 - **Su ve konut:** bağlı olmayan bir yaşam modülü beslenmiş sayılmaz. Sakinlerin su ihtiyacı beslenen kişi sayısına bağlıdır.
-- **Çocuklar ve doğumlar:** boş konut varsa yetişkinler doğum ilerlemesini artırır. Konut doluyken ilerleme en fazla %95'te durur. Çocuklar 3 tur sonra yetişkin olur.
+- **Çocuklar, yaş ve doğumlar:** yetişkinler her turda 1 yaşlanır ve 30 tur sonra yaşlılıktan ölür (başlangıç nüfusu eşit dağılmıştır). Doğumlar boş konut olmasa da sürer ve aşırı kalabalığa yol açar: bu memnuniyet, sağlık ve hijyene mal olur. Aşırı nüfusa karşı Doğum Kontrolü gibi bir politika yardımcı olur. Çocuklar 3 tur sonra yetişkin olur.
 - **İşçiler:** her bina işçi ister (tabloya bak). Yetişkinler tüm işlere yetmezse tüm tesisler orantılı olarak daha zayıf çalışır (verim = yetişkin ÷ iş). Bina bilgisi gerçek verimi ve yüzdeyi gösterir.
 - **Atık ve hijyen:** insanlar ve çalışan tesisler atık üretir. Geri dönüşüm istasyonu onu temizler. 100 atığın üzerinde hijyen düşer; çok fazla atıkta sağlık da düşer.
 
@@ -152,6 +152,7 @@ Bakım: çalışan her bina iki turda bir 1 metal öder. Metal olmadan yıpranma
 | Güvenlik | +2 sağlık, hayvan saldırıları 2 seviye zayıflar, enfeksiyonlar 1 ilaç daha az ister (en az 1) |
 | Aile | +%50 doğum ilerlemesi, tur başına +1 memnuniyet |
 | Cinsiyet Ayrımı | −%50 doğum ilerlemesi, tur başına −2 memnuniyet (Aile'nin karşıtı) |
+| Doğum Kontrolü | −%75 doğum · −3 memnuniyet |
 
 ## 10. Olaylar
 

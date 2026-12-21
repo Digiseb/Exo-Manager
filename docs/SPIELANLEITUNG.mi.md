@@ -136,7 +136,7 @@ Tiaki: ka utu ia whare e mahi ana i te 1 maitai ia rauna e rua. Ki te kore he ma
 
 - **Whare:** ka tuku te pū i te 50 wāhi, ka tāpiri ia whare noho i te +10. Ka whakaatu te whakaaturanga i te kīnga me te pokekore. Ko te 80–100 % o te rahi kua tukuna ka kiia he pai rawa, ā, ka hua te harikoa. Ki runga ake i tērā, he kī rawa, ā, ka whakahekehia te harikoa, te hauora me te pokekore.
 - **Wai me te whare:** kāore te whare noho kāore i hono e kiia he mea kua tukuna. Ka whakawhirinaki te hiahia wai o ngā kainoho ki ngā tāngata kua tukuna.
-- **Tamariki me ngā whānau:** ka whakanuia e ngā pakeke te haere o te whānau ina wātea he whare. Ki te kī te whare, ka mutu te haere i te 95 % te nui rawa. Ka pakeke ngā tamariki i muri i ngā rauna e 3.
+- **Tamariki, pakeke me ngā whānau:** ka pakeke haere ngā pakeke mā te 1 ia rauna, ā, ka mate i te koroheketanga i muri i ngā rauna e 30 (kua toharite te noho o te taupori tīmatanga). Ka haere tonu ngā whānau ahakoa kāore he whare wātea, ā, ka puta te noho tini: ka iti haere te harikoa, te hauora me te mā. Ka āwhina tētahi kaupapa here pēnei i te Pulea te Whānau ki te aukati i te tini o te tangata. Ka pakeke ngā tamariki i muri i ngā rauna e 3.
 - **Kaimahi:** ka hiahia ia whare i ngā kaimahi (tirohia te ripanga). Ki te kore i ranea ngā pakeke mō ngā mahi katoa, ka ngoikore haere ngā whare katoa i te rōnaki (kaha = pakeke ÷ mahi). Ka whakaatu te mōhiohio whare i te hua tūturu me te ōrau.
 - **Para me te pokekore:** ka whakaputa ngā tāngata me ngā whare e mahi ana i te para. Ka horoi te teihana hangarua. Ki runga ake i te 100 para, ka heke te pokekore; ki te nui rawa te para, ka heke hoki te hauora.
 
@@ -152,6 +152,7 @@ Ka kōwhiria e koe te kaupapa here kotahi i ngā wā katoa. Ka whai mana tonu m�
 | Haumaru | +2 hauora, ka ngoikore ake ngā whakaeke kararehe e 2 taumata, me iti ake te rongoā mō te mate urutā e 1 (iti rawa 1) |
 | Whānau | +50 % haere o te whānau, +1 harikoa ia rauna |
 | Wehenga Tāne me te Wahine | −50 % haere o te whānau, −2 harikoa ia rauna (he whakautu ki te Whānau) |
+| Pulea te Whānau | −75 % whānau · −3 harikoa |
 
 ## 10. Ngā āhuatanga
 

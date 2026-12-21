@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.24.4';
+  const APP_VERSION = '1.25.0';
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -2155,23 +2155,23 @@
     const birthPct = Math.min(99, Math.floor(state.birthProgress * 100));
     let birthNote = '';
     let waiting = false;
-    let birthLabel = tr('Birth progress');
-    if (f.housing.overcrowded) {
-      waiting = true;
-      birthNote = tr('Overcrowded – build a Habitat so everyone has room.');
-    } else if (f.housing.free <= 0) {
-      waiting = true;
-      birthNote = tr('Housing is full – build a Habitat so newborns have room.');
-    } else if (tut && tut.done < tut.total - 1) {
+    const birthLabel = tr('Birth progress');
+    const demo = f.demography || { births: 0, oldAge: 0 };
+    if (tut && tut.done < tut.total - 1) {
       waiting = true;
       birthNote = tr('New arrivals start once basic supply is in place (connections, water, food, O₂, protection, clinic, wastewater plant).');
-    } else if (f.birthReady) {
-      birthNote = f.birthsPossible ? tr('New arrivals can be born this round. Children grow up after 3 rounds.') : tr('Children grow up after 3 rounds and then start families.');
-    } else {
+    } else if (!f.birthReady) {
       waiting = true;
       if (f.satisfactionAfter < 50) birthNote = tr('New arrivals need satisfaction of at least 50.');
       else if (f.healthAfter < 40) birthNote = tr('New arrivals need health of at least 40.');
       else birthNote = tr('Fix shortages – without reliable supply the colony does not grow.');
+    } else {
+      // Geburten laufen auch ohne freien Wohnraum; Überbelegung ist möglich.
+      birthNote = tr('{births} births expected this round', { births: demo.births }) + ' · ' + tr('{count} adults die of old age this round', { count: demo.oldAge }) + '. ' + tr('Children grow up after 3 rounds and then start families.');
+    }
+    if (f.housing.overcrowded) {
+      waiting = true;
+      birthNote += (birthNote ? ' ' : '') + tr('Overcrowded – build a Habitat so everyone has room.');
     }
     $('birth-label').textContent = birthLabel;
     $('birth-pct').textContent = waiting && !f.birthReady ? tr('paused') : birthPct + ' %';

@@ -136,7 +136,7 @@ Maroroi: na vale sa cakacaka yadua e sauma 1 kaukamea vei rauni erua yadua. Keva
 
 - **Vale ni tiko:** na kambi e solia 50 na vanua, na habitat yadua +10. Na vakaraitaki e vakaraitaka na tiko kei na savasava. 80–100 % ni yaga sa soli e vinaka cake ka solia na marau. E cake mai na kena e sina ka vakalutui marau, bula kei na savasava.
 - **Wai kei na vale ni tiko:** na habitat sega ni sema e sega ni kilai me sa vakani. Na gadrevi ni wai ni lewenivanua e vakatatakiyaki ena tamata sa vakani.
-- **Gone kei na sucu:** na tamata balavu era vakalevutaka na tubu ni sucu kevaka e tiko na vale lala. Kevaka sa sina na vale, na toso e tu ga ena 95 % me yacova. Na gone era yaco me tamata balavu muri 3 na rauni.
+- **Gone, yabaki kei na sucu:** na tamata balavu era qase e 1 ena rauni yadua ka mate ena qase oti 30 na rauni (na lewe ni imatai e wasei vakatautauvata). Na sucu e yaco ga sega ni tiko na vale lala ka kauta mai na sina: e lailai na marau, na bula kei na savasava. E dua na politiki me vaka na Tarova na Sucu e veivuke me tarovi na levu ni tamata. Na gone era yaco me tamata balavu muri 3 na rauni.
 - **Daucakacaka:** na vale yadua e gadreva na daucakacaka (raica na kena ituvatuva). Kevaka e sega ni balavu na tamata balavu vei na cakacaka kece, na vale kece era cakacaka vakalailai (efficiency = tamata balavu ÷ cakacaka). Na itukutuku ni vale e vakaraitaka na ka e rawati kei na pasede.
 - **Kasei kei na savasava:** na tamata kei na vale sa cakacaka era bulia na kasei. Na recycling station e vakasavasavataki. E cake mai na 100 kasei, e lutu na savasava; kevaka e levu sara na kasei, e lutu tale ga na bula.
 
@@ -152,6 +152,7 @@ O digia e dua na nakinaki ena gauna kece. E cakacaka sara vei na rauni tarava.
 | Taqomaki | +2 bula, na veivacu ni manumanu e malumalumu e 2 na leve, na mate e gadreva e 1 wainimate vakalailai (1 se uasivi) |
 | Vuvale | +50 % tubu ni sucu, +1 marau ena rauni yadua |
 | Veisele ni Tagane kei na Yalewa | −50 % tubu ni sucu, −2 marau ena rauni yadua (veiqati kei na Vuvale) |
+| Tarova na Sucu | −75 % sucu · −3 marau |
 
 ## 10. Ka yaco
 

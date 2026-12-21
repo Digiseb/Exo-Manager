@@ -136,7 +136,7 @@ Manutenção: cada edifício operacional paga 1 metal a cada duas rondas. Sem me
 
 - **Habitação:** a base oferece 50 lugares, cada habitat +10. O indicador mostra a ocupação e a higiene. 80–100 % da capacidade abastecida contam como ótimo e dão satisfação. Acima disso há sobrelotação e baixa a satisfação, a saúde e a higiene.
 - **Água e habitação:** um habitat sem ligação não conta como abastecido. A procura de água dos habitantes depende das pessoas abastecidas.
-- **Crianças e nascimentos:** os adultos aumentam o progresso de natalidade quando há habitação livre. Com a habitação cheia, o progresso para no máximo em 95 %. As crianças tornam-se adultas ao fim de 3 rondas.
+- **Crianças, idade e nascimentos:** os adultos envelhecem 1 por ronda e morrem de velhice ao fim de 30 rondas (a população inicial está distribuída por igual). Os nascimentos continuam mesmo sem habitação livre e causam sobrelotação: isso custa satisfação, saúde e higiene. Uma política como o Controlo da natalidade ajuda contra a superpopulação. As crianças tornam-se adultas ao fim de 3 rondas.
 - **Trabalhadores:** cada edifício precisa de trabalhadores (ver tabela). Se os adultos não chegarem para todos os postos, todas as instalações funcionam proporcionalmente mais fracas (eficiência = adultos ÷ postos). A informação do edifício mostra o rendimento real e a percentagem.
 - **Resíduos e higiene:** as pessoas e as instalações em funcionamento produzem resíduos. A estação de reciclagem limpa-os. Acima de 100 resíduos, a higiene cai; com muito resíduos, a saúde também cai.
 
@@ -152,6 +152,7 @@ Escolhes uma política em qualquer momento. Aplica-se de imediato à ronda segui
 | Segurança | +2 saúde, ataques de animais 2 níveis mais fracos, infeções precisam de menos 1 medicamento (pelo menos 1) |
 | Família | +50 % progresso de natalidade, +1 satisfação por ronda |
 | Segregação de Género | −50 % progresso de natalidade, −2 satisfação por ronda (contrapartida de Família) |
+| Controlo da natalidade | −75 % nascimentos · −3 satisfação |
 
 ## 10. Eventos
 

@@ -136,7 +136,7 @@ Entretien : chaque bâtiment opérationnel paie 1 métal tous les deux tours. Sa
 
 - **Logement :** la base offre 50 places, chaque habitat +10. L'affichage montre l'occupation et l'hygiène. De 80 à 100 % de la capacité approvisionnée, le remplissage est considéré comme optimal et apporte de la satisfaction. Au-delà, il y a surpopulation, ce qui fait baisser la satisfaction, la santé et l'hygiène.
 - **Eau et logement :** un habitat non raccordé ne compte pas comme approvisionné. Le besoin en eau des habitants dépend des personnes approvisionnées.
-- **Enfants et naissances :** les adultes augmentent la progression des naissances quand il y a du logement libre. Quand le logement est plein, la progression s'arrête à 95 % au maximum. Les enfants deviennent adultes après 3 tours.
+- **Enfants, âge et naissances :** les adultes vieillissent de 1 par tour et meurent de vieillesse après 30 tours (la population de départ est répartie également). Les naissances continuent même sans logement libre et causent la surpopulation : cela coûte de la satisfaction, de la santé et de l'hygiène. Une politique comme le Contrôle des naissances aide contre la surpopulation. Les enfants deviennent adultes après 3 tours.
 - **Travailleurs :** chaque bâtiment a besoin de travailleurs (voir tableau). Si les adultes ne suffisent pas pour tous les postes, toutes les installations travaillent proportionnellement moins fort (efficacité = adultes ÷ postes). Les infos du bâtiment montrent le rendement réel et le pourcentage.
 - **Déchets et hygiène :** les personnes et les installations en marche produisent des déchets. La station de recyclage les nettoie. Au-dessus de 100 déchets, l'hygiène baisse ; avec beaucoup de déchets, la santé baisse aussi.
 
@@ -152,6 +152,7 @@ Tu choisis une politique à tout moment. Elle s'applique immédiatement pour le 
 | Sécurité | +2 santé, attaques d'animaux 2 niveaux plus faibles, infections besoin de 1 médicament en moins (au moins 1) |
 | Famille | +50 % progression des naissances, +1 satisfaction par tour |
 | Séparation des sexes | −50 % progression des naissances, −2 satisfaction par tour (contrepartie de Famille) |
+| Contrôle des naissances | −75 % de naissances · −3 satisfaction |
 
 ## 10. Événements
 

@@ -136,7 +136,7 @@ Lukautim: wanwan bilding i ran i pai 1 metal long olgeta 2 raun. Sapos nogat met
 
 - **Haus:** base i givim 50 ples, wanwan habitat +10. So i soim haus i pulap olsem wanem na hijen. 80–100 % bilong kapasiti i kisim sapal i gutpela na i givim amamas. Antap long dispela em i haus i pulap i go antap na i daunim amamas, helt na hijen.
 - **Wara na haus:** habitat i no konekt i no kaun olsem i kisim sapal. Wara nid bilong ol manmeri i dipen long ol manmeri i kisim sapal.
-- **Pikinini na bon:** ol bigpela i apim progres bilong bon long taim i gat haus fri. Sapos haus i ful, progres i stop long 95 % tasol. Ol pikinini i kamap bigpela bihain long 3 raun.
+- **Pikinini, krismas na bon:** ol bigpela i kamap lapun long 1 long wanpela raun na i dai long lapun bihain long 30 raun (ol manmeri bilong stat i stret long olgeta). Bon i wok yet maski i no gat haus fri na i kamapim planti manmeri: dispela i daunim amamas, helt na klinpela. Wanpela politiks olsem Kontrol bilong bon i helpim long stopim planti manmeri. Ol pikinini i kamap bigpela bihain long 3 raun.
 - **Ol woka:** wanwan bilding i nid ol woka (lukim tebol). Sapos ol bigpela i no inap bilong olgeta wok, olgeta haus i wok long hap strong (efisiensi = ol bigpela ÷ ol wok). Info bilong bilding i soim kisim tru na porsen.
 - **Rabis na hijen:** ol manmeri na ol haus i ran i mekim rabis. Risaikling stesen i klinim. Antap long 100 rabis, hijen i pundaun; wantaim planti rabis tru, helt tu i pundaun.
 
@@ -152,6 +152,7 @@ Yu makim wanpela polisi long wanem taim. Em i wok wantu long neks raun.
 | Sefti | +2 helt, atak bilong animal i daun 2 level, ol sik i nid 1 marasin liklik (inap 1) |
 | Famili | +50 % progres bilong bon, +1 amamas long raun |
 | Sepretim Man na Meri | −50 % progres bilong bon, −2 amamas long raun (narapela hap long Famili) |
+| Kontrol bilong bon | −75 % bon · −3 amamas |
 
 ## 10. Ol samting i kamap
 

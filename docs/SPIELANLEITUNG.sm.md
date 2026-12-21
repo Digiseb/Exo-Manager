@@ -136,7 +136,7 @@ Tausiga: e totogi e fale galue ta'itasi le 1 uamea i ta'amilosaga ta'ilua uma. A
 
 - **Fale nofo:** o le fa'avae e ofoina atu le 50 nofoaga, o habitat ta'itasi +10. O le fa'aaliga e fa'aalia ai le nofoia ma le tumama. 80–100 % o le gafatia sapalai e faitauina o sili ma maua ai le fiafia. I luga atu o lena o le tumutumu ma e fa'aitiitia ai le fiafia, soifua ma le tumama.
 - **Vai ma fale nofo:** o se habitat e le'i feso'ota'i e le faitauina o sapalai. O le mana'oga vai a tagata nonofo e fa'atatau i tagata sapalai.
-- **Tamaiti ma fanau:** e fa'ateleina e tagata matutua le fa'agasolo fanau pe a iai fale nofo avanoa. A tumu fale nofo, e muta le fa'agasolo i le 95 % i le tele. E matutua tamaiti pe a mavae 3 ta'amilosaga.
+- **Tamaiti, tausaga ma fanau:** e toeaina tagata matutua i le 1 i ta'amilosaga ma maliu i le toeaina pe a mavae 30 ta'amilosaga (ua fa'asoa tutusa tagata muamua). E fa'aauau fanau tusa lava pe leai fale nofo avanoa ma mafua ai le tumutumu: e fa'aitiitia ai le fiafia, le soifua maloloina ma le tumama. O se faiga faavae e pei o le Pulea Fanau e fesoasoani e tetee ai i le tele o tagata. E matutua tamaiti pe a mavae 3 ta'amilosaga.
 - **Tagata faigaluega:** e mana'omia e fale ta'itasi tagata faigaluega (va'ai le laulau). Afai e le lava tagata matutua mo galuega uma, e vaivai tutusa fale uma (efficiency = tagata matutua ÷ galuega). O fa'amatalaga o le fale e fa'aalia ai le fua moni ma le pasene.
 - **Otaota ma le tumama:** e gaosia e tagata ma fale o lo'o galue otaota. E fa'amamā e le Fale Toe Fa'aaoga. I luga atu i le 100 otaota, e pa'u le tumama; a tele otaota, e pa'u foi le soifua.
 
@@ -152,6 +152,7 @@ E te filifilia se faiga fa'avae e tasi i so'o se taimi. E fa'atino loa mo le ta'
 | Saogalemu | +2 soifua, osofa'iga a manu e vaivai i tulaga e 2, fa'ama'i e itiiti i le 1 vaila'au (a itiiti ifo i le 1) |
 | Aiga | +50 % fa'agasolo fanau, +1 fiafia i ta'amilosaga |
 | Vavae'ese o Ali'i ma Fafine | −50 % fa'agasolo fanau, −2 fiafia i ta'amilosaga (fa'afeagai ma le Aiga) |
+| Pulea Fanau | −75 % fanau · −3 fiafia |
 
 ## 10. Mea tutupu
 

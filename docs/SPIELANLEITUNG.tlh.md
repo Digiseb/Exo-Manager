@@ -136,7 +136,7 @@ Maintenance: Hoch vumbogh qach 2 rondmey ret 1 metal nob. metal HutlhDI' wear ch
 
 - **juHmey:** waw' 50 places nob, Hoch Habitat +10. Display occupancy hygiene je 'ang. supplied capacity 80–100 % optimal 'oH 'ej satisfaction nob. latlh overcrowding 'oH 'ej satisfaction, health, hygiene je qIH.
 - **bIQ juHmey je:** unconnected Habitat supplied 'oHbe'. ghotpu' bIQ demand supplied ghotpu'vo' 'el.
-- **puqpu' births je:** free juH 'anDI' adultpu' birth progress ghur. juHmey tebDI' progress 95 %Daq mev (max). puqpu' 3 rondmey ret adultpu' mo'.
+- **puqpu', quteHbogh je:** adults each round 1 age, 'ej after 30 rounds die of old age (starting population distributed evenly). Births continue even without free housing and cause overcrowding: that costs satisfaction, health and hygiene. A policy such as Birth Control helps against overpopulation. Children become adults after 3 rounds.
 - **vumwI'pu':** Hoch qach vumwI'pu' po' (table yIlegh). adultpu' Hoch jobsvaD puSDI' Hoch facilities proportional weaker vum (efficiency = adults ÷ jobs). building info actual yield percentage je 'ang.
 - **waste hygiene je:** ghotpu' vumbogh facilities je waste chenmoH. Recycling Station Say'moH. 100 waste latlhDI' hygiene pej; waste law' law'DI' health pej je.
 
@@ -152,6 +152,7 @@ reH policy wa' wIv. next rondvaD SIbI' lo'.
 | Safety | +2 health, animal attacks 2 levels puS, infections 1 medIson puS (min. 1) |
 | Family | +50 % birth progress, +1 satisfaction rondDaq |
 | Gender Segregation | −50 % birth progress, −2 satisfaction rondDaq (Family counterpart) |
+| Birth Control | −75 % births · −3 satisfaction |
 
 ## 10. Events
 

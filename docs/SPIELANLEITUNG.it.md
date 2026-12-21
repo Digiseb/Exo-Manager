@@ -136,7 +136,7 @@ Manutenzione: ogni edificio operativo paga 1 metallo ogni due turni. Senza metal
 
 - **Abitazioni:** la base offre 50 posti, ogni habitat +10. L'indicatore mostra occupazione e igiene. L'80–100 % della capacità rifornita è considerato ottimale e dà soddisfazione. Oltre si ha sovraffollamento, che abbassa soddisfazione, salute e igiene.
 - **Acqua e abitazioni:** un habitat non collegato non conta come rifornito. Il fabbisogno d'acqua degli abitanti dipende dalle persone rifornite.
-- **Bambini e nascite:** gli adulti aumentano il progresso nascite quando c'è alloggio libero. Con abitazioni piene il progresso si ferma al massimo al 95 %. I bambini diventano adulti dopo 3 turni.
+- **Bambini, età e nascite:** gli adulti invecchiano di 1 per turno e muoiono di vecchiaia dopo 30 turni (la popolazione iniziale è distribuita in modo uniforme). Le nascite continuano anche senza alloggio libero e causano sovraffollamento: costa soddisfazione, salute e igiene. Una politica come il Controllo delle nascite aiuta contro la sovrappopolazione. I bambini diventano adulti dopo 3 turni.
 - **Lavoratori:** ogni edificio ha bisogno di lavoratori (vedi tabella). Se gli adulti non bastano per tutti i lavori, tutti gli impianti funzionano proporzionalmente più deboli (efficienza = adulti ÷ posti di lavoro). Le informazioni dell'edificio mostrano la resa effettiva e la percentuale.
 - **Rifiuti e igiene:** persone e impianti in funzione producono rifiuti. La stazione di riciclaggio li depura. Oltre 100 rifiuti l'igiene cala; con moltissimi rifiuti cala anche la salute.
 
@@ -152,6 +152,7 @@ Scegli una politica in qualsiasi momento. Vale subito dal turno successivo.
 | Sicurezza | +2 salute, attacchi degli animali più deboli di 2 livelli, le infezioni richiedono 1 medicina in meno (almeno 1) |
 | Famiglia | +50 % progresso nascite, +1 soddisfazione per turno |
 | Separazione tra i sessi | −50 % progresso nascite, −2 soddisfazione per turno (contrario di Famiglia) |
+| Controllo delle nascite | −75 % nascite · −3 soddisfazione |
 
 ## 10. Eventi
 

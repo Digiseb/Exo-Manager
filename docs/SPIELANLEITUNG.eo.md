@@ -136,7 +136,7 @@ Bontenado: ĉiu funkcianta konstruaĵo pagas 1 metalon ĉiujn du rondojn. Sen me
 
 - **Loĝado:** la bazo ofertas 50 lokojn, ĉiu loĝejo +10. La montrilo montras okupitecon kaj higienon. 80–100 % de la provizita kapacito validas kiel optimumaj kaj donas kontenton. Super tio estas troloĝado kaj malaltigas kontenton, sanon kaj higienon.
 - **Akvo kaj loĝado:** nekonektita loĝejo ne validas kiel provizita. La akvopostulo de la loĝantoj dependas de la provizitaj homoj.
-- **Infanoj kaj naskitoj:** plenkreskuloj pliigas naskoprogresson kiam libera loĝejo disponeblas. Ĉe plena loĝado progreso haltas maksimume je 95 %. Infanoj fariĝas plenkreskuloj post 3 rondoj.
+- **Infanoj, aĝo kaj naskitoj:** plenkreskuloj maljuniĝas je 1 por rondo kaj mortas pro maljuneco post 30 rondoj (la komenca loĝantaro estas egale distribuita). Naskitoj daŭras eĉ sen libera loĝejo kaj kaŭzas troloĝatecon: tio kostas kontenton, sanon kaj higienon. Politiko kiel naskokontrolo helpas kontraŭ troloĝateco. Infanoj fariĝas plenkreskuloj post 3 rondoj.
 - **Laboristoj:** ĉiu konstruaĵo bezonas laboristojn (vidu tabelon). Se la plenkreskuloj ne sufiĉas por ĉiuj laborpostenoj, ĉiuj instalaĵoj funkcias proporcie pli malforte (efikeco = plenkreskuloj ÷ laborpostenoj). La konstruaĵa informo montras la realan rendimenton kaj la procentaĵon.
 - **Rubo kaj higieno:** homoj kaj funkciantaj instalaĵoj produktas rubon. La reciklada stacio purigas ĝin. Super 100 ruboj higieno falas; kun tre multe da rubo ankaŭ sano falas.
 
@@ -152,6 +152,7 @@ Vi elektas unu politikon en ajna momento. Ĝi validas tuj por la sekva rondo.
 | Sekureco | +2 sano, bestaj atakoj 2 nivelojn pli malfortaj, infektoj bezonas 1 medikamenton malpli (almenaŭ 1) |
 | Familio | +50 % naskoprogresso, +1 kontento por rondo |
 | Seksa apartigo | −50 % naskoprogresso, −2 kontento por rondo (kontraŭparto al Familio) |
+| Naskokontrolo | −75 % naskitoj · −3 kontento |
 
 ## 10. Eventoj
 

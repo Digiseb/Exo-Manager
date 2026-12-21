@@ -136,7 +136,7 @@ Mantenimiento: cada edificio operativo paga 1 de metal cada dos rondas. Sin meta
 
 - **Vivienda:** la base ofrece 50 plazas, cada hábitat +10. El indicador muestra ocupación e higiene. El 80–100 % de la capacidad abastecida es óptimo y da satisfacción. Por encima hay hacinamiento y baja la satisfacción, la salud y la higiene.
 - **Agua y vivienda:** un hábitat sin conexión no cuenta como abastecido. La demanda de agua de los habitantes depende de las personas abastecidas.
-- **Niños y nacimientos:** los adultos aumentan el progreso de nacimientos cuando hay vivienda libre. Con la vivienda llena, el progreso se detiene como máximo al 95 %. Los niños se hacen adultos después de 3 rondas.
+- **Niños, edad y nacimientos:** los adultos envejecen 1 por ronda y mueren de vejez a los 30 rondas (la población inicial está repartida por igual). Los nacimientos siguen aunque no haya vivienda libre y causan hacinamiento: eso cuesta satisfacción, salud e higiene. Una política como el Control de natalidad ayuda contra la superpoblación. Los niños se hacen adultos después de 3 rondas.
 - **Trabajadores:** cada edificio necesita trabajadores (ver tabla). Si los adultos no alcanzan para todos los puestos, todas las instalaciones trabajan proporcionalmente más débiles (eficiencia = adultos ÷ puestos). La información del edificio muestra el rendimiento real y el porcentaje.
 - **Residuos e higiene:** las personas y las instalaciones en marcha producen residuos. La estación de reciclaje los limpia. Por encima de 100 residuos baja la higiene; con mucha cantidad de residuos también baja la salud.
 
@@ -152,6 +152,7 @@ Eliges una política en cualquier momento. Se aplica de inmediato para la siguie
 | Seguridad | +2 de salud, ataques de animales 2 niveles más débiles, infecciones necesitan 1 medicamento menos (mínimo 1) |
 | Familia | +50 % de progreso de nacimientos, +1 de satisfacción por ronda |
 | Separación de sexos | −50 % de progreso de nacimientos, −2 de satisfacción por ronda (contraparte de Familia) |
+| Control de natalidad | −75 % de natalidad · −3 de satisfacción |
 
 ## 10. Eventos
 
