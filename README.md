@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.27.0` (nächste Version auf `dev`: `1.28.0`)
+- **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.28.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -246,7 +246,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – last released `1.27.0` (next version on `dev`: `1.28.0`)
+- **Version:** see [`VERSION`](VERSION) – last released `1.28.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
