@@ -87,6 +87,16 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 
 Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
 
+### Screenshots
+
+| Desktop (1440 × 900) | Mobil (390 × 844) |
+| --- | --- |
+| <img src="screenshots/v1.24.1-game-1440.png" alt="Spielansicht mit Karte, Kopfleiste, Wetteranzeige und Rover" width="420"> | <img src="screenshots/v1.24.1-game-390.png" alt="Spielansicht auf dem Handy" width="160"> |
+| <img src="screenshots/v1.24.1-event-1440.png" alt="Ereigniskarte mit zwei Entscheidungen" width="420"> | <img src="screenshots/v1.24.1-event-390.png" alt="Ereigniskarte auf dem Handy" width="160"> |
+| <img src="screenshots/v1.24.1-stats-1440.png" alt="Erfolge und Statistik auf der Startseite" width="420"> | <img src="screenshots/v1.24.1-stats-664.png" alt="Erfolge und Statistik bei 664 Pixeln Breite" width="220"> |
+
+Die Bilder zeigen die Oberfläche in der Version 1.24.1 (deutsch).
+
 ### Projektstruktur
 
 ```text
@@ -113,6 +123,7 @@ desktop/                Desktop-App für Linux, Windows und macOS: main.js, pack
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
 docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
 images/titelbild.jpg    Titelbild für README und Anleitungen (1200×675, 177 KB)
+screenshots/            Screenshots der Oberfläche (u. a. für die README)
 README.md               Diese README (Deutsch und English)
 CHANGELOG.md            Änderungsverlauf
 VERSION                 Aktuelle Version
@@ -271,6 +282,16 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 
 The full guide is available in 26 languages in `docs/`; the links are above under "Game guide".
 
+### Screenshots
+
+| Desktop (1440 × 900) | Mobile (390 × 844) |
+| --- | --- |
+| <img src="screenshots/v1.24.1-game-1440.png" alt="Game view with map, top bar, weather display and rover" width="420"> | <img src="screenshots/v1.24.1-game-390.png" alt="Game view on a phone" width="160"> |
+| <img src="screenshots/v1.24.1-event-1440.png" alt="Event card with two choices" width="420"> | <img src="screenshots/v1.24.1-event-390.png" alt="Event card on a phone" width="160"> |
+| <img src="screenshots/v1.24.1-stats-1440.png" alt="Achievements and statistics on the start page" width="420"> | <img src="screenshots/v1.24.1-stats-664.png" alt="Achievements and statistics at 664 pixels width" width="220"> |
+
+The screenshots show the interface in version 1.24.1 (German).
+
 ### Project structure
 
 ```text
@@ -297,6 +318,7 @@ js/lang/*.js            Language packs (26 languages, loaded one at a time on de
 docs/SPIELANLEITUNG.md  Game guide and documentation (German)
 docs/SPIELANLEITUNG.*.md Game guide in 25 more languages
 images/titelbild.jpg    Title image for README and guides (1200×675, 177 KB)
+screenshots/            Interface screenshots (e.g. for the README)
 README.md               This README (German and English)
 CHANGELOG.md            Change history
 VERSION                 Current version

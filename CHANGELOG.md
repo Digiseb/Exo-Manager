@@ -8,7 +8,9 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 ## [Unreleased]
 
-Noch keine Änderungen.
+### Dokumentation
+
+- Die README zeigt jetzt Screenshots der Oberfläche (Spielansicht, Ereigniskarte, Erfolge und Statistik) für Desktop und Handy in beiden Sprachfassungen. Die Bilder liegen in `screenshots/`.
 
 ## [1.24.1] – 2026-12-21
 
