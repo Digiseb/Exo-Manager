@@ -17,7 +17,7 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 
 ### Geändert
 
-- Anleitungen in allen 26 Sprachen (Abschnitte Steuerung und Ereignisse), README und Version aktualisiert.
+- Veröffentlichung auf einer Freebuff-Site mit zwei Adressen: Public (`main`) und Preview (`dev`). Die zweite Seite „Exo-Manager Dev“ entfällt; README und Anleitungen in allen 26 Sprachen (Abschnitte Steuerung und Ereignisse), Version aktualisiert.
 
 ## [1.27.0] – 2026-12-21
 
