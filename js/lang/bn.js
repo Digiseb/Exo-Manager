@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} লক করা আছে।",
     "Build {required} first to unlock {name}.": "{name} খুলতে আগে {required} তৈরি করুন।",
     "New building unlocked: {name}.": "নতুন ভবন খুলেছে: {name}।",
+    "Pan map left": "মানচিত্র বাঁদিকে সরান",
+    "Pan map right": "মানচিত্র ডানদিকে সরান",
+    "Pan map up": "মানচিত্র উপরে সরান",
+    "Pan map down": "মানচিত্র নিচে সরান",
+    "Colony map with 22 columns and 18 rows": "২২ কলাম ও ১৮ সারির উপনিবেশের মানচিত্র",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} ঘর · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "মানচিত্র দেখার চেয়ে বড়। টেনে সরান বা প্রান্তের তীর বোতাম দিয়ে একবারে এক ঘর করে সরান।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

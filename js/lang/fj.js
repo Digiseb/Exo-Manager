@@ -843,5 +843,12 @@
     "{name} is locked.": "E vakabula na {name}.",
     "Build {required} first to unlock {name}.": "Tara {required} taumada me dolavi {name}.",
     "New building unlocked: {name}.": "Sa dolavi e dua na vale vou: {name}.",
+    "Pan map left": "Vakadidike na map ki loma",
+    "Pan map right": "Vakadidike na map ki imata",
+    "Pan map up": "Vakadidike na map ki cake",
+    "Pan map down": "Vakadidike na map ki ra",
+    "Colony map with 22 columns and 18 rows": "Mapa ni koloni: 22 na kolomu kei 18 na laini",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} yavu · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "E levu cake na map mai na raica. Dregi se vakayagataka na arrow button ena veiyawaki me toso e dua na tile ena dua na gauna.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

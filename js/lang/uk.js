@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} заблоковано.",
     "Build {required} first to unlock {name}.": "Спочатку збудуйте {required}, щоб відкрити {name}.",
     "New building unlocked: {name}.": "Нову будівлю відкрито: {name}.",
+    "Pan map left": "Зсунути карту вліво",
+    "Pan map right": "Зсунути карту вправо",
+    "Pan map up": "Зсунути карту вгору",
+    "Pan map down": "Зсунути карту вниз",
+    "Colony map with 22 columns and 18 rows": "Карта колонії з 22 стовпців і 18 рядків",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} клітинок · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Карта більша за видиму область. Перетягуйте її або використовуйте кнопки зі стрілками по краях, щоб зсувати її на одну клітинку.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -232,6 +232,24 @@ button { font-family: inherit; }
 .map-zoom-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
 .map-zoom-btn:disabled { opacity: 0.4; cursor: default; }
 .map-zoom-btn.map-zoom-level { min-width: 52px; font-size: 10.5px; font-variant-numeric: tabular-nums; color: #ffe0b0; }
+/* Transparente Pfeilknöpfe an den Rändern: Karte um ein Feld verschieben */
+.map-pan-btn {
+  position: absolute; z-index: 4; display: grid; place-items: center;
+  width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: rgba(233, 241, 255, 0.62);
+  font: inherit; font-size: 12px; line-height: 1; cursor: pointer;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  opacity: 0.72; transition: opacity 0.15s, color 0.15s, background 0.15s;
+}
+.map-pan-btn:hover:not(:disabled) { opacity: 1; color: #fff; background: rgba(6, 11, 21, 0.35); }
+.map-pan-btn:active:not(:disabled) { background: rgba(255, 180, 84, 0.25); }
+.map-pan-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; opacity: 1; }
+.map-pan-btn:disabled { opacity: 0.14; cursor: default; }
+.map-pan-up { top: 36px; left: 50%; transform: translateX(-50%); }
+.map-pan-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.map-pan-left { left: 4px; top: 50%; transform: translateY(-50%); }
+.map-pan-right { right: 4px; top: 50%; transform: translateY(-50%); }
+.mobile-tutorial-slot { display: none; }
 .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(141, 226, 141, 0.16); }
 
 .hint-bar {
@@ -732,6 +750,8 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
   .map-zoom { right: 6px; bottom: 6px; }
   .map-zoom-btn { min-width: 32px; height: 32px; }
   .map-zoom-btn.map-zoom-level { min-width: 56px; }
+  .map-pan-btn { width: 36px; height: 36px; font-size: 14px; }
+  .map-pan-up { top: 46px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -1246,6 +1266,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .board-panel, .build-bar, .balance-panel, .sidebar { grid-column: 1 / -1; grid-row: auto; }
   .board-panel { order: 1; }
+  .mobile-tutorial-slot { display: block; margin-top: 8px; }
+  .mobile-tutorial-slot .tutorial-box { margin-top: 0; }
   .build-bar { order: 2; flex-wrap: wrap; }
   .balance-panel { order: 3; }
   .sidebar { order: 4; }

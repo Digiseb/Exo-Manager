@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} imefungwa.",
     "Build {required} first to unlock {name}.": "Jenga {required} kwanza ili kufungua {name}.",
     "New building unlocked: {name}.": "Jengo jipya limefunguliwa: {name}.",
+    "Pan map left": "Sogeza ramani kushoto",
+    "Pan map right": "Sogeza ramani kulia",
+    "Pan map up": "Sogeza ramani juu",
+    "Pan map down": "Sogeza ramani chini",
+    "Colony map with 22 columns and 18 rows": "Ramani ya koloni yenye safu 22 na mistari 18",
+    "{cols} × {rows} tiles · {atmosphere}": "Tile {cols} × {rows} · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Ramani ni kubwa kuliko mwonekano. Ivute au tumia vitufe vya mishale ukingoni kuisogeza kigae kimoja kwa wakati mmoja.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} مقفل.",
     "Build {required} first to unlock {name}.": "ابنِ {required} أولاً لفتح {name}.",
     "New building unlocked: {name}.": "مبنى جديد مفتوح: {name}.",
+    "Pan map left": "حرّك الخريطة إلى اليسار",
+    "Pan map right": "حرّك الخريطة إلى اليمين",
+    "Pan map up": "حرّك الخريطة إلى الأعلى",
+    "Pan map down": "حرّك الخريطة إلى الأسفل",
+    "Colony map with 22 columns and 18 rows": "خريطة المستعمرة بـ 22 عمودًا و18 صفًا",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} خانة · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "الخريطة أكبر من العرض. اسحبها أو استخدم أزرار الأسهم على الحافة لتحريكها خانة واحدة في كل مرة.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

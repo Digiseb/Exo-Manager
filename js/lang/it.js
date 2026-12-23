@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} è bloccato.",
     "Build {required} first to unlock {name}.": "Costruisci prima {required} per sbloccare {name}.",
     "New building unlocked: {name}.": "Nuovo edificio sbloccato: {name}.",
+    "Pan map left": "Sposta la mappa a sinistra",
+    "Pan map right": "Sposta la mappa a destra",
+    "Pan map up": "Sposta la mappa in alto",
+    "Pan map down": "Sposta la mappa in basso",
+    "Colony map with 22 columns and 18 rows": "Mappa della colonia con 22 colonne e 18 righe",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} caselle · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "La mappa è più grande della vista. Trascinala o usa i pulsanti freccia sul bordo per spostarla di una casella alla volta.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

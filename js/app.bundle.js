@@ -250,9 +250,10 @@ const value = params[name];
 return value === undefined || value === null ? match : String(value);
 });
 }
-const COLS = 16;
-const ROWS = 12;
-const BASE_TILE = Object.freeze({ x: 8, y: 6 });
+const COLS = 22;
+const ROWS = 18;
+const MAP_OFFSET = Object.freeze({ x: Math.floor((COLS - 16) / 2), y: Math.floor((ROWS - 12) / 2) });
+const BASE_TILE = Object.freeze({ x: 8 + MAP_OFFSET.x, y: 6 + MAP_OFFSET.y });
 const BASE_CAPACITY = 50;
 const BASE_ENERGY = 20;
 const GAME_MODES = Object.freeze({
@@ -570,7 +571,12 @@ n.variant = hash2(nx + 7, ny + 11, (seed ^ 0x7777) >>> 0);
 }
 }
 }
-const forced = (level && level.startTerrain) || {};
+const forced = {};
+const forcedRaw = (level && level.startTerrain) || {};
+Object.keys(forcedRaw).forEach((key) => {
+const parts = key.split(',');
+forced[tileKey(Number(parts[0]) + MAP_OFFSET.x, Number(parts[1]) + MAP_OFFSET.y)] = forcedRaw[key];
+});
 Object.keys(forced).forEach((key) => {
 const parts = key.split(',');
 const x = Number(parts[0]), y = Number(parts[1]);
@@ -583,9 +589,15 @@ if (spec.kind) tile.variant = hash2(x + 3, y + 5, (seed ^ 0x7777) >>> 0);
 });
 const forcedBase = forced;
 const startCoords = {};
-((level && level.startBuildings) || []).forEach((b) => { startCoords[tileKey(b.x, b.y)] = true; });
+((level && level.startBuildings) || []).forEach((b) => { startCoords[tileKey(b.x + MAP_OFFSET.x, b.y + MAP_OFFSET.y)] = true; });
 const depositTerrains = { ore: ['basalt', 'regolith'], silicon: ['sand', 'regolith'], ice: ['basalt', 'regolith'] };
-const targets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
+const areaScale = Math.max(1, (COLS * ROWS) / 192);
+const baseTargets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
+const targets = {
+ore: Math.ceil(baseTargets.ore * areaScale),
+silicon: Math.ceil(baseTargets.silicon * areaScale),
+ice: Math.ceil(baseTargets.ice * areaScale),
+};
 const nearWanted = Object.assign({ ore: 1, silicon: 1, ice: 1 }, (planet && planet.nearDeposits) || {});
 const depositSeed = (seed ^ 0x0d0e5a11) >>> 0;
 const depositTypes = planetWater(planet) === 'ice' ? ['ore', 'silicon', 'ice'] : ['ore', 'silicon'];
@@ -641,14 +653,15 @@ near.push({ x: x, y: y, r: hash2(x + 13, y + 41, depositSeed + salt) });
 near.sort((a, b) => a.r - b.r);
 for (let i = 0; i < near.length && nearHave < nearWanted[type] && need() > 0; i += 1) placeAt(near[i].x, near[i].y, false);
 }
+const secCols = Math.ceil(COLS / 4), secRows = Math.ceil(ROWS / 4);
 const sectors = [];
-for (let sy = 0; sy < 3; sy += 1) {
-for (let sx = 0; sx < 4; sx += 1) sectors.push({ sx: sx, sy: sy, r: hash2(sx * 5 + 1, sy * 7 + 3, depositSeed + salt + 311) });
+for (let sy = 0; sy < secRows; sy += 1) {
+for (let sx = 0; sx < secCols; sx += 1) sectors.push({ sx: sx, sy: sy, r: hash2(sx * 5 + 1, sy * 7 + 3, depositSeed + salt + 311) });
 }
 const sectorCount = (sec) => {
 let n = 0;
-for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
-for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+for (let y = sec.sy * 4; y < Math.min(ROWS, sec.sy * 4 + 4); y += 1) {
+for (let x = sec.sx * 4; x < Math.min(COLS, sec.sx * 4 + 4); x += 1) {
 if (tiles[y * COLS + x].deposit === type) n += 1;
 }
 }
@@ -664,8 +677,8 @@ for (let oi = 0; oi < order.length && !placed; oi += 1) {
 const sec = order[oi];
 if (sectorCount(sec) > fewest) break;
 const cands = [];
-for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
-for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+for (let y = sec.sy * 4; y < Math.min(ROWS, sec.sy * 4 + 4); y += 1) {
+for (let x = sec.sx * 4; x < Math.min(COLS, sec.sx * 4 + 4); x += 1) {
 if (!isFreeTile(x, y) || !spacingOk(x, y, 2)) continue;
 const tile = tiles[y * COLS + x];
 const fits = depositTerrains[type].indexOf(tile.kind) !== -1 ? 1 : 0;
@@ -753,12 +766,13 @@ const waterSource = planetWater(planet);
 (level.startBuildings || []).forEach((b) => {
 if (b.type === 'fence') return;
 let type = b.type;
+const bx = b.x + MAP_OFFSET.x, by = b.y + MAP_OFFSET.y;
 if (type === 'iceDrill' && waterSource !== 'ice') type = waterSource === 'pond' ? 'pondPump' : 'wellPump';
 if (type === 'pondPump') {
-const t = state.terrain[b.y * COLS + b.x];
+const t = state.terrain[by * COLS + bx];
 if (t) { t.kind = 'pond'; t.deposit = null; }
 }
-state.buildings.push({ id: state.nextBuildingId, type: type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
+state.buildings.push({ id: state.nextBuildingId, type: type, x: bx, y: by, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
 state.nextBuildingId += 1;
 if (state.built.indexOf(type) === -1) state.built.push(type);
 });
@@ -1174,6 +1188,38 @@ placed += 1;
 }
 return placed;
 }
+function migrateMapSize(state) {
+const oldBase = state.base && Number.isInteger(state.base.x) && Number.isInteger(state.base.y) ? state.base : { x: 8, y: 6 };
+const dx = BASE_TILE.x - oldBase.x, dy = BASE_TILE.y - oldBase.y;
+const shift = (p) => {
+if (!p || !Number.isInteger(p.x) || !Number.isInteger(p.y)) return;
+p.x += dx; p.y += dy;
+};
+state.terrain = generateTerrain(state.seed, getLevel(state), getPlanet(state.planetId));
+state.base = { x: BASE_TILE.x, y: BASE_TILE.y };
+state.cols = COLS;
+state.rows = ROWS;
+(state.buildings || []).forEach(shift);
+if (state.networks) {
+(state.networks.link || []).forEach(shift);
+(state.networks.fence || []).forEach(shift);
+}
+(state.buildings || []).forEach((b) => {
+const rule = BUILDING_RULES[b.type];
+const tile = tileAt(state, b.x, b.y);
+if (!rule || !tile) return;
+if (rule.needsWaterSource === 'pond') tile.kind = 'pond';
+else if (tile.kind === 'crater' || tile.kind === 'pond' || rule.terrain.indexOf(tile.kind) === -1) tile.kind = rule.terrain[0];
+if (rule.deposit) tile.deposit = rule.deposit;
+});
+if (state.networks) {
+(state.networks.link || []).concat(state.networks.fence || []).forEach((t) => {
+const tile = tileAt(state, t.x, t.y);
+if (tile && (tile.kind === 'crater' || tile.kind === 'pond')) tile.kind = 'regolith';
+});
+}
+return state;
+}
 function migrateState(state) {
 if (!state || typeof state !== 'object') return state;
 const nets = state.networks;
@@ -1257,6 +1303,7 @@ if (Array.isArray(state.buildings)) {
 state.buildings.forEach((b) => { if (b && toolDef(b.type) && state.built.indexOf(b.type) === -1) state.built.push(b.type); });
 }
 if (state.networks && Array.isArray(state.networks.fence) && state.networks.fence.length && state.built.indexOf('fence') === -1) state.built.push('fence');
+if (state.cols !== COLS || state.rows !== ROWS) migrateMapSize(state);
 return state;
 }
 function ensureStartConnected(state) {
@@ -2610,7 +2657,7 @@ return { tone: 'warn', text: tr('{name} built – the fence is not closed!', { n
 return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
 }
 return {
-COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
 GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
 RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
 planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
@@ -2638,9 +2685,15 @@ function tr(text) {
 const i18n = root && root.Exo && root.Exo.i18n;
 return i18n && typeof i18n.t === 'function' ? i18n.t(text) : String(text);
 }
-const W = 960;
-const H = 720;
+const VIEW_W = 960;
+const VIEW_H = 720;
+const MAP_COLS = 22;
+const MAP_ROWS = 18;
 const CELL = 60;
+const W = MAP_COLS * CELL;
+const H = MAP_ROWS * CELL;
+const HOME_PAN_X = (W - VIEW_W) / 2;
+const HOME_PAN_Y = (H - VIEW_H) / 2;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 3;
 const TERRAIN_MAX_RES = 3;
@@ -4644,8 +4697,8 @@ let terrainLayer = null;
 let terrainDirty = true;
 const particles = [];
 let zoom = 1;
-let panX = 0;
-let panY = 0;
+let panX = HOME_PAN_X;
+let panY = HOME_PAN_Y;
 function burst(tileX, tileY, color, count) {
 if (prefersReducedMotion() || typeof document === 'undefined') return;
 const cx = tileX * CELL + CELL / 2, cy = tileY * CELL + CELL / 2;
@@ -4686,10 +4739,10 @@ ctx.restore();
 return alive;
 }
 function syncDpr() {
-const cssScale = canvas.clientWidth ? canvas.clientWidth / W : 1;
+const cssScale = canvas.clientWidth ? canvas.clientWidth / VIEW_W : 1;
 const next = clamp(Math.max(window.devicePixelRatio || 1, cssScale), 1, 2.5);
-const targetW = Math.round(W * next);
-const targetH = Math.round(H * next);
+const targetW = Math.round(VIEW_W * next);
+const targetH = Math.round(VIEW_H * next);
 if (next !== dpr || canvas.width !== targetW || canvas.height !== targetH) {
 dpr = next;
 canvas.width = targetW;
@@ -4726,7 +4779,7 @@ const selected = view ? view.selected : null;
 const env = environmentFor(state, now);
 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 ctx.globalAlpha = 1;
-ctx.clearRect(0, 0, W, H);
+ctx.clearRect(0, 0, VIEW_W, VIEW_H);
 ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, -panX * dpr * zoom, -panY * dpr * zoom);
 ctx.drawImage(terrainLayer, 0, 0, W, H);
 const world = view ? view.world : null;
@@ -4819,8 +4872,8 @@ return { fast: animating, ambient: ambientOn, env: env };
 function screenToWorld(clientX, clientY) {
 const rect = canvas.getBoundingClientRect();
 if (rect.width <= 0 || rect.height <= 0) return null;
-const sx = ((clientX - rect.left) / rect.width) * W;
-const sy = ((clientY - rect.top) / rect.height) * H;
+const sx = ((clientX - rect.left) / rect.width) * VIEW_W;
+const sy = ((clientY - rect.top) / rect.height) * VIEW_H;
 return { x: panX + sx / zoom, y: panY + sy / zoom, sx: sx, sy: sy };
 }
 function getTileAtPoint(clientX, clientY) {
@@ -4832,13 +4885,13 @@ if (x < 0 || y < 0 || x >= W / CELL || y >= H / CELL) return null;
 return { x, y };
 }
 function clampPan() {
-panX = clamp(panX, 0, Math.max(0, W - W / zoom));
-panY = clamp(panY, 0, Math.max(0, H - H / zoom));
+panX = clamp(panX, 0, Math.max(0, W - VIEW_W / zoom));
+panY = clamp(panY, 0, Math.max(0, H - VIEW_H / zoom));
 }
 function setZoom(nextZoom, anchorClientX, anchorClientY) {
 const z = clamp(Number(nextZoom) || 1, MIN_ZOOM, MAX_ZOOM);
 if (Math.abs(z - zoom) < 0.0001) return zoom;
-let ax = W / 2, ay = H / 2;
+let ax = VIEW_W / 2, ay = VIEW_H / 2;
 if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number') {
 const p = screenToWorld(anchorClientX, anchorClientY);
 if (p) { ax = p.sx; ay = p.sy; }
@@ -4856,20 +4909,43 @@ function zoomBy(factor, anchorClientX, anchorClientY) {
 return setZoom(zoom * (Number(factor) || 1), anchorClientX, anchorClientY);
 }
 function panByScreen(dx, dy) {
-if (zoom <= MIN_ZOOM) return;
 panX -= (Number(dx) || 0) / zoom;
 panY -= (Number(dy) || 0) / zoom;
 clampPan();
 }
+function panByTiles(dx, dy) {
+panX += (Number(dx) || 0) * CELL;
+panY += (Number(dy) || 0) * CELL;
+clampPan();
+}
+function ensureTileVisible(tileX, tileY) {
+if (!Number.isInteger(tileX) || !Number.isInteger(tileY)) return false;
+const beforeX = panX, beforeY = panY;
+const visW = VIEW_W / zoom, visH = VIEW_H / zoom;
+const left = tileX * CELL, top = tileY * CELL;
+if (left < panX) panX = left;
+else if (left + CELL > panX + visW) panX = left + CELL - visW;
+if (top < panY) panY = top;
+else if (top + CELL > panY + visH) panY = top + CELL - visH;
+clampPan();
+return Math.abs(panX - beforeX) > 0.01 || Math.abs(panY - beforeY) > 0.01;
+}
 function resetView() {
-if (zoom === 1 && panX === 0 && panY === 0) return;
+if (zoom === 1 && panX === HOME_PAN_X && panY === HOME_PAN_Y) return;
 zoom = 1;
-panX = 0;
-panY = 0;
+panX = HOME_PAN_X;
+panY = HOME_PAN_Y;
 terrainDirty = true;
 }
 function getView() {
-return { zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM };
+const maxPanX = Math.max(0, W - VIEW_W / zoom);
+const maxPanY = Math.max(0, H - VIEW_H / zoom);
+return {
+zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM,
+canPanLeft: panX > 0.5, canPanRight: panX < maxPanX - 0.5,
+canPanUp: panY > 0.5, canPanDown: panY < maxPanY - 0.5,
+tile: CELL, cols: MAP_COLS, rows: MAP_ROWS,
+};
 }
 syncDpr();
 return {
@@ -4881,10 +4957,14 @@ getTileAtPoint,
 setZoom,
 zoomBy,
 panByScreen,
+panByTiles,
+ensureTileVisible,
 resetView,
 getView,
 width: W,
 height: H,
+visibleWidth: VIEW_W,
+visibleHeight: VIEW_H,
 cell: CELL,
 };
 }
@@ -6740,6 +6820,20 @@ $('brand-sub').textContent = parts.join(' · ');
 document.title = (state.colonyName ? state.colonyName + ' · ' : '') + 'Exo-Manager';
 syncLanguageSelects();
 }
+let tutorialHomeParent = null;
+let tutorialHomeNext = null;
+function syncTutorialPlacement() {
+const box = el.tutorialBox;
+const slot = el.mobileTutorialSlot;
+if (!box || !slot) return;
+if (!tutorialHomeParent) { tutorialHomeParent = box.parentNode; tutorialHomeNext = box.nextSibling; }
+const isMobile = window.matchMedia('(max-width: 980px)').matches;
+if (isMobile) {
+if (box.parentNode !== slot) slot.appendChild(box);
+} else if (box.parentNode !== tutorialHomeParent) {
+tutorialHomeParent.insertBefore(box, tutorialHomeNext);
+}
+}
 function autoSave() {
 if (mp && mp.inGame) return;
 if (state && state.phase === 'playing') P.setAutosave(state);
@@ -6777,7 +6871,7 @@ updateUI();
 fitCanvas();
 const level = L.getLevel(state);
 const planet = L.getPlanet(state.planetId);
-$('board-sub').textContent = tr('16 × 12 tiles · {atmosphere}', { atmosphere: tr(state.atmosphereText || planet.atmosphereText) });
+$('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planet.atmosphereText) });
 if (level.tutorial) {
 const info = L.tutorialInfo(state);
 setHint('info', tr('Welcome to the tutorial "{name}".', { name: tr(level.name) }), info.active ? tr(info.active.title) + ' ' + tr(info.active.hint) : tr('Follow the steps in the sidebar.'));
@@ -7757,7 +7851,7 @@ $('mission-eyebrow').textContent = state.mode === 'sandbox' ? tr('Free play · S
 $('mission-name').textContent = tr(level.name);
 $('mission-intro').textContent = tr(level.intro);
 const planetNow = L.getPlanet(state.planetId);
-$('board-sub').textContent = tr('16 × 12 tiles · {atmosphere}', { atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
+$('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
 $('goal-current').textContent = pop.total;
 $('goal-target').textContent = level.target;
 const goalPct = Math.min(100, pop.total / level.target * 100);
@@ -8007,6 +8101,16 @@ const view = renderer.getView();
 if (el.zoomReset) el.zoomReset.textContent = Math.round(view.zoom * 100) + ' %';
 if (el.zoomOut) el.zoomOut.disabled = view.zoom <= view.minZoom + 0.0001;
 if (el.zoomIn) el.zoomIn.disabled = view.zoom >= view.maxZoom - 0.0001;
+if (el.panLeft) el.panLeft.disabled = !view.canPanLeft;
+if (el.panRight) el.panRight.disabled = !view.canPanRight;
+if (el.panUp) el.panUp.disabled = !view.canPanUp;
+if (el.panDown) el.panDown.disabled = !view.canPanDown;
+}
+function panMapByTiles(dx, dy) {
+if (!renderer) return;
+renderer.panByTiles(dx, dy);
+updateZoomUI();
+scheduleDraw();
 }
 function zoomMap(factor) {
 if (!renderer) return;
@@ -8116,6 +8220,11 @@ el.mapAnnouncer = $('map-announcer');
 el.zoomIn = $('zoom-in');
 el.zoomOut = $('zoom-out');
 el.zoomReset = $('zoom-reset');
+el.panUp = $('pan-up');
+el.panDown = $('pan-down');
+el.panLeft = $('pan-left');
+el.panRight = $('pan-right');
+el.mobileTutorialSlot = $('mobile-tutorial-slot');
 el.overlay = $('end-overlay');
 el.dialog = el.overlay.querySelector('.end-dialog');
 el.openGuide = $('open-guide');
@@ -8457,6 +8566,7 @@ onSelectTool: selectTool,
 onSelectCategory: function (cat) { selectCategory(cat, true); },
 onHoverChange: function (tile) {
 hover = (state && state.phase === 'playing') ? tile : null;
+if (renderer && hover && renderer.ensureTileVisible(hover.x, hover.y)) updateZoomUI();
 refreshHoverValid();
 updateReadout();
 scheduleDraw();
@@ -8489,7 +8599,15 @@ getZoom: function () { return renderer ? renderer.getView().zoom : 1; },
 if (el.zoomIn) el.zoomIn.addEventListener('click', function () { zoomMap(1.25); });
 if (el.zoomOut) el.zoomOut.addEventListener('click', function () { zoomMap(0.8); });
 if (el.zoomReset) el.zoomReset.addEventListener('click', resetMapZoom);
+if (el.panLeft) el.panLeft.addEventListener('click', function () { panMapByTiles(-1, 0); });
+if (el.panRight) el.panRight.addEventListener('click', function () { panMapByTiles(1, 0); });
+if (el.panUp) el.panUp.addEventListener('click', function () { panMapByTiles(0, -1); });
+if (el.panDown) el.panDown.addEventListener('click', function () { panMapByTiles(0, 1); });
 updateZoomUI();
+syncTutorialPlacement();
+var mobileQuery = window.matchMedia('(max-width: 980px)');
+if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncTutorialPlacement);
+else if (mobileQuery.addListener) mobileQuery.addListener(syncTutorialPlacement);
 window.addEventListener('resize', function () { fitCanvas(); scheduleDraw(); });
 if (typeof ResizeObserver !== 'undefined') {
 const ro = new ResizeObserver(function () { fitCanvas(); scheduleDraw(); });
@@ -8501,6 +8619,7 @@ getForecast: function () { return L.forecast(state); },
 getSelectedTool: function () { return selectedTool; },
 getView: function () { return renderer ? renderer.getView() : null; },
 zoomBy: zoomMap,
+panByTiles: panMapByTiles,
 setZoom: function (value) { if (renderer) { renderer.setZoom(value); updateZoomUI(); scheduleDraw(); } },
 resetZoom: resetMapZoom,
 getSelectedBuilding: function () { const b = findSelectedBuilding(); return b ? b.id : null; },

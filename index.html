@@ -405,7 +405,7 @@
         <div class="board-head">
           <div class="board-title">
             <span class="eyebrow" data-i18n="Surface map">Surface map</span>
-            <span class="board-sub" id="board-sub">16 × 12 tiles · thin atmosphere</span>
+            <span class="board-sub" id="board-sub">22 × 18 tiles · view 16 × 12 · thin atmosphere</span>
           </div>
           <div class="terrain-legend" aria-hidden="true">
             <span><i class="dot d-basalt"></i><span data-i18n="Rock">Rock</span></span>
@@ -424,7 +424,7 @@
         </div>
         <div class="board-stage" id="board-stage">
           <div class="canvas-shell" id="canvas-shell">
-            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 16 columns and 12 rows" data-i18n-aria-label="Colony map with 16 columns and 12 rows" aria-describedby="map-help map-zoom-help" aria-keyshortcuts="M"></canvas>
+            <canvas id="map" width="960" height="720" tabindex="0" role="application" aria-label="Colony map with 22 columns and 18 rows" data-i18n-aria-label="Colony map with 22 columns and 18 rows" aria-describedby="map-help map-zoom-help map-pan-help" aria-keyshortcuts="M"></canvas>
             <div class="map-tag map-tag-left"><span class="live-dot"></span><span id="sector-label" data-i18n="Sector 7G · Surface">Sector 7G · Surface</span></div>
             <div class="map-tag map-tag-weather" id="weather-label"></div>
             <div class="map-tag map-tag-right" id="tile-readout" role="status" aria-live="off" aria-atomic="true">Field —</div>
@@ -433,10 +433,16 @@
               <button type="button" class="map-zoom-btn map-zoom-level" id="zoom-reset" title="Reset zoom" data-i18n-title="Reset zoom" aria-label="Reset zoom" data-i18n-aria-label="Reset zoom">100 %</button>
               <button type="button" class="map-zoom-btn" id="zoom-in" title="Zoom in" data-i18n-title="Zoom in" aria-label="Zoom in" data-i18n-aria-label="Zoom in">+</button>
             </div>
+            <button type="button" class="map-pan-btn map-pan-up" id="pan-up" title="Pan map up" data-i18n-title="Pan map up" aria-label="Pan map up" data-i18n-aria-label="Pan map up"><span aria-hidden="true">▲</span></button>
+            <button type="button" class="map-pan-btn map-pan-down" id="pan-down" title="Pan map down" data-i18n-title="Pan map down" aria-label="Pan map down" data-i18n-aria-label="Pan map down"><span aria-hidden="true">▼</span></button>
+            <button type="button" class="map-pan-btn map-pan-left" id="pan-left" title="Pan map left" data-i18n-title="Pan map left" aria-label="Pan map left" data-i18n-aria-label="Pan map left"><span aria-hidden="true">◀</span></button>
+            <button type="button" class="map-pan-btn map-pan-right" id="pan-right" title="Pan map right" data-i18n-title="Pan map right" aria-label="Pan map right" data-i18n-aria-label="Pan map right"><span aria-hidden="true">▶</span></button>
           </div>
         </div>
+        <div class="mobile-tutorial-slot" id="mobile-tutorial-slot"></div>
                   <p class="sr-only" id="map-help" data-i18n="Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.">Map: use the arrow keys to move the cursor. Press Enter or Space to build or select a tile. Press M or use the Go to map button to return to the map.</p>
           <p class="sr-only" id="map-zoom-help" data-i18n="Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.">Map zoom: use the mouse wheel, a pinch gesture, or the + and − keys to zoom. Drag the map to pan. Press 0 to reset the zoom.</p>
+          <p class="sr-only" id="map-pan-help" data-i18n="The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.">The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.</p>
         <p class="sr-only" id="map-announcer" role="status" aria-live="polite" aria-atomic="true"></p>
         <div class="hint-bar" id="hint-bar" data-tone="info" role="status" aria-live="polite">
           <span class="hint-icon"><svg class="icon" viewBox="0 0 24 24"><use id="hint-icon" href="#i-info"/></svg></span>

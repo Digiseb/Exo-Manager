@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} ist gesperrt.",
     "Build {required} first to unlock {name}.": "Baue zuerst {required}, um {name} freizuschalten.",
     "New building unlocked: {name}.": "Neues Gebäude freigeschaltet: {name}.",
+    "Pan map left": "Karte nach links schieben",
+    "Pan map right": "Karte nach rechts schieben",
+    "Pan map up": "Karte nach oben schieben",
+    "Pan map down": "Karte nach unten schieben",
+    "Colony map with 22 columns and 18 rows": "Karte der Kolonie mit 22 Spalten und 18 Reihen",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} Felder · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Die Karte ist größer als der Ausschnitt. Ziehe sie oder nutze die Pfeilknöpfe am Rand, um sie Feld für Feld zu verschieben.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

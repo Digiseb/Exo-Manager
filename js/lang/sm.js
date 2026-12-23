@@ -843,5 +843,12 @@
     "{name} is locked.": "Ua loka le {name}.",
     "Build {required} first to unlock {name}.": "Fau {required} muamua e tatala ai {name}.",
     "New building unlocked: {name}.": "Ua tatala se fale fou: {name}.",
+    "Pan map left": "Fa'ase'e le fa'afanua i le agavale",
+    "Pan map right": "Fa'ase'e le fa'afanua i le taumatau",
+    "Pan map up": "Fa'ase'e le fa'afanua i luga",
+    "Pan map down": "Fa'ase'e le fa'afanua i lalo",
+    "Colony map with 22 columns and 18 rows": "Fa'afanua o le koloni ma 22 koluma ma 18 laina",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} fasi · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "E lapo'a le fa'afanua i le va'aiga. Toso pe fa'aaoga pito fa'ailoga i le pito e fa'ase'e ai le tasi fasi i le taimi.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

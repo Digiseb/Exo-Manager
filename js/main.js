@@ -1002,6 +1002,23 @@
     syncLanguageSelects();
   }
 
+  // Auf schmalen Bildschirmen steht der Tutorial-Assistent direkt unter der Karte
+  // (zwischen Karte und Baumenü), auf großen Bildschirmen bleibt er in der Seitenleiste.
+  let tutorialHomeParent = null;
+  let tutorialHomeNext = null;
+  function syncTutorialPlacement() {
+    const box = el.tutorialBox;
+    const slot = el.mobileTutorialSlot;
+    if (!box || !slot) return;
+    if (!tutorialHomeParent) { tutorialHomeParent = box.parentNode; tutorialHomeNext = box.nextSibling; }
+    const isMobile = window.matchMedia('(max-width: 980px)').matches;
+    if (isMobile) {
+      if (box.parentNode !== slot) slot.appendChild(box);
+    } else if (box.parentNode !== tutorialHomeParent) {
+      tutorialHomeParent.insertBefore(box, tutorialHomeNext);
+    }
+  }
+
   function autoSave() {
     // Im Multiplayer speichert der Server; auf der Startseite erscheint das Spiel nicht als Einzelspieler-Stand.
     if (mp && mp.inGame) return;
@@ -1041,7 +1058,7 @@
     fitCanvas();
     const level = L.getLevel(state);
     const planet = L.getPlanet(state.planetId);
-    $('board-sub').textContent = tr('16 × 12 tiles · {atmosphere}', { atmosphere: tr(state.atmosphereText || planet.atmosphereText) });
+    $('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planet.atmosphereText) });
     if (level.tutorial) {
       const info = L.tutorialInfo(state);
       setHint('info', tr('Welcome to the tutorial "{name}".', { name: tr(level.name) }), info.active ? tr(info.active.title) + ' ' + tr(info.active.hint) : tr('Follow the steps in the sidebar.'));
@@ -2123,7 +2140,7 @@
     $('mission-name').textContent = tr(level.name);
     $('mission-intro').textContent = tr(level.intro);
     const planetNow = L.getPlanet(state.planetId);
-    $('board-sub').textContent = tr('16 × 12 tiles · {atmosphere}', { atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
+    $('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
     $('goal-current').textContent = pop.total;
     $('goal-target').textContent = level.target;
     const goalPct = Math.min(100, pop.total / level.target * 100);
@@ -2402,6 +2419,18 @@
     if (el.zoomReset) el.zoomReset.textContent = Math.round(view.zoom * 100) + ' %';
     if (el.zoomOut) el.zoomOut.disabled = view.zoom <= view.minZoom + 0.0001;
     if (el.zoomIn) el.zoomIn.disabled = view.zoom >= view.maxZoom - 0.0001;
+    if (el.panLeft) el.panLeft.disabled = !view.canPanLeft;
+    if (el.panRight) el.panRight.disabled = !view.canPanRight;
+    if (el.panUp) el.panUp.disabled = !view.canPanUp;
+    if (el.panDown) el.panDown.disabled = !view.canPanDown;
+  }
+
+  // Karte um ganze Felder verschieben (Pfeilknöpfe an den Rändern).
+  function panMapByTiles(dx, dy) {
+    if (!renderer) return;
+    renderer.panByTiles(dx, dy);
+    updateZoomUI();
+    scheduleDraw();
   }
 
   function zoomMap(factor) {
@@ -2527,6 +2556,11 @@
     el.zoomIn = $('zoom-in');
     el.zoomOut = $('zoom-out');
     el.zoomReset = $('zoom-reset');
+    el.panUp = $('pan-up');
+    el.panDown = $('pan-down');
+    el.panLeft = $('pan-left');
+    el.panRight = $('pan-right');
+    el.mobileTutorialSlot = $('mobile-tutorial-slot');
     el.overlay = $('end-overlay');
     el.dialog = el.overlay.querySelector('.end-dialog');
     el.openGuide = $('open-guide');
@@ -2899,6 +2933,8 @@
       onSelectCategory: function (cat) { selectCategory(cat, true); },
       onHoverChange: function (tile) {
         hover = (state && state.phase === 'playing') ? tile : null;
+        // Tastatur-Cursor: Ausschnitt folgt dem Feld, wenn es außerhalb liegt.
+        if (renderer && hover && renderer.ensureTileVisible(hover.x, hover.y)) updateZoomUI();
         refreshHoverValid();
         updateReadout();
         scheduleDraw();
@@ -2931,7 +2967,17 @@
     if (el.zoomIn) el.zoomIn.addEventListener('click', function () { zoomMap(1.25); });
     if (el.zoomOut) el.zoomOut.addEventListener('click', function () { zoomMap(0.8); });
     if (el.zoomReset) el.zoomReset.addEventListener('click', resetMapZoom);
+    if (el.panLeft) el.panLeft.addEventListener('click', function () { panMapByTiles(-1, 0); });
+    if (el.panRight) el.panRight.addEventListener('click', function () { panMapByTiles(1, 0); });
+    if (el.panUp) el.panUp.addEventListener('click', function () { panMapByTiles(0, -1); });
+    if (el.panDown) el.panDown.addEventListener('click', function () { panMapByTiles(0, 1); });
     updateZoomUI();
+
+    // Tutorial-Assistent auf schmalen Bildschirmen direkt unter die Karte holen.
+    syncTutorialPlacement();
+    var mobileQuery = window.matchMedia('(max-width: 980px)');
+    if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncTutorialPlacement);
+    else if (mobileQuery.addListener) mobileQuery.addListener(syncTutorialPlacement);
 
     window.addEventListener('resize', function () { fitCanvas(); scheduleDraw(); });
     if (typeof ResizeObserver !== 'undefined') {
@@ -2946,6 +2992,7 @@
       getSelectedTool: function () { return selectedTool; },
       getView: function () { return renderer ? renderer.getView() : null; },
       zoomBy: zoomMap,
+      panByTiles: panMapByTiles,
       setZoom: function (value) { if (renderer) { renderer.setZoom(value); updateZoomUI(); scheduleDraw(); } },
       resetZoom: resetMapZoom,
       getSelectedBuilding: function () { const b = findSelectedBuilding(); return b ? b.id : null; },

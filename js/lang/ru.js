@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} закрыто.",
     "Build {required} first to unlock {name}.": "Сначала постройте {required}, чтобы открыть {name}.",
     "New building unlocked: {name}.": "Новое здание открыто: {name}.",
+    "Pan map left": "Сдвинуть карту влево",
+    "Pan map right": "Сдвинуть карту вправо",
+    "Pan map up": "Сдвинуть карту вверх",
+    "Pan map down": "Сдвинуть карту вниз",
+    "Colony map with 22 columns and 18 rows": "Карта колонии: 22 столбцов и 18 строк",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} клеток · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Карта больше видимой области. Перетаскивайте её или используйте кнопки со стрелками по краям, чтобы сдвигать её на одну клетку.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

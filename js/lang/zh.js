@@ -843,5 +843,12 @@
     "{name} is locked.": "{name}未解锁。",
     "Build {required} first to unlock {name}.": "先建造{required}以解锁{name}。",
     "New building unlocked: {name}.": "新建筑已解锁：{name}。",
+    "Pan map left": "向左移动地图",
+    "Pan map right": "向右移动地图",
+    "Pan map up": "向上移动地图",
+    "Pan map down": "向下移动地图",
+    "Colony map with 22 columns and 18 rows": "殖民地地图（22 列 18 行）",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} 地块 · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "地图比画面大。拖动地图，或使用边缘的箭头按钮每次移动一格。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

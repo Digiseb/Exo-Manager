@@ -21,9 +21,18 @@
     return i18n && typeof i18n.t === 'function' ? i18n.t(text) : String(text);
   }
 
-  const W = 960;
-  const H = 720;
+  // Sichtbarer Ausschnitt bei 100 %: 16 × 12 Felder (960 × 720). Die Karte selbst ist
+  // 22 × 18 Felder groß (je 3 Felder zusätzlich an jeder Seite), damit man wandern muss.
+  const VIEW_W = 960;
+  const VIEW_H = 720;
+  const MAP_COLS = 22;
+  const MAP_ROWS = 18;
   const CELL = 60;
+  const W = MAP_COLS * CELL;
+  const H = MAP_ROWS * CELL;
+  // Startausschnitt bei 100 %: mittig, die Basis liegt wie gewohnt in der Mitte.
+  const HOME_PAN_X = (W - VIEW_W) / 2;
+  const HOME_PAN_Y = (H - VIEW_H) / 2;
   const MIN_ZOOM = 1;
   const MAX_ZOOM = 3;
   const TERRAIN_MAX_RES = 3;
@@ -2341,11 +2350,11 @@
     let terrainDirty = true;
     const particles = [];
 
-    // Kartenausschnitt: zoom = Vergrößerung (1 = ganze Karte), panX/panY = linke obere
+    // Kartenausschnitt: zoom = Vergrößerung (1 = 100 %), panX/panY = linke obere
     // Ecke des sichtbaren Ausschnitts in Weltkoordinaten (0..W bzw. 0..H).
     let zoom = 1;
-    let panX = 0;
-    let panY = 0;
+    let panX = HOME_PAN_X;
+    let panY = HOME_PAN_Y;
 
     // Kleiner Funkenregen an einem Feld (z. B. nach dem Bau).
     function burst(tileX, tileY, color, count) {
@@ -2393,10 +2402,10 @@
     function syncDpr() {
       // Auf großen Displays ist die Karte per CSS breiter als 960 px. Dann die Zeichenauflösung
       // mitwachsen lassen, damit die Karte auch im Vollbild scharf bleibt.
-      const cssScale = canvas.clientWidth ? canvas.clientWidth / W : 1;
+      const cssScale = canvas.clientWidth ? canvas.clientWidth / VIEW_W : 1;
       const next = clamp(Math.max(window.devicePixelRatio || 1, cssScale), 1, 2.5);
-      const targetW = Math.round(W * next);
-      const targetH = Math.round(H * next);
+      const targetW = Math.round(VIEW_W * next);
+      const targetH = Math.round(VIEW_H * next);
       if (next !== dpr || canvas.width !== targetW || canvas.height !== targetH) {
         dpr = next;
         canvas.width = targetW;
@@ -2446,7 +2455,7 @@
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, W, H);
+      ctx.clearRect(0, 0, VIEW_W, VIEW_H);
       // Weltkoordinaten auf den sichtbaren Ausschnitt abbilden (Zoom und Verschiebung).
       ctx.setTransform(dpr * zoom, 0, 0, dpr * zoom, -panX * dpr * zoom, -panY * dpr * zoom);
       ctx.drawImage(terrainLayer, 0, 0, W, H);
@@ -2576,8 +2585,8 @@
     function screenToWorld(clientX, clientY) {
       const rect = canvas.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return null;
-      const sx = ((clientX - rect.left) / rect.width) * W;
-      const sy = ((clientY - rect.top) / rect.height) * H;
+      const sx = ((clientX - rect.left) / rect.width) * VIEW_W;
+      const sy = ((clientY - rect.top) / rect.height) * VIEW_H;
       return { x: panX + sx / zoom, y: panY + sy / zoom, sx: sx, sy: sy };
     }
 
@@ -2591,8 +2600,8 @@
     }
 
     function clampPan() {
-      panX = clamp(panX, 0, Math.max(0, W - W / zoom));
-      panY = clamp(panY, 0, Math.max(0, H - H / zoom));
+      panX = clamp(panX, 0, Math.max(0, W - VIEW_W / zoom));
+      panY = clamp(panY, 0, Math.max(0, H - VIEW_H / zoom));
     }
 
     // Zoom auf einen Wert setzen; der Punkt unter (anchorClientX, anchorClientY) bleibt stehen.
@@ -2600,7 +2609,7 @@
     function setZoom(nextZoom, anchorClientX, anchorClientY) {
       const z = clamp(Number(nextZoom) || 1, MIN_ZOOM, MAX_ZOOM);
       if (Math.abs(z - zoom) < 0.0001) return zoom;
-      let ax = W / 2, ay = H / 2;
+      let ax = VIEW_W / 2, ay = VIEW_H / 2;
       if (typeof anchorClientX === 'number' && typeof anchorClientY === 'number') {
         const p = screenToWorld(anchorClientX, anchorClientY);
         if (p) { ax = p.sx; ay = p.sy; }
@@ -2620,23 +2629,51 @@
     }
 
     // Verschiebung in Bildschirm-Pixeln (positiv = Inhalt nach rechts bzw. unten ziehen).
+    // Geht auch bei 100 %, weil die Karte größer als der Ausschnitt ist.
     function panByScreen(dx, dy) {
-      if (zoom <= MIN_ZOOM) return;
       panX -= (Number(dx) || 0) / zoom;
       panY -= (Number(dy) || 0) / zoom;
       clampPan();
     }
 
+    // Verschiebung um ganze Felder (1 = ein Feld nach rechts bzw. unten).
+    function panByTiles(dx, dy) {
+      panX += (Number(dx) || 0) * CELL;
+      panY += (Number(dy) || 0) * CELL;
+      clampPan();
+    }
+
+    // Ausschnitt so verschieben, dass ein Feld sichtbar wird (z. B. Tastatur-Cursor).
+    function ensureTileVisible(tileX, tileY) {
+      if (!Number.isInteger(tileX) || !Number.isInteger(tileY)) return false;
+      const beforeX = panX, beforeY = panY;
+      const visW = VIEW_W / zoom, visH = VIEW_H / zoom;
+      const left = tileX * CELL, top = tileY * CELL;
+      if (left < panX) panX = left;
+      else if (left + CELL > panX + visW) panX = left + CELL - visW;
+      if (top < panY) panY = top;
+      else if (top + CELL > panY + visH) panY = top + CELL - visH;
+      clampPan();
+      return Math.abs(panX - beforeX) > 0.01 || Math.abs(panY - beforeY) > 0.01;
+    }
+
     function resetView() {
-      if (zoom === 1 && panX === 0 && panY === 0) return;
+      if (zoom === 1 && panX === HOME_PAN_X && panY === HOME_PAN_Y) return;
       zoom = 1;
-      panX = 0;
-      panY = 0;
+      panX = HOME_PAN_X;
+      panY = HOME_PAN_Y;
       terrainDirty = true;
     }
 
     function getView() {
-      return { zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM };
+      const maxPanX = Math.max(0, W - VIEW_W / zoom);
+      const maxPanY = Math.max(0, H - VIEW_H / zoom);
+      return {
+        zoom: zoom, panX: panX, panY: panY, minZoom: MIN_ZOOM, maxZoom: MAX_ZOOM,
+        canPanLeft: panX > 0.5, canPanRight: panX < maxPanX - 0.5,
+        canPanUp: panY > 0.5, canPanDown: panY < maxPanY - 0.5,
+        tile: CELL, cols: MAP_COLS, rows: MAP_ROWS,
+      };
     }
 
     syncDpr();
@@ -2650,10 +2687,14 @@
       setZoom,
       zoomBy,
       panByScreen,
+      panByTiles,
+      ensureTileVisible,
       resetView,
       getView,
       width: W,
       height: H,
+      visibleWidth: VIEW_W,
+      visibleHeight: VIEW_H,
       cell: CELL,
     };
   }

@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} लॉक है।",
     "Build {required} first to unlock {name}.": "{name} खोलने के लिए पहले {required} बनाएँ।",
     "New building unlocked: {name}.": "नई इमारत खुली: {name}।",
+    "Pan map left": "नक्शा बाईं ओर खिसकाएँ",
+    "Pan map right": "नक्शा दाईं ओर खिसकाएँ",
+    "Pan map up": "नक्शा ऊपर खिसकाएँ",
+    "Pan map down": "नक्शा नीचे खिसकाएँ",
+    "Colony map with 22 columns and 18 rows": "22 कॉलम और 18 पंक्तियों वाला कॉलोनी नक्शा",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} खाने · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "नक्शा दृश्य से बड़ा है। उसे खींचें या किनारे के तीर बटनों से एक-एक खाना खिसकाएँ।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

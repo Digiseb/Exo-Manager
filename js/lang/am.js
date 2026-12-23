@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} ተቆልፏል።",
     "Build {required} first to unlock {name}.": "{name} ለመክፈት መጀመሪያ {required} ይሥሩ።",
     "New building unlocked: {name}.": "አዲስ ሕንፃ ተከፍቷል፦ {name}።",
+    "Pan map left": "ካርታውን ወደ ግራ አንቀሳቅስ",
+    "Pan map right": "ካርታውን ወደ ቀኝ አንቀሳቅስ",
+    "Pan map up": "ካርታውን ወደ ላይ አንቀሳቅስ",
+    "Pan map down": "ካርታውን ወደ ታች አንቀሳቅስ",
+    "Colony map with 22 columns and 18 rows": "የቅኝ ግዛት ካርታ በ22 አምዶችና በ18 ረድፎች",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} ሳጥኖች · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "ካርታው ከእይታው ትልቅ ነው። ጎትቱት ወይም በጠርዙ ላይ ያሉትን የቀስት አዝራሮች በመጠቀም በአንድ ሰድር ያንቀሳቅሱት።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

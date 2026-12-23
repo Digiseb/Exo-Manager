@@ -843,5 +843,12 @@
     "{name} is locked.": "{name}はロックされています。",
     "Build {required} first to unlock {name}.": "{name}を解放するには先に{required}を建ててください。",
     "New building unlocked: {name}.": "新しい建物を解放: {name}。",
+    "Pan map left": "マップを左へ移動",
+    "Pan map right": "マップを右へ移動",
+    "Pan map up": "マップを上へ移動",
+    "Pan map down": "マップを下へ移動",
+    "Colony map with 22 columns and 18 rows": "22列18行のコロニーマップ",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} マス · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "マップは表示範囲より大きいです。ドラッグするか、端の矢印ボタンで1マスずつ移動してください。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

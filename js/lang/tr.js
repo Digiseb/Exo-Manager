@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} kilitli.",
     "Build {required} first to unlock {name}.": "{name} kilidini açmak için önce {required} inşa et.",
     "New building unlocked: {name}.": "Yeni bina açıldı: {name}.",
+    "Pan map left": "Haritayı sola kaydır",
+    "Pan map right": "Haritayı sağa kaydır",
+    "Pan map up": "Haritayı yukarı kaydır",
+    "Pan map down": "Haritayı aşağı kaydır",
+    "Colony map with 22 columns and 18 rows": "22 sütun ve 18 satırlı koloni haritası",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} kare · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Harita görünümden daha büyüktür. Sürükle veya kenardaki ok düğmeleriyle birer karo ilerlet.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

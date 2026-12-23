@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} a rufe.",
     "Build {required} first to unlock {name}.": "Gina {required} da farko don buɗe {name}.",
     "New building unlocked: {name}.": "An buɗe sabon gini: {name}.",
+    "Pan map left": "Matsar da taswira hagu",
+    "Pan map right": "Matsar da taswira dama",
+    "Pan map up": "Matsar da taswira sama",
+    "Pan map down": "Matsar da taswira ƙasa",
+    "Colony map with 22 columns and 18 rows": "Taswirar mazauni mai ginshiƙai 22 da layuka 18",
+    "{cols} × {rows} tiles · {atmosphere}": "Fili {cols} × {rows} · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Taswirar ta fi gani fi abin gani. Ja ta ko amfani da maɓallan kibiya a gefe don matsar da ita fale ɗaya a lokaci ɗaya.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

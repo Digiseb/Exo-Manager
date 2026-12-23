@@ -844,5 +844,12 @@
     "{name} is locked.": "{name} hew.",
     "Build {required} first to unlock {name}.": "{name} poSmeH wa'logh {required} chenmoH.",
     "New building unlocked: {name}.": "chu' Qach poSlu': {name}.",
+    "Pan map left": "map left yuv",
+    "Pan map right": "map right yuv",
+    "Pan map up": "map up yuv",
+    "Pan map down": "map down yuv",
+    "Colony map with 22 columns and 18 rows": "22 columns 'ej 18 rows ghajbogh kolonI map",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tilemey · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "map view-puS law' chu'. map yIdrag pagh edge arrow buttons lo' 'ej wa' tile mob.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

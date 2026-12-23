@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} i pas.",
     "Build {required} first to unlock {name}.": "Buildim {required} pastaim bilong opim {name}.",
     "New building unlocked: {name}.": "Nupela haus i op: {name}.",
+    "Pan map left": "Surikim map long left",
+    "Pan map right": "Surikim map long right",
+    "Pan map up": "Surikim map long antap",
+    "Pan map down": "Surikim map long daun",
+    "Colony map with 22 columns and 18 rows": "Map bilong koloni wantaim 22 kolom na 18 row",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tile · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Map i bikpela moa long view. Draggim o usim ol arrow button long arere bilong surikim wanpela tile long wanpela taim.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -843,5 +843,12 @@
     "{name} is locked.": "Το {name} είναι κλειδωμένο.",
     "Build {required} first to unlock {name}.": "Χτίσε πρώτα {required} για να ξεκλειδώσεις {name}.",
     "New building unlocked: {name}.": "Νέο κτίριο ξεκλειδώθηκε: {name}.",
+    "Pan map left": "Μετακίνηση χάρτη αριστερά",
+    "Pan map right": "Μετακίνηση χάρτη δεξιά",
+    "Pan map up": "Μετακίνηση χάρτη πάνω",
+    "Pan map down": "Μετακίνηση χάρτη κάτω",
+    "Colony map with 22 columns and 18 rows": "Χάρτης αποικίας με 22 στήλες και 18 γραμμές",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} πλακίδια · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Ο χάρτης είναι μεγαλύτερος από την προβολή. Σύρετέ τον ή χρησιμοποιήστε τα κουμπιά βελών στην άκρη για να τον μετακινείτε ένα πλακίδιο τη φορά.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

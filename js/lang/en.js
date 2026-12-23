@@ -842,5 +842,12 @@
     "{name} is locked.": "{name} is locked.",
     "Build {required} first to unlock {name}.": "Build {required} first to unlock {name}.",
     "New building unlocked: {name}.": "New building unlocked: {name}.",
+    "Pan map left": "Pan map left",
+    "Pan map right": "Pan map right",
+    "Pan map up": "Pan map up",
+    "Pan map down": "Pan map down",
+    "Colony map with 22 columns and 18 rows": "Colony map with 22 columns and 18 rows",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tiles · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

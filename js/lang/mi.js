@@ -842,5 +842,12 @@
     "{name} is locked.": "Kua maukati a {name}.",
     "Build {required} first to unlock {name}.": "Hangaia {required} i mua kia huaki a {name}.",
     "New building unlocked: {name}.": "Kua huaki he whare hou: {name}.",
+    "Pan map left": "Nekeina te mahere ki te taha mauī",
+    "Pan map right": "Nekeina te mahere ki te taha matau",
+    "Pan map up": "Nekeina te mahere ki runga",
+    "Pan map down": "Nekeina te mahere ki raro",
+    "Colony map with 22 columns and 18 rows": "Mahere koroni me ngā pou 22 me ngā rārangi 18",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tapuwae · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "He nui ake te mahere i te tirohanga. Tōia, whakamahia rānei ngā pātene pere i te taitapa kia neke ai kia kotahi tāpae i ia wā.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

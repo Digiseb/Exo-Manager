@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} terkunci.",
     "Build {required} first to unlock {name}.": "Bangun {required} dulu untuk membuka {name}.",
     "New building unlocked: {name}.": "Bangunan baru terbuka: {name}.",
+    "Pan map left": "Geser peta ke kiri",
+    "Pan map right": "Geser peta ke kanan",
+    "Pan map up": "Geser peta ke atas",
+    "Pan map down": "Geser peta ke bawah",
+    "Colony map with 22 columns and 18 rows": "Peta koloni dengan 22 kolom dan 18 baris",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} petak · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Peta lebih besar dari tampilan. Seret atau gunakan tombol panah di tepi untuk menggeser satu petak setiap kali.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

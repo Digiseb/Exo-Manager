@@ -26,9 +26,12 @@
     });
   }
 
-  const COLS = 16;
-  const ROWS = 12;
-  const BASE_TILE = Object.freeze({ x: 8, y: 6 });
+  // Die Karte ist größer als der Ausschnitt, den man bei 100 % sieht (16 × 12 Felder):
+  // je 3 Felder zusätzlich an jeder Seite, damit man über die Karte wandern muss.
+  const COLS = 22;
+  const ROWS = 18;
+  const MAP_OFFSET = Object.freeze({ x: Math.floor((COLS - 16) / 2), y: Math.floor((ROWS - 12) / 2) });
+  const BASE_TILE = Object.freeze({ x: 8 + MAP_OFFSET.x, y: 6 + MAP_OFFSET.y });
   const BASE_CAPACITY = 50;
   const BASE_ENERGY = 20;
   // Spielmodi für freies Spiel und Multiplayer. Sie ändern Startvorräte, Verbrauch
@@ -422,7 +425,14 @@
     }
 
     // Vorbereitete Bauplätze: Gelände und Vorkommen fest vorgeben.
-    const forced = (level && level.startTerrain) || {};
+    // Vorbereitete Bauplätze (Koordinaten beziehen sich auf den 16 × 12-Ausschnitt
+    // und werden auf die größere Karte mittig verschoben).
+    const forced = {};
+    const forcedRaw = (level && level.startTerrain) || {};
+    Object.keys(forcedRaw).forEach((key) => {
+      const parts = key.split(',');
+      forced[tileKey(Number(parts[0]) + MAP_OFFSET.x, Number(parts[1]) + MAP_OFFSET.y)] = forcedRaw[key];
+    });
     Object.keys(forced).forEach((key) => {
       const parts = key.split(',');
       const x = Number(parts[0]), y = Number(parts[1]);
@@ -442,9 +452,16 @@
     // - in Basissnähe liegt nur eine kleine Startreserve.
     const forcedBase = forced;
     const startCoords = {};
-    ((level && level.startBuildings) || []).forEach((b) => { startCoords[tileKey(b.x, b.y)] = true; });
+    ((level && level.startBuildings) || []).forEach((b) => { startCoords[tileKey(b.x + MAP_OFFSET.x, b.y + MAP_OFFSET.y)] = true; });
     const depositTerrains = { ore: ['basalt', 'regolith'], silicon: ['sand', 'regolith'], ice: ['basalt', 'regolith'] };
-    const targets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
+    // Vorkommen wachsen mit der Kartenfläche mit (Bezug: die alte 16 × 12-Karte).
+    const areaScale = Math.max(1, (COLS * ROWS) / 192);
+    const baseTargets = Object.assign({ ore: 12, silicon: 9, ice: 9 }, (planet && planet.deposits) || {});
+    const targets = {
+      ore: Math.ceil(baseTargets.ore * areaScale),
+      silicon: Math.ceil(baseTargets.silicon * areaScale),
+      ice: Math.ceil(baseTargets.ice * areaScale),
+    };
     const nearWanted = Object.assign({ ore: 1, silicon: 1, ice: 1 }, (planet && planet.nearDeposits) || {});
     const depositSeed = (seed ^ 0x0d0e5a11) >>> 0;
     const depositTypes = planetWater(planet) === 'ice' ? ['ore', 'silicon', 'ice'] : ['ore', 'silicon'];
@@ -509,14 +526,15 @@
       // 2) Rest gleichmäßig über die zwölf Sektoren (4 × 4 Felder) verteilen:
       //    Das nächste Vorkommen geht immer an einen Sektor mit den wenigsten Vorkommen
       //    dieser Art. So unterscheiden sich die Sektoren am Ende um höchstens eins.
+      const secCols = Math.ceil(COLS / 4), secRows = Math.ceil(ROWS / 4);
       const sectors = [];
-      for (let sy = 0; sy < 3; sy += 1) {
-        for (let sx = 0; sx < 4; sx += 1) sectors.push({ sx: sx, sy: sy, r: hash2(sx * 5 + 1, sy * 7 + 3, depositSeed + salt + 311) });
+      for (let sy = 0; sy < secRows; sy += 1) {
+        for (let sx = 0; sx < secCols; sx += 1) sectors.push({ sx: sx, sy: sy, r: hash2(sx * 5 + 1, sy * 7 + 3, depositSeed + salt + 311) });
       }
       const sectorCount = (sec) => {
         let n = 0;
-        for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
-          for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+        for (let y = sec.sy * 4; y < Math.min(ROWS, sec.sy * 4 + 4); y += 1) {
+          for (let x = sec.sx * 4; x < Math.min(COLS, sec.sx * 4 + 4); x += 1) {
             if (tiles[y * COLS + x].deposit === type) n += 1;
           }
         }
@@ -532,8 +550,8 @@
           const sec = order[oi];
           if (sectorCount(sec) > fewest) break;
           const cands = [];
-          for (let y = sec.sy * 4; y < sec.sy * 4 + 4; y += 1) {
-            for (let x = sec.sx * 4; x < sec.sx * 4 + 4; x += 1) {
+          for (let y = sec.sy * 4; y < Math.min(ROWS, sec.sy * 4 + 4); y += 1) {
+            for (let x = sec.sx * 4; x < Math.min(COLS, sec.sx * 4 + 4); x += 1) {
               if (!isFreeTile(x, y) || !spacingOk(x, y, 2)) continue;
               const tile = tiles[y * COLS + x];
               const fits = depositTerrains[type].indexOf(tile.kind) !== -1 ? 1 : 0;
@@ -633,12 +651,13 @@
     (level.startBuildings || []).forEach((b) => {
       if (b.type === 'fence') return;
       let type = b.type;
+      const bx = b.x + MAP_OFFSET.x, by = b.y + MAP_OFFSET.y;
       if (type === 'iceDrill' && waterSource !== 'ice') type = waterSource === 'pond' ? 'pondPump' : 'wellPump';
       if (type === 'pondPump') {
-        const t = state.terrain[b.y * COLS + b.x];
+        const t = state.terrain[by * COLS + bx];
         if (t) { t.kind = 'pond'; t.deposit = null; }
       }
-      state.buildings.push({ id: state.nextBuildingId, type: type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
+      state.buildings.push({ id: state.nextBuildingId, type: type, x: bx, y: by, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
       state.nextBuildingId += 1;
       if (state.built.indexOf(type) === -1) state.built.push(type);
     });
@@ -1122,6 +1141,43 @@
     return placed;
   }
 
+  // Karte gewachsen (16 × 12 → 22 × 18): Alte Spielstände bekommen die neue Karte
+  // mit demselben Startwert. Basis, Gebäude, Anschluss und Zaun rücken um denselben
+  // Versatz nach innen, damit die Kolonie mittig bleibt.
+  function migrateMapSize(state) {
+    const oldBase = state.base && Number.isInteger(state.base.x) && Number.isInteger(state.base.y) ? state.base : { x: 8, y: 6 };
+    const dx = BASE_TILE.x - oldBase.x, dy = BASE_TILE.y - oldBase.y;
+    const shift = (p) => {
+      if (!p || !Number.isInteger(p.x) || !Number.isInteger(p.y)) return;
+      p.x += dx; p.y += dy;
+    };
+    state.terrain = generateTerrain(state.seed, getLevel(state), getPlanet(state.planetId));
+    state.base = { x: BASE_TILE.x, y: BASE_TILE.y };
+    state.cols = COLS;
+    state.rows = ROWS;
+    (state.buildings || []).forEach(shift);
+    if (state.networks) {
+      (state.networks.link || []).forEach(shift);
+      (state.networks.fence || []).forEach(shift);
+    }
+    // Gebäude müssen auf passendem Gelände stehen; Anschluss und Zaun nicht in Kratern oder Teichen.
+    (state.buildings || []).forEach((b) => {
+      const rule = BUILDING_RULES[b.type];
+      const tile = tileAt(state, b.x, b.y);
+      if (!rule || !tile) return;
+      if (rule.needsWaterSource === 'pond') tile.kind = 'pond';
+      else if (tile.kind === 'crater' || tile.kind === 'pond' || rule.terrain.indexOf(tile.kind) === -1) tile.kind = rule.terrain[0];
+      if (rule.deposit) tile.deposit = rule.deposit;
+    });
+    if (state.networks) {
+      (state.networks.link || []).concat(state.networks.fence || []).forEach((t) => {
+        const tile = tileAt(state, t.x, t.y);
+        if (tile && (tile.kind === 'crater' || tile.kind === 'pond')) tile.kind = 'regolith';
+      });
+    }
+    return state;
+  }
+
   // Ältere Spielstände hatten drei getrennte Netze (Wege, Kabel, Rohre). Sie werden
   // zu einem gemeinsamen Anschluss zusammengeführt.
   function migrateState(state) {
@@ -1216,6 +1272,7 @@
       state.buildings.forEach((b) => { if (b && toolDef(b.type) && state.built.indexOf(b.type) === -1) state.built.push(b.type); });
     }
     if (state.networks && Array.isArray(state.networks.fence) && state.networks.fence.length && state.built.indexOf('fence') === -1) state.built.push('fence');
+    if (state.cols !== COLS || state.rows !== ROWS) migrateMapSize(state);
     return state;
   }
 
@@ -2789,7 +2846,7 @@
   }
 
   return {
-    COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
+    COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,

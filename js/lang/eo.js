@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} estas ŝlosita.",
     "Build {required} first to unlock {name}.": "Unue konstruu {required} por malŝlosi {name}.",
     "New building unlocked: {name}.": "Nova konstruaĵo malŝlosita: {name}.",
+    "Pan map left": "Movi mapon maldekstren",
+    "Pan map right": "Movi mapon dekstren",
+    "Pan map up": "Movi mapon supren",
+    "Pan map down": "Movi mapon malsupren",
+    "Colony map with 22 columns and 18 rows": "Kolonia mapo kun 22 kolumnoj kaj 18 vicoj",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} kaheloj · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "La mapo estas pli granda ol la vido. Trenu ĝin aŭ uzu la sagobutonojn ĉe la rando por movi ĝin po unu kahelo.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

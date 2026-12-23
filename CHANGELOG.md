@@ -16,6 +16,8 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 
 ### Geändert
 
+- Größere Karte: Die Karte hat jetzt 22 × 18 Felder; bei 100 % Zoom sieht man 16 × 12 Felder, also wandert man über die Karte. An den vier Rändern der Karte sitzen transparente Pfeilknöpfe (oben, unten, links, rechts), die den Ausschnitt um je ein Feld verschieben. Ziehen mit Maus oder Finger funktioniert auch bei 100 %. Vorkommen und Krater verteilen sich über die ganze Karte; alte Spielstände werden auf die neue Karte verschoben und behalten ihre Gebäude.
+- Mobil: Der Tutorial-Assistent steht jetzt direkt unter der Karte zwischen Karte und Baumenü.
 - Anleitungen in allen 26 Sprachen (Abschnitt Gebäude mit dem Baum), README und Tutorial-Reihenfolge aktualisiert.
 
 ## [1.28.0] – 2026-12-21

@@ -843,5 +843,12 @@
     "{name} is locked.": "{name} clausum est.",
     "Build {required} first to unlock {name}.": "Primum {required} aedifica ut {name} aperias.",
     "New building unlocked: {name}.": "Novum aedificium apertum: {name}.",
+    "Pan map left": "Mapam sinistrorsum movere",
+    "Pan map right": "Mapam dextrorsum movere",
+    "Pan map up": "Mapam sursum movere",
+    "Pan map down": "Mapam deorsum movere",
+    "Colony map with 22 columns and 18 rows": "Tabula coloniae 22 columnis et 18 ordinibus",
+    "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tesserae · {atmosphere}",
+    "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "Mapa maior est quam prospectus. Eam trahe aut utere buttonibus sagittarum ad marginem ut singula latera moveas.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
