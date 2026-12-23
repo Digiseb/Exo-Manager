@@ -10,6 +10,8 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden sie zu einem Eintrag mit Version und Datum.
 
+## [1.29.0] – 2026-12-23
+
 ### Neu
 
 - Gebäude-Baum: Gebäude müssen freigespielt werden. Am Anfang ist nur das Sauerstoff-Habitat frei (dazu Anschlussfelder und die Basis). Sobald ein Gebäude gebaut wurde, werden die nächsten frei: Sauerstoff-Habitat → Wohnhabitat, Gewächshaus, Solaranlage, Sicherheitszaun, Wasserwerk und Wasserpumpen; Solaranlage → Windrad; Wohnhabitat → Erzmine; Erzmine → Siliziumbruch, Schmelze; Siliziumbruch + Schmelze → Halbleiterwerk; Wohnhabitat + Gewächshaus → Klinik & Labor; Wasserwerk + Wohnhabitat → Kläranlage; Gewächshaus + Wasserwerk → Recycling-Station; Halbleiterwerk + Klinik & Labor → Forschungslabor. Gesperrte Baukarten zeigen, welches Gebäude fehlt; nach jedem neuen Bau meldet die Hinweiszeile neue Gebäude. Ruinen heben die Freischaltung nicht auf. Alte Spielstände behalten alles, was sie schon gebaut haben. Das Tutorial beginnt jetzt mit dem Sauerstoff-Habitat.
