@@ -849,5 +849,17 @@
     "Colony map with 22 columns and 18 rows": "Colony map with 22 columns and 18 rows",
     "{cols} × {rows} tiles · {atmosphere}": "{cols} × {rows} tiles · {atmosphere}",
     "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.": "The map is larger than the view. Drag it or use the arrow buttons at the edge to move it one tile at a time.",
+    "Wild animal attack repelled": "Wildtierangriff abgewehrt",
+    "Wild animal attack": "Wildtierangriff",
+    "Infection contained": "Infektion eingedämmt",
+    "Infection out of control": "Infektion außer Kontrolle",
+    "Supply capsule recovered": "Versorgungskapsel geborgen",
+    "Murderer caught": "Mörder gefasst",
+    "Murder in the colony": "Mord in der Kolonie",
+    "Workplace accident": "Arbeitsunfall",
+    "Oxygen leak": "Sauerstoffleck",
+    "Comet impact": "Kometeneinschlag",
+    "Dangerous game": "Gefährliches Spiel",
+    "Pandemic outbreak": "Pandemie-Ausbruch",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
