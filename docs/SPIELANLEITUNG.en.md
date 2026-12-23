@@ -98,6 +98,8 @@ The starting resource factor also applies to medicine, ore, silicon and ice (Sta
 
 ## 7. Buildings
 
+Buildings are unlocked by playing: at the start only the Oxygen Habitat is free (plus connection tiles). The first build unlocks the next buildings; ruins stay unlocked. Oxygen Habitat → Habitat, Greenhouse, Safety Fence, Solar Array, Water Plant, Ice Extractor/Deep Well Pump/Pond Pump; Solar Array → Wind Turbine; Habitat → Ore Mine; Ore Mine → Silicon Quarry, Smelter; Silicon Quarry + Smelter → Semiconductor Plant; Habitat + Greenhouse → Clinic & Lab; Water Plant + Habitat → Wastewater Plant; Greenhouse + Water Plant → Recycling Station; Semiconductor Plant + Clinic & Lab → Research Lab.
+
 All buildings need a connection to the base, except the base itself. Buildings directly next to the base or next to a connected building are connected automatically. For gaps you lay **connection tiles** (2 metal). A connection tile carries path, power cable and water pipe together. Buildings pass the connection on. Buildings are never demolished; at 0 % condition they are ruins and can be repaired.
 
 Values apply per round. "Shortage" means energy shortage (half power).

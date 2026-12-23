@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Wakazi husherehekea pamoja: kuridhika huongezeka kwa {mood}. Sherehe hutumia {food} chakula.",
     "Medical team from Earth!": "Timu ya matibabu kutoka Dunia!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Madaktari huleta dawa na kuwasaidia wagonjwa: +{medicine} dawa na +{health} afya.",
+    "Locked – build {name} first": "Imefungwa – jenga {name} kwanza",
+    "{name} is locked.": "{name} imefungwa.",
+    "Build {required} first to unlock {name}.": "Jenga {required} kwanza ili kufungua {name}.",
+    "New building unlocked: {name}.": "Jengo jipya limefunguliwa: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

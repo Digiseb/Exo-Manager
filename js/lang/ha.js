@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Mazauna suna yin biki tare: gamsuwa na ƙaruwa da {mood}. Bikin na cinye abinci {food}.",
     "Medical team from Earth!": "Tawagar lafiya daga Duniya!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Likitoci suna kawo magani kuma suna taimaka wa marasa lafiya: +{medicine} magani da +{health} lafiya.",
+    "Locked – build {name} first": "A rufe – fara gina {name}",
+    "{name} is locked.": "{name} a rufe.",
+    "Build {required} first to unlock {name}.": "Gina {required} da farko don buɗe {name}.",
+    "New building unlocked: {name}.": "An buɗe sabon gini: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

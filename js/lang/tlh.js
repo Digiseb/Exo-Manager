@@ -840,5 +840,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.",
     "Medical team from Earth!": "Medical team from Earth!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.",
+    "Locked – build {name} first": "Hew – wa'logh {name} chenmoH",
+    "{name} is locked.": "{name} hew.",
+    "Build {required} first to unlock {name}.": "{name} poSmeH wa'logh {required} chenmoH.",
+    "New building unlocked: {name}.": "chu' Qach poSlu': {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

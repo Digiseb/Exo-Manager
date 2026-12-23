@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "يحتفل السكان معًا: يرتفع الرضا بمقدار {mood}. يستهلك المهرجان {food} طعامًا.",
     "Medical team from Earth!": "فريق طبي من الأرض!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "يجلب المسعفون دواءً ويساعدون المرضى: +{medicine} دواءً و+{health} صحة.",
+    "Locked – build {name} first": "مقفل – ابنِ {name} أولاً",
+    "{name} is locked.": "{name} مقفل.",
+    "Build {required} first to unlock {name}.": "ابنِ {required} أولاً لفتح {name}.",
+    "New building unlocked: {name}.": "مبنى جديد مفتوح: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

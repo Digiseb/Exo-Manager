@@ -98,6 +98,8 @@ El factor de los recursos iniciales también se aplica a medicamentos, mineral, 
 
 ## 7. Edificios
 
+Los edificios se desbloquean jugando: al principio solo está libre el hábitat de oxígeno (además de las casillas de conexión). La primera construcción desbloquea los siguientes edificios; una ruina no vuelve a bloquear nada. Hábitat de oxígeno → Hábitat, Invernadero, Valla de seguridad, Campo solar, Planta de agua, Extractor de hielo/Bomba de pozo profundo/Bomba de estanque; Campo solar → Aerogenerador; Hábitat → Mina de mineral; Mina de mineral → Cantera de silicio, Fundición; Cantera de silicio + Fundición → Fábrica de semiconductores; Hábitat + Invernadero → Clínica y laboratorio; Planta de agua + Hábitat → Planta de aguas residuales; Invernadero + Planta de agua → Estación de reciclaje; Fábrica de semiconductores + Clínica y laboratorio → Research Lab.
+
 Todos los edificios necesitan una conexión a la base, excepto la base misma. Los edificios directamente junto a la base o junto a un edificio conectado están conectados automáticamente. Para huecos colocas **casillas de conexión** (2 de metal). Una casilla de conexión lleva camino, cable eléctrico y tubería de agua a la vez. Los edificios transmiten la conexión. Los edificios nunca se demuelen; a 0 % de estado son ruinas y se pueden reparar.
 
 Los valores se aplican por ronda. «Escasez» significa escasez de energía (media potencia).

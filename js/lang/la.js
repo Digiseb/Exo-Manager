@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Incolae una festum agunt: satisfactio per {mood} crescit. Festum {food} cibi consumit.",
     "Medical team from Earth!": "Turma medica e Terra!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Medici medicinam afferunt et aegros iuvant: +{medicine} medicinae et +{health} valetudinis.",
+    "Locked – build {name} first": "Clausum – primum {name} aedifica",
+    "{name} is locked.": "{name} clausum est.",
+    "Build {required} first to unlock {name}.": "Primum {required} aedifica ut {name} aperias.",
+    "New building unlocked: {name}.": "Novum aedificium apertum: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

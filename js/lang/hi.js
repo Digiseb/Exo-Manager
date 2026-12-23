@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "निवासी साथ मिलकर जश्न मनाते हैं: संतुष्टि {mood} बढ़ती है। उत्सव में {food} भोजन लगता है।",
     "Medical team from Earth!": "पृथ्वी से चिकित्सा दल!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "चिकित्सक दवा लाते हैं और बीमारों की मदद करते हैं: +{medicine} दवा और +{health} स्वास्थ्य।",
+    "Locked – build {name} first": "लॉक – पहले {name} बनाएँ",
+    "{name} is locked.": "{name} लॉक है।",
+    "Build {required} first to unlock {name}.": "{name} खोलने के लिए पहले {required} बनाएँ।",
+    "New building unlocked: {name}.": "नई इमारत खुली: {name}।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

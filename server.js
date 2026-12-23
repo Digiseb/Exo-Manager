@@ -544,7 +544,7 @@ function handleAction(room, player, action) {
     room.updatedAt = Date.now();
     saveDb();
     broadcast(room.code);
-    return Object.assign({ ok: true }, roomView(room, player));
+    return Object.assign({ ok: true, unlocked: res.unlocked || [] }, roomView(room, player));
   }
 
   if (type === 'focus') {

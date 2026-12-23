@@ -98,6 +98,8 @@ Ka pā te tauwehe rawa tīmatanga ki te rongoā, te ore, te silicon me te huka h
 
 ## 7. Ngā whare
 
+Ka huaki whare mā te tākaro: i te tīmatanga ko te nohoanga hāora anake e wātea (me ngā tāpae hono). Ko te hanga tuatahi ka huaki ngā whare e whai ake; kāore te whare pakaru e maukati anō. Whare hāora → Whare noho, Whare tipu, Taiapa haumaru, Raupapa rā, Whare wai, Kaitiki huka/Papua puna hohonu/Papua roto; Raupapa rā → Pūrere hau; Whare noho → Maina ore; Maina ore → Keri silicon, Whare whakarewa; Keri silicon + Whare whakarewa → Whare semiconductor; Whare noho + Whare tipu → Whare hauora me te taiwhanga; Whare wai + Whare noho → Whare wai para; Whare tipu + Whare wai → Teihana hangarua; Whare semiconductor + Whare hauora me te taiwhanga → Research Lab.
+
 Me hono ngā whare katoa ki te pū, hāunga te pū ake. Ka hono aunoa ngā whare tata tonu ki te pū, ki tētahi whare hono rānei. Mō ngā āputa ka whakatakotoria e koe he **tapuwae hononga** (2 maitai). Ka kawe tahi te tapuwae hononga i te ara, te taura hiko me te paipa wai. Ka tukuna e ngā whare te hononga. E kore rawa ngā whare e turakina; ki te 0 % te āhua, he pakaru, ā, ka taea te whakatika.
 
 Ka pā ngā uara ki ia rauna. Ko te "kore" he kore pūngao (haurua hiko).

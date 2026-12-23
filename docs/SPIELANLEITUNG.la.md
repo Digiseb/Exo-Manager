@@ -98,6 +98,8 @@ Factor copiarum initialium etiam ad medicinam, mineram, silicium et glaciem pert
 
 ## 7. Aedificia
 
+Aedificia ludendo aperiuntur: initio solum habitatio oxygenii praesto est (cum lateribus conexionis). Primum aedificium proxima aperit; ruina nihil reclaudit. Habitatio oxygenii → Habitatio, Viridarium, Saepes salutifera, Ordo solaris, Officina aquae, Exhaustor glaciei/Antlia putei profundi/Antlia paludis; Ordo solaris → Turbina ventosa; Habitatio → Fodina mineralis; Fodina mineralis → Lapicidina silicii, Ustrina; Lapicidina silicii + Ustrina → Officina semiconductorum; Habitatio + Viridarium → Clinica et Laboratorium; Officina aquae + Habitatio → Purificatorium aquae sordidae; Viridarium + Officina aquae → Statio rediviva; Officina semiconductorum + Clinica et Laboratorium → Research Lab.
+
 Omnia aedificia conexione ad basim egent, praeter ipsam basim. Aedificia directe iuxta basim aut iuxta aedificium conexum sponte conectuntur. Ad intervalla explenda **tesseras conexionis** (2 metallum) ponis. Tessera conexionis viam, funem electricum et aquaeductum simul fert. Aedificia conexionem porro tradunt. Aedificia numquam demoliri possunt; ad 0 % condicionis ruinae sunt et refici possunt.
 
 Valores per orbem valent. "Inopia" inopiam energiae significat (media vis).

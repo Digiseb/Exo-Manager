@@ -98,6 +98,8 @@ O le fa'ailoga o mea amata e fa'atatau foi i vaila'au, ore, silicon ma aisa (Sta
 
 ## 7. Fale
 
+E tatala fale i le taalo: i le amataga e na o le nofoaga okesene lava e avanoa (ma le ta'aloga feso'ota'iga). O le muamua fausia e tatala ai fale o lo'o soso'o mai; o le fa'aleagaina e le toe loka. Habitat Okesene → Habitat, Greenhouse, Pa Saogalemu, Solar Array, Fale Vai, Ice Extractor/Deep Well Pump/Pond Pump; Solar Array → Wind Turbine; Habitat → Maina Ore; Maina Ore → Elu Silicon, Smelter; Elu Silicon + Smelter → Fale Semiconductor; Habitat + Greenhouse → Falema'i & Fale Su'esu'e; Fale Vai + Habitat → Fale Vai Leaga; Greenhouse + Fale Vai → Fale Toe Fa'aaoga; Fale Semiconductor + Falema'i & Fale Su'esu'e → Research Lab.
+
 E mana'omia e fale uma se sootaga i le fa'avae, vagana ai le fa'avae lava ia. O fale i tafatafa tonu o le fa'avae po'o se fale feso'ota'i e otometi ona feso'ota'i. Mo va e te fa'ata'atia ai **fasi sootaga** (2 uamea). O le fasi sootaga e ave fa'atasi ala, uaea eletise ma paipa vai. E fa'asalalau atu e fale le sootaga. E le toe talepe fale; i le 0 % tulaga ua avea ma mea malepe ma e mafai ona fa'aleleia.
 
 O tau e fa'atatau i ta'amilosaga. „Le lava“ o lona uiga o le le lava o le malosi (afa malosi).

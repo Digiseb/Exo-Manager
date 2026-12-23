@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Penduduk merayakan bersama: kepuasan naik {mood}. Festival memakai {food} makanan.",
     "Medical team from Earth!": "Tim medis dari Bumi!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Tim medis membawa obat dan membantu yang sakit: +{medicine} obat dan +{health} kesehatan.",
+    "Locked – build {name} first": "Terkunci – bangun {name} dulu",
+    "{name} is locked.": "{name} terkunci.",
+    "Build {required} first to unlock {name}.": "Bangun {required} dulu untuk membuka {name}.",
+    "New building unlocked: {name}.": "Bangunan baru terbuka: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

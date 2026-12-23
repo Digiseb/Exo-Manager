@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "E fa'amanatu fa'atasi tagata: e si'itia le fiafia i le {mood}. E fa'aaoga e le fa'afiafiaga le {food} mea'ai.",
     "Medical team from Earth!": "'Au foma'i mai Lalolagi!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "E aumai e foma'i vaila'au ma fesoasoani i tagata mama'i: +{medicine} vaila'au ma +{health} soifua.",
+    "Locked – build {name} first": "Loka – fau muamua {name}",
+    "{name} is locked.": "Ua loka le {name}.",
+    "Build {required} first to unlock {name}.": "Fau {required} muamua e tatala ai {name}.",
+    "New building unlocked: {name}.": "Ua tatala se fale fou: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

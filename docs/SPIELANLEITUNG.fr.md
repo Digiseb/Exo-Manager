@@ -98,6 +98,8 @@ Le facteur des ressources de départ s'applique aussi aux médicaments, au miner
 
 ## 7. Bâtiments
 
+Les bâtiments se débloquent en jouant : au départ seul l'habitat à oxygène est disponible (plus les tuiles de raccordement). La première construction débloque les bâtiments suivants ; une ruine ne bloque rien. Habitat à oxygène → Habitat, Serre, Clôture de sécurité, Champ solaire, Usine de traitement de l'eau, Extracteur de glace/Pompe à puits profond/Pompe d'étang; Champ solaire → Éolienne; Habitat → Mine de minerai; Mine de minerai → Carrière de silicium, Fonderie; Carrière de silicium + Fonderie → Usine de semi-conducteurs; Habitat + Serre → Clinique et laboratoire; Usine de traitement de l'eau + Habitat → Station d'épuration; Serre + Usine de traitement de l'eau → Station de recyclage; Usine de semi-conducteurs + Clinique et laboratoire → Research Lab.
+
 Tous les bâtiments ont besoin d'un raccordement à la base, sauf la base elle-même. Les bâtiments directement à côté de la base ou d'un bâtiment raccordé sont raccordés automatiquement. Pour combler les lacunes, tu poses des **cases de raccordement** (2 métal). Une case de raccordement porte à la fois chemin, câble électrique et tuyau d'eau. Les bâtiments transmettent le raccordement. Les bâtiments ne sont jamais démolis ; à 0 % d'état, ce sont des ruines que l'on peut réparer.
 
 Les valeurs s'appliquent par tour. « Pénurie » signifie pénurie d'énergie (moitié puissance).

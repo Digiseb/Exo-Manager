@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Sakinler birlikte kutluyor: memnuniyet {mood} artar. Şenlik {food} yiyecek harcar.",
     "Medical team from Earth!": "Dünya'dan sağlık ekibi!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Sağlık görevlileri ilaç getirip hastalara yardım ediyor: +{medicine} ilaç ve +{health} sağlık.",
+    "Locked – build {name} first": "Kilitli – önce {name} inşa et",
+    "{name} is locked.": "{name} kilitli.",
+    "Build {required} first to unlock {name}.": "{name} kilidini açmak için önce {required} inşa et.",
+    "New building unlocked: {name}.": "Yeni bina açıldı: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

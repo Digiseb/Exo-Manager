@@ -98,6 +98,8 @@ Starting resource factor medIson, ore, silicon, chuch jeD lo' (Standard: 4 / 2 /
 
 ## 7. Buildings
 
+Qachmey Quch ta' tlhIngan: taghDI' neH oxygen habitation 'oSlu' (je connection tiles). wa'DIch Qach chenmoHlu'bogh latlh Qachmey poSmoH; chagh Qach not hew. O₂ Habitat → Habitat, Soj qach, veH, Solar Array, bIQ Plant, chuch Extractor/Deep Well Pump/Pond Pump; Solar Array → Wind Turbine; Habitat → ore Mine; ore Mine → silicon Quarry, metal Smelter; silicon Quarry + metal Smelter → semiconductor Plant; Habitat + Soj qach → QelI' qach; bIQ Plant + Habitat → wastewater Plant; Soj qach + bIQ Plant → Recycling Station; semiconductor Plant + QelI' qach → Research Lab.
+
 Hoch qachmey waw' rar po', waw' 'oHbe'DI'. waw' tay' pagh rar qach tay' 'oHbogh qachmey automatic rarlu'. gapvaD **rar tilemey** yIlan (2 metal). wa' rar tile He, 'energI cable, bIQ pipe je tay' 'qeng. qachmey rar 'qeng. qachmey reH Qaw'lu'be'; condition 0 %Daq ruin 'oH 'ej tI'laH.
 
 Values rondDaq lo'. "puS" 'energI puS 'oH (half power).

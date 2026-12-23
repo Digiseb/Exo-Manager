@@ -838,5 +838,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Ka whakanui ngā kainoho tahi: ka piki te harikoa e {mood}. Ka pau i te hākari te {food} kai.",
     "Medical team from Earth!": "Rōpū rongoā mai i Papatūānuku!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Ka mauria mai e ngā rata he rongoā, ā, ka āwhina i ngā tūroro: +{medicine} rongoā me +{health} hauora.",
+    "Locked – build {name} first": "Kua maukati – hangaia {name} i mua",
+    "{name} is locked.": "Kua maukati a {name}.",
+    "Build {required} first to unlock {name}.": "Hangaia {required} i mua kia huaki a {name}.",
+    "New building unlocked: {name}.": "Kua huaki he whare hou: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Οι άποικοι γιορτάζουν μαζί: η ικανοποίηση ανεβαίνει κατά {mood}. Το φεστιβάλ καταναλώνει {food} τροφή.",
     "Medical team from Earth!": "Ιατρική ομάδα από τη Γη!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Οι γιατροί φέρνουν φάρμακα και βοηθούν τους αρρώστους: +{medicine} φάρμακα και +{health} υγεία.",
+    "Locked – build {name} first": "Κλειδωμένο – χτίσε πρώτα {name}",
+    "{name} is locked.": "Το {name} είναι κλειδωμένο.",
+    "Build {required} first to unlock {name}.": "Χτίσε πρώτα {required} για να ξεκλειδώσεις {name}.",
+    "New building unlocked: {name}.": "Νέο κτίριο ξεκλειδώθηκε: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

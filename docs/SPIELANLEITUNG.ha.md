@@ -98,6 +98,8 @@ Zagaye yana tafiya da tsari ƙayyadadde da zarar ka danna "Zagaye na gaba" ko ka
 
 ## 7. Gine-gine
 
+Ana buɗe gine-gine ta wasa: da farko gidan oxygen ne kawai a buɗe (da fale-falen haɗi). Ginin farko na buɗe gine-gine na gaba; rushewar gini ba ta sake rufewa. Gidan oxygen → Gida, Gidan shuka, Shingen tsaro, Tsarin hasken rana, Masana'antar ruwa, Mai hakar ƙanƙara/Fam na rijiya mai zurfi/Fam na tafki; Tsarin hasken rana → Injin iska; Gida → Ma'adanin tama; Ma'adanin tama → Ma'adanin silicon, Mai narkar da tama; Ma'adanin silicon + Mai narkar da tama → Masana'antar semiconductor; Gida + Gidan shuka → Asibiti & Lab; Masana'antar ruwa + Gida → Masana'antar ruwan datti; Gidan shuka + Masana'antar ruwa → Tashar sake amfani; Masana'antar semiconductor + Asibiti & Lab → Research Lab.
+
 Dukkan gine-gine suna bukatar haɗi da tushe, banda tushen da kansa. Gine-ginen da ke kusa da tushe ko kusa da gini mai haɗi kai tsaye suna haɗuwa da kansu. Don rata kana shimfiɗa **filayen haɗi** (ƙarfe 2). Filin haɗi yana ɗaukar hanya, kebul na wuta da bututun ruwa tare. Gine-gine suna miƙa haɗin. Ba a rushe gine-gine; a yanayi 0 % su kangaye ne kuma ana iya gyara su.
 
 Ƙimomi suna aiki kowane zagaye. "Karancin" yana nufin karancin makamashi (rabin ƙarfi).

@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "ነዋሪዎቹ አብረው ይዘክራሉ፦ እርካታ በ{mood} ይጨምራል። በዓሉ {food} ምግብ ይወስዳል።",
     "Medical team from Earth!": "ከምድር የመጣ የሕክምና ቡድን!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "ሐኪሞቹ መድኃኒት አምጥተው ሕመምተኞችን ይረዳሉ፦ +{medicine} መድኃኒትና +{health} ጤና።",
+    "Locked – build {name} first": "ተቆልፏል – መጀመሪያ {name} ይሥሩ",
+    "{name} is locked.": "{name} ተቆልፏል።",
+    "Build {required} first to unlock {name}.": "{name} ለመክፈት መጀመሪያ {required} ይሥሩ።",
+    "New building unlocked: {name}.": "አዲስ ሕንፃ ተከፍቷል፦ {name}።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Мешканці святкують разом: задоволення зростає на {mood}. Свято витрачає {food} їжі.",
     "Medical team from Earth!": "Прибула медична бригада із Землі!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Медики привезли ліки й допомагають хворим: +{medicine} ліків і +{health} здоров'я.",
+    "Locked – build {name} first": "Заблоковано – спочатку збудуйте {name}",
+    "{name} is locked.": "{name} заблоковано.",
+    "Build {required} first to unlock {name}.": "Спочатку збудуйте {required}, щоб відкрити {name}.",
+    "New building unlocked: {name}.": "Нову будівлю відкрито: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

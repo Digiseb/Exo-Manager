@@ -359,6 +359,26 @@ treatment: Object.freeze({ terrain: ['basalt'], connect: true, waterRole: 'sourc
 recycler: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
 lab: Object.freeze({ terrain: ['basalt', 'regolith'], connect: true }),
 });
+const BUILDING_TREE = Object.freeze({
+oxygen: Object.freeze([]),
+home: Object.freeze(['oxygen']),
+greenhouse: Object.freeze(['oxygen']),
+fence: Object.freeze(['oxygen']),
+solar: Object.freeze(['oxygen']),
+waterPlant: Object.freeze(['oxygen']),
+iceDrill: Object.freeze(['oxygen']),
+wellPump: Object.freeze(['oxygen']),
+pondPump: Object.freeze(['oxygen']),
+wind: Object.freeze(['solar']),
+mine: Object.freeze(['home']),
+siliconMine: Object.freeze(['mine']),
+smelter: Object.freeze(['mine']),
+clinic: Object.freeze(['home', 'greenhouse']),
+fab: Object.freeze(['siliconMine', 'smelter']),
+treatment: Object.freeze(['waterPlant', 'home']),
+recycler: Object.freeze(['greenhouse', 'waterPlant']),
+lab: Object.freeze(['fab', 'clinic']),
+});
 const EVENT_CARDS = Object.freeze([
 Object.freeze({ id: 'dust', title: 'Meteor dust cloud', text: 'A dust cloud from a distant impact drifts over the colony. It carries valuable particles – and a lot of fine grit.', choices: Object.freeze([
 Object.freeze({ label: 'Collect the dust', result: 'Meteor dust collected: valuable raw materials for the colony.', effects: Object.freeze({ silicon: 4, metal: 6 }) }),
@@ -378,6 +398,7 @@ Object.freeze({ label: 'Keep it small', result: 'A quiet evening – the settler
 ]) }),
 ]);
 const TUTORIAL_STEPS = Object.freeze([
+{ id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
 { id: 'home', title: 'Build a Habitat.', hint: 'Not in craters or on sand. Right next to the base it is connected automatically.' },
 { id: 'connect', title: 'Connect a building with one click.', hint: 'Buildings directly next to the base or to another connected building need no line. For a gap, pick "Connection" in the "Basics" category and click a tile. Each connection tile carries path, power cable and water pipe together. Buildings directly next to each other share the connection.' },
 { id: 'power', title: 'Build a Solar Array or a Wind Turbine.', hint: 'Both supply energy. Wind turbines only run on planets with an atmosphere. Otherwise you need solar arrays.' },
@@ -385,7 +406,6 @@ const TUTORIAL_STEPS = Object.freeze([
 { id: 'chips', title: 'Build a Silicon Quarry and a Semiconductor Plant.', hint: 'The quarry needs a silicon deposit (bright crystals). Semiconductors are used in many facilities.' },
 { id: 'water', title: 'Get water for the colony.', hint: 'On planets with no or very thin air, build an Ice Extractor and a Water Plant. On other planets, build a Deep Well Pump or a Pond Pump on a pond tile, and a Water Plant. One Water Plant processes up to five sources. All must be connected to the base.' },
 { id: 'food', title: 'Build a Greenhouse.', hint: 'Only on gravel or sand. Food only grows with water, energy and a connection to the base.' },
-{ id: 'oxygen', title: 'Build an Oxygen Habitat.', hint: 'Only on rock. Each colonist breathes 1 O₂ per round. If the stock hits 0, a colonist dies.' },
 { id: 'fence', title: 'Build a Safety Fence.', hint: 'Wild animals attack the colony on planets with an oxygen atmosphere. Fences join up like connections and with buildings. A fence that ends at the edge of the field is closed there. A closed fence around the base and all buildings keeps the animals out.' },
 { id: 'focus', title: 'Pick a policy (e.g. Supply).', hint: 'Policies tell the colony what matters most next.' },
 { id: 'clinic', title: 'Build a Clinic.', hint: 'The clinic produces medicine and improves health. It needs water and a connection to the base.' },
@@ -725,7 +745,7 @@ base: { x: BASE_TILE.x, y: BASE_TILE.y },
 round: 1, roundsCompleted: 0, phase: 'playing', lossReason: null, gameMode: gameMode,
 population: { adults: level.startAdults, children: level.startChildren.slice(), adultAges: spreadAdultAges(level.startAdults) },
 resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
-pendingEvent: null, pandemic: null, dust: null,
+pendingEvent: null, pandemic: null, dust: null, built: [],
 satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
 focus: 'balanced', tutorialStep: 0, log: [],
 };
@@ -740,9 +760,13 @@ if (t) { t.kind = 'pond'; t.deposit = null; }
 }
 state.buildings.push({ id: state.nextBuildingId, type: type, x: b.x, y: b.y, builtRound: 0, builtAt: 0, condition: 100, neglect: 0 });
 state.nextBuildingId += 1;
+if (state.built.indexOf(type) === -1) state.built.push(type);
 });
 if (waterSource !== 'ice') state.resources.ice = 0;
-if (planet.animals !== false && (level.startBuildings || []).some((b) => b.type === 'fence')) buildStartFence(state);
+if (planet.animals !== false && (level.startBuildings || []).some((b) => b.type === 'fence')) {
+buildStartFence(state);
+if (state.built.indexOf('fence') === -1) state.built.push('fence');
+}
 if (level.startBuildings && level.startBuildings.length) ensureStartConnected(state);
 syncTutorial(state);
 return state;
@@ -881,6 +905,48 @@ if (type === 'iceDrill') return source === 'ice';
 if (type === 'wellPump') return source === 'well';
 if (type === 'pondPump') return source === 'pond';
 return true;
+}
+function earnedSet(state) {
+const earned = new Set();
+if (state && Array.isArray(state.built)) state.built.forEach((t) => { if (typeof t === 'string' && toolDef(t)) earned.add(t); });
+if (state && Array.isArray(state.buildings)) state.buildings.forEach((b) => { if (b && toolDef(b.type)) earned.add(b.type); });
+return earned;
+}
+function unlockedSet(state) {
+const earned = earnedSet(state);
+const unlocked = new Set(earned);
+const keys = Object.keys(BUILDING_TREE);
+for (let i = 0; i < keys.length; i += 1) {
+const req = BUILDING_TREE[keys[i]];
+if (!req.length || req.every((r) => earned.has(r))) unlocked.add(keys[i]);
+}
+return unlocked;
+}
+function toolRequires(type) {
+return Object.prototype.hasOwnProperty.call(BUILDING_TREE, type) ? BUILDING_TREE[type] : [];
+}
+function missingRequirement(state, type) {
+const req = toolRequires(type);
+if (!req.length) return null;
+const earned = earnedSet(state);
+if (earned.has(type)) return null;
+for (let i = 0; i < req.length; i += 1) if (!earned.has(req[i])) return req[i];
+return null;
+}
+function toolLocked(state, type) {
+return missingRequirement(state, type) !== null;
+}
+function markBuilt(state, type) {
+if (!Array.isArray(state.built)) state.built = [];
+if (state.built.indexOf(type) === -1) state.built.push(type);
+}
+function newlyUnlocked(before, state) {
+const after = unlockedSet(state);
+const newly = [];
+after.forEach((t) => {
+if (!before.has(t) && Object.prototype.hasOwnProperty.call(BUILDING_TREE, t)) newly.push(t);
+});
+return newly;
 }
 function utilityAt(state, x, y) {
 const list = (state.networks && state.networks.link) || [];
@@ -1186,6 +1252,11 @@ if (b && Number.isInteger(b.id) && b.id > maxBuildingId) maxBuildingId = b.id;
 }
 if (!Number.isInteger(state.nextBuildingId) || state.nextBuildingId <= maxBuildingId) state.nextBuildingId = maxBuildingId + 1;
 }
+if (!Array.isArray(state.built)) state.built = [];
+if (Array.isArray(state.buildings)) {
+state.buildings.forEach((b) => { if (b && toolDef(b.type) && state.built.indexOf(b.type) === -1) state.built.push(b.type); });
+}
+if (state.networks && Array.isArray(state.networks.fence) && state.networks.fence.length && state.built.indexOf('fence') === -1) state.built.push('fence');
 return state;
 }
 function ensureStartConnected(state) {
@@ -1248,6 +1319,7 @@ if (state.phase !== 'playing') return { ok: false, reason: 'phase' };
 const isNet = isNetTool(type);
 const def = toolDef(type);
 if (!def) return { ok: false, reason: 'unknown' };
+if (toolLocked(state, type)) return { ok: false, reason: 'locked', requires: missingRequirement(state, type) };
 if (!inBounds(x, y)) return { ok: false, reason: 'bounds' };
 if (isBaseTile(state, x, y)) return { ok: false, reason: 'base' };
 if (isForeignTile(state, x, y)) return { ok: false, reason: 'foreign' };
@@ -1273,6 +1345,7 @@ return { ok: true };
 function placeBuilding(state, type, x, y, now) {
 const check = canPlace(state, type, x, y);
 if (!check.ok) return { ok: false, check };
+const before = unlockedSet(state);
 const def = toolDef(type);
 Object.keys(def.cost).forEach((res) => { state.resources[res] -= def.cost[res]; });
 if (isNetTool(type)) {
@@ -1280,17 +1353,19 @@ const tile = { x, y };
 if (type === 'fence') {
 if (!Array.isArray(state.networks.fence)) state.networks.fence = [];
 state.networks.fence.push(tile);
+markBuilt(state, 'fence');
 } else {
 state.networks.link.push(tile);
 }
 syncTutorial(state);
-return { ok: true, network: true, kind: type, tile, added: [type] };
+return { ok: true, network: true, kind: type, tile, added: [type], unlocked: newlyUnlocked(before, state) };
 }
 const building = { id: state.nextBuildingId, type, x, y, builtRound: state.round, builtAt: typeof now === 'number' ? now : 0, condition: 100, neglect: 0 };
 state.nextBuildingId += 1;
 state.buildings.push(building);
+markBuilt(state, type);
 syncTutorial(state);
-return { ok: true, building };
+return { ok: true, building, unlocked: newlyUnlocked(before, state) };
 }
 function setFocus(state, focusId) {
 if (state.phase !== 'playing' || typeof focusId !== 'string' || !Object.prototype.hasOwnProperty.call(FOCUSES, focusId)) return { ok: false, focus: state.focus };
@@ -2212,6 +2287,11 @@ function describePlacementFailure(check, state, type) {
 const def = toolDef(type);
 const isNet = isNetTool(type);
 const name = def ? tr(def.name) : tr('Structure');
+if (check.reason === 'locked') {
+const req = check.requires || (state ? missingRequirement(state, type) : null);
+const reqName = req && BUILDINGS[req] ? tr(BUILDINGS[req].name) : tr('Oxygen Habitat');
+return { tone: 'warn', text: tr('{name} is locked.', { name }), detail: tr('Build {required} first to unlock {name}.', { required: reqName, name }) };
+}
 if (check.reason === 'cost') {
 const parts = Object.keys(check.missing).map((res) => check.missing[res] + ' ' + tr(RESOURCE_NAMES[res]));
 return { tone: 'warn', text: tr('Not enough building material for {name}.', { name }), detail: tr('Missing: {parts}. Build production facilities or wait one round.', { parts: parts.join(', ') }) };
@@ -2271,6 +2351,7 @@ return keys.map((res) => def.cost[res] + ' ' + tr(RESOURCE_NAMES[res])).join(' �
 function describeSelection(type, state) {
 const def = toolDef(type);
 if (!def) return { tone: 'info', text: tr('Choose a structure.'), detail: '' };
+if (toolLocked(state, type)) return describePlacementFailure({ ok: false, reason: 'locked', requires: missingRequirement(state, type) }, state, type);
 if (type === 'fence') {
 return { tone: 'info', text: tr('{name} selected.', { name: tr(def.name) }), detail: tr('{summary} Click an open tile or an existing building (not the base or a crater). Each fenced tile costs {cost}.', { summary: tr(def.summary), cost: costText(def) }) };
 }
@@ -2531,8 +2612,8 @@ return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
 return {
 COLS, ROWS, BASE_TILE, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
 GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
-RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
-planetWater, toolAvailable, RUNS_PER_PROCESSOR,
+RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
+planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
 createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
 MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
 isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
@@ -6104,18 +6185,24 @@ tools.forEach(function (id, index) { if (HOTKEY_LABELS[index]) hotkeyMap[HOTKEY_
 el.buildCards.innerHTML = tools.map(function (id, index) {
 const def = L.toolDef(id);
 const locked = state && L.missingCosts(state, id);
+const req = state ? L.missingRequirement(state, id) : null;
+const reqDef = req && L.BUILDINGS[req];
+const lockText = reqDef ? tr('Locked – build {name} first', { name: tr(reqDef.name) }) : '';
 const selected = selectedTool === id;
 const hotkey = HOTKEY_LABELS[index] || '';
-const keep = L.isNetTool(id)
+const keep = reqDef
+? lockText
+: (L.isNetTool(id)
 ? tr('Ongoing: {upkeep}', { upkeep: tr(def.upkeep) })
-: tr('{connection} · Ongoing: {upkeep}', { connection: connectionLabel(id), upkeep: tr(def.upkeep) });
-return '<button type="button" class="build-card' + (selected ? ' is-selected' : '') + (locked ? ' is-locked' : '') + '" data-tool="' + id + '" style="--tone:' + def.accent + '" aria-pressed="' + selected + '" title="' + escapeHtml(tr(def.summary)) + '">' +
+: tr('{connection} · Ongoing: {upkeep}', { connection: connectionLabel(id), upkeep: tr(def.upkeep) }));
+const title = reqDef ? lockText + ' · ' + tr(def.summary) : tr(def.summary);
+return '<button type="button" class="build-card' + (selected ? ' is-selected' : '') + (reqDef ? ' is-tree-locked' : '') + (locked ? ' is-locked' : '') + '" data-tool="' + id + '" style="--tone:' + def.accent + '" aria-pressed="' + selected + '"' + (reqDef ? ' aria-disabled="true"' : '') + ' title="' + escapeHtml(title) + '">' +
 '<span class="bc-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#' + ICONS[def.icon] + '"/></svg></span>' +
 '<span class="bc-body">' +
 '<span class="bc-head"><span class="bc-name">' + escapeHtml(tr(def.name)) + '</span>' + (hotkey ? '<kbd>' + hotkey + '</kbd>' : '') + '</span>' +
 '<span class="bc-cost">' + escapeHtml(costString(def)) + '</span>' +
 '<span class="bc-effect">' + escapeHtml(tr(def.card)) + '</span>' +
-'<span class="bc-upkeep">' + escapeHtml(keep) + '</span>' +
+'<span class="bc-upkeep' + (reqDef ? ' bc-lock' : '') + '">' + escapeHtml(keep) + '</span>' +
 '</span>' +
 '</button>';
 }).join('');
@@ -6147,6 +6234,17 @@ refreshHoverValid();
 renderBuildCards();
 scheduleDraw();
 setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your policy.'));
+return;
+}
+if (L.toolLocked(state, tool)) {
+selectedTool = null;
+selectedBuildingId = null;
+refreshHoverValid();
+renderBuildCards();
+scheduleDraw();
+const req = L.missingRequirement(state, tool);
+const hint = L.describePlacementFailure({ ok: false, reason: 'locked', requires: req }, state, tool);
+setHint(hint.tone, hint.text, hint.detail);
 return;
 }
 const missing = L.missingCosts(state, tool);
@@ -6197,7 +6295,9 @@ refreshHoverValid();
 A.play(L.isNetTool(type) ? 'link' : 'place');
 if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
 const hint = L.describePlacement(type, state);
+if (res.unlocked && res.unlocked.length) hint.detail += ' ' + unlockText(res.unlocked);
 setHint(hint.tone, hint.text, hint.detail);
+renderBuildCards();
 scheduleDraw();
 });
 return;
@@ -6216,8 +6316,16 @@ checkAchievements();
 updateUI();
 autoSave();
 const hint = L.describePlacement(type, state);
+if (result.unlocked && result.unlocked.length) hint.detail += ' ' + unlockText(result.unlocked);
 setHint(hint.tone, hint.text, hint.detail);
 scheduleDraw();
+}
+function unlockText(list) {
+const names = list.map(function (t) {
+const def = L.toolDef(t);
+return def ? tr(def.name) : t;
+});
+return tr('New building unlocked: {name}.', { name: names.join(', ') });
 }
 function handleFocus(focusId) {
 if (!state || state.phase !== 'playing') return;

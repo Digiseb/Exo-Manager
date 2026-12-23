@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Les habitants font la fête ensemble : la satisfaction monte de {mood}. Le festival consomme {food} nourriture.",
     "Medical team from Earth!": "Équipe médicale de la Terre !",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Les médecins apportent des médicaments et soignent les malades : +{medicine} médicaments et +{health} santé.",
+    "Locked – build {name} first": "Verrouillé – construis d'abord {name}",
+    "{name} is locked.": "{name} est verrouillé.",
+    "Build {required} first to unlock {name}.": "Construis d'abord {required} pour débloquer {name}.",
+    "New building unlocked: {name}.": "Nouveau bâtiment débloqué : {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

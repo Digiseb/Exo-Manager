@@ -98,6 +98,8 @@ Faktoria bilong stat risos i wok tu long marasin, ora, silikon na ais (Standard:
 
 ## 7. Ol bilding
 
+Ol haus i op taim yu pilai: long stat tasol oxygen habitat i op (wantaim connection tiles). Namba wan haus i opim narapela haus; bagarap haus i no pasim gen. Oksijen Habitat → Habitat, Glashaus, Banis bilong Sefti, Solar Are, Wara Ples, Ais Ekstrakta/Dip Wel Pam/Pond Pam; Solar Are → Win Turbain; Habitat → Ora Main; Ora Main → Silikon Kwori, Smelta; Silikon Kwori + Smelta → Semikondakta Ples; Habitat + Glashaus → Klinik & Lab; Wara Ples + Habitat → Wastewara Ples; Glashaus + Wara Ples → Risaikling Stesen; Semikondakta Ples + Klinik & Lab → Research Lab.
+
 Olgeta bilding i nid koneksen long base, tasol base yet. Ol bilding i stap stret klostu long base o klostu long wanpela bilding i konekt i konekt otomatik. Bilong ol gap yu putim **ol tile bilong koneksen** (2 metal). Wanpela tile bilong koneksen i karin rot, kabel bilong pawa na paip bilong wara wantaim. Ol bilding i pasim koneksen i go. Ol bilding i no save brukim; long 0 % kondisen ol i bagara na yu inap ripiaim.
 
 Ol namba i wok long raun. "Sot" i min sot bilong energi (hap pawa).

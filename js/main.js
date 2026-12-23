@@ -403,18 +403,24 @@
     el.buildCards.innerHTML = tools.map(function (id, index) {
       const def = L.toolDef(id);
       const locked = state && L.missingCosts(state, id);
+      const req = state ? L.missingRequirement(state, id) : null;
+      const reqDef = req && L.BUILDINGS[req];
+      const lockText = reqDef ? tr('Locked – build {name} first', { name: tr(reqDef.name) }) : '';
       const selected = selectedTool === id;
       const hotkey = HOTKEY_LABELS[index] || '';
-      const keep = L.isNetTool(id)
-        ? tr('Ongoing: {upkeep}', { upkeep: tr(def.upkeep) })
-        : tr('{connection} · Ongoing: {upkeep}', { connection: connectionLabel(id), upkeep: tr(def.upkeep) });
-      return '<button type="button" class="build-card' + (selected ? ' is-selected' : '') + (locked ? ' is-locked' : '') + '" data-tool="' + id + '" style="--tone:' + def.accent + '" aria-pressed="' + selected + '" title="' + escapeHtml(tr(def.summary)) + '">' +
+      const keep = reqDef
+        ? lockText
+        : (L.isNetTool(id)
+          ? tr('Ongoing: {upkeep}', { upkeep: tr(def.upkeep) })
+          : tr('{connection} · Ongoing: {upkeep}', { connection: connectionLabel(id), upkeep: tr(def.upkeep) }));
+      const title = reqDef ? lockText + ' · ' + tr(def.summary) : tr(def.summary);
+      return '<button type="button" class="build-card' + (selected ? ' is-selected' : '') + (reqDef ? ' is-tree-locked' : '') + (locked ? ' is-locked' : '') + '" data-tool="' + id + '" style="--tone:' + def.accent + '" aria-pressed="' + selected + '"' + (reqDef ? ' aria-disabled="true"' : '') + ' title="' + escapeHtml(title) + '">' +
         '<span class="bc-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#' + ICONS[def.icon] + '"/></svg></span>' +
         '<span class="bc-body">' +
           '<span class="bc-head"><span class="bc-name">' + escapeHtml(tr(def.name)) + '</span>' + (hotkey ? '<kbd>' + hotkey + '</kbd>' : '') + '</span>' +
           '<span class="bc-cost">' + escapeHtml(costString(def)) + '</span>' +
           '<span class="bc-effect">' + escapeHtml(tr(def.card)) + '</span>' +
-          '<span class="bc-upkeep">' + escapeHtml(keep) + '</span>' +
+          '<span class="bc-upkeep' + (reqDef ? ' bc-lock' : '') + '">' + escapeHtml(keep) + '</span>' +
         '</span>' +
       '</button>';
     }).join('');
@@ -448,6 +454,17 @@
       renderBuildCards();
       scheduleDraw();
       setHint('info', tr('Selection cleared.'), tr('Pick a building below or change your policy.'));
+      return;
+    }
+    if (L.toolLocked(state, tool)) {
+      selectedTool = null;
+      selectedBuildingId = null;
+      refreshHoverValid();
+      renderBuildCards();
+      scheduleDraw();
+      const req = L.missingRequirement(state, tool);
+      const hint = L.describePlacementFailure({ ok: false, reason: 'locked', requires: req }, state, tool);
+      setHint(hint.tone, hint.text, hint.detail);
       return;
     }
     const missing = L.missingCosts(state, tool);
@@ -503,8 +520,10 @@
         refreshHoverValid();
         A.play(L.isNetTool(type) ? 'link' : 'place');
         if (renderer) renderer.burst(tile.x, tile.y, (L.toolDef(type) || {}).accent || '#ffd166');
-        const hint = L.describePlacement(type, state);
+    const hint = L.describePlacement(type, state);
+        if (res.unlocked && res.unlocked.length) hint.detail += ' ' + unlockText(res.unlocked);
         setHint(hint.tone, hint.text, hint.detail);
+        renderBuildCards();
         scheduleDraw();
       });
       return;
@@ -523,9 +542,21 @@
     updateUI();
     autoSave();
     const hint = L.describePlacement(type, state);
+    if (result.unlocked && result.unlocked.length) hint.detail += ' ' + unlockText(result.unlocked);
     setHint(hint.tone, hint.text, hint.detail);
     scheduleDraw();
   }
+
+  // Meldung für frisch freigespielte Gebäude aus dem Gebäude-Baum.
+  function unlockText(list) {
+    const names = list.map(function (t) {
+      const def = L.toolDef(t);
+      return def ? tr(def.name) : t;
+    });
+    return tr('New building unlocked: {name}.', { name: names.join(', ') });
+  }
+
+
 
   function handleFocus(focusId) {
     if (!state || state.phase !== 'playing') return;

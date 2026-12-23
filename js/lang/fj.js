@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "E selebreti vata na lewenikoloni: e coqa na marau e {mood}. E vakayagataka na soqo e {food} na kakana.",
     "Medical team from Earth!": "Timi ni vuniwai mai Vuravura!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "E kauta mai na vuniwai na wainimate ka veivuke vei ira na tauvimate: +{medicine} na wainimate kei +{health} na bula.",
+    "Locked – build {name} first": "Vakabula – tara {name} taumada",
+    "{name} is locked.": "E vakabula na {name}.",
+    "Build {required} first to unlock {name}.": "Tara {required} taumada me dolavi {name}.",
+    "New building unlocked: {name}.": "Sa dolavi e dua na vale vou: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

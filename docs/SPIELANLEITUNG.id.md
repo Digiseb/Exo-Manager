@@ -98,6 +98,8 @@ Faktor sumber daya awal juga berlaku untuk obat, bijih, silikon, dan es (Standar
 
 ## 7. Bangunan
 
+Bangunan terbuka dengan bermain: awalnya hanya habitat oksigen yang tersedia (plus ubin sambungan). Pembangunan pertama membuka bangunan berikutnya; reruntuhan tidak mengunci kembali. Habitat Oksigen → Habitat, Rumah Kaca, Pagar Pengaman, Panel Surya, Instalasi Air, Pengekstrak Es/Pompa Sumur Dalam/Pompa Kolam; Panel Surya → Turbin Angin; Habitat → Tambang Bijih; Tambang Bijih → Tambang Silikon, Pelebur; Tambang Silikon + Pelebur → Pabrik Semikonduktor; Habitat + Rumah Kaca → Klinik & Lab; Instalasi Air + Habitat → Instalasi Air Limbah; Rumah Kaca + Instalasi Air → Stasiun Daur Ulang; Pabrik Semikonduktor + Klinik & Lab → Research Lab.
+
 Semua bangunan butuh sambungan ke pangkalan, kecuali pangkalan itu sendiri. Bangunan yang langsung di samping pangkalan atau di samping bangunan tersambung langsung tersambung otomatis. Untuk celah, kamu memasang **petak sambungan** (2 logam). Petak sambungan membawa jalan, kabel listrik, dan pipa air sekaligus. Bangunan meneruskan sambungan. Bangunan tidak pernah dibongkar; pada kondisi 0 % bangunan menjadi reruntuhan dan bisa diperbaiki.
 
 Nilai berlaku per ronde. "Kekurangan" berarti kekurangan energi (setengah daya).

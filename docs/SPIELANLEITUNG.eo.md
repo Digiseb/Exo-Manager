@@ -98,6 +98,8 @@ La komenca resursa faktoro ankaŭ validas por medikamento, erco, silicio kaj gla
 
 ## 7. Konstruaĵoj
 
+Konstruaĵoj malŝlosiĝas per ludo: komence nur la oksigena loĝejo disponeblas (kun konektaj kaheloj). La unua konstruo malŝlosas la sekvajn konstruaĵojn; ruino ne resŝlosas ilin. Oksigena loĝejo → Loĝejo, Forcejo, Sekuriga barilo, Sunpanelaro, Akvopurigejo, Glacia eltirilo/Profunda puta pumpilo/Lageta pumpilo; Sunpanelaro → Ventoturbino; Loĝejo → Ercminejo; Ercminejo → Silicia ŝtonminejo, Fandejo; Silicia ŝtonminejo + Fandejo → Duonkonduktaĵa fabriko; Loĝejo + Forcejo → Kliniko kaj laboratorio; Akvopurigejo + Loĝejo → Malpurakva purigejo; Forcejo + Akvopurigejo → Reciklada stacio; Duonkonduktaĵa fabriko + Kliniko kaj laboratorio → Research Lab.
+
 Ĉiuj konstruaĵoj bezonas konekton al la bazo, krom la bazo mem. Konstruaĵoj rekte apud la bazo aŭ apud konektita konstruaĵo konektiĝas aŭtomate. Por malplenoj vi metas **konektajn kahelojn** (2 metalo). Konekta kahelo portas vojon, elektran kablon kaj akvotubon kune. Konstruaĵoj transdonas la konekton. Konstruaĵoj neniam estas malkonstruitaj; je 0 % da stato ili estas ruinoj kaj povas esti riparitaj.
 
 Valoroj validas por rondo. "Manko" signifas mankon de energio (duona potenco).

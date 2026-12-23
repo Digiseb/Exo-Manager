@@ -555,7 +555,7 @@ function handleAction(room, player, action) {
     const res = L.placeBuilding(player.state, tool, x, y, Date.now());
     if (!res.ok) return { ok: false, error: (res.check && res.check.reason) || 'place', view: roomView(room, player) };
     room.updatedAt = Date.now();
-    return Object.assign({ ok: true }, roomView(room, player));
+    return Object.assign({ ok: true, unlocked: res.unlocked || [] }, roomView(room, player));
   }
 
   if (type === 'focus') {

@@ -523,6 +523,9 @@ button { font-family: inherit; }
 .build-card.is-selected { border-color: var(--tone); background: linear-gradient(165deg, color-mix(in srgb, var(--tone) 20%, transparent), rgba(255, 255, 255, 0.025)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent), 0 8px 20px rgba(0, 0, 0, 0.25); }
 .build-card.is-locked { opacity: 0.66; }
 .build-card.is-locked:hover { opacity: 0.9; }
+.build-card.is-tree-locked { opacity: 0.5; filter: grayscale(0.65); }
+.build-card.is-tree-locked:hover { opacity: 0.72; transform: none; }
+.bc-upkeep.bc-lock { color: #ffb454; font-weight: 700; opacity: 1; }
 .bc-ico { width: 31px; height: 31px; flex: none; border-radius: 9px; display: grid; place-items: center; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent); }
 .bc-ico .icon { width: 19px; height: 19px; }
 .bc-body { display: flex; flex-direction: column; min-width: 0; gap: 2px; flex: 1; }

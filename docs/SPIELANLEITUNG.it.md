@@ -98,6 +98,8 @@ Il fattore delle risorse iniziali vale anche per medicina, minerale, silicio e g
 
 ## 7. Edifici
 
+Gli edifici si sbloccano giocando: all'inizio è disponibile solo l'habitat per l'ossigeno (più le caselle di collegamento). La prima costruzione sblocca gli edifici successivi; una rovina non blocca nulla. Habitat per ossigeno → Habitat, Serra, Recinzione di sicurezza, Pannello solare, Impianto idrico, Estrattore di ghiaccio/Pompa per pozzo profondo/Pompa per stagno; Pannello solare → Turbina eolica; Habitat → Miniera di minerale; Miniera di minerale → Cava di silicio, Fonderia; Cava di silicio + Fonderia → Fabbrica di semiconduttori; Habitat + Serra → Clinica e laboratorio; Impianto idrico + Habitat → Impianto acque reflue; Serra + Impianto idrico → Stazione di riciclaggio; Fabbrica di semiconduttori + Clinica e laboratorio → Research Lab.
+
 Tutti gli edifici hanno bisogno di un collegamento alla base, tranne la base stessa. Gli edifici direttamente accanto alla base o accanto a un edificio collegato sono collegati automaticamente. Per gli spazi vuoti posi **caselle di collegamento** (2 metallo). Una casella di collegamento trasporta insieme strada, cavo elettrico e tubazione idrica. Gli edifici trasmettono il collegamento. Gli edifici non vengono mai demoliti; allo 0 % di condizione sono rovine e si possono riparare.
 
 I valori valgono per turno. "Carenza" significa carenza di energia (metà potenza).

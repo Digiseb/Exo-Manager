@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "入植者たちが一緒に祝います：満足度が {mood} 上がります。祭りには食料 {food} を使います。",
     "Medical team from Earth!": "地球からの医療チーム！",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "医療チームが医薬品を持ってきて病人を助けます：医薬品 +{medicine}、健康 +{health}。",
+    "Locked – build {name} first": "ロック中 – 先に{name}を建てる",
+    "{name} is locked.": "{name}はロックされています。",
+    "Build {required} first to unlock {name}.": "{name}を解放するには先に{required}を建ててください。",
+    "New building unlocked: {name}.": "新しい建物を解放: {name}。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

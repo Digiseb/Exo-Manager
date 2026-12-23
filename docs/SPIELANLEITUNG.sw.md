@@ -98,6 +98,8 @@ Kipengele cha rasilimali za kuanzia pia kinatumika kwa dawa, madini, silikoni na
 
 ## 7. Majengo
 
+Majengo hufunguliwa kwa kucheza: mwanzoni ni makazi ya oksijeni tu yaliyo wazi (pamoja na vigae vya muunganisho). Ujenzi wa kwanza hufungua majengo yajayo; magofu hayafungi tena. Nyumba ya oksijeni → Nyumba ya makazi, Kitalu cha kijani, Uzio wa usalama, Paneli za jua, Kiwanda cha maji, Kichimbaji cha barafu/Pampu ya kisima kirefu/Pampu ya bwawa; Paneli za jua → Turbine ya upepo; Nyumba ya makazi → Mgodi wa madini; Mgodi wa madini → Mgodi wa silikoni, Kiyeyushaji; Mgodi wa silikoni + Kiyeyushaji → Kiwanda cha semikondakta; Nyumba ya makazi + Kitalu cha kijani → Kliniki na maabara; Kiwanda cha maji + Nyumba ya makazi → Kiwanda cha kusafisha maji taka; Kitalu cha kijani + Kiwanda cha maji → Kituo cha kuchakata; Kiwanda cha semikondakta + Kliniki na maabara → Research Lab.
+
 Majengo yote yanahitaji muunganisho na kambi kuu, isipokuwa kambi kuu yenyewe. Majengo yaliyo karibu moja kwa moja na kambi kuu au karibu na jengo lililounganishwa huunganishwa kiotomatiki. Kwa mapengo unaweka **tile za muunganisho** (chuma 2). Tile ya muunganisho hubeba njia, kebo ya umeme na bomba la maji pamoja. Majengo huendeleza muunganisho. Majengo hayabomolewa kamwe; kwa hali ya 0 % ni magofu na yanaweza kukarabishwa.
 
 Thamani zinatumika kwa raundi. "Uhaba" unamaanisha uhaba wa nishati (nusu ya nishati).

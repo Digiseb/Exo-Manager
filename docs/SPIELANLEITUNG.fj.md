@@ -98,6 +98,8 @@ Na ivurevure ni tekivu e kacivi tale ga vei na wainimate, ore, silicon kei na va
 
 ## 7. Vale
 
+Na vale era dolavi ena qito: e tekivu ga na oxygen habitat walega e dolavi (kei na connection tiles). Na imatai ni tara e dolavi na vale e muri; na vale vakarusai e sega ni vakabulai tale. Oxygen Habitat → Habitat, Greenhouse, Bā ni Taqomaki, Solar Array, Water Plant, Ice Extractor/Pamipi ni Naita Titobu/Pamipi ni Drano; Solar Array → Wind Turbine; Habitat → Ore Mine; Ore Mine → Silicon Quarry, Smelter; Silicon Quarry + Smelter → Semiconductor Plant; Habitat + Greenhouse → Kliniki & Lab; Water Plant + Habitat → Wastewater Plant; Greenhouse + Water Plant → Recycling Station; Semiconductor Plant + Kliniki & Lab → Research Lab.
+
 Na vale kece era gadreva na sema ki na kambi, sega ni kambi ga. Na vale e tiko vata kei na kambi se kei na vale sa sema era sema sara ga. Vei na lala o virikotora na **yavu ni sema** (2 kaukamea). Na yavu ni sema e kauta vata na gaunisala, wa ni enerji kei na paipa ni wai. Na vale era vakadua na sema. Na vale era sega ni bokoci; ena 0 % na ituvaki era rusa ka rawa ni vakadodonutaki.
 
 Na naba e cakacaka ena rauni yadua. "Leqa" e kena ibalebale na leqa ni enerji (veimama ni kaukauwa).

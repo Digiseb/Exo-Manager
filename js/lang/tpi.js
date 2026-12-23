@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "Ol manmeri i selebreit wantaim: amamas i go antap long {mood}. Fet i yusim {food} kaikai.",
     "Medical team from Earth!": "Tim bilong marasin bilong Graun!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "Ol dokta i bringim marasin na helpim ol sik: +{medicine} marasin na +{health} helt.",
+    "Locked – build {name} first": "I pas – buildim {name} pastaim",
+    "{name} is locked.": "{name} i pas.",
+    "Build {required} first to unlock {name}.": "Buildim {required} pastaim bilong opim {name}.",
+    "New building unlocked: {name}.": "Nupela haus i op: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

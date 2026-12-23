@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "বাসিন্দারা একসঙ্গে উদযাপন করে: সন্তুষ্টি {mood} বাড়ে। উৎসবে {food} খাবার খরচ হয়।",
     "Medical team from Earth!": "পৃথিবী থেকে চিকিৎসক দল!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "চিকিৎসকেরা ওষুধ এনে রোগীদের সাহায্য করেন: +{medicine} ওষুধ ও +{health} স্বাস্থ্য।",
+    "Locked – build {name} first": "লক – আগে {name} তৈরি করুন",
+    "{name} is locked.": "{name} লক করা আছে।",
+    "Build {required} first to unlock {name}.": "{name} খুলতে আগে {required} তৈরি করুন।",
+    "New building unlocked: {name}.": "নতুন ভবন খুলেছে: {name}।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

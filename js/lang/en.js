@@ -838,5 +838,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.",
     "Medical team from Earth!": "Medical team from Earth!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.",
+    "Locked – build {name} first": "Locked – build {name} first",
+    "{name} is locked.": "{name} is locked.",
+    "Build {required} first to unlock {name}.": "Build {required} first to unlock {name}.",
+    "New building unlocked: {name}.": "New building unlocked: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

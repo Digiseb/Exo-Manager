@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "La loĝantoj festas kune: la kontento altiĝas je {mood}. La festo uzas {food} manĝaĵon.",
     "Medical team from Earth!": "Saniga teamo de la Tero!",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "La sanigistoj alportas medikamenton kaj helpas la malsanulojn: +{medicine} medikamenton kaj +{health} sanon.",
+    "Locked – build {name} first": "Ŝlosita – unue konstruu {name}",
+    "{name} is locked.": "{name} estas ŝlosita.",
+    "Build {required} first to unlock {name}.": "Unue konstruu {required} por malŝlosi {name}.",
+    "New building unlocked: {name}.": "Nova konstruaĵo malŝlosita: {name}.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

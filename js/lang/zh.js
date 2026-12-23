@@ -839,5 +839,9 @@
     "The settlers celebrate together: satisfaction rises by {mood}. The festival uses {food} food.": "居民们一起庆祝：满意度上升 {mood}。庆典消耗 {food} 食物。",
     "Medical team from Earth!": "来自地球的医疗队！",
     "The medics bring medicine and help the sick: +{medicine} medicine and +{health} health.": "医护人员带来药品并帮助病人：+{medicine} 药品和 +{health} 健康。",
+    "Locked – build {name} first": "未解锁 – 先建造{name}",
+    "{name} is locked.": "{name}未解锁。",
+    "Build {required} first to unlock {name}.": "先建造{required}以解锁{name}。",
+    "New building unlocked: {name}.": "新建筑已解锁：{name}。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

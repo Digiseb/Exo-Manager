@@ -98,6 +98,8 @@ Der Faktor auf die Startvorräte gilt auch für Medizin, Erz, Silizium und Eis (
 
 ## 7. Gebäude
 
+Gebäude musst du dir freispielen: Am Anfang ist nur das Sauerstoff-Habitat frei (dazu Anschlussfelder und die Basis). Sobald du ein Gebäude gebaut hast, werden die nächsten frei; eine Ruine hebt die Freischaltung nicht auf. Sauerstoff-Habitat → Wohnhabitat, Gewächshaus, Sicherheitszaun, Solaranlage, Wasserwerk, Eisextraktor/Tiefbrunnenpumpe/Teichpumpe; Solaranlage → Windrad; Wohnhabitat → Erzmine; Erzmine → Siliziumbruch, Schmelze; Siliziumbruch + Schmelze → Halbleiterwerk; Wohnhabitat + Gewächshaus → Klinik & Labor; Wasserwerk + Wohnhabitat → Kläranlage; Gewächshaus + Wasserwerk → Recycling-Station; Halbleiterwerk + Klinik & Labor → Forschungslabor.
+
 Alle Gebäude brauchen eine Verbindung zur Basis, außer die Basis selbst. Gebäude direkt neben der Basis oder neben einem angeschlossenen Gebäude sind automatisch verbunden. Für Lücken verlegst du **Anschlussfelder** (2 Metall). Ein Anschlussfeld trägt Weg, Stromkabel und Wasserrohr gemeinsam. Gebäude reichen den Anschluss weiter. Gebäude werden nie abgerissen; bei 0 % Zustand sind sie Ruinen und können repariert werden.
 
 Werte gelten pro Runde. „Mangel“ bedeutet Energiemangel (halbe Kraft).

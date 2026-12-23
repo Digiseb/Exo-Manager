@@ -98,6 +98,8 @@ Başlangıç kaynak katsayısı ilaç, cevher, silikon ve buz için de geçerlid
 
 ## 7. Binalar
 
+Binalar oynayarak açılır: başlangıçta yalnızca oksijen habitatı açıktır (artı bağlantı karoları). İlk inşa sonraki binaları açar; bir harabe kilidi geri kapatmaz. Oksijen Modülü → Yaşam Modülü, Sera, Güvenlik Çiti, Güneş Paneli, Su Tesisi, Buz Çıkarıcı/Derin Kuyu Pompası/Gölet Pompası; Güneş Paneli → Rüzgar Türbini; Yaşam Modülü → Cevher Madeni; Cevher Madeni → Silikon Ocağı, İzabe Fırını; Silikon Ocağı + İzabe Fırını → Yarı İletken Fabrikası; Yaşam Modülü + Sera → Klinik ve Laboratuvar; Su Tesisi + Yaşam Modülü → Atık Su Tesisi; Sera + Su Tesisi → Geri Dönüşüm İstasyonu; Yarı İletken Fabrikası + Klinik ve Laboratuvar → Research Lab.
+
 Üs dışındaki tüm binalar üsse bağlantı ister. Üssün veya bağlı bir binanın hemen yanındaki binalar otomatik olarak bağlanır. Boşluklar için **bağlantı kareleri** (2 metal) döşersin. Bir bağlantı karesi yol, elektrik kablosu ve su borusunu birlikte taşır. Binalar bağlantıyı iletir. Binalar asla yıkılmaz; % 0 durumda harabe olur ve onarılabilir.
 
 Değerler tur başına geçerlidir. „Kıtlık“ enerji kıtlığı anlamına gelir (yarım güç).

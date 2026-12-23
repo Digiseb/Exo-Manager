@@ -98,6 +98,8 @@ O fator de recursos iniciais aplica-se também a medicamentos, minério, silíci
 
 ## 7. Edifícios
 
+Os edifícios desbloqueiam-se a jogar: no início só está livre o habitat de oxigénio (mais as casas de ligação). A primeira construção desbloqueia os edifícios seguintes; uma ruína não volta a bloquear. Habitat de Oxigénio → Habitat, Estufa, Vedação de Segurança, Painel Solar, Estação de Água, Extrator de Gelo/Bomba de Poço Profundo/Bomba de Lagoa; Painel Solar → Turbina Eólica; Habitat → Mina de Minério; Mina de Minério → Pedreira de Silício, Fundição; Pedreira de Silício + Fundição → Fábrica de Semicondutores; Habitat + Estufa → Clínica e Laboratório; Estação de Água + Habitat → Estação de Águas Residuais; Estufa + Estação de Água → Estação de Reciclagem; Fábrica de Semicondutores + Clínica e Laboratório → Research Lab.
+
 Todos os edifícios precisam de uma ligação à base, exceto a própria base. Edifícios diretamente ao lado da base ou de um edifício ligado ficam ligados automaticamente. Para espaços vazios colocas **células de ligação** (2 metal). Uma célula de ligação transporta estrada, cabo elétrico e conduta de água em conjunto. Os edifícios transmitem a ligação. Os edifícios nunca são demolidos; a 0 % de condição são ruínas e podem ser reparados.
 
 Os valores aplicam-se por ronda. «Falta» significa falta de energia (meia potência).
