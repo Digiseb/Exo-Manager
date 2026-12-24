@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spil",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Eksporter gemte spil (JSON)",
+    "Import saves (JSON)": "Importer gemte spil (JSON)",
+    "Saves exported.": "Gemte spil eksporteret.",
+    "Saves imported: {count}": "Importerede spil: {count}",
+    "No new saves in this backup.": "Ingen nye spil i denne sikkerhedskopi.",
+    "This file is not an Exo-Manager backup.": "Denne fil er ikke en Exo-Manager-sikkerhedskopi.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

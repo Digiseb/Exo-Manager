@@ -416,6 +416,84 @@
     return items;
   }
 
+  // ---------------------------------------------------------------------------
+  // Sicherung: Export und Import als JSON
+  // ---------------------------------------------------------------------------
+
+  const BACKUP_FORMAT = 'exo-manager-backup';
+  const BACKUP_VERSION = 1;
+
+  // Kennung eines Spielstands für den Vergleich beim Import (gleicher Stand = gleiche Kennung).
+  function backupSignature(rec) {
+    return [rec.savedAt || 0, rec.round || 0, rec.colonyName || '', rec.manager || '', rec.population || 0].join('|');
+  }
+
+  // Sicherung des angemeldeten Kontos: Profil, Autosave und eigene Spielstände.
+  // Ohne Konto gibt es nichts zu sichern.
+  function exportBackup() {
+    const key = getSessionKey();
+    if (!key) return null;
+    const auto = getAutosave();
+    return {
+      format: BACKUP_FORMAT,
+      version: BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      user: currentUser(),
+      profile: loadProfile(),
+      autosave: auto ? { savedAt: auto.savedAt, state: auto.state } : null,
+      saves: listSaves().map(function (rec) { return { savedAt: rec.savedAt, state: rec.state }; }),
+    };
+  }
+
+  // Übernimmt eine Sicherung in das angemeldete Konto.
+  // Vorhandene Spielstände bleiben; gleiche Stände werden nicht doppelt übernommen.
+  // Autosave wird nur ergänzt, wenn noch keiner da ist. Profilfortschritt wird nur
+  // ergänzt (Missionen und Erfolge zusammengeführt, Statistik behält den höheren Wert).
+  function importBackup(raw) {
+    const key = getSessionKey();
+    if (!key) return { ok: false, error: 'login' };
+    if (!raw || typeof raw !== 'object' || raw.format !== BACKUP_FORMAT) return { ok: false, error: 'format' };
+    const saves = listSaves();
+    const original = {};
+    saves.forEach(function (rec) { original[backupSignature(rec)] = true; });
+    const seen = Object.assign({}, original);
+    let newCount = 0;
+    (Array.isArray(raw.saves) ? raw.saves : []).forEach(function (entry) {
+      if (!entry || typeof entry !== 'object' || !isValidState(entry.state)) return;
+      const rec = makeRecord(entry.state, 's' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
+      if (typeof entry.savedAt === 'number' && isFinite(entry.savedAt) && entry.savedAt > 0) rec.savedAt = entry.savedAt;
+      const sig = backupSignature(rec);
+      if (seen[sig]) return;
+      seen[sig] = true;
+      saves.push(rec);
+      newCount += 1;
+    });
+    // Neueste zuerst, höchstens MAX_SAVES behalten.
+    const kept = sortNewestFirst(saves).slice(0, MAX_SAVES);
+    const imported = kept.filter(function (rec) { return !original[backupSignature(rec)]; }).length;
+    const skipped = Math.max(0, newCount - imported);
+    if (imported > 0) writeJson(savesKey(key), kept);
+    let autoImported = false;
+    if (raw.autosave && typeof raw.autosave === 'object' && isValidState(raw.autosave.state) && !getAutosave()) {
+      const rec = makeRecord(raw.autosave.state, 'auto');
+      if (typeof raw.autosave.savedAt === 'number' && isFinite(raw.autosave.savedAt) && raw.autosave.savedAt > 0) rec.savedAt = raw.autosave.savedAt;
+      if (writeJson(autoKey(key), rec)) autoImported = true;
+    }
+    let profileMerged = false;
+    if (raw.profile && typeof raw.profile === 'object') {
+      const cur = loadProfile();
+      const inc = normalizeProfile(raw.profile);
+      if (!cur.manager && inc.manager) cur.manager = inc.manager;
+      if (!cur.colonyName && inc.colonyName) cur.colonyName = inc.colonyName;
+      Object.keys(inc.completed).forEach(function (id) { if (inc.completed[id]) cur.completed[id] = true; });
+      Object.keys(inc.achievements).forEach(function (id) { if (inc.achievements[id]) cur.achievements[id] = true; });
+      Object.keys(inc.stats).forEach(function (id) { if (!cur.stats[id] || inc.stats[id] > cur.stats[id]) cur.stats[id] = inc.stats[id]; });
+      saveProfile(cur);
+      profileMerged = true;
+    }
+    return { ok: true, imported: imported, skipped: skipped, autosave: autoImported, profile: profileMerged };
+  }
+
   return {
     KEY_USERS, KEY_SESSION, KEY_PROFILE, KEY_SAVES, KEY_AUTO,
     cleanText, cleanUsername, isValidUsername, currentUser, normalizeCode, formatCode,
@@ -423,5 +501,6 @@
     defaultProfile, loadProfile, saveProfile,
     isLevelUnlocked, nextCampaignIndex, markLevelWon,
     isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable,
+    BACKUP_FORMAT, exportBackup, importBackup,
   };
 });

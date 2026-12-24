@@ -866,5 +866,11 @@
     "Comet impact": "धूमकेतु टकराव",
     "Dangerous game": "खतरनाक खेल",
     "Pandemic outbreak": "महामारी प्रकोप",
+    "Export saves (JSON)": "सहेजे गए खेल निर्यात करें (JSON)",
+    "Import saves (JSON)": "सहेजे गए खेल आयात करें (JSON)",
+    "Saves exported.": "सहेजे गए खेल निर्यात हो गए।",
+    "Saves imported: {count}": "आयात किए गए खेल: {count}",
+    "No new saves in this backup.": "इस बैकअप में कोई नया खेल नहीं है।",
+    "This file is not an Exo-Manager backup.": "यह फ़ाइल Exo-Manager का बैकअप नहीं है।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -867,5 +867,11 @@
     "Comet impact": "comet QIH",
     "Dangerous game": "dangerous Quj",
     "Pandemic outbreak": "pandemic outbreak",
+    "Export saves (JSON)": "saved gamemey export (JSON)",
+    "Import saves (JSON)": "saved gamemey import (JSON)",
+    "Saves exported.": "saved gamemey exportlu'.",
+    "Saves imported: {count}": "saved gamemey importlu': {count}",
+    "No new saves in this backup.": "backupvamDaq chu' gamemey pagh.",
+    "This file is not an Exo-Manager backup.": "filevam Exo-Manager backup 'oHbe'.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

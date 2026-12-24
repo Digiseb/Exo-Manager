@@ -866,5 +866,11 @@
     "Comet impact": "Lavea o le kometa",
     "Dangerous game": "Ta'aloga mata'utia",
     "Pandemic outbreak": "Tupu o se pandemiki",
+    "Export saves (JSON)": "Auina atu ta'aloga teu (JSON)",
+    "Import saves (JSON)": "Aumai ta'aloga teu (JSON)",
+    "Saves exported.": "Ua auina atu ta'aloga teu.",
+    "Saves imported: {count}": "Ta'aloga ua aumai: {count}",
+    "No new saves in this backup.": "E leai ni ta'aloga fou i lenei kopi.",
+    "This file is not an Exo-Manager backup.": "O le faila lea e le o se kopi a Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

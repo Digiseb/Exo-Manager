@@ -866,5 +866,11 @@
     "Comet impact": "Mgongano wa kometi",
     "Dangerous game": "Mchezo hatari",
     "Pandemic outbreak": "Mlipuko wa janga",
+    "Export saves (JSON)": "Hamisha michezo iliyohifadhiwa (JSON)",
+    "Import saves (JSON)": "Leta michezo iliyohifadhiwa (JSON)",
+    "Saves exported.": "Michezo iliyohifadhiwa imehamishwa.",
+    "Saves imported: {count}": "Michezo iliyoletwa: {count}",
+    "No new saves in this backup.": "Hakuna michezo mipya katika nakala hii.",
+    "This file is not an Exo-Manager backup.": "Faili hili si nakala ya Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

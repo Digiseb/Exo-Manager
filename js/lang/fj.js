@@ -866,5 +866,11 @@
     "Comet impact": "Sa sota na komet",
     "Dangerous game": "Qito rerevaki",
     "Pandemic outbreak": "Sa basika na pandemiki",
+    "Export saves (JSON)": "Export na qito maroroi (JSON)",
+    "Import saves (JSON)": "Import na qito maroroi (JSON)",
+    "Saves exported.": "Sa export na qito maroroi.",
+    "Saves imported: {count}": "Sa import na qito maroroi: {count}",
+    "No new saves in this backup.": "Sega ni dua na qito vou ena iyaya oqo.",
+    "This file is not an Exo-Manager backup.": "Na faili oqo e sega ni iyaya ni Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

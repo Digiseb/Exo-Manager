@@ -866,5 +866,11 @@
     "Comet impact": "Kuyruklu yıldız çarpması",
     "Dangerous game": "Tehlikeli oyun",
     "Pandemic outbreak": "Pandemi salgını",
+    "Export saves (JSON)": "Oyunları dışa aktar (JSON)",
+    "Import saves (JSON)": "Oyunları içe aktar (JSON)",
+    "Saves exported.": "Oyunlar dışa aktarıldı.",
+    "Saves imported: {count}": "İçe aktarılan oyunlar: {count}",
+    "No new saves in this backup.": "Bu yedekte yeni oyun yok.",
+    "This file is not an Exo-Manager backup.": "Bu dosya bir Exo-Manager yedeği değil.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

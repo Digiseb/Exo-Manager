@@ -866,5 +866,11 @@
     "Comet impact": "Падение кометы",
     "Dangerous game": "Опасная игра",
     "Pandemic outbreak": "Вспышка пандемии",
+    "Export saves (JSON)": "Экспорт сохранённых игр (JSON)",
+    "Import saves (JSON)": "Импорт сохранённых игр (JSON)",
+    "Saves exported.": "Сохранённые игры экспортированы.",
+    "Saves imported: {count}": "Импортировано игр: {count}",
+    "No new saves in this backup.": "В этой резервной копии нет новых игр.",
+    "This file is not an Exo-Manager backup.": "Этот файл не является резервной копией Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

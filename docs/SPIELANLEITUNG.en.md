@@ -191,6 +191,7 @@ Rules in multiplayer:
 
 - The game saves automatically in the browser after every action.
 - With "Save" you also create your own save (up to 10).
+- "Export saves (JSON)" downloads a backup file with your saves, autosave and profile progress. "Import saves (JSON)" reads such a file again; existing saves stay, and the same state is not added twice.
 - Accounts are bound locally to the browser: user name and 8-character code (format `XXXX-XXXX`). The code is treated as a password and shown only once.
 - Multiplayer rooms and game states are stored on the server (locally in the `data/` folder, on the website in the D1 database); the browser only remembers your seat and session.
 

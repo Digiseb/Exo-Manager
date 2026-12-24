@@ -866,5 +866,11 @@
     "Comet impact": "Coimeteininschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Easpórtáil cluichí sábháilte (JSON)",
+    "Import saves (JSON)": "Iompórtáil cluichí sábháilte (JSON)",
+    "Saves exported.": "Easpórtáladh na cluichí sábháilte.",
+    "Saves imported: {count}": "Cluichí iompórtáilte: {count}",
+    "No new saves in this backup.": "Níl aon chluiche nua sa chúltaca seo.",
+    "This file is not an Exo-Manager backup.": "Ní cúltaca Exo-Manager é an comhad seo.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

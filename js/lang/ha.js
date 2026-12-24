@@ -866,5 +866,11 @@
     "Comet impact": "Faɗuwar tauraro mai wutsiya",
     "Dangerous game": "Wasa mai haɗari",
     "Pandemic outbreak": "Barkewar annoba",
+    "Export saves (JSON)": "Fitar da wasannin da aka ajiye (JSON)",
+    "Import saves (JSON)": "Shigo da wasannin da aka ajiye (JSON)",
+    "Saves exported.": "An fitar da wasannin da aka ajiye.",
+    "Saves imported: {count}": "An shigo da wasanni: {count}",
+    "No new saves in this backup.": "Babu sabon wasa a wannan ajiyar.",
+    "This file is not an Exo-Manager backup.": "Wannan fayil ɗin ba ajiyar Exo-Manager ba ce.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

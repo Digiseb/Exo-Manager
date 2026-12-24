@@ -866,5 +866,11 @@
     "Comet impact": "Tabrakan komet",
     "Dangerous game": "Permainan berbahaya",
     "Pandemic outbreak": "Wabah pandemi",
+    "Export saves (JSON)": "Ekspor permainan tersimpan (JSON)",
+    "Import saves (JSON)": "Impor permainan tersimpan (JSON)",
+    "Saves exported.": "Permainan tersimpan diekspor.",
+    "Saves imported: {count}": "Permainan tersimpan diimpor: {count}",
+    "No new saves in this backup.": "Tidak ada permainan baru dalam cadangan ini.",
+    "This file is not an Exo-Manager backup.": "Berkas ini bukan cadangan Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

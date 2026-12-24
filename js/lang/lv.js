@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandēmija-Ausbruch",
+    "Export saves (JSON)": "Eksportēt saglabātās spēles (JSON)",
+    "Import saves (JSON)": "Importēt saglabātās spēles (JSON)",
+    "Saves exported.": "Saglabātās spēles eksportētas.",
+    "Saves imported: {count}": "Importētās spēles: {count}",
+    "No new saves in this backup.": "Šajā dublējumkopijā nav jaunu spēļu.",
+    "This file is not an Exo-Manager backup.": "Šis fails nav Exo-Manager dublējumkopija.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

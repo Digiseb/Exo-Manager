@@ -866,5 +866,11 @@
     "Comet impact": "Πρόσκρουση κομήτη",
     "Dangerous game": "Επικίνδυνο παιχνίδι",
     "Pandemic outbreak": "Έξαρση πανδημίας",
+    "Export saves (JSON)": "Εξαγωγή αποθηκευμένων παιχνιδιών (JSON)",
+    "Import saves (JSON)": "Εισαγωγή αποθηκευμένων παιχνιδιών (JSON)",
+    "Saves exported.": "Τα αποθηκευμένα παιχνίδια εξήχθησαν.",
+    "Saves imported: {count}": "Εισήχθησαν παιχνίδια: {count}",
+    "No new saves in this backup.": "Δεν υπάρχουν νέα παιχνίδια σε αυτό το αντίγραφο ασφαλείας.",
+    "This file is not an Exo-Manager backup.": "Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Mentett játékok exportálása (JSON)",
+    "Import saves (JSON)": "Mentett játékok importálása (JSON)",
+    "Saves exported.": "Mentett játékok exportálva.",
+    "Saves imported: {count}": "Importált játékok: {count}",
+    "No new saves in this backup.": "Nincs új játék ebben a biztonsági mentésben.",
+    "This file is not an Exo-Manager backup.": "Ez a fájl nem Exo-Manager biztonsági mentés.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

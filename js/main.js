@@ -1221,6 +1221,50 @@
     }).join('');
   }
 
+  // Spielstand-Sicherung: Export als JSON-Datei und Import einer solchen Datei.
+  function setSavesStatus(text) {
+    if (!el.savesStatus) return;
+    el.savesStatus.textContent = text || '';
+    el.savesStatus.hidden = !text;
+  }
+
+  function exportSaves() {
+    const data = P.exportBackup();
+    if (!data) return;
+    try {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'exo-manager-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (error) { /* egal */ } }, 1000);
+      setSavesStatus(tr('Saves exported.'));
+    } catch (error) { setSavesStatus(''); }
+  }
+
+  function importSavesFile(file) {
+    if (!file) return;
+    const invalid = tr('This file is not an Exo-Manager backup.');
+    if (file.size > 5 * 1024 * 1024) { setSavesStatus(invalid); return; }
+    const reader = new FileReader();
+    reader.onerror = function () { setSavesStatus(invalid); };
+    reader.onload = function () {
+      let raw = null;
+      try { raw = JSON.parse(String(reader.result || '')); } catch (error) { raw = null; }
+      const result = P.importBackup(raw);
+      if (!result || !result.ok) { setSavesStatus(invalid); return; }
+      if (result.profile) profile = P.loadProfile();
+      renderResumeList();
+      setSavesStatus(result.imported > 0
+        ? tr('Saves imported: {count}', { count: result.imported })
+        : tr('No new saves in this backup.'));
+    };
+    reader.readAsText(file);
+  }
+
   // ---------------------------------------------------------------------------
   // Multiplayer: Raum, Lobby, Spielstand vom Server, Handel
   // ---------------------------------------------------------------------------
@@ -2635,6 +2679,10 @@
     el.planetCards = $('planet-cards');
     el.campaignList = $('campaign-list');
     el.resumeList = $('resume-list');
+    el.savesExport = $('saves-export');
+    el.savesImport = $('saves-import');
+    el.savesImportFile = $('saves-import-file');
+    el.savesStatus = $('saves-status');
     el.startError = $('start-error');
     el.startCampaignBtn = $('start-campaign');
     el.startSandboxBtn = $('start-sandbox');
@@ -2808,6 +2856,14 @@
       if (resumeBtn) { resumeFromStart(resumeBtn.getAttribute('data-resume')); return; }
       const deleteBtn = e.target.closest ? e.target.closest('[data-delete]') : null;
       if (deleteBtn) deleteFromStart(deleteBtn.getAttribute('data-delete'));
+    });
+    el.savesExport.addEventListener('click', exportSaves);
+    el.savesImport.addEventListener('click', function () {
+      el.savesImportFile.value = '';
+      el.savesImportFile.click();
+    });
+    el.savesImportFile.addEventListener('change', function () {
+      importSavesFile(el.savesImportFile.files && el.savesImportFile.files[0]);
     });
     [el.startManager, el.startColony].forEach(function (input) {
       input.addEventListener('keydown', function (e) {

@@ -866,5 +866,11 @@
     "Comet impact": "Kometa frapo",
     "Dangerous game": "Danĝera ludo",
     "Pandemic outbreak": "Pandemia eksplodo",
+    "Export saves (JSON)": "Eksporti konservitajn ludojn (JSON)",
+    "Import saves (JSON)": "Importi konservitajn ludojn (JSON)",
+    "Saves exported.": "Konservitaj ludoj eksportitaj.",
+    "Saves imported: {count}": "Importitaj ludoj: {count}",
+    "No new saves in this backup.": "Neniu nova ludo en ĉi tiu sekurkopio.",
+    "This file is not an Exo-Manager backup.": "Ĉi tiu dosiero ne estas sekurkopio de Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

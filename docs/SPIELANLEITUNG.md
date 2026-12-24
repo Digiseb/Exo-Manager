@@ -191,6 +191,7 @@ Regeln im Multiplayer:
 
 - Das Spiel speichert automatisch nach jeder Aktion im Browser.
 - Mit „Speichern“ legst du zusätzlich einen eigenen Spielstand an (bis zu 10 Stück).
+- Mit „Spielstände exportieren (JSON)“ lädst du eine Sicherungsdatei mit deinen Spielständen, Autosave und Profilfortschritt herunter. „Spielstände importieren (JSON)“ liest eine solche Datei wieder ein; vorhandene Spielstände bleiben, gleiche Stände werden nicht doppelt übernommen.
 - Konten sind lokal an den Browser gebunden: Benutzername und 8-stelliger Code (Format `XXXX-XXXX`). Der Code wird als Passwort behandelt und nur einmal angezeigt.
 - Die Multiplayer-Räume und -Spielstände liegen auf dem Server (lokal im Ordner `data/`, auf der Website in der D1-Datenbank); im Browser werden nur dein Platz und deine Sitzung gemerkt.
 

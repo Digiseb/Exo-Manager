@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Esporta logħob salvat (JSON)",
+    "Import saves (JSON)": "Importa logħob salvat (JSON)",
+    "Saves exported.": "Logħob salvat esportat.",
+    "Saves imported: {count}": "Logħob importat: {count}",
+    "No new saves in this backup.": "M'hemm l-ebda logħba ġdida f'dan il-backup.",
+    "This file is not an Exo-Manager backup.": "Dan il-fajl mhuwiex backup ta' Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

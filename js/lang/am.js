@@ -866,5 +866,11 @@
     "Comet impact": "የኮሜት ግጭት",
     "Dangerous game": "አደገኛ ጨዋታ",
     "Pandemic outbreak": "የወረርሽኝ መንስኤ",
+    "Export saves (JSON)": "የተቀመጡ ጨዋታዎችን ላክ (JSON)",
+    "Import saves (JSON)": "የተቀመጡ ጨዋታዎችን አስገባ (JSON)",
+    "Saves exported.": "የተቀመጡ ጨዋታዎች ተልከዋል።",
+    "Saves imported: {count}": "የገቡ ጨዋታዎች፦ {count}",
+    "No new saves in this backup.": "በዚህ ምትኬ ውስጥ አዲስ ጨዋታ የለም።",
+    "This file is not an Exo-Manager backup.": "ይህ ፋይል የExo-Manager ምትኬ አይደለም።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

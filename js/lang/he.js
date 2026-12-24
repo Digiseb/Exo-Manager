@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spil",
     "Pandemic outbreak": "פנדמי-אוסברוך",
+    "Export saves (JSON)": "ייצוא משחקים שמורים (JSON)",
+    "Import saves (JSON)": "ייבוא משחקים שמורים (JSON)",
+    "Saves exported.": "המשחקים השמורים יוצאו.",
+    "Saves imported: {count}": "משחקים שיובאו: {count}",
+    "No new saves in this backup.": "אין משחקים חדשים בגיבוי הזה.",
+    "This file is not an Exo-Manager backup.": "הקובץ הזה אינו גיבוי של Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

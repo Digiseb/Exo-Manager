@@ -866,5 +866,11 @@
     "Comet impact": "彗星撞击",
     "Dangerous game": "危险的游戏",
     "Pandemic outbreak": "大流行病暴发",
+    "Export saves (JSON)": "导出已保存游戏 (JSON)",
+    "Import saves (JSON)": "导入已保存游戏 (JSON)",
+    "Saves exported.": "已保存游戏已导出。",
+    "Saves imported: {count}": "已导入游戏：{count}",
+    "No new saves in this backup.": "此备份中没有新游戏。",
+    "This file is not an Exo-Manager backup.": "此文件不是 Exo-Manager 备份。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

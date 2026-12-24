@@ -866,5 +866,11 @@
     "Comet impact": "彗星の衝突",
     "Dangerous game": "危険な遊び",
     "Pandemic outbreak": "パンデミック発生",
+    "Export saves (JSON)": "保存データをエクスポート (JSON)",
+    "Import saves (JSON)": "保存データをインポート (JSON)",
+    "Saves exported.": "保存データをエクスポートしました。",
+    "Saves imported: {count}": "インポートした保存データ: {count}",
+    "No new saves in this backup.": "このバックアップに新しい保存データはありません。",
+    "This file is not an Exo-Manager backup.": "このファイルは Exo-Manager のバックアップではありません。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

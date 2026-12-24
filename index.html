@@ -324,6 +324,12 @@
       <section class="start-panel start-saves-panel start-subview" id="start-saves-panel" aria-labelledby="start-saves-title" hidden>
         <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
         <h2 class="start-title" id="start-saves-title"><span data-i18n="Saved games">Saved games</span> <span class="start-sub-note" id="save-count"></span></h2>
+        <div class="saves-tools">
+          <button id="saves-export" class="btn btn-secondary" type="button" data-i18n="Export saves (JSON)">Export saves (JSON)</button>
+          <button id="saves-import" class="btn btn-secondary" type="button" data-i18n="Import saves (JSON)">Import saves (JSON)</button>
+          <input id="saves-import-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <p class="saves-status" id="saves-status" role="status" hidden></p>
         <div class="resume-list" id="resume-list"></div>
       </section>
       <section class="start-panel start-stats-panel start-subview" id="start-stats-panel" hidden aria-labelledby="start-stats-title">

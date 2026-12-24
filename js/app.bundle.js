@@ -5788,6 +5788,68 @@ if (auto) { auto.isAuto = true; items.push(auto); }
 listSaves().forEach(function (rec) { rec.isAuto = false; items.push(rec); });
 return items;
 }
+const BACKUP_FORMAT = 'exo-manager-backup';
+const BACKUP_VERSION = 1;
+function backupSignature(rec) {
+return [rec.savedAt || 0, rec.round || 0, rec.colonyName || '', rec.manager || '', rec.population || 0].join('|');
+}
+function exportBackup() {
+const key = getSessionKey();
+if (!key) return null;
+const auto = getAutosave();
+return {
+format: BACKUP_FORMAT,
+version: BACKUP_VERSION,
+exportedAt: new Date().toISOString(),
+user: currentUser(),
+profile: loadProfile(),
+autosave: auto ? { savedAt: auto.savedAt, state: auto.state } : null,
+saves: listSaves().map(function (rec) { return { savedAt: rec.savedAt, state: rec.state }; }),
+};
+}
+function importBackup(raw) {
+const key = getSessionKey();
+if (!key) return { ok: false, error: 'login' };
+if (!raw || typeof raw !== 'object' || raw.format !== BACKUP_FORMAT) return { ok: false, error: 'format' };
+const saves = listSaves();
+const original = {};
+saves.forEach(function (rec) { original[backupSignature(rec)] = true; });
+const seen = Object.assign({}, original);
+let newCount = 0;
+(Array.isArray(raw.saves) ? raw.saves : []).forEach(function (entry) {
+if (!entry || typeof entry !== 'object' || !isValidState(entry.state)) return;
+const rec = makeRecord(entry.state, 's' + Date.now() + '-' + Math.floor(Math.random() * 1e6));
+if (typeof entry.savedAt === 'number' && isFinite(entry.savedAt) && entry.savedAt > 0) rec.savedAt = entry.savedAt;
+const sig = backupSignature(rec);
+if (seen[sig]) return;
+seen[sig] = true;
+saves.push(rec);
+newCount += 1;
+});
+const kept = sortNewestFirst(saves).slice(0, MAX_SAVES);
+const imported = kept.filter(function (rec) { return !original[backupSignature(rec)]; }).length;
+const skipped = Math.max(0, newCount - imported);
+if (imported > 0) writeJson(savesKey(key), kept);
+let autoImported = false;
+if (raw.autosave && typeof raw.autosave === 'object' && isValidState(raw.autosave.state) && !getAutosave()) {
+const rec = makeRecord(raw.autosave.state, 'auto');
+if (typeof raw.autosave.savedAt === 'number' && isFinite(raw.autosave.savedAt) && raw.autosave.savedAt > 0) rec.savedAt = raw.autosave.savedAt;
+if (writeJson(autoKey(key), rec)) autoImported = true;
+}
+let profileMerged = false;
+if (raw.profile && typeof raw.profile === 'object') {
+const cur = loadProfile();
+const inc = normalizeProfile(raw.profile);
+if (!cur.manager && inc.manager) cur.manager = inc.manager;
+if (!cur.colonyName && inc.colonyName) cur.colonyName = inc.colonyName;
+Object.keys(inc.completed).forEach(function (id) { if (inc.completed[id]) cur.completed[id] = true; });
+Object.keys(inc.achievements).forEach(function (id) { if (inc.achievements[id]) cur.achievements[id] = true; });
+Object.keys(inc.stats).forEach(function (id) { if (!cur.stats[id] || inc.stats[id] > cur.stats[id]) cur.stats[id] = inc.stats[id]; });
+saveProfile(cur);
+profileMerged = true;
+}
+return { ok: true, imported: imported, skipped: skipped, autosave: autoImported, profile: profileMerged };
+}
 return {
 KEY_USERS, KEY_SESSION, KEY_PROFILE, KEY_SAVES, KEY_AUTO,
 cleanText, cleanUsername, isValidUsername, currentUser, normalizeCode, formatCode,
@@ -5795,6 +5857,7 @@ createAccount, commitAccount, loginUser, logoutUser,
 defaultProfile, loadProfile, saveProfile,
 isLevelUnlocked, nextCampaignIndex, markLevelWon,
 isValidState, listSaves, saveGame, deleteSave, getAutosave, setAutosave, clearAutosave, listResumable,
+BACKUP_FORMAT, exportBackup, importBackup,
 };
 });
 (function (root) {
@@ -7194,6 +7257,46 @@ return '<div class="resume-item' + (rec.isAuto ? ' is-auto' : '') + '">' +
 '</div>';
 }).join('');
 }
+function setSavesStatus(text) {
+if (!el.savesStatus) return;
+el.savesStatus.textContent = text || '';
+el.savesStatus.hidden = !text;
+}
+function exportSaves() {
+const data = P.exportBackup();
+if (!data) return;
+try {
+const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = 'exo-manager-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(function () { try { URL.revokeObjectURL(url); } catch (error) {   } }, 1000);
+setSavesStatus(tr('Saves exported.'));
+} catch (error) { setSavesStatus(''); }
+}
+function importSavesFile(file) {
+if (!file) return;
+const invalid = tr('This file is not an Exo-Manager backup.');
+if (file.size > 5 * 1024 * 1024) { setSavesStatus(invalid); return; }
+const reader = new FileReader();
+reader.onerror = function () { setSavesStatus(invalid); };
+reader.onload = function () {
+let raw = null;
+try { raw = JSON.parse(String(reader.result || '')); } catch (error) { raw = null; }
+const result = P.importBackup(raw);
+if (!result || !result.ok) { setSavesStatus(invalid); return; }
+if (result.profile) profile = P.loadProfile();
+renderResumeList();
+setSavesStatus(result.imported > 0
+? tr('Saves imported: {count}', { count: result.imported })
+: tr('No new saves in this backup.'));
+};
+reader.readAsText(file);
+}
 function mpActive() {
 return Boolean(mp && mp.inGame && mp.view && (mp.view.room.status === 'playing' || mp.view.room.status === 'ended'));
 }
@@ -8470,6 +8573,10 @@ el.startColony = $('start-colony');
 el.planetCards = $('planet-cards');
 el.campaignList = $('campaign-list');
 el.resumeList = $('resume-list');
+el.savesExport = $('saves-export');
+el.savesImport = $('saves-import');
+el.savesImportFile = $('saves-import-file');
+el.savesStatus = $('saves-status');
 el.startError = $('start-error');
 el.startCampaignBtn = $('start-campaign');
 el.startSandboxBtn = $('start-sandbox');
@@ -8633,6 +8740,14 @@ const resumeBtn = e.target.closest ? e.target.closest('[data-resume]') : null;
 if (resumeBtn) { resumeFromStart(resumeBtn.getAttribute('data-resume')); return; }
 const deleteBtn = e.target.closest ? e.target.closest('[data-delete]') : null;
 if (deleteBtn) deleteFromStart(deleteBtn.getAttribute('data-delete'));
+});
+el.savesExport.addEventListener('click', exportSaves);
+el.savesImport.addEventListener('click', function () {
+el.savesImportFile.value = '';
+el.savesImportFile.click();
+});
+el.savesImportFile.addEventListener('change', function () {
+importSavesFile(el.savesImportFile.files && el.savesImportFile.files[0]);
 });
 [el.startManager, el.startColony].forEach(function (input) {
 input.addEventListener('keydown', function (e) {

@@ -1,0 +1,227 @@
+# Exo-Manager – Backlog und Roadmap
+
+Dieser Backlog ist die Arbeitsliste für Vorschläge, die wir übernehmen. Er steht
+im Repository, damit alle den Fortschritt sehen. Neue Vorschläge kommen zuerst
+hierher, dann wird gearbeitet.
+
+## Arbeitsweise
+
+- Ein Punkt wird von oben nach unten abgearbeitet.
+- Vor einem großen Punkt stehen Ziel, Teilschritte, betroffene Dateien und die
+  Prüfung hier im Backlog. Große Punkte werden vorher mit dem Auftraggeber
+  abgestimmt.
+- Jeder Punkt wird auf `dev` umgesetzt und als Preview veröffentlicht. `main`
+  und die öffentliche Adresse bekommen nur ein Release, wenn der Auftraggeber
+  zustimmt. Reine Fehlerbehebungen gehen sofort mit ins Release.
+- Nach jedem Punkt: kleiner Check (`node scripts/build.js` und
+  `node scripts/check.js`), Commit auf `dev`, Preview veröffentlichen, Status
+  hier aktualisieren.
+- Leitplanken: keine externen Bibliotheken, Schriftarten, CDNs oder Bilder im
+  Spiel; `server.js` und `worker.js` nutzen nur Node-Bordmittel; sichtbare Texte
+  über i18n (44 Sprachen); Anleitungen in `docs/` bleiben von
+  `scripts/check.js` prüfbar; Tokens und Passwörter gehören in keine Datei.
+
+Status: **Erledigt**, **In Arbeit**, **Offen**, **Wartet auf Zulieferung** (z. B.
+Konto oder Zertifikat von außen).
+
+Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
+
+## Übersicht
+
+| Nr. | Punkt | Status | Aufwand |
+| --- | --- | --- | --- |
+| 1 | GitHub-Auftritt: Beschreibung, Homepage-Link, Topics | Erledigt | klein |
+| 2 | Release-Regel: alte Releases stehen lassen | Erledigt | klein |
+| 3 | Spielstand-Sicherung: Export und Import als JSON | Erledigt | klein |
+| 4 | PWA: Offline-Modus und Installation | Offen | mittel |
+| 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Offen | groß |
+| 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Offen | mittel |
+| 7 | Forschungsbaum mit gezielten Upgrades | Offen | groß |
+| 8 | Modding über JSON-Dateien | Offen | groß |
+| 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
+| 10 | Code-Signing für die Desktop-Apps | Wartet auf Zulieferung | mittel |
+| 11 | Echtzeit-Updates im Multiplayer über Server-Sent Events | Erledigt | – |
+
+## Die Punkte im Einzelnen
+
+### 1. GitHub-Auftritt: Beschreibung, Homepage-Link, Topics – Erledigt (2026-12-24)
+
+- **Ziel:** Das Projekt über die GitHub-Suche und über Suchmaschinen besser
+  finden.
+- **Umgesetzt:** Beschreibung gesetzt, Homepage-Link auf
+  <https://exo-manager.freebuff.site> gesetzt, Topics gesetzt: `game`,
+  `html5-canvas`, `colony-sim`, `open-source-game`, `browser-game`,
+  `strategy-game`, `base-building`, `javascript`, `multiplayer`.
+- **Geprüft:** GitHub-API liefert Beschreibung, Homepage und alle neun Topics.
+- **Hinweis:** Das sind Einstellungen am Repository, keine Dateien im Code.
+
+### 2. Release-Regel: alte Releases stehen lassen – Erledigt (2026-12-24)
+
+- **Ziel:** Alte Versionen bleiben auf GitHub stehen, damit Links und
+  Skripte auf frühere Versionen weiter funktionieren.
+- **Regel:** Alte Releases und Tags werden nicht mehr gelöscht. Neue Releases
+  kommen oben dazu. Jedes Release hat zwei Dateien mit je rund 130 MB
+  (Windows-EXE und Linux-AppImage); deshalb werden Releases nicht künstlich
+  vermehrt, alte Einträge aber auch nicht entfernt.
+- **Umgesetzt:** Regel hier festgehalten. Im Repository gibt es kein Skript,
+  das Releases löscht.
+
+### 3. Spielstand-Sicherung: Export und Import als JSON – Erledigt (2026-12-24)
+
+- **Ziel:** Spielstände und Fortschritt gehen nicht verloren, wenn die
+  Browserdaten gelöscht werden oder ein anderes Gerät genutzt wird.
+- **Verhalten:** Im Bereich „Gespeicherte Spiele“ gibt es zwei Knöpfe:
+  „Spielstände exportieren (JSON)“ lädt eine Sicherungsdatei herunter.
+  „Spielstände importieren (JSON)“ liest eine solche Datei wieder ein.
+  Die Datei enthält die eigenen Spielstände, den Autosave, den Missions-
+  fortschritt, Erfolge und Statistik. Beim Import bleiben vorhandene
+  Spielstände erhalten, gleiche Stände werden nicht doppelt übernommen,
+  höchstens 10 Spielstände werden gehalten. Profilfortschritt wird nur
+  ergänzt (Missionen und Erfolge werden zusammengeführt, Statistik behält den
+  höheren Wert), Einstellungen werden nicht überschrieben.
+- **Teilschritte:** Sicherung in `js/profile.js` (Export, Import mit Prüfung
+  über `isValidState`), Knöpfe und Statuszeile im Startbildschirm, 6 neue
+  Texte in 44 Sprachen, Hinweis in README, CHANGELOG und Anleitung (DE/EN).
+- **Betroffene Dateien:** `js/profile.js`, `js/main.js`, `index.html`,
+  `styles.css`, `js/lang/*.js`, `README.md`, `CHANGELOG.md`,
+  `docs/SPIELANLEITUNG.md`, `docs/SPIELANLEITUNG.en.md`.
+- **Prüfung:** `node scripts/build.js`, `node scripts/check.js`; lokaler Test:
+  Export erzeugen, in einem frischen Konto importieren, keine doppelten
+  Spielstände, ungültige Datei wird abgelehnt.
+- **Stand:** Umgesetzt. `exportBackup` und `importBackup` in `js/profile.js`,
+  Knöpfe und Statuszeile im Bereich „Gespeicherte Spiele“, 6 Texte in 44
+  Sprachen, README, CHANGELOG und Anleitung (DE/EN) ergänzt. Build und Check
+  laufen ohne Fehler (864 Schlüssel in 44 Sprachen). Node-Test bestanden:
+  Export aus Konto A, Import in Konto B (1 Spielstand, Autosave, Profil
+  zusammengeführt), zweiter Import ohne Doppel, ungültige Datei abgelehnt,
+  höchstens 10 Spielstände behalten. Im Browser noch nicht durchgeklickt.
+- **Nicht enthalten:** Online-Synchronisierung zwischen Geräten. Konten liegen
+  nur im Browser; ein Sync bräuchte Serverkonten und ein Datenschutzkonzept.
+
+### 4. PWA: Offline-Modus und Installation – Offen
+
+- **Ziel:** Das Spiel lässt sich auf Handy, Tablet und PC installieren und
+  ohne Internet spielen (Einzelspieler). Multiplayer braucht weiter Internet.
+- **Teilschritte:**
+  1. Web-App-Manifest (`manifest.webmanifest`) mit Name, Farben, Symbolen in
+     192 und 512 Pixeln und Anzeige `standalone`.
+  2. Symbole als PNG erzeugen (ohne externe Bibliothek, mit den Bordmitteln von
+     Node; die Form kommt aus dem vorhandenen SVG-Symbol).
+  3. Service Worker (`sw.js`): App-Hülle, Skripte, Gestaltung, Sprachpakete und
+     Anleitung im Cache halten; Cache-Name trägt die Version, alte Caches
+     werden gelöscht. `/api/` wird nie gecacht.
+  4. Registrierung im Spiel; Sprachpakete werden beim Nachladen mitgecacht.
+  5. Hinweis in README und Anleitung.
+- **Betroffene Dateien:** `index.html`, `sw.js` (neu), `manifest.webmanifest`
+  (neu), `icons/` (neu), `js/i18n.js` (Sprachpakete cachen),
+  `js/main.js` (Registrierung), `server.js` (MIME-Typen, keine Cachesperre),
+  `worker.js` (Kopfzeilen für Manifest und Service Worker),
+  `scripts/build-icons.js` (neu), `README.md`, `CHANGELOG.md`.
+- **Prüfung:** Build und Check; lokaler Server: Manifest und Service Worker
+  werden mit richtigen Typen ausgeliefert; ein Browser-Test zeigt, dass die
+  Seite nach dem ersten Laden offline neu lädt. Wichtig: nach jedem Release
+  muss sich der Cache-Name ändern, sonst bleiben alte Dateien hängen.
+
+### 5. Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung – Offen
+
+- **Ziel:** Mehr Miteinander: Spieler können sich abgestimmt helfen, ohne
+  freien Chat.
+- **Ideen (werden vor der Umsetzung abgestimmt):**
+  - Handelsangebot als Anfrage an einen bestimmten Spieler; der andere kann
+    annehmen, ablehnen oder ein Gegenangebot schicken.
+  - Gemeinsame Forschung: Mehrere Kolonien zahlen in ein gemeinsames Projekt
+    ein; ist die Summe voll, bekommen alle Beteiligten einen Vorteil.
+  - Keine Freitext-Nachrichten (keine Moderation, keine Konten im Multiplayer).
+- **Betroffene Dateien:** `server.js`, `worker.js`, `js/main.js`,
+  `js/mp.js`, `index.html`, `styles.css`, `js/lang/*.js`, Anleitungen,
+  `README.md`, `CHANGELOG.md`.
+- **Prüfung:** lokaler Mehrspieler-Test wie `/tmp/exo/mp-test.js`; Build und
+  Check; Browser-Test mit zwei Spielern.
+- **Vorher:** Entwurf mit Regeln und Bildschirmtexten zur Zustimmung.
+
+### 6. Freies Spiel mit steigender Schwierigkeit (Endlos) – Offen
+
+- **Ziel:** Langzeitmotivation. Das freie Spiel im Einzelspieler läuft schon
+  ohne Rundenlimit; neu ist, dass die Gefahren mit der Zeit härter werden.
+- **Teilschritte:** Stufen der Schwierigkeit nach Runden (z. B. Chance und
+  Stärke von Zwischenfällen, Verbrauch), Anzeige der Stufe in der Oberfläche
+  und Prognose, keine Änderung der Kampagne, Multiplayer behält seine feste
+  Rundenzahl, eigene Option „Endlos“ in der Modusauswahl.
+- **Betroffene Dateien:** `js/logic.js`, `js/main.js`, `index.html`,
+  `styles.css`, `js/lang/*.js`, Anleitungen, `README.md`, `CHANGELOG.md`.
+- **Prüfung:** Logik-Test über viele Runden (Schwierigkeit steigt, Spiel
+  bleibt spielbar), Build und Check.
+
+### 7. Forschungsbaum mit gezielten Upgrades – Offen
+
+- **Ziel:** Forschungspunkte werden in gewählte Verbesserungen investiert
+  statt nur alle 10 Punkte automatisch einen Durchbruch zu geben.
+- **Ideen:** Zweige wie Energie (Solaranlagen, Windräder), Gesundheit
+  (Impfstoff gegen Pandemien, Klinik), Erträge (Minen, Gewächshaus,
+  Recycling), Bau (Verbrauch, Haltbarkeit). Der bisherige automatische
+  Durchbruch bleibt als Grundlage oder wird ersetzt.
+- **Betroffene Dateien:** `js/logic.js`, `js/render.js`, `js/main.js`,
+  `index.html`, `styles.css`, `js/lang/*.js`, Anleitungen, `README.md`,
+  `CHANGELOG.md`.
+- **Prüfung:** Logik-Tests für Kosten, Wirkung und alte Spielstände; Build
+  und Check.
+- **Vorher:** Entwurf des Baums mit Kosten und Wirkung zur Zustimmung.
+
+### 8. Modding über JSON-Dateien – Offen
+
+- **Ziel:** Eigene Planeten, Gebäudewerte und Ereigniskarten ohne Änderung am
+  Quellcode.
+- **Teilschritte:** JSON-Dateien in einem Ordner `mods/` (Beispiele liegen
+  bei), Laden und Prüfen mit klaren Fehlermeldungen, Mischung mit den
+  Standardwerten, gleiche Daten bei allen Spielern im Multiplayer (sonst
+  werden Räume abgelehnt), Hinweis in README und Anleitung.
+- **Betroffene Dateien:** `js/logic.js`, `js/main.js`, `index.html`,
+  `styles.css`, `js/lang/*.js`, `mods/` (neu), `README.md`, `CHANGELOG.md`.
+- **Prüfung:** Beispiel-Mod lädt, fehlerhafte Datei wird mit Meldung
+  abgelehnt, Multiplayer-Raum mit abweichenden Daten wird abgelehnt; Build
+  und Check.
+
+### 9. Desktop-Apps: Tauri statt Electron – Offen
+
+- **Ziel:** Deutlich kleinere Desktop-Pakete und weniger Arbeitsspeicher.
+  Heute: EXE 129,7 MB, AppImage 129,6 MB (v1.29.0).
+- **Teilschritte:** Prüfen, ob der Bauumgebung Rust und die nötigen
+  Systembibliotheken zur Verfügung stehen; Desktop-Hülle in `desktop-tauri/`
+  (Rust, lokaler Server wie bisher oder direkt die Dateien), Bau-Skript,
+  Umstellung der README, Vergleich der Größe; Electron erst entfernen, wenn
+  die Tauri-Pakete auf allen drei Plattformen geprüft sind.
+- **Offene Frage:** Tauri braucht die System-WebView (WebView2 unter Windows,
+  WebKitGTK unter Linux). Auf älteren Linux-Systemen ist das eine zusätzliche
+  Abhängigkeit; Electron bringt alles mit.
+- **Betroffene Dateien:** `desktop-tauri/` (neu), `scripts/build-desktop.js`,
+  `desktop/`, `.github/workflows/` (nur wenn nötig), `README.md`,
+  `CHANGELOG.md`.
+- **Prüfung:** Bau auf der jeweils verfügbaren Plattform; hier in der
+  Arbeitsumgebung ist vermutlich nur ein Teil baubar. Ergebnis wird ehrlich
+  berichtet.
+
+### 10. Code-Signing für die Desktop-Apps – Wartet auf Zulieferung
+
+- **Ziel:** Weniger Sicherheitswarnungen unter Windows und macOS.
+- **Stand:** Windows könnte über SignPath kostenlos für Open-Source-Projekte
+  gehen; dafür braucht es ein Konto und eine Zulassung. macOS braucht ein
+  Apple-Developer-Konto (99 USD pro Jahr), sonst bleibt die Warnung.
+- **Was ich tun kann:** Bau- und Prüfschritte vorbereiten, Dokumentation
+  schreiben. Die Konten und Zertifikate müssen vom Auftraggeber angelegt
+  werden; Geheimnisse kommen in die Projekteinstellungen, nicht in Dateien.
+- **Reihenfolge:** Erst sinnvoll, wenn Punkt 9 entschieden ist (Tauri oder
+  Electron).
+
+### 11. Echtzeit-Updates im Multiplayer über Server-Sent Events – Erledigt
+
+- **Stand:** Schon vorhanden und geprüft. Der Endpunkt
+  `/api/mp/rooms/<CODE>/events` liefert einen SSE-Stream (in `server.js` und
+  `worker.js`); `js/mp.js` liest ihn und baut die Verbindung bei Abbruch neu
+  auf. Nach einem „change“-Signal wird der Spielstand über `state` geholt.
+- **Ergebnis:** Kein Handlungsbedarf. WebSockets würden hier nichts
+  verbessern.
+
+## Später / Ideen
+
+- Online-Sync für Spielstände (braucht Serverkonten und Datenschutzkonzept).
+- Freie Nachrichten im Multiplayer (nur mit Moderation und Konten sinnvoll).

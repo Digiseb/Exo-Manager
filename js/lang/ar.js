@@ -866,5 +866,11 @@
     "Comet impact": "اصطدام مذنّب",
     "Dangerous game": "لعبة خطرة",
     "Pandemic outbreak": "تفشي جائحة",
+    "Export saves (JSON)": "تصدير الألعاب المحفوظة (JSON)",
+    "Import saves (JSON)": "استيراد الألعاب المحفوظة (JSON)",
+    "Saves exported.": "تم تصدير الألعاب المحفوظة.",
+    "Saves imported: {count}": "تم استيراد الألعاب المحفوظة: {count}",
+    "No new saves in this backup.": "لا توجد ألعاب جديدة في هذه النسخة الاحتياطية.",
+    "This file is not an Exo-Manager backup.": "هذا الملف ليس نسخة احتياطية من Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

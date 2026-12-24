@@ -866,5 +866,11 @@
     "Comet impact": "Ictus cometae",
     "Dangerous game": "Ludus periculosus",
     "Pandemic outbreak": "Exortus pandemiae",
+    "Export saves (JSON)": "Ludos servatos exportare (JSON)",
+    "Import saves (JSON)": "Ludos servatos importare (JSON)",
+    "Saves exported.": "Ludi servati exportati sunt.",
+    "Saves imported: {count}": "Ludi importati: {count}",
+    "No new saves in this backup.": "Nulli ludi novi in hoc exemplari.",
+    "This file is not an Exo-Manager backup.": "Hic fasciculus exemplar Exo-Manager non est.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

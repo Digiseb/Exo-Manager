@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandeemia-Ausbruch",
+    "Export saves (JSON)": "Ekspordi salvestatud mängud (JSON)",
+    "Import saves (JSON)": "Impordi salvestatud mängud (JSON)",
+    "Saves exported.": "Salvestatud mängud eksporditi.",
+    "Saves imported: {count}": "Imporditud mängud: {count}",
+    "No new saves in this backup.": "Selles varukoopias pole uusi mänge.",
+    "This file is not an Exo-Manager backup.": "See fail ei ole Exo-Manageri varukoopia.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

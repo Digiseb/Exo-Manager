@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Exportă jocurile salvate (JSON)",
+    "Import saves (JSON)": "Importă jocurile salvate (JSON)",
+    "Saves exported.": "Jocurile salvate au fost exportate.",
+    "Saves imported: {count}": "Jocuri importate: {count}",
+    "No new saves in this backup.": "Nu există jocuri noi în această copie de siguranță.",
+    "This file is not an Exo-Manager backup.": "Acest fișier nu este o copie de siguranță Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

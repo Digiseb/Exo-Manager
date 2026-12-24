@@ -1092,6 +1092,9 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .resume-actions { display: flex; gap: 7px; margin-top: 2px; }
 .resume-actions .btn { padding: 7px 12px; font-size: 11.5px; flex: 1; }
 .resume-actions .btn-ghost { flex: none; }
+.saves-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 10px; }
+.saves-tools .btn { padding: 7px 12px; font-size: 11.5px; }
+.saves-status { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--muted-2); font-size: 11.5px; }
 .start-foot { margin: 0; padding: 0 6px; font-size: 10.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 .start-copyright { margin: -2px 0 0; padding: 0 6px; font-size: 10.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 .start-copyright a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

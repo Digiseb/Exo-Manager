@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Exportovat uložené hry (JSON)",
+    "Import saves (JSON)": "Importovat uložené hry (JSON)",
+    "Saves exported.": "Uložené hry byly exportovány.",
+    "Saves imported: {count}": "Importované hry: {count}",
+    "No new saves in this backup.": "V této záloze nejsou žádné nové hry.",
+    "This file is not an Exo-Manager backup.": "Tento soubor není záloha Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

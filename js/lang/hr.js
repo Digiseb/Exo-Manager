@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches Spiel",
     "Pandemic outbreak": "Pandemija-Ausbruch",
+    "Export saves (JSON)": "Izvezi spremljene igre (JSON)",
+    "Import saves (JSON)": "Uvezi spremljene igre (JSON)",
+    "Saves exported.": "Spremljene igre su izvezene.",
+    "Saves imported: {count}": "Uvezene igre: {count}",
+    "No new saves in this backup.": "Nema novih igara u ovoj sigurnosnoj kopiji.",
+    "This file is not an Exo-Manager backup.": "Ova datoteka nije sigurnosna kopija Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

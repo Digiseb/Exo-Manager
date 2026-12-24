@@ -865,5 +865,11 @@
     "Comet impact": "Tukinga komete",
     "Dangerous game": "Tākaro mōrearea",
     "Pandemic outbreak": "Pahūtanga pandemi",
+    "Export saves (JSON)": "Kawe atu kēmu kua tiakina (JSON)",
+    "Import saves (JSON)": "Kawe mai kēmu kua tiakina (JSON)",
+    "Saves exported.": "Kua kawe atu ngā kēmu kua tiakina.",
+    "Saves imported: {count}": "Kua kawe mai ngā kēmu: {count}",
+    "No new saves in this backup.": "Kāore he kēmu hou i tēnei putunga.",
+    "This file is not an Exo-Manager backup.": "Ehara tēnei kōnae i te putunga o Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

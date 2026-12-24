@@ -13,9 +13,11 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 ### Neu
 
 - 18 weitere Sprachen: Hebräisch (Rechts-nach-links-Anzeige), Schwedisch, Finnisch, Polnisch, Dänisch, Niederländisch, Estnisch, Lettisch, Litauisch, Maltesisch, Slowakisch, Slowenisch, Tschechisch, Ungarisch, Bulgarisch, Irisch, Rumänisch und Kroatisch. Damit hat Exo-Manager 44 Sprachen. Jede neue Sprache hat ein eigenes Sprachpaket in `js/lang/`, einen Knopf auf der Startseite und eine Anleitung in `docs/`. Die Sprachwechsel-Zeilen und die Sprachliste im Abschnitt „Startseite“ aller Anleitungen sowie README und Projektstruktur sind angepasst.
+- Spielstand-Sicherung: Im Bereich „Gespeicherte Spiele“ gibt es die Knöpfe „Spielstände exportieren (JSON)“ und „Spielstände importieren (JSON)“. Die Sicherung enthält die eigenen Spielstände, den Autosave, Missionen, Erfolge und Statistik. Beim Import bleiben vorhandene Spielstände erhalten, gleiche Stände werden nicht doppelt übernommen und höchstens 10 Spielstände gehalten. Profilfortschritt wird nur ergänzt. Dazu 6 neue Texte in 44 Sprachen und Hinweise in README und Anleitung (DE/EN).
 
 ### Geändert
 
+- `BACKLOG.md` ist neu: die Roadmap des Projekts mit allen übernommenen Vorschlägen, Status und Arbeitsweise.
 - Gemeinsames Spiel statt Wettbewerb: Das Spiel ist auf Miteinander angelegt. Faire Tauschgeschäfte geben beiden Kolonien +3 Zufriedenheit, einseitige Angebote (mehr Wert verlangt als gegeben) kosten den Absender 5 Zufriedenheit. Jedes offene Angebot zeigt „Fairer Handel“ oder „Einseitig“. Am Spielende gibt es keinen einzelnen Sieger mehr; die Übersicht bewertet die Kolonien gemeinsam und zeigt keine Rangplätze. Startseite, Lobby, Missionskarte, Spielende, Meldungen, README und alle 44 Anleitungen sind angepasst.
 - Rover: Der Rover fährt nicht mehr auf den Anschlüssen (Weg, Rohr und Kabel) zwischen Basis und Gebäuden. Stattdessen startet er ab und zu am Forschungslabor, fährt über freies Gelände hinaus, hält an einigen Stellen zum Erkunden und kehrt zum Labor zurück. Er meidet Gebäude, Anschlussfelder, Zäune, Gewässer und fremde Felder. Ohne arbeitendes Forschungslabor bleibt er im Labor. Der Rover ist nur Darstellung und ändert keine Spielwerte.
 

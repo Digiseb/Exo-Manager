@@ -866,5 +866,11 @@
     "Comet impact": "Komet i pundaun",
     "Dangerous game": "Pilai bilong dai",
     "Pandemic outbreak": "Pandemik ausbrak",
+    "Export saves (JSON)": "Export ol sev gem (JSON)",
+    "Import saves (JSON)": "Import ol sev gem (JSON)",
+    "Saves exported.": "Ol sev gem i export pinis.",
+    "Saves imported: {count}": "Ol sev gem i kam insait: {count}",
+    "No new saves in this backup.": "I no gat nupela sev gem long dispela backup.",
+    "This file is not an Exo-Manager backup.": "Dispela fail i no wanpela backup bilong Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

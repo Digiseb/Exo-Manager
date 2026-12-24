@@ -866,5 +866,11 @@
     "Comet impact": "Kometeneinschlag",
     "Dangerous game": "Gefährliches spel",
     "Pandemic outbreak": "Pandemie-Ausbruch",
+    "Export saves (JSON)": "Opgeslagen spellen exporteren (JSON)",
+    "Import saves (JSON)": "Opgeslagen spellen importeren (JSON)",
+    "Saves exported.": "Opgeslagen spellen geëxporteerd.",
+    "Saves imported: {count}": "Opgeslagen spellen geïmporteerd: {count}",
+    "No new saves in this backup.": "Geen nieuwe spellen in deze back-up.",
+    "This file is not an Exo-Manager backup.": "Dit bestand is geen back-up van Exo-Manager.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
