@@ -19,8 +19,6 @@ Du führst eine Kolonie auf einem fremden Planeten. Im Kampf gegen Hunger, Wasse
 
 Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist verloren, wenn kein Bewohner mehr lebt.
 
-Das Spiel lässt sich im Browser als App installieren (PWA) und dann auch ohne Internet im Einzelspieler nutzen; Multiplayer braucht Internet.
-
 ## 2. Startseite
 
 Der Startbildschirm öffnet sich mit einem kleinen „Willkommen“. Wählen Sie dann Ihre Sprache mit den Sprachtasten (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Bei Arabisch und Hebräisch verläuft die Oberfläche von rechts nach links. Wenn der Browser keine unterstützte Sprache meldet, ist Englisch standardmäßig ausgewählt.
@@ -196,6 +194,7 @@ Regeln im Multiplayer:
 - Mit „Spielstände exportieren (JSON)“ lädst du eine Sicherungsdatei mit deinen Spielständen, Autosave und Profilfortschritt herunter. „Spielstände importieren (JSON)“ liest eine solche Datei wieder ein; vorhandene Spielstände bleiben, gleiche Stände werden nicht doppelt übernommen.
 - Konten sind lokal an den Browser gebunden: Benutzername und 8-stelliger Code (Format `XXXX-XXXX`). Der Code wird als Passwort behandelt und nur einmal angezeigt.
 - Die Multiplayer-Räume und -Spielstände liegen auf dem Server (lokal im Ordner `data/`, auf der Website in der D1-Datenbank); im Browser werden nur dein Platz und deine Sitzung gemerkt.
+- Das Spiel lässt sich im Browser als App installieren (PWA) und dann auch ohne Internet im Einzelspieler nutzen; Multiplayer braucht Internet.
 
 ## 13. Tipps für den Start
 

@@ -19,8 +19,6 @@ You lead a colony on an alien planet. Fighting hunger, water shortages, oxygen s
 
 A mission is won as soon as the target population is reached. It is lost when no inhabitant is alive anymore.
 
-You can install the game in the browser as an app (PWA) and then play single player without internet; multiplayer needs internet.
-
 ## 2. Start screen
 
 The start screen opens with a small "Welcome". Then choose your language with the language buttons (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). With Arabic and Hebrew the interface runs from right to left. If the browser reports no supported language, English is selected by default.
@@ -196,6 +194,7 @@ Rules in multiplayer:
 - "Export saves (JSON)" downloads a backup file with your saves, autosave and profile progress. "Import saves (JSON)" reads such a file again; existing saves stay, and the same state is not added twice.
 - Accounts are bound locally to the browser: user name and 8-character code (format `XXXX-XXXX`). The code is treated as a password and shown only once.
 - Multiplayer rooms and game states are stored on the server (locally in the `data/` folder, on the website in the D1 database); the browser only remembers your seat and session.
+- You can install the game in the browser as an app (PWA) and then play single player without internet; multiplayer needs internet.
 
 ## 13. Tips for the start
 
