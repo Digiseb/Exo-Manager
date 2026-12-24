@@ -7,7 +7,7 @@
  *   2. i18n-Schlüssel: alle Sprachen haben genau die Schlüssel von en, keine leeren Texte
  *   3. Platzhalter {name} stimmen in jeder Sprache mit en überein
  *   4. Sichtbare Texte aus index.html und tr('...') im Code stehen im englischen Paket
- *   5. Struktur aller 26 Anleitungen in docs/ und Übereinstimmung mit i18n, profile.js und main.js
+ *   5. Struktur aller 44 Anleitungen in docs/ und Übereinstimmung mit i18n, profile.js und main.js
  *
  * Aufruf: node scripts/check.js
  */
@@ -307,6 +307,22 @@ langIds.forEach(function (id) {
     if (!sectionText(text, i).trim()) fail('guides', rel + ': Abschnitt ' + i + ' ist leer.');
   }
 
+  // Abschnitt 2 muss alle Sprachen in der Liste und 44 Sprachknöpfe nennen.
+  const guideLines = text.split(/\r?\n/);
+  const sec2Start = guideLines.findIndex(function (line) { return /^## 2\./.test(line); });
+  let firstPara = '';
+  for (let i = sec2Start + 1; i < guideLines.length; i += 1) {
+    if (guideLines[i].trim()) { firstPara = guideLines[i]; break; }
+  }
+  const listMatch = /\(([^)]*\bEnglish\b[^)]*)\)/.exec(firstPara);
+  const listNames = listMatch ? listMatch[1].split(/\s*,\s*/).filter(Boolean) : [];
+  if (listNames.length !== langIds.length) {
+    fail('guides', rel + ': Abschnitt 2 nennt ' + listNames.length + ' Sprachen in der Liste statt ' + langIds.length + '.');
+  }
+  if (!(guideLines[38] || '').includes('44')) {
+    fail('guides', rel + ': Zeile 39 nennt nicht 44 Sprachknöpfe.');
+  }
+
   const label = (packs[id] && packs[id]['Read the game guide']) || '';
   const sec2 = sectionText(text, 2);
   if (label && sec2.indexOf(label) === -1 && sec2.indexOf('Read the game guide') === -1) {
@@ -361,6 +377,15 @@ if (exists('desktop/package.json')) {
   } catch (error) {
     fail('consistency', 'desktop/package.json lässt sich nicht lesen: ' + error.message);
   }
+}
+
+const readmeSrc = read('README.md');
+langIds.forEach(function (id) {
+  const base = path.basename(guidePath(id));
+  if (readmeSrc.indexOf('(docs/' + base + ')') === -1) fail('consistency', 'README.md: Link auf docs/' + base + ' fehlt.');
+});
+if (readmeSrc.indexOf('44 Sprachen') === -1 || readmeSrc.indexOf('44 languages') === -1) {
+  fail('consistency', 'README.md: Hinweis auf 44 Sprachen fehlt.');
 }
 
 const profileSrc = read('js/profile.js');

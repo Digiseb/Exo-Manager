@@ -1,6 +1,6 @@
 # Exo-Manager – ゲームガイドとドキュメント
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · **日本語** · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · **日本語** · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 このガイドでは、Exo-Manager の遊び方、ルール、画面の構成を説明します。
 
@@ -21,7 +21,7 @@
 
 ## 2. スタート画面
 
-スタート画面は小さな「ようこそ」で始まります。次に26個の言語ボタン（English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon、Italiano、Українська、Ελληνικά、Latina、Kiswahili、हिन्दी、Hausa、አማርኛ、Português、Tok Pisin、Vosa Vakaviti、Gagana Samoa、Te Reo Māori、Bahasa Indonesia、বাংলা）で言語を選びます。ブラウザが対応言語を通知しない場合は、英語が既定で選ばれます。アラビア語を選ぶと、画面は右から左へ表示されます。
+スタート画面が開き、小さな「ようこそ」が表示されます。次に、言語ボタン (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). アラビア語とヘブライ語では、インターフェイスは右から左に進みます。ブラウザーがサポートされている言語を報告しない場合は、デフォルトで英語が選択されます。
 
 次に3つの遊び方から1つを選びます:
 
@@ -36,7 +36,7 @@
 - **ゲームモード:** フリープレイとマルチプレイでは速い・標準・難しいを選びます. モードは開始資源と消費量を決め、マルチプレイではラウンド数も決めます. キャンペーンは固定の値です.
 - **スタートページのガイド:** 言語の選択と3つの遊び方の間にある「ゲームガイドを読む」ボタンで、ゲームを始めずに選んだ言語のガイドを開けます.
 - **ゲーム内ガイド:** ヘッダー上部の「ガイド」ボタンで、ゲームを離れずに選んだ言語のゲームガイドを開けます. 「閉じる」、`Esc`、または横をクリックすると閉じます.
-- **言語:** スタート画面には26個の言語ボタンがあります. ゲーム内では右上で言語を切り替えます. 「戻る」でどのサブ画面からもスタート画面に戻ります.
+- **言語:** スタート画面には44個の言語ボタンがあります。アラビア語とヘブライ語では、インターフェースは右から左に進みます。ゲーム内では右上で言語を切り替えます。「戻る」でどのサブ画面からもスタート画面に戻ります。
 
 ## 3. 惑星
 

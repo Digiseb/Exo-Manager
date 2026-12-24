@@ -73,7 +73,7 @@
   // Benutzerkonten
   // ---------------------------------------------------------------------------
 
-  const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn'];
+  const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn', 'he', 'sv', 'fi', 'pl', 'da', 'nl', 'et', 'lv', 'lt', 'mt', 'sk', 'sl', 'cs', 'hu', 'bg', 'ga', 'ro', 'hr'];
 
   function cleanUsername(value) {
     const clean = cleanText(value, 64);

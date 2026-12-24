@@ -1,6 +1,6 @@
 # Exo-Manager – Gaed bilong Gem na Dokumen
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · **Tok Pisin** · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · **Tok Pisin** · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Dispela gaed i tok klia long olsem wanem yu plei Exo-Manager, ol lo i stap, na olsem wanem skrin i stap.
 
@@ -21,7 +21,7 @@ Misin i win long taim populesen gol i kamap. Em i lus long taim nogat wanpela ma
 
 ## 2. Start page
 
-Start page i op wantaim wanpela liklik "Welkam". Bihain yu makim tokples bilong yu wantaim 26pela buten bilong tokples (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Wantaim Arabik, skrin i ran long han sut i go long han kais. Sapos brusa i no gat tokples i sapotim, English i mak long first.
+Stat skrin i op wantaim liklik "Welkam". Orait makim tok ples bilong yu wantaim ol baten bilong tok ples (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Wantaim Arabik na Hibru, 'interface' i save ron long rait i go long lephan. Sapos 'browser' i no tok olsem em i no gat wanpela tok ples, Inglis bai makim olsem em i stap long 'default'.
 
 Bihain yu makim wanpela long tripela opsen:
 
@@ -36,7 +36,7 @@ Moanfo:
 - **Mod bilong gem:** long fri plei na multiplayer yu makim Spid, Standard o Hat. Mod i makim ol stat risos na yus, na long multiplayer tu namba bilong ol raun; kampen i gat ol namba i stap strong.
 - **Gaed long start page:** buten "Rit long gaed bilong gem" namel long tokples na tripela opsen bilong plei i opim gaed long tokples yu makim, wantaim no statim gem.
 - **Gaed insait long gem:** buten "Gaed" antap long header i opim gaed bilong gem long tokples yu makim, wantaim no lusim gem. Pasim wantaim "Pasim", `Esc` o wanpela klik klostu.
-- **Tokples:** start page i soim 26pela buten bilong tokples; wantaim Arabik skrin i ran long han sut i go long han kais. Insait long gem yu senisim tokples long antap han sut. "Go bek" i bringim yu long start page long olgeta subwindow.
+- **Tokples:** start page i soim 44pela buten bilong tokples; wantaim Arabik na Hibru skrin i ran long han sut i go long han kais. Insait long gem yu senisim tokples long antap han sut. "Go bek" i bringim yu long start page long olgeta subwindow.
 
 ## 3. Ol planet
 

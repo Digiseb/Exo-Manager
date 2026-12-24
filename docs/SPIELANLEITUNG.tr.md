@@ -1,6 +1,6 @@
 # Exo-Manager – Oyun Rehberi ve Belgeler
 
-**Türkçe** · [Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · **Türkçe** · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Bu rehber Exo-Manager'ı nasıl oynayacağını, hangi kuralların geçerli olduğunu ve arayüzün nasıl düzenlendiğini anlatır.
 
@@ -21,7 +21,7 @@ Bir görev, hedef nüfusa ulaşıldığında kazanılır. Hiç sakin kalmadığ�
 
 ## 2. Başlangıç ekranı
 
-Başlangıç ekranı küçük bir „Hoş geldin“ ile açılır. Ardından dilini yirmi altı dil düğmesiyle seç (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Tarayıcı desteklenen bir dil bildirmezse varsayılan olarak English seçilidir.
+Başlangıç ​​ekranı küçük bir "Hoş Geldiniz" ile açılır. Daha sonra dil butonları (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Arapça ve İbranice ile arayüz sağdan sola doğru çalışır. Tarayıcı desteklenen bir dil bildirmiyorsa varsayılan olarak İngilizce seçilir.
 
 Ardından üç seçenekten birini seç:
 
@@ -36,7 +36,7 @@ Daha fazla bilgi:
 - **Oyun modu:** serbest oyunda ve çok oyunculu modda Hızlı, Standart veya Zor seçersin. Mod başlangıç kaynaklarını ve tüketimi, çok oyunculu modda ayrıca tur sayısını belirler; kampanyanın sabit değerleri vardır.
 - **Başlangıç sayfasında rehber:** dil seçimi ile üç oyun seçeneği arasındaki „Oyun rehberini oku“ düğmesi rehberi seçilen dilde açar ve bir oyun başlatmaz.
 - **Oyunda rehber:** üst çubuktaki „Rehber“ düğmesi oyun rehberini seçilen dilde açar ve oyundan çıkmaz. „Kapat“, `Esc` veya yanına tıklayarak kapat.
-- **Dil:** başlangıç ekranı yirmi altı dil düğmesi gösterir. Oyunda dili sağ üstte değiştirirsin. „Geri“ seni her alt pencereden başlangıç ekranına götürür.
+- **Dil:** başlangıç ekranı 44 dil düğmesi gösterir; Arapça ve İbranice ile arayüz sağdan sola doğru çalışır. Oyunda dili sağ üstte değiştirirsin. "Geri" herhangi bir alt pencereden başlangıç ekranına döner.
 
 ## 3. Gezegenler
 

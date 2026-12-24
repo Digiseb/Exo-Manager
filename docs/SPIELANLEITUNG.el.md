@@ -1,6 +1,6 @@
 # Exo-Manager – Οδηγός παιχνιδιού και τεκμηρίωση
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · **Ελληνικά** · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · **Ελληνικά** · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Αυτός ο οδηγός περιγράφει πώς παίζεις το Exo-Manager, ποιοι κανόνες ισχύουν και πώς είναι οργανωμένη η διεπαφή.
 
@@ -21,7 +21,7 @@
 
 ## 2. Αρχική σελίδα
 
-Η αρχική σελίδα ανοίγει με ένα μικρό «Καλώς ήρθες». Μετά διάλεξε τη γλώσσα σου με τα είκοσι έξι κουμπιά γλώσσας (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Αν ο περιηγητής δεν αναφέρει καμία υποστηριζόμενη γλώσσα, επιλέγεται από προεπιλογή τα αγγλικά.
+Η αρχική οθόνη ανοίγει με ένα μικρό "Καλώς ήρθατε". Στη συνέχεια, επιλέξτε τη γλώσσα σας με τα κουμπιά γλώσσας (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Με τα αραβικά και τα εβραϊκά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Εάν το πρόγραμμα περιήγησης δεν αναφέρει καμία υποστηριζόμενη γλώσσα, τα Αγγλικά επιλέγονται από προεπιλογή.
 
 Μετά διάλεξε μία από τρεις επιλογές:
 
@@ -36,7 +36,7 @@
 - **Λειτουργία παιχνιδιού:** στο ελεύθερο παιχνίδι και στον πολυπαίκτη διαλέγεις Γρήγορο, Κανονικό ή Δύσκολο. Η λειτουργία ορίζει τους αρχικούς πόρους και την κατανάλωση, και στον πολυπαίκτη και τον αριθμό γύρων· η εκστρατεία έχει σταθερές τιμές.
 - **Οδηγός στην αρχική σελίδα:** το κουμπί «Διάβασε τον οδηγό παιχνιδιού» ανάμεσα στην επιλογή γλώσσας και τις τρεις επιλογές παιχνιδιού ανοίγει τον οδηγό στην επιλεγμένη γλώσσα χωρίς να ξεκινήσει παιχνίδι.
 - **Οδηγός στο παιχνίδι:** το κουμπί «Οδηγός» πάνω στην κεφαλίδα ανοίγει τον οδηγό παιχνιδιού στην επιλεγμένη γλώσσα χωρίς να φύγεις από το παιχνίδι. Κλείσε τον με «Κλείσιμο», `Esc` ή ένα κλικ δίπλα.
-- **Γλώσσα:** η αρχική σελίδα δείχνει είκοσι έξι κουμπιά γλώσσας· με τα αραβικά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Στο παιχνίδι αλλάζεις γλώσσα πάνω δεξιά. Το «Πίσω» σε επιστρέφει από κάθε υποπαράθυρο στην αρχική σελίδα.
+- **Γλώσσα:** η αρχική σελίδα δείχνει 44 κουμπιά γλώσσας· με τα αραβικά και τα εβραϊκά η διεπαφή λειτουργεί από δεξιά προς αριστερά. Στο παιχνίδι αλλάζεις γλώσσα πάνω δεξιά. Το «Πίσω» σε επιστρέφει από κάθε υποπαράθυρο στην αρχική σελίδα.
 
 ## 3. Οι πλανήτες
 
@@ -98,7 +98,7 @@
 
 ## 7. Κτίρια
 
-Τα κτίρια ξεκλειδώνουν παίζοντας: στην αρχή είναι διαθέσιμο μόνο το οξυγονο-κατάλυμα (και τα πλακίδια σύνδεσης). Η πρώτη κατασκευή ξεκλειδώνει τα επόμενα κτίρια· ένα ερείπιο δεν κλειδώνει ξανά. Κατοικία οξυγόνου → Κατοικία, Θερμοκήπιο, Φράχτης ασφαλείας, Φωτοβολταϊκή συστοιχία, Μονάδα νερού, Εξορυκτής πάγου/Αντλία βαθιάς γεώτρησης/Αντλία λίμνης; Φωτοβολταϊκή συστοιχία → Ανεμογεννήτρια; Κατοικία → Μεταλλείο; Μεταλλείο → Λατομείο πυριτίου, Χυτήριο; Λατομείο πυριτίου + Χυτήριο → Εργοστάσιο ημιαγωγών; Κατοικία + Θερμοκήπιο → Κλινική & Εργαστήριο; Μονάδα νερού + Κατοικία → Μονάδα λυμάτων; Θερμοκήπιο + Μονάδα νερού → Σταθμός ανακύκλωσης; Εργοστάσιο ημιαγωγών + Κλινική & Εργαστήριο → Research Lab.
+Τα κτίρια ξεκλειδώνουν παίζοντας: στην αρχή είναι διαθέσιμο μόνο το οξυγονο-κατάλυμα (και τα πλακίδια σύνδεσης). Η πρώτη κατασκευή ξεκλειδώνει τα επόμενα κτίρια· ένα ερείπιο δεν κλειδώνει ξανά. Κατοικία οξυγόνου → Κατοικία, Θερμοκήπιο, Φράχτης ασφαλείας, Φωτοβολταϊκή συστοιχία, Μονάδα νερού, Εξορυκτής πάγου/Αντλία βαθιάς γεώτρησης/Αντλία λίμνης; Φωτοβολταϊκή συστοιχία → Ανεμογεννήτρια; Κατοικία → Μεταλλείο; Μεταλλείο → Λατομείο πυριτίου, Χυτήριο; Λατομείο πυριτίου + Χυτήριο → Εργοστάσιο ημιαγωγών; Κατοικία + Θερμοκήπιο → Κλινική & Εργαστήριο; Μονάδα νερού + Κατοικία → Μονάδα λυμάτων; Θερμοκήπιο + Μονάδα νερού → Σταθμός ανακύκλωσης; Εργοστάσιο ημιαγωγών + Κλινική & Εργαστήριο → Εργαστήριο έρευνας.
 
 Όλα τα κτίρια χρειάζονται σύνδεση με τη βάση, εκτός από την ίδια τη βάση. Τα κτίρια ακριβώς δίπλα στη βάση ή δίπλα σε συνδεδεμένο κτίριο συνδέονται αυτόματα. Για κενά στρώνεις **πλακίδια σύνδεσης** (2 μέταλλο). Ένα πλακίδιο σύνδεσης μεταφέρει μαζί δρόμο, καλώδιο ρεύματος και σωλήνα νερού. Τα κτίρια μεταδίδουν τη σύνδεση. Τα κτίρια δεν κατεδαφίζονται ποτέ· στο 0 % κατάστασης είναι ερείπια και μπορούν να επισκευαστούν.
 

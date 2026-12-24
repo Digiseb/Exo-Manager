@@ -14,10 +14,10 @@ Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gib
 
 - **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.29.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
-- **Sprachen:** 26 Sprachen: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
+- **Sprachen:** 44 Sprachen: English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
-- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) und 25 weitere Sprachen: [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md)
+- **Spielanleitung:** [`docs/SPIELANLEITUNG.md`](docs/SPIELANLEITUNG.md) und 43 weitere Sprachen: [English](docs/SPIELANLEITUNG.en.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md), [עברית](docs/SPIELANLEITUNG.he.md), [Svenska](docs/SPIELANLEITUNG.sv.md), [Suomi](docs/SPIELANLEITUNG.fi.md), [Polski](docs/SPIELANLEITUNG.pl.md), [Dansk](docs/SPIELANLEITUNG.da.md), [Nederlands](docs/SPIELANLEITUNG.nl.md), [Eesti](docs/SPIELANLEITUNG.et.md), [Latviešu](docs/SPIELANLEITUNG.lv.md), [Lietuvių](docs/SPIELANLEITUNG.lt.md), [Malti](docs/SPIELANLEITUNG.mt.md), [Slovenčina](docs/SPIELANLEITUNG.sk.md), [Slovenščina](docs/SPIELANLEITUNG.sl.md), [Čeština](docs/SPIELANLEITUNG.cs.md), [Magyar](docs/SPIELANLEITUNG.hu.md), [Български](docs/SPIELANLEITUNG.bg.md), [Gaeilge](docs/SPIELANLEITUNG.ga.md), [Română](docs/SPIELANLEITUNG.ro.md), [Hrvatski](docs/SPIELANLEITUNG.hr.md)
 - **Änderungen:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ### Schnellstart
@@ -87,9 +87,9 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 - Politik mit acht Optionen für die Kolonie (darunter Familie, Geschlechtertrennung, Geburtenkontrolle gegen Überbevölkerung und Quarantäne gegen Pandemien).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
 - Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
-- 26 Sprachen (Arabisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen. Texte mit Zahlen nutzen Pluralformen je nach Zahl (`Intl.PluralRules`), etwa im Russischen, Ukrainischen, Griechischen und Arabischen. Dazu Tastaturbedienung und reduzierte Bewegung.
+- 44 Sprachen (Arabisch und Hebräisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen. Texte mit Zahlen nutzen Pluralformen je nach Zahl (`Intl.PluralRules`), etwa im Russischen, Ukrainischen, Griechischen, Arabischen und Polnischen. Dazu Tastaturbedienung und reduzierte Bewegung.
 
-Die vollständige Anleitung steht in 26 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
+Die vollständige Anleitung steht in 44 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
 
 ### Screenshots
 
@@ -116,7 +116,7 @@ js/main.js              Verbindet Logik, Zeichnen, Oberfläche und Multiplayer
 js/profile.js           Konten, Profil und Speicherstände
 js/mp.js                Multiplayer-Client
 js/i18n.js              Sprachumschaltung
-js/lang/*.js            Sprachpakete (26 Sprachen, werden bei Bedarf einzeln geladen)
+js/lang/*.js            Sprachpakete (44 Sprachen, werden bei Bedarf einzeln geladen)
 js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
 scripts/build.js        Bündelt die Browser-Skripte zu js/app.bundle.js
 scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
@@ -125,7 +125,7 @@ scripts/build-appimage.js  Kurzer Aufruf für die Linux-AppImage
 desktop/                Desktop-App für Linux, Windows und macOS: main.js, package.json, icon.png (Spieldateien werden nach desktop/game kopiert)
 .github/workflows/check.yml  GitHub-Action: führt scripts/check.js bei jedem Push aus
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
-docs/SPIELANLEITUNG.*.md Spielanleitung in 25 weiteren Sprachen
+docs/SPIELANLEITUNG.*.md Spielanleitung in 43 weiteren Sprachen
 images/titelbild.jpg    Titelbild für README und Anleitungen (1200×675, 177 KB)
 screenshots/            Screenshots der Oberfläche (u. a. für die README)
 README.md               Diese README (Deutsch und English)
@@ -150,11 +150,11 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
 ### Entwicklung
 
 - Kein Paketmanager, aber ein Build-Schritt: `node scripts/build.js` bündelt die Browser-Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js` und entfernt Kommentare, Einrückung und Leerzeilen; Zeichenketten, Template-Strings, reguläre Ausdrücke und Zeilenumbrüche bleiben unverändert. Die Sprachdateien in `js/lang/` bleiben einzeln und werden bei Bedarf nachgeladen. Nach Änderungen an JavaScript-Dateien das Build-Skript ausführen; Sprachdateien brauchen keinen Build. Änderungen an HTML oder CSS sind sofort sichtbar, nachdem die Seite neu geladen wurde. Bei Änderungen an `server.js` den Server neu starten.
-- Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 26 Paketen gleich sein.
+- Alle sichtbaren Texte laufen über die Sprachpakete. Der englische Text im Code ist der Schlüssel; `js/lang/en.js` enthält denselben Schlüssel, die übrigen Dateien in `js/lang/` nur die Übersetzungen. Die Platzhalter `{name}` müssen in allen 44 Paketen gleich sein.
 - Texte mit Zahlen können statt eines Textes ein Pluralobjekt `{ one, few, many, other, … }` sein. `js/i18n.js` wählt die Form mit `Intl.PluralRules` nach der Zahl in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Keine externen Bibliotheken, CDNs, Schriftarten oder Bilder einbinden.
 - Animationen bleiben ruhig; `prefers-reduced-motion` wird beachtet.
-- `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel, Pluralformen und Platzhalter sowie die Struktur aller 26 Anleitungen. Ein automatischer Test mit simuliertem Browser prüft das Nachladen der Sprachpakete: nur das gewählte Paket beim Start, nur das neue Paket beim Wechsel, Rückfall auf Englisch bei einem Fehler und keine Konsolenfehler. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
+- `node scripts/check.js` prüft die Syntax aller JavaScript-Dateien, die i18n-Schlüssel, Pluralformen und Platzhalter sowie die Struktur aller 44 Anleitungen. Ein automatischer Test mit simuliertem Browser prüft das Nachladen der Sprachpakete: nur das gewählte Paket beim Start, nur das neue Paket beim Wechsel, Rückfall auf Englisch bei einem Fehler und keine Konsolenfehler. Die GitHub-Action in `.github/workflows/check.yml` führt das Skript bei jedem Push aus.
 - Die Desktop-Apps baut `node scripts/build-desktop.js [linux|win|mac|all]`. Ohne Angabe wird die Plattform des aktuellen Rechners gebaut, mit `all` alle. Für Linux geht auch `node scripts/build-appimage.js`. Einmalig vorher `npm install --prefix desktop` ausführen; das lädt Electron und electron-builder in `desktop/node_modules`, nicht ins Spiel. Das Skript kopiert die Spieldateien nach `desktop/game` und legt die Pakete in `desktop/dist/` ab.
   - `linux`: `Exo-Manager-<Version>-x86_64.AppImage`
   - `win`: `Exo-Manager-<Version>-x64.exe` (Portable EXE). Geht auch unter Linux; electron-builder lädt dafür einmalig Wine herunter.
@@ -249,10 +249,10 @@ The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are
 
 - **Version:** see [`VERSION`](VERSION) – last released `1.29.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
-- **Languages:** 26 languages: English, Deutsch, Français, Español, Italiano, Português, Türkçe, العربية, Русский, Українська, Ελληνικά, Latina, 中文, 日本語, हिन्दी, বাংলা, Kiswahili, Hausa, አማርኛ, Bahasa Indonesia, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Esperanto, Klingon
+- **Languages:** 44 languages: English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
 - **Copyright:** © 2026 Digiseb
-- **Game guide:** [`docs/SPIELANLEITUNG.en.md`](docs/SPIELANLEITUNG.en.md) and 25 more languages: [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md)
+- **Game guide:** [`docs/SPIELANLEITUNG.en.md`](docs/SPIELANLEITUNG.en.md) and 43 more languages: [Deutsch](docs/SPIELANLEITUNG.md), [Français](docs/SPIELANLEITUNG.fr.md), [Español](docs/SPIELANLEITUNG.es.md), [Türkçe](docs/SPIELANLEITUNG.tr.md), [العربية](docs/SPIELANLEITUNG.ar.md), [Русский](docs/SPIELANLEITUNG.ru.md), [中文](docs/SPIELANLEITUNG.zh.md), [日本語](docs/SPIELANLEITUNG.ja.md), [Esperanto](docs/SPIELANLEITUNG.eo.md), [Klingon](docs/SPIELANLEITUNG.tlh.md), [Italiano](docs/SPIELANLEITUNG.it.md), [Українська](docs/SPIELANLEITUNG.uk.md), [Ελληνικά](docs/SPIELANLEITUNG.el.md), [Latina](docs/SPIELANLEITUNG.la.md), [Kiswahili](docs/SPIELANLEITUNG.sw.md), [हिन्दी](docs/SPIELANLEITUNG.hi.md), [Hausa](docs/SPIELANLEITUNG.ha.md), [አማርኛ](docs/SPIELANLEITUNG.am.md), [Português](docs/SPIELANLEITUNG.pt.md), [Tok Pisin](docs/SPIELANLEITUNG.tpi.md), [Vosa Vakaviti](docs/SPIELANLEITUNG.fj.md), [Gagana Samoa](docs/SPIELANLEITUNG.sm.md), [Te Reo Māori](docs/SPIELANLEITUNG.mi.md), [Bahasa Indonesia](docs/SPIELANLEITUNG.id.md), [বাংলা](docs/SPIELANLEITUNG.bn.md), [עברית](docs/SPIELANLEITUNG.he.md), [Svenska](docs/SPIELANLEITUNG.sv.md), [Suomi](docs/SPIELANLEITUNG.fi.md), [Polski](docs/SPIELANLEITUNG.pl.md), [Dansk](docs/SPIELANLEITUNG.da.md), [Nederlands](docs/SPIELANLEITUNG.nl.md), [Eesti](docs/SPIELANLEITUNG.et.md), [Latviešu](docs/SPIELANLEITUNG.lv.md), [Lietuvių](docs/SPIELANLEITUNG.lt.md), [Malti](docs/SPIELANLEITUNG.mt.md), [Slovenčina](docs/SPIELANLEITUNG.sk.md), [Slovenščina](docs/SPIELANLEITUNG.sl.md), [Čeština](docs/SPIELANLEITUNG.cs.md), [Magyar](docs/SPIELANLEITUNG.hu.md), [Български](docs/SPIELANLEITUNG.bg.md), [Gaeilge](docs/SPIELANLEITUNG.ga.md), [Română](docs/SPIELANLEITUNG.ro.md), [Hrvatski](docs/SPIELANLEITUNG.hr.md)
 - **Changes:** [`CHANGELOG.md`](CHANGELOG.md)
 
 ### Quick start
@@ -322,9 +322,9 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 - Politics with eight colony options (including family, gender segregation, birth control against overpopulation and quarantine against pandemics).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
 - Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
-- 26 languages (Arabic with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes. Texts with numbers use plural forms selected by the number (`Intl.PluralRules`), for example in Russian, Ukrainian, Greek and Arabic. Plus keyboard control and reduced motion.
+- 44 languages (Arabic and Hebrew with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes. Texts with numbers use plural forms selected by the number (`Intl.PluralRules`), for example in Russian, Ukrainian, Greek, Arabic and Polish. Plus keyboard control and reduced motion.
 
-The full guide is available in 26 languages in `docs/`; the links are above under "Game guide".
+The full guide is available in 44 languages in `docs/`; the links are above under "Game guide".
 
 ### Screenshots
 
@@ -358,9 +358,9 @@ desktop/                Desktop app for Linux, Windows and macOS: main.js, packa
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
 js/i18n.js              Language switching
-js/lang/*.js            Language packs (26 languages, loaded one at a time on demand)
+js/lang/*.js            Language packs (44 languages, loaded one at a time on demand)
 docs/SPIELANLEITUNG.md  Game guide and documentation (German)
-docs/SPIELANLEITUNG.*.md Game guide in 25 more languages
+docs/SPIELANLEITUNG.*.md Game guide in 43 more languages
 images/titelbild.jpg    Title image for README and guides (1200×675, 177 KB)
 screenshots/            Interface screenshots (e.g. for the README)
 README.md               This README (German and English)
@@ -385,11 +385,11 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
 ### Development
 
 - No package manager, but one build step: `node scripts/build.js` bundles the browser scripts from `js/` into `js/app.bundle.js` without dependencies and removes comments, indentation and blank lines; strings, template strings, regular expressions and line breaks stay unchanged. The language files in `js/lang/` stay separate and are loaded on demand. Run the build script after changes to JavaScript files; language files need no build. Changes to HTML or CSS are visible immediately after reloading the page. Restart the server after changes to `server.js`.
-- All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 26 packs.
+- All visible text goes through the language packs. The English text in the code is the key; `js/lang/en.js` contains the same key, the other files in `js/lang/` only the translations. The placeholders `{name}` must be the same in all 44 packs.
 - Texts with numbers can be a plural object `{ one, few, many, other, … }` instead of a string. `js/i18n.js` picks the form with `Intl.PluralRules` from the number in `params` (`{count}`, `{n}`, `{rounds}`, `{target}` …).
 - Do not include external libraries, CDNs, fonts or images.
 - Animations stay calm; `prefers-reduced-motion` is respected.
-- `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys, plural forms and placeholders and the structure of all 26 guides. An automatic test with a simulated browser checks language pack loading: only the selected pack at start, only the new pack on a switch, fallback to English on a failed load and no console errors. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
+- `node scripts/check.js` checks the syntax of all JavaScript files, the i18n keys, plural forms and placeholders and the structure of all 44 guides. An automatic test with a simulated browser checks language pack loading: only the selected pack at start, only the new pack on a switch, fallback to English on a failed load and no console errors. The GitHub Action in `.github/workflows/check.yml` runs the script on every push.
 - Build the desktop apps with `node scripts/build-desktop.js [linux|win|mac|all]`. Without an argument, it builds for the current computer's platform; `all` builds all. For Linux, `node scripts/build-appimage.js` also works. Run `npm install --prefix desktop` once beforehand; it installs Electron and electron-builder into `desktop/node_modules`, not into the game. The script copies the game files to `desktop/game` and writes the packages to `desktop/dist/`.
   - `linux`: `Exo-Manager-<version>-x86_64.AppImage`
   - `win`: `Exo-Manager-<version>-x64.exe` (portable EXE). Also works on Linux; electron-builder downloads Wine once for this.

@@ -1,6 +1,6 @@
 # Exo-Manager – Jagorar wasa da takardu
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · **Hausa** · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · **Hausa** · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Wannan jagora tana bayanin yadda ake wasa Exo-Manager, waɗanne dokoki suke aiki da yadda aka tsara dubawa.
 
@@ -21,7 +21,7 @@ Ana cin aikin da zarar an kai yawan jama'ar da ake so. Ana rasa shi idan babu wa
 
 ## 2. Shafin farko
 
-Shafin farko na buɗewa da ƙaramin "Barka da zuwa". Sa'an nan zaɓi harshenka da maɓallan harshe ashirin da shida (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Da Larabci dubawa na tafiya daga dama zuwa hagu. Idan burauza bai ba da wani harshe da ake goyan bayansa ba, ana zaɓar English ta atomatik.
+Allon farawa yana buɗewa da ƙaramin "Maraba". Sannan zaɓi yaren ku tare da maɓallin harshe (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Idan mai bincike bai ba da rahoton wani yare mai goyan baya ba, Ingilishi ana zaɓarsa ta tsohuwa.
 
 Sa'an nan zaɓi ɗaya daga cikin zaɓuɓɓuka uku:
 
@@ -36,7 +36,7 @@ Sa'an nan zaɓi ɗaya daga cikin zaɓuɓɓuka uku:
 - **Yanayin wasa:** a wasa kyauta da wasa tare kana zaɓar Mai sauri, Daidaitacce ko Mai wahala. Yanayin yana ƙayyade albarkatun farawa da amfani, a wasa tare kuma yawan zagayen; kamfen yana da ƙayyadaddun ƙima.
 - **Jagora a shafin farko:** maɓallin "Karanta jagorar wasa" tsakanin zaɓin harshe da zaɓuɓɓukan wasa uku yana buɗe jagorar a harshen da aka zaɓa ba tare da fara wasa ba.
 - **Jagora a cikin wasa:** maɓallin "Jagora" a saman kan shafi yana buɗe jagorar wasa a harshen da aka zaɓa ba tare da barin wasan ba. Rufe ta da "Rufe", `Esc` ko danna gefen.
-- **Harshe:** shafin farko yana nuna maɓallan harshe ashirin da shida; da Larabci dubawa na tafiya daga dama zuwa hagu. A cikin wasa kana canza harshe a saman dama. "Baya" yana mayar da kai daga kowane ƙaramin shafi zuwa shafin farko.
+- **Harshe:** allon farawa yana nuna maɓallan harshe 44; tare da Larabci da Ibrananci dubawa yana gudana daga dama zuwa hagu. A cikin wasan kana canza harshe a saman dama. "Baya" yana mayar da kai daga kowane ƙaramin shafi zuwa shafin farko.
 
 ## 3. Duniyoyin
 

@@ -1,6 +1,6 @@
 # Exo-Manager – Mwongozo wa Mchezo na Nyaraka
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · **Kiswahili** · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · **Kiswahili** · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Mwongozo huu unaeleza jinsi ya kucheza Exo-Manager, ni sheria gani zinatumika na jinsi kiolesura kimepangwa.
 
@@ -21,7 +21,7 @@ Dhamira inashindwa mara tu idadi lengwa ya watu inapofikiwa. Inashindikana wakaz
 
 ## 2. Ukurasa wa mwanzo
 
-Ukurasa wa mwanzo huanza na "Karibu" ndogo. Kisha chagua lugha yako kwa vitufe ishirini na sita vya lugha (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Kwa Kiarabu kiolesura kinaenda kutoka kulia kwenda kushoto. Kivinjari kisipoeleza lugha inayotumika, English huchaguliwa kiotomatiki.
+Skrini ya kuanza inafungua na "Karibu" ndogo. Kisha chagua lugha yako kwa kutumia vitufe vya lugha (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Kwa Kiarabu na Kiebrania kiolesura kinaendesha kutoka kulia kwenda kushoto. Ikiwa kivinjari kinaripoti hakuna lugha inayotumika, Kiingereza huchaguliwa kwa chaguomsingi.
 
 Kisha chagua moja ya njia tatu:
 
@@ -36,7 +36,7 @@ Maelezo zaidi:
 - **Hali ya mchezo:** kwenye mchezo huru na wachezaji wengi unachagua Haraka, Kawaida au Ngumu. Hali huweka rasilimali za kuanzia na matumizi, na kwa wachezaji wengi pia idadi ya raundi; kampeni ina thamani maalum.
 - **Mwongozo kwenye ukurasa wa mwanzo:** kitufe cha "Soma mwongozo wa mchezo" kati ya uchaguzi wa lugha na njia tatu za kucheza hufungua mwongozo kwa lugha iliyochaguliwa bila kuanza mchezo.
 - **Mwongozo kwenye mchezo:** kitufe cha "Mwongozo" juu ya kichwa hufungua mwongozo wa mchezo kwa lugha iliyochaguliwa bila kuondoka kwenye mchezo. Funga kwa "Funga", `Esc` au bonyeza kando yake.
-- **Lugha:** ukurasa wa mwanzo unaonyesha vitufe ishirini na sita vya lugha; kwa Kiarabu kiolesura kinaenda kutoka kulia kwenda kushoto. Kwenye mchezo unabadilisha lugha juu kulia. "Nyuma" hukurudisha kutoka dirisha lolote dogo hadi ukurasa wa mwanzo.
+- **Lugha:** ukurasa wa mwanzo unaonyesha vitufe 44 vya lugha; kwa Kiarabu na Kiebrania kiolesura kinaenda kutoka kulia kwenda kushoto. Kwenye mchezo unabadilisha lugha juu kulia. "Nyuma" hukurudisha kutoka dirisha lolote dogo hadi ukurasa wa mwanzo.
 
 ## 3. Sayari
 

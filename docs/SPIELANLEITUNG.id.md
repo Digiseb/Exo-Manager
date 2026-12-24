@@ -1,6 +1,6 @@
 # Exo-Manager – Panduan Permainan dan Dokumentasi
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · **Bahasa Indonesia** · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · **Bahasa Indonesia** · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Panduan ini menjelaskan cara bermain Exo-Manager, aturan yang berlaku, dan cara antarmuka disusun.
 
@@ -21,7 +21,7 @@ Misi dimenangkan begitu target populasi tercapai. Misi gagal bila tidak ada lagi
 
 ## 2. Halaman awal
 
-Halaman awal dibuka dengan sapaan kecil "Selamat datang". Lalu pilih bahasamu dengan dua puluh enam tombol bahasa (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Dengan bahasa Arab, antarmuka berjalan dari kanan ke kiri. Jika browser tidak melaporkan bahasa yang didukung, English dipilih secara default.
+Layar awal terbuka dengan "Selamat Datang" kecil. Kemudian pilih bahasa Anda dengan tombol bahasa (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Dengan bahasa Arab dan Ibrani, antarmuka berjalan dari kanan ke kiri. Jika browser melaporkan tidak ada bahasa yang didukung, bahasa Inggris dipilih secara default.
 
 Lalu pilih salah satu dari tiga opsi:
 
@@ -36,7 +36,7 @@ Keterangan lain:
 - **Mode permainan:** di permainan bebas dan multipemain kamu memilih Cepat, Standar, atau Sulit. Mode menentukan sumber daya awal dan konsumsi, di multipemain juga jumlah ronde; kampanye memakai nilai tetap.
 - **Panduan di halaman awal:** tombol "Baca panduan permainan" di antara pilihan bahasa dan tiga opsi bermain membuka panduan dalam bahasa yang dipilih tanpa memulai permainan.
 - **Panduan di dalam permainan:** tombol "Panduan" di bagian atas header membuka panduan permainan dalam bahasa yang dipilih tanpa keluar dari permainan. Tutup dengan "Tutup", `Esc`, atau klik di sebelahnya.
-- **Bahasa:** halaman awal menampilkan dua puluh enam tombol bahasa; dengan bahasa Arab, antarmuka berjalan dari kanan ke kiri. Di dalam permainan kamu mengganti bahasa di kanan atas. "Kembali" mengembalikanmu dari subjendela mana pun ke halaman awal.
+- **Bahasa:** halaman awal menampilkan 44 tombol bahasa; dengan bahasa Arab dan Ibrani, antarmuka berjalan dari kanan ke kiri. Di dalam permainan kamu mengganti bahasa di kanan atas. "Kembali" mengembalikanmu dari subjendela mana pun ke halaman awal.
 
 ## 3. Planet
 

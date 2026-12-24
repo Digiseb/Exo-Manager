@@ -39,9 +39,27 @@
     Object.freeze({ id: 'mi', label: 'Te Reo Māori' }),
     Object.freeze({ id: 'id', label: 'Bahasa Indonesia' }),
     Object.freeze({ id: 'bn', label: 'বাংলা' }),
+    Object.freeze({ id: 'he', label: 'עברית', rtl: true }),
+    Object.freeze({ id: 'sv', label: 'Svenska' }),
+    Object.freeze({ id: 'fi', label: 'Suomi' }),
+    Object.freeze({ id: 'pl', label: 'Polski' }),
+    Object.freeze({ id: 'da', label: 'Dansk' }),
+    Object.freeze({ id: 'nl', label: 'Nederlands' }),
+    Object.freeze({ id: 'et', label: 'Eesti' }),
+    Object.freeze({ id: 'lv', label: 'Latviešu' }),
+    Object.freeze({ id: 'lt', label: 'Lietuvių' }),
+    Object.freeze({ id: 'mt', label: 'Malti' }),
+    Object.freeze({ id: 'sk', label: 'Slovenčina' }),
+    Object.freeze({ id: 'sl', label: 'Slovenščina' }),
+    Object.freeze({ id: 'cs', label: 'Čeština' }),
+    Object.freeze({ id: 'hu', label: 'Magyar' }),
+    Object.freeze({ id: 'bg', label: 'Български' }),
+    Object.freeze({ id: 'ga', label: 'Gaeilge' }),
+    Object.freeze({ id: 'ro', label: 'Română' }),
+    Object.freeze({ id: 'hr', label: 'Hrvatski' }),
   ]);
   const STORAGE_KEY = 'exo.lang.v1';
-  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {} };
+  const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {}, he: {}, sv: {}, fi: {}, pl: {}, da: {}, nl: {}, et: {}, lv: {}, lt: {}, mt: {}, sk: {}, sl: {}, cs: {}, hu: {}, bg: {}, ga: {}, ro: {}, hr: {} };
   const loaded = {}; // Sprachen, deren Paket bereits geladen wurde
   const pending = {}; // laufende Ladevorgänge je Sprache
   let current = 'en';

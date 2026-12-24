@@ -1,6 +1,6 @@
 # Exo-Manager – খেলার নির্দেশিকা ও নথি
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · **বাংলা**
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · **বাংলা** · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 এই নির্দেশিকায় বলা হয়েছে Exo-Manager কীভাবে খেলতে হয়, কোন নিয়ম প্রযোজ্য এবং ইন্টারফেস কীভাবে সাজানো।
 
@@ -21,7 +21,7 @@
 
 ## 2. শুরুর পাতা
 
-শুরুর পাতা শুরু হয় ছোট্ট একটি „স্বাগতম“ দিয়ে। তারপর তুমি ছাব্বিশটি ভাষা-বোতাম দিয়ে তোমার ভাষা বেছে নাও (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা)। আরবি ভাষায় ইন্টারফেস ডান থেকে বাঁয়ে চলে। ব্রাউজার কোনো সমর্থিত ভাষা না জানালে ডিফল্টভাবে English নির্বাচিত হয়।
+স্টার্ট স্ক্রিনটি একটি ছোট "স্বাগত" দিয়ে খোলে। তারপর ভাষা বোতাম (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). আরবি ও হিব্রু দিয়ে ইন্টারফেসটি ডান থেকে বামে চলে। যদি ব্রাউজার কোন সমর্থিত ভাষা রিপোর্ট না করে, ইংরেজি ডিফল্টরূপে নির্বাচিত হয়।
 
 তারপর তিনটি পথের একটি বেছে নাও:
 
@@ -36,7 +36,7 @@
 - **খেলার ধরন:** মুক্ত খেলা ও বহুখেলোয়াড়ে তুমি দ্রুত, সাধারণ বা কঠিন বেছে নাও। ধরন শুরুর সম্পদ ও খরচ ঠিক করে, আর বহুখেলোয়াড়ে রাউন্ডের সংখ্যাও; অভিযানে নির্দিষ্ট মান থাকে।
 - **শুরুর পাতায় নির্দেশিকা:** ভাষা নির্বাচন ও তিনটি খেলার বিকল্পের মাঝের „খেলার নির্দেশিকা পড়ো“ বোতামটি খেলা শুরু না করেই নির্বাচিত ভাষায় নির্দেশিকা খোলে।
 - **খেলার ভেতরের নির্দেশিকা:** হেডারের উপরের „নির্দেশিকা“ বোতাম খেলা না ছেড়েই নির্বাচিত ভাষায় খেলার নির্দেশিকা খোলে। „বন্ধ করো“, `Esc` অথবা পাশে ক্লিক করে এটি বন্ধ করো।
-- **ভাষা:** শুরুর পাতা ছাব্বিশটি ভাষা-বোতাম দেখায়; আরবিতে ইন্টারফেস ডান থেকে বাঁয়ে চলে। খেলার ভেতরে তুমি উপরের ডানদিকে ভাষা বদলাও। „পেছনে“ যেকোনো উপ-জানালা থেকে শুরুর পাতায় ফেরায়।
+- **ভাষা:** শুরুর পাতা 44টি ভাষা-বোতাম দেখায়; আরবি ও হিব্রুতে ইন্টারফেস ডান থেকে বাঁয়ে চলে। খেলার ভেতরে তুমি উপরের ডানদিকে ভাষা বদলাও। „পেছনে“ যেকোনো উপ-জানালা থেকে শুরুর পাতায় ফেরায়।
 
 ## 3. গ্রহগুলো
 

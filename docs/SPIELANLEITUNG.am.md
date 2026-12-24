@@ -1,6 +1,6 @@
 # Exo-Manager – የጨዋታ መመሪያ እና ሰነድ
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · **አማርኛ** · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · **አማርኛ** · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 ይህ መመሪያ Exo-Managerን እንዴት እንደሚጫወቱ፣ ምን ደንቦች እንደሚሰሩ እና በይነገጹ እንዴት እንደተደራጀ ይገልጻል።
 
@@ -21,7 +21,7 @@
 
 ## 2. የመነሻ ገጽ
 
-የመነሻ ገጹ በአንድ ትንሽ "እንኳን በደህና መጡ" ይከፈታል። በዚያም ቋንቋዎን በሃያ ስድስት የቋንቋ ቁልፎች ይምረጡ (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা)። በአረብኛ ቋንቋ በይነገጹ ከቀኝ ወደ ግራ ይሰራል። አሳሹ የሚደገፍ ቋንቋ ካልገለጸ በነባሪነት English ይመረጣል።
+የመነሻ ስክሪን በትንሽ "እንኳን ደህና መጣችሁ" ይከፈታል። ከዚያ ቋንቋዎን በቋንቋ ቁልፎች (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). በአረብኛ እና በዕብራይስጥ በይነገጹ ከቀኝ ወደ ግራ ይሰራል። አሳሹ ምንም የሚደገፍ ቋንቋ ካላሳወቀ እንግሊዘኛ በነባሪነት ይመረጣል።
 
 ከዚያም ከሶስቱ አማራጮች አንዱን ይምረጡ፦
 
@@ -36,7 +36,7 @@
 - **የጨዋታ ሁነታ፦** በነጻ ጨዋታና በብዙ ተጫዋች ፈጣን፣ መደበኛ ወይም ከባድ ይመርጣሉ። ሁነታው የመነሻ ሀብቶችንና ፍጆታን፣ በብዙ ተጫዋችም የዙሮችን ቁጥር ይወስናል፤ ዘመቻው ቋሚ እሴቶች አሉት።
 - **በመነሻ ገጹ ላይ ያለው መመሪያ፦** በቋንቋ ምርጫና በሶስቱ የጨዋታ አማራጮች መካከል ያለው "የጨዋታ መመሪያውን አንብብ" ቁልፍ መመሪያውን በተመረጠው ቋንቋ ይከፍታል፣ ጨዋታ ሳይጀመር።
 - **በጨዋታ ውስጥ ያለው መመሪያ፦** ከላይ በአርዕስቱ ላይ ያለው "መመሪያ" ቁልፍ የጨዋታ መመሪያውን በተመረጠው ቋንቋ ይከፍታል፣ ከጨዋታው ሳይወጡ። በ"ዝጋ"፣ በ`Esc` ወይም ከጎኑ በመጫን ይዝጉት።
-- **ቋንቋ፦** የመነሻ ገጹ ሃያ ስድስት የቋንቋ ቁልፎችን ያሳያል፤ በአረብኛ በይነገጹ ከቀኝ ወደ ግራ ይሰራል። በጨዋታው ውስጥ ቋንቋውን ከላይ በቀኝ ይቀይራሉ። "ተመለስ" ከየትኛውም ንዑስ መስኮት ወደ መነሻ ገጹ ይመልሳል።
+- **ቋንቋ፦** የመነሻ ማያ ገጹ 44 የቋንቋ አዝራሮችን ያሳያል፤ በአረብኛ እና በዕብራይስጥ በይነገጹ ከቀኝ ወደ ግራ ይሰራል። በጨዋታው ውስጥ ቋንቋውን ከላይ በቀኝ ይቀይራሉ። "ተመለስ" ከየትኛውም ንዑስ መስኮት ወደ መነሻ ማያ ገጹ ይመልሳል።
 
 ## 3. ፕላኔቶች
 

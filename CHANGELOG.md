@@ -10,6 +10,17 @@ Neue Funktionen erhöhen `MINOR`, reine Fehlerbehebungen `PATCH`, inkompatible �
 
 Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden sie zu einem Eintrag mit Version und Datum.
 
+### Neu
+
+- 18 weitere Sprachen: Hebräisch (Rechts-nach-links-Anzeige), Schwedisch, Finnisch, Polnisch, Dänisch, Niederländisch, Estnisch, Lettisch, Litauisch, Maltesisch, Slowakisch, Slowenisch, Tschechisch, Ungarisch, Bulgarisch, Irisch, Rumänisch und Kroatisch. Damit hat Exo-Manager 44 Sprachen. Jede neue Sprache hat ein eigenes Sprachpaket in `js/lang/`, einen Knopf auf der Startseite und eine Anleitung in `docs/`. Die Sprachwechsel-Zeilen und die Sprachliste im Abschnitt „Startseite“ aller Anleitungen sowie README und Projektstruktur sind angepasst.
+
+### Behoben
+
+- Anleitungen: Der Abschnitt „Startseite“ nennt jetzt in allen Sprachfassungen 44 Sprachknöpfe statt 26 und weist bei Arabisch und Hebräisch auf die Rechts-nach-links-Anzeige hin. Die README nennt in der Entwickler-Doku jetzt ebenfalls 44 Sprachpakete und 44 Anleitungen.
+- Sprachpakete: Falsche oder unpassende Übersetzungen korrigiert, darunter finnische Fälle (Jää, Ruoka, Energia, Jäte), slowakisch „Kov“ und „Kremík“ statt „Kovové“ und „Silikón“, tschechisch „Křemíkový lom“ statt „Silikonový lom“, kroatisch „Otpad“ statt „Gubljenje“, polnisch „Odpady“ statt „Marnować“ sowie getrennte Namen für Wasserwerk und Kläranlage auf Bulgarisch und Slowenisch.
+- Anleitungen der 24 EU-Sprachen: Gebäudetabelle, Gebäude-Baum und Politik-Tabelle verwenden jetzt die Namen aus dem Spiel. Falsche Übersetzungen wie „Wasserpflanze“ für das Wasserwerk und englische Reste im Gebäude-Baum sind entfernt.
+- `scripts/check.js` prüft zusätzlich die 44er-Sprachliste und die 44 Sprachknöpfe im Abschnitt „Startseite“, alle Anleitungslinks in der README und die Hinweise auf 44 Sprachen.
+
 ## [1.29.0] – 2026-12-23
 
 ### Neu

@@ -33,9 +33,27 @@ Object.freeze({ id: 'sm', label: 'Gagana Samoa' }),
 Object.freeze({ id: 'mi', label: 'Te Reo Māori' }),
 Object.freeze({ id: 'id', label: 'Bahasa Indonesia' }),
 Object.freeze({ id: 'bn', label: 'বাংলা' }),
+Object.freeze({ id: 'he', label: 'עברית', rtl: true }),
+Object.freeze({ id: 'sv', label: 'Svenska' }),
+Object.freeze({ id: 'fi', label: 'Suomi' }),
+Object.freeze({ id: 'pl', label: 'Polski' }),
+Object.freeze({ id: 'da', label: 'Dansk' }),
+Object.freeze({ id: 'nl', label: 'Nederlands' }),
+Object.freeze({ id: 'et', label: 'Eesti' }),
+Object.freeze({ id: 'lv', label: 'Latviešu' }),
+Object.freeze({ id: 'lt', label: 'Lietuvių' }),
+Object.freeze({ id: 'mt', label: 'Malti' }),
+Object.freeze({ id: 'sk', label: 'Slovenčina' }),
+Object.freeze({ id: 'sl', label: 'Slovenščina' }),
+Object.freeze({ id: 'cs', label: 'Čeština' }),
+Object.freeze({ id: 'hu', label: 'Magyar' }),
+Object.freeze({ id: 'bg', label: 'Български' }),
+Object.freeze({ id: 'ga', label: 'Gaeilge' }),
+Object.freeze({ id: 'ro', label: 'Română' }),
+Object.freeze({ id: 'hr', label: 'Hrvatski' }),
 ]);
 const STORAGE_KEY = 'exo.lang.v1';
-const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {} };
+const packs = { en: {}, de: {}, fr: {}, es: {}, tr: {}, ar: {}, ru: {}, zh: {}, ja: {}, eo: {}, tlh: {}, it: {}, uk: {}, el: {}, la: {}, sw: {}, hi: {}, ha: {}, am: {}, pt: {}, tpi: {}, fj: {}, sm: {}, mi: {}, id: {}, bn: {}, he: {}, sv: {}, fi: {}, pl: {}, da: {}, nl: {}, et: {}, lv: {}, lt: {}, mt: {}, sk: {}, sl: {}, cs: {}, hu: {}, bg: {}, ga: {}, ro: {}, hr: {} };
 const loaded = {};
 const pending = {};
 let current = 'en';
@@ -5320,7 +5338,7 @@ if (store) store.removeItem(key); else delete memory[key];
 function cleanText(value, max) {
 return String(value === undefined || value === null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, max);
 }
-const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn'];
+const LANGUAGES = ['en', 'de', 'fr', 'es', 'tr', 'ar', 'ru', 'zh', 'ja', 'eo', 'tlh', 'it', 'uk', 'el', 'la', 'sw', 'hi', 'ha', 'am', 'pt', 'tpi', 'fj', 'sm', 'mi', 'id', 'bn', 'he', 'sv', 'fi', 'pl', 'da', 'nl', 'et', 'lv', 'lt', 'mt', 'sk', 'sl', 'cs', 'hu', 'bg', 'ga', 'ro', 'hr'];
 function cleanUsername(value) {
 const clean = cleanText(value, 64);
 return typeof clean.normalize === 'function' ? clean.normalize('NFC') : clean;
@@ -6593,6 +6611,24 @@ sm: 'docs/SPIELANLEITUNG.sm.md',
 mi: 'docs/SPIELANLEITUNG.mi.md',
 id: 'docs/SPIELANLEITUNG.id.md',
 bn: 'docs/SPIELANLEITUNG.bn.md',
+he: 'docs/SPIELANLEITUNG.he.md',
+sv: 'docs/SPIELANLEITUNG.sv.md',
+fi: 'docs/SPIELANLEITUNG.fi.md',
+pl: 'docs/SPIELANLEITUNG.pl.md',
+da: 'docs/SPIELANLEITUNG.da.md',
+nl: 'docs/SPIELANLEITUNG.nl.md',
+et: 'docs/SPIELANLEITUNG.et.md',
+lv: 'docs/SPIELANLEITUNG.lv.md',
+lt: 'docs/SPIELANLEITUNG.lt.md',
+mt: 'docs/SPIELANLEITUNG.mt.md',
+sk: 'docs/SPIELANLEITUNG.sk.md',
+sl: 'docs/SPIELANLEITUNG.sl.md',
+cs: 'docs/SPIELANLEITUNG.cs.md',
+hu: 'docs/SPIELANLEITUNG.hu.md',
+bg: 'docs/SPIELANLEITUNG.bg.md',
+ga: 'docs/SPIELANLEITUNG.ga.md',
+ro: 'docs/SPIELANLEITUNG.ro.md',
+hr: 'docs/SPIELANLEITUNG.hr.md',
 };
 const guideCache = {};
 let guideRequest = 0;

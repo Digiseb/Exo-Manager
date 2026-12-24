@@ -1,6 +1,6 @@
 # Exo-Manager – Ludgvidilo kaj dokumentaro
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · **Esperanto** · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · **Esperanto** · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 Ĉi tiu gvidilo priskribas, kiel ludi Exo-Manager, kiuj reguloj validas kaj kiel la interfaco estas organizita.
 
@@ -21,7 +21,7 @@ Misio estas venkita tuj kiam la cela loĝantaro estas atingita. Ĝi estas perdit
 
 ## 2. Startpaĝo
 
-La startpaĝo malfermiĝas per malgranda "Bonvenon". Poste elektu vian lingvon per la dudek ses lingvobutonoj (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). Se la retumilo raportas neniun subtenatan lingvon, la angla estas elektita antaŭe. Ĉe la araba la interfaco ŝanĝiĝas dekstren-maldekstren.
+La komenca ekrano malfermiĝas kun malgranda "Bonvenon". Poste elektu vian lingvon per la lingvaj butonoj (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Kun la araba kaj la hebrea la interfaco kuras de dekstre al maldekstre. Se la retumilo raportas neniun subtenatan lingvon, la angla estas elektita defaŭlte.
 
 Poste elektu unu el tri ebloj:
 
@@ -36,7 +36,7 @@ Pliaj informoj:
 - **Ludreĝimo:** en libera ludo kaj plurludado vi elektas Rapidan, Norman aŭ Malfacilan. La reĝimo difinas komencajn resursojn kaj konsumon, kaj en plurludado ankaŭ la nombron de rondoj; la kampanjo havas fiksajn valorojn.
 - **Gvidilo sur la startpaĝo:** la butono "Legi la ludgvidilon" inter la lingvoelekto kaj la tri ludebloj malfermas la gvidilon en la elektita lingvo sen komenci ludon.
 - **Gvidilo en la ludo:** la butono "Gvidilo" supre en la kapo malfermas la ludgvidilon en la elektita lingvo sen forlasi la ludon. Fermu ĝin per "Fermi", `Esc` aŭ alklako apude.
-- **Lingvo:** la startpaĝo montras dudek ses lingvobutonojn. En la ludo vi ŝanĝas la lingvon supre dekstre. "Reen" revenigas vin de ĉiu subfenestro al la startpaĝo.
+- **Lingvo:** la startpaĝo montras 44 lingvajn butonojn; kun la araba kaj la hebrea la interfaco kuras de dekstre al maldekstre. En la ludo vi ŝanĝas la lingvon supre dekstre. "Reen" revenigas vin de ĉiu subfenestro al la startpaĝo.
 
 ## 3. La planedoj
 

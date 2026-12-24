@@ -1,6 +1,6 @@
 # Exo-Manager – دليل اللعبة والوثائق
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · **العربية** · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · **العربية** · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · [हिन्दी](SPIELANLEITUNG.hi.md) · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 يشرح هذا الدليل كيف تلعب Exo-Manager، وما القواعد المعمول بها، وكيف تُنظَّم الواجهة.
 
@@ -21,7 +21,7 @@
 
 ## 2. صفحة البداية
 
-تفتح صفحة البداية بعبارة «مرحبًا» صغيرة. ثم اختر لغتك عبر ستة وعشرون زر لغة (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা). إذا لم يبلّغ المتصفح عن لغة مدعومة، تُختار English افتراضيًا. مع العربية تعمل الواجهة من اليمين إلى اليسار.
+تفتح شاشة البداية بكلمة "ترحيب" صغيرة. ثم اختر لغتك بواسطة أزرار اللغة (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). مع اللغتين العربية والعبرية، تعمل الواجهة من اليمين إلى اليسار. إذا أبلغ المتصفح عن عدم وجود لغة مدعومة، فسيتم تحديد اللغة الإنجليزية بشكل افتراضي.
 
 ثم اختر أحد ثلاثة خيارات:
 
@@ -36,7 +36,7 @@
 - **وضع اللعبة:** في اللعب الحر واللعب الجماعي تختار سريع أو قياسي أو صعب. يحدد الوضع موارد البداية والاستهلاك، وفي اللعب الجماعي أيضًا عدد الأدوار؛ أما الحملة فلها قيم ثابتة.
 - **الدليل على صفحة البداية:** زر «اقرأ دليل اللعبة» بين اختيار اللغة وخيارات اللعب الثلاثة يفتح الدليل باللغة المختارة دون بدء لعبة.
 - **الدليل في اللعبة:** زر «الدليل» أعلى الترويسة يفتح دليل اللعبة باللغة المختارة دون مغادرة اللعبة. أغلقه بـ «إغلاق» أو `Esc` أو بنقرة بجواره.
-- **اللغة:** تعرض صفحة البداية ستة وعشرون زر لغة. في اللعبة تغيّر اللغة أعلى اليسار (أو أعلى اليمين في الواجهة العربية). زر «رجوع» يعيدك من أي نافذة فرعية إلى صفحة البداية.
+- **اللغة:** تعرض صفحة البداية 44 زر لغة؛ مع اللغتين العربية والعبرية، تعمل الواجهة من اليمين إلى اليسار. في اللعبة تغيّر اللغة أعلى اليسار (أو أعلى اليمين في الواجهة العربية). زر «رجوع» يعيدك من أي نافذة فرعية إلى صفحة البداية.
 
 ## 3. الكواكب
 

@@ -1,6 +1,6 @@
 # Exo-Manager – खेल गाइड और दस्तावेज़
 
-[Deutsch](SPIELANLEITUNG.md) · [English](SPIELANLEITUNG.en.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · **हिन्दी** · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md)
+[English](SPIELANLEITUNG.en.md) · [Deutsch](SPIELANLEITUNG.md) · [Français](SPIELANLEITUNG.fr.md) · [Español](SPIELANLEITUNG.es.md) · [Türkçe](SPIELANLEITUNG.tr.md) · [العربية](SPIELANLEITUNG.ar.md) · [Русский](SPIELANLEITUNG.ru.md) · [中文](SPIELANLEITUNG.zh.md) · [日本語](SPIELANLEITUNG.ja.md) · [Esperanto](SPIELANLEITUNG.eo.md) · [Klingon](SPIELANLEITUNG.tlh.md) · [Italiano](SPIELANLEITUNG.it.md) · [Українська](SPIELANLEITUNG.uk.md) · [Ελληνικά](SPIELANLEITUNG.el.md) · [Latina](SPIELANLEITUNG.la.md) · [Kiswahili](SPIELANLEITUNG.sw.md) · **हिन्दी** · [Hausa](SPIELANLEITUNG.ha.md) · [አማርኛ](SPIELANLEITUNG.am.md) · [Português](SPIELANLEITUNG.pt.md) · [Tok Pisin](SPIELANLEITUNG.tpi.md) · [Vosa Vakaviti](SPIELANLEITUNG.fj.md) · [Gagana Samoa](SPIELANLEITUNG.sm.md) · [Te Reo Māori](SPIELANLEITUNG.mi.md) · [Bahasa Indonesia](SPIELANLEITUNG.id.md) · [বাংলা](SPIELANLEITUNG.bn.md) · [עברית](SPIELANLEITUNG.he.md) · [Svenska](SPIELANLEITUNG.sv.md) · [Suomi](SPIELANLEITUNG.fi.md) · [Polski](SPIELANLEITUNG.pl.md) · [Dansk](SPIELANLEITUNG.da.md) · [Nederlands](SPIELANLEITUNG.nl.md) · [Eesti](SPIELANLEITUNG.et.md) · [Latviešu](SPIELANLEITUNG.lv.md) · [Lietuvių](SPIELANLEITUNG.lt.md) · [Malti](SPIELANLEITUNG.mt.md) · [Slovenčina](SPIELANLEITUNG.sk.md) · [Slovenščina](SPIELANLEITUNG.sl.md) · [Čeština](SPIELANLEITUNG.cs.md) · [Magyar](SPIELANLEITUNG.hu.md) · [Български](SPIELANLEITUNG.bg.md) · [Gaeilge](SPIELANLEITUNG.ga.md) · [Română](SPIELANLEITUNG.ro.md) · [Hrvatski](SPIELANLEITUNG.hr.md)
 
 यह गाइड बताती है कि Exo-Manager कैसे खेलें, कौन से नियम लागू होते हैं और इंटरफ़ेस कैसे व्यवस्थित है.
 
@@ -21,7 +21,7 @@
 
 ## 2. शुरुआती पृष्ठ
 
-शुरुआती पृष्ठ छोटे «स्वागत है» से खुलता है. फिर आप छब्बीस भाषा बटनों (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা) से अपनी भाषा चुनते हैं. अरबी में इंटरफ़ेस दाएँ से बाएँ चलता है. यदि ब्राउज़र कोई समर्थित भाषा नहीं बताता, तो English डिफ़ॉल्ट रूप से चुनी जाती है.
+स्टार्ट स्क्रीन एक छोटे से "स्वागत है" के साथ खुलती है। फिर भाषा बटन (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). अरबी और हिब्रू के साथ इंटरफ़ेस दाएँ से बाएँ चलता है। यदि ब्राउज़र किसी समर्थित भाषा की रिपोर्ट नहीं करता है, तो डिफ़ॉल्ट रूप से अंग्रेजी का चयन किया जाता है।
 
 फिर आप तीन विकल्पों में से एक चुनते हैं:
 
@@ -36,7 +36,7 @@
 - **खेल मोड:** मुक्त खेल और मल्टीप्लेयर में आप तेज़, मानक या कठिन चुनते हैं. मोड शुरुआती संसाधन और खपत तय करता है, और मल्टीप्लेयर में दौरों की संख्या भी; अभियान में तय मान बने रहते हैं.
 - **शुरुआती पृष्ठ पर गाइड:** भाषा चयन और तीन खेल विकल्पों के बीच «खेल गाइड पढ़ें» बटन गाइड को चुनी भाषा में खोलता है, बिना खेल शुरू किए.
 - **खेल में गाइड:** हेडर के ऊपर «गाइड» बटन गाइड को चुनी भाषा में खोलता है, खेल छोड़े बिना. इसे «बंद करें», `Esc` या बगल में क्लिक से बंद करें.
-- **भाषा:** शुरुआती पृष्ठ छब्बीस भाषा बटन दिखाता है; अरबी में इंटरफ़ेस दाएँ से बाएँ चलता है. खेल में आप भाषा ऊपर दाईं ओर बदलते हैं. «वापस» आपको हर उप-विंडो से शुरुआती पृष्ठ पर लाता है.
+- **भाषा:** शुरुआती पृष्ठ 44 भाषा बटन दिखाता है; अरबी और हिब्रू में इंटरफ़ेस दाएँ से बाएँ चलता है। खेल में आप भाषा ऊपर दाईं ओर बदलते हैं। «वापस» आपको हर उप-विंडो से शुरुआती पृष्ठ पर लाता है।
 
 ## 3. ग्रह
 
