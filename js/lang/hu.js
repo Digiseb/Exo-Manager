@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "A ki nem fizetett karbantartás csak fele akkora kopást okoz az épületeken.",
     "+3 research per round": "+3 kutatás körönként",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Kísérleteket végez és kutatási pontokat gyűjt. A pontokat a kutatási fa fejlesztéseire költheted.",
+    "{count} mods loaded · signature {signature}": "{count} mod betöltve · aláírás {signature}",
+    "Some mods could not be loaded.": "Néhány modot nem sikerült betölteni.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "A szobában lévő modok nem egyeznek a játékoddal. Használd ugyanazokat a modokat, mint a házigazda.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

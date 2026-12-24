@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Onbetaald onderhoud veroorzaakt maar de helft van de slijtage aan gebouwen.",
     "+3 research per round": "+3 onderzoek per ronde",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Doet experimenten en verzamelt onderzoekspunten. Geef de punten uit aan upgrades in de onderzoeksboom.",
+    "{count} mods loaded · signature {signature}": "{count} mods geladen · signatuur {signature}",
+    "Some mods could not be loaded.": "Sommige mods konden niet worden geladen.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "De mods in deze kamer passen niet bij je spel. Gebruik dezelfde mods als de host.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

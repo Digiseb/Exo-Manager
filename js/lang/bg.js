@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Неплатената поддръжка износва сградите само наполовина.",
     "+3 research per round": "+3 изследвания на рунд",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Прави опити и събира точки изследване. Харчи точките за подобрения в дървото на изследванията.",
+    "{count} mods loaded · signature {signature}": "Заредени модове: {count} · подпис {signature}",
+    "Some mods could not be loaded.": "Някои модове не можаха да се заредят.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Модовете в тази стая не съвпадат с играта ти. Използвай същите модове като домакина.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -26,6 +26,30 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const DATA_DIR = process.env.EXO_DATA_DIR || path.join(ROOT, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'multiplayer.json');
+// Mods: Daten aus mods/*.json (Pfad über EXO_MODS_DIR änderbar). Gleiche Prüfung
+// wie im Browser und im Worker (js/logic.js). Ungültige Dateien werden gemeldet
+// und ignoriert; das Spiel läuft mit den übrigen Mods weiter.
+const MODS_DIR = process.env.EXO_MODS_DIR || path.join(ROOT, 'mods');
+const MODS_LOADED = (function () {
+  const files = [];
+  try {
+    fs.readdirSync(MODS_DIR).filter(function (name) { return /\.json$/i.test(name); }).sort().forEach(function (name) {
+      try {
+        files.push({ name: name, text: fs.readFileSync(path.join(MODS_DIR, name), 'utf8') });
+      } catch (error) {
+        files.push({ name: name, data: null });
+      }
+    });
+  } catch (error) { /* kein Mod-Ordner: keine Mods */ }
+  return L.loadMods(files);
+})();
+// Client und Server müssen dieselben Mod-Daten haben. Alte Clients ohne Kennung
+// werden nur akzeptiert, wenn der Server selbst keine Mods geladen hat.
+function modsMatch(body) {
+  const sig = body && typeof body.mods === 'string' ? body.mods : '';
+  if (sig === L.modSignature()) return true;
+  return sig === '' && !L.hasMods();
+}
 
 const COLS = L.COLS, ROWS = L.ROWS;
 const MIN_PLAYERS = 2, MAX_PLAYERS = 4;
@@ -196,6 +220,7 @@ function createRoom(body) {
   const key = cleanKey(body.playerKey);
   if (!name) return { ok: false, error: 'name' };
   if (!key) return { ok: false, error: 'playerkey' };
+  if (!modsMatch(body)) return { ok: false, error: 'modsMismatch' };
   const planet = L.getPlanet(body.planetId);
   const maxPlayers = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Math.floor(Number(body.maxPlayers) || MAX_PLAYERS)));
   const gameMode = L.normalizeMpGameMode(body.gameMode);
@@ -206,6 +231,7 @@ function createRoom(body) {
   const room = {
     code: code, planetId: planet.id, seed: 0, status: 'lobby', hostId: player.id,
     maxPlayers: maxPlayers, roundsTotal: roundsForGameMode(gameMode), gameMode: gameMode, round: 1,
+    mods: L.modSignature(),
     createdAt: Date.now(), updatedAt: Date.now(), endedAt: 0,
     players: [player], deposits: {}, trades: [], events: [], ranking: null,
   };
@@ -217,6 +243,7 @@ function createRoom(body) {
 function joinRoom(room, body) {
   const key = cleanKey(body.playerKey);
   if (!key) return { ok: false, error: 'playerkey' };
+  if (!modsMatch(body)) return { ok: false, error: 'modsMismatch' };
   const name = String(body.name === undefined || body.name === null ? '' : body.name).replace(/\s+/g, ' ').trim().slice(0, 20);
   let player = room.players.filter(function (p) { return p.key === key; })[0];
   if (player) {
@@ -295,6 +322,7 @@ function pickBase(terrain, wanted, taken) {
 function startRoom(room, player) {
   if (player.id !== room.hostId) return { ok: false, error: 'host' };
   if (room.status !== 'lobby') return { ok: false, error: 'started' };
+  if (room.mods && room.mods !== L.modSignature()) return { ok: false, error: 'modsMismatch' };
   const members = room.players.filter(function (p) { return p.active; });
   if (members.length < MIN_PLAYERS) return { ok: false, error: 'players' };
 

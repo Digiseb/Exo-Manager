@@ -18,6 +18,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SOURCES = [
   'js/i18n.js',
+  'js/mods-data.js',
   'js/logic.js',
   'js/render.js',
   'js/input.js',
@@ -219,7 +220,24 @@ function compact(source) {
   return lines.join('\n');
 }
 
+// Mod-Dateien aus mods/*.json als reine Daten bündeln (für Browser und Worker).
+// Geprüft und angewendet werden sie erst beim Start über loadMods in js/logic.js.
+function buildModData() {
+  const dir = path.join(ROOT, 'mods');
+  const files = [];
+  if (fs.existsSync(dir)) {
+    fs.readdirSync(dir).filter(function (name) { return /\.json$/i.test(name); }).sort().forEach(function (name) {
+      files.push({ name: name, text: fs.readFileSync(path.join(dir, name), 'utf8') });
+    });
+  }
+  const content = '/* Exo-Manager – Mod-Dateien aus mods/*.json | erzeugt von scripts/build.js | nur Daten, kein Code */\n' +
+    '(function (root) {\n  \'use strict\';\n  root.Exo = root.Exo || {};\n  root.Exo.modData = ' + JSON.stringify(files) + ';\n})(typeof globalThis !== \'undefined\' ? globalThis : this);\n';
+  fs.writeFileSync(path.join(ROOT, 'js/mods-data.js'), content);
+  return files.length;
+}
+
 function build() {
+  const modCount = buildModData();
   const parts = SOURCES.map(function (rel) {
     const text = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/^\uFEFF/, '');
     return compact(text);
@@ -229,6 +247,7 @@ function build() {
   const output = header + parts.join('\n') + '\n';
   fs.writeFileSync(path.join(ROOT, OUT), output);
   console.log('Built ' + OUT + ' from ' + SOURCES.length + ' files (version ' + version + ', ' + output.length + ' bytes).');
+  console.log('Mods: ' + modCount + ' file(s) from mods/ into js/mods-data.js.');
   // Der Service Worker trägt die Version im Cache-Namen. Bei jedem Release
   // ändert sich damit der Cache, und alte Caches werden beim Aktivieren gelöscht.
   const swPath = path.join(ROOT, 'sw.js');

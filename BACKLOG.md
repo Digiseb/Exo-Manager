@@ -37,7 +37,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Erledigt | groß |
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Erledigt | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Erledigt (2026-12-24) | groß |
-| 8 | Modding über JSON-Dateien | Offen | groß |
+| 8 | Modding über JSON-Dateien | In Arbeit | groß |
 | 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
 | 10 | Code-Signing für die Desktop-Apps | Wartet auf Zulieferung | mittel |
 | 11 | Echtzeit-Updates im Multiplayer über Server-Sent Events | Erledigt | – |
@@ -304,19 +304,50 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   und Check.
 - **Vorher:** Entwurf des Baums mit Kosten und Wirkung zur Zustimmung.
 
-### 8. Modding über JSON-Dateien – Offen
+### 8. Modding über JSON-Dateien – In Arbeit
 
 - **Ziel:** Eigene Planeten, Gebäudewerte und Ereigniskarten ohne Änderung am
   Quellcode.
-- **Teilschritte:** JSON-Dateien in einem Ordner `mods/` (Beispiele liegen
-  bei), Laden und Prüfen mit klaren Fehlermeldungen, Mischung mit den
-  Standardwerten, gleiche Daten bei allen Spielern im Multiplayer (sonst
-  werden Räume abgelehnt), Hinweis in README und Anleitung.
-- **Betroffene Dateien:** `js/logic.js`, `js/main.js`, `index.html`,
-  `styles.css`, `js/lang/*.js`, `mods/` (neu), `README.md`, `CHANGELOG.md`.
-- **Prüfung:** Beispiel-Mod lädt, fehlerhafte Datei wird mit Meldung
-  abgelehnt, Multiplayer-Raum mit abweichenden Daten wird abgelehnt; Build
-  und Check.
+- **Entwurf (vor dem Umstellen notiert):**
+  - `mods/` enthält JSON-Dateien; jede Datei ist ein Mod mit `id`, `name`
+    und optional `planets`, `buildings`, `events`. Beispiele liegen bei
+    (`mods/example-*.json`). Geladen werden nur Daten, nie Code: `JSON.parse`
+    und feste Feldlisten, Zahlen werden begrenzt, Texte gekürzt und im Spiel
+    als Text behandelt (Namen und Beschreibungen aus Mods laufen nicht durch
+    die i18n-Pakete und werden nur maskiert ausgegeben).
+  - Planeten: neue Planeten oder geänderte Werte bestehender Planeten (Name,
+    Tag, Beschreibung, Atmosphäre, Wasserquelle, Krater, Vorkommen, Farbe).
+  - Gebäude: nur Werte bestehender Gebäude ändern (Kosten, Arbeiter, Energie,
+    Wohnraum, Verbrauch, Erträge, Texte `card`/`upkeep`/`summary`); keine
+    neuen Gebäudetypen, weil Symbole, Baum und Prüfungen fest sind.
+  - Ereigniskarten: neue Karten mit 2–4 Entscheidungen und Wirkungen auf
+    Vorräte, Zufriedenheit und Gesundheit; sie mischen sich mit den
+    Standardkarten in Einzelspieler-Runden.
+  - Fehlerbehandlung: eine ungültige Datei (kein JSON oder falsche Felder)
+    wird mit Dateiname und Meldung abgelehnt; alle anderen Mods und das Spiel
+    laufen weiter. Die Startseite zeigt geladene Mods und Fehler an.
+  - Multiplayer: Die Antworten enthalten eine Kennung (Prüfsumme der
+    geladenen Mod-Daten). Raum erstellen und Beitreten werden abgelehnt
+    (`modsMismatch`), wenn Client und Server verschiedene Daten haben.
+  - Laden: `scripts/build.js` erzeugt `js/mods-data.js` aus `mods/*.json`
+    für Browser und Worker; `server.js` liest `mods/*.json` direkt (Pfad
+    über `EXO_MODS_DIR` änderbar). Gleiche Prüfung und Mischung überall in
+    `js/logic.js`.
+  - Dazu: Version auf 1.30.0 hochziehen (VERSION, `js/main.js`,
+    `index.html`, `desktop/package.json`, `sw.js` über den Build), damit die
+    Preview nicht am alten Cache hängt.
+- **Teilschritte:** JSON-Dateien in `mods/` (Beispiele liegen bei), Laden
+  und Prüfen mit klaren Fehlermeldungen, Mischung mit den Standardwerten,
+  gleiche Daten bei allen Spielern im Multiplayer (sonst werden Räume
+  abgelehnt), Hinweis in README und Anleitung.
+- **Betroffene Dateien:** `js/logic.js`, `js/main.js`, `js/mp.js`,
+  `index.html`, `styles.css`, `js/lang/*.js`, `mods/` (neu),
+  `scripts/build.js`, `server.js`, `worker.js`, `site-manifest.json`, `VERSION`,
+  `desktop/package.json`, Anleitungen DE/EN, `README.md`, `CHANGELOG.md`.
+- **Prüfung:** Logik-Test: Beispiel-Mod lädt, fehlerhafte Datei wird mit
+  Meldung abgelehnt, Spiel bleibt intakt; Server-Test: Multiplayer-Raum mit
+  abweichenden Daten wird abgelehnt; Build und Check; Browser-Prüfung auf
+  der Preview (Mod-Planet, Mod-Werte, Fehleranzeige).
 
 ### 9. Desktop-Apps: Tauri statt Electron – Offen
 

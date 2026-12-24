@@ -194,6 +194,8 @@ Rules in multiplayer:
 - No account needed: multiplayer remembers your seat in the browser. After a reload (F5) you return automatically to the same room and your seat as long as the game is running.
 - **Session link:** in the lobby and during the game, "Copy session link" copies a link that contains the room code and your personal access. Open it in the same or another browser (e.g. another tab or device) to continue as the same player. The access sits in the URL fragment after the `#` and is not sent to the server as part of the address; the game sends it only in the `Authorization` header or request body. Do not share the link with other players, or they will take over your seat.
 
+- **Mods:** all players need the same mod files. If the data does not match, the server rejects creating or joining a room.
+
 ## 12. Saving and accounts
 
 - The game saves automatically in the browser after every action.
@@ -226,6 +228,7 @@ Rules in multiplayer:
 - Storage location of local multiplayer data: `data/multiplayer.json` (changeable via `EXO_DATA_DIR`).
 - `scripts/build.js` bundles the scripts from `js/` into `js/app.bundle.js` without dependencies and removes comments, indentation and blank lines; strings, template strings, regular expressions and line breaks stay unchanged. The language packs in `js/lang/` are not bundled; they are loaded one at a time at start and when the language changes. Run `node scripts/build.js` after every change to scripts or texts.
 - The in-game guide and the start screen button "Read the game guide" (between the language choice and the play options) load the Markdown files from `docs/` (on the website under `/docs/`); a small renderer in `js/main.js` turns them into safe HTML.
+- **Mods (data only, no code):** JSON files in `mods/` change values of existing buildings, change existing planets and add new planets and event cards; examples are included. `node scripts/build.js` writes the files as data to `js/mods-data.js` (for browser and worker), `server.js` reads `mods/*.json` directly (path changeable with `EXO_MODS_DIR`). Invalid files are rejected with file name and message and shown on the start screen; the game keeps running. In multiplayer the server compares the signature of the mod data. Texts from mods are not translated; allowed fields and limits are listed in `README.md`.
 - Versioning: `VERSION`, `CHANGELOG.md` and Git tags `vMAJOR.MINOR.PATCH` (see README).
 
 ## 15. License

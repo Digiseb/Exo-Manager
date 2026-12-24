@@ -1,0 +1,22 @@
+{
+  "id": "example-buildings",
+  "name": "Example building values",
+  "version": 1,
+  "description": "Changes values of existing buildings. Copy this file to change your own values.",
+  "buildings": [
+    {
+      "id": "solar",
+      "energyGen": 30,
+      "card": "+30 energy per round",
+      "summary": "A modded solar array: reliable power with more output."
+    },
+    {
+      "id": "clinic",
+      "cost": { "metal": 7, "chips": 2 }
+    },
+    {
+      "id": "recycler",
+      "wasteTreat": { "powered": 80, "unpowered": 40 }
+    }
+  ]
+}

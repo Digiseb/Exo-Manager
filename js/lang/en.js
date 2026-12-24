@@ -920,5 +920,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Unpaid maintenance causes only half the wear on buildings.",
     "+3 research per round": "+3 research per round",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Runs experiments and collects research points. Spend the points on upgrades in the research tree.",
+    "{count} mods loaded · signature {signature}": "{count} mods loaded · signature {signature}",
+    "Some mods could not be loaded.": "Some mods could not be loaded.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "The mods in this room do not match your game. Use the same mods as the host.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

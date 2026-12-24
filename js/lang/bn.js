@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "অপরিশোধিত রক্ষণাবেক্ষণ ভবনে মাত্র অর্ধেক ক্ষয় ঘটায়।",
     "+3 research per round": "প্রতি রাউন্ডে +3 গবেষণা",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "পরীক্ষা করে ও গবেষণা পয়েন্ট সংগ্রহ করে। গবেষণা বৃক্ষের উন্নতিতে পয়েন্ট খরচ করো।",
+    "{count} mods loaded · signature {signature}": "{count}টি মড লোড হয়েছে · স্বাক্ষর {signature}",
+    "Some mods could not be loaded.": "কিছু মড লোড করা যায়নি।",
+    "The mods in this room do not match your game. Use the same mods as the host.": "এই ঘরের মডগুলি আপনার খেলার সাথে মেলে না। হোস্টের মতো একই মড ব্যবহার করুন।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

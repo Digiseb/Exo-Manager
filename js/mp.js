@@ -96,6 +96,11 @@
   function roomPath(code, suffix) {
     return '/api/mp/rooms/' + encodeURIComponent(String(code || '').toUpperCase()) + '/' + suffix;
   }
+  // Kennung der geladenen Mod-Daten; der Server lehnt Räume mit anderen Daten ab.
+  function modSignature() {
+    const logic = root.Exo && root.Exo.logic;
+    return logic && typeof logic.modSignature === 'function' ? logic.modSignature() : '';
+  }
 
   async function available() {
     if (availableCache !== null) return availableCache;
@@ -108,10 +113,10 @@
   root.Exo.mp = {
     playerKey, getSession, setSession, clearSession, available, parseSessionLink, sessionLink, captureSessionLink,
     createRoom: function (name, planetId, maxPlayers, gameMode) {
-      return request('/api/mp/rooms', { method: 'POST', body: { name: name, playerKey: playerKey(), planetId: planetId, maxPlayers: maxPlayers, gameMode: gameMode || 'standard' } });
+      return request('/api/mp/rooms', { method: 'POST', body: { name: name, playerKey: playerKey(), planetId: planetId, maxPlayers: maxPlayers, gameMode: gameMode || 'standard', mods: modSignature() } });
     },
     joinRoom: function (code, name) {
-      return request(roomPath(code, 'join'), { method: 'POST', body: { name: name, playerKey: playerKey() } });
+      return request(roomPath(code, 'join'), { method: 'POST', body: { name: name, playerKey: playerKey(), mods: modSignature() } });
     },
     sync: function (code, token) {
       return request(roomPath(code, 'state'), { headers: { Accept: 'application/json', Authorization: 'Bearer ' + token } });

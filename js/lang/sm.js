@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "O le tausiga e le'i totogia e na'o le afa o le fa'aleagaina o fale.",
     "+3 research per round": "+3 suʻesuʻega i le taʻamilosaga",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "E faia su'esu'ega ma aoina poin su'esu'e. Fa'aaoga poin i fa'aleleia i le la'au su'esu'e.",
+    "{count} mods loaded · signature {signature}": "{count} mod u ta'alo · saini {signature}",
+    "Some mods could not be loaded.": "Ua le mafai ona ta'alo nisi mod.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "E lē fetaui mod o lenei potu ma lau ta'aloga. Fa'aaoga mod tutusa ma le pule.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

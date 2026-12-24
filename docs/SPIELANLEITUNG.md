@@ -194,6 +194,8 @@ Regeln im Multiplayer:
 - Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen (F5) kehrst du automatisch in denselben Raum und auf deinen Platz zurück, solange das Spiel läuft.
 - **Sitzungslink:** In der Lobby und im laufenden Spiel kopierst du mit „Sitzungslink kopieren“ einen Link, der Raumcode und deinen persönlichen Zugang enthält. Öffne ihn im selben oder in einem anderen Browser (z. B. anderer Tab oder anderes Gerät), um als derselbe Spieler weiterzuspielen. Der Zugang steht im URL-Fragment nach dem `#` und wird nicht als Teil der Adresse an den Server geschickt; das Spiel sendet ihn nur im `Authorization`-Header oder im Anfrage-Body. Teile den Link nicht mit anderen Spielern, sonst übernehmen sie deinen Platz.
 
+- **Mods:** Alle Spieler brauchen dieselben Mod-Dateien. Passen die Daten nicht überein, lehnt der Server das Erstellen oder Beitreten eines Raums ab.
+
 ## 12. Speichern und Konten
 
 - Das Spiel speichert automatisch nach jeder Aktion im Browser.
@@ -226,6 +228,7 @@ Regeln im Multiplayer:
 - Speicherort der lokalen Multiplayer-Daten: `data/multiplayer.json` (änderbar über `EXO_DATA_DIR`).
 - `scripts/build.js` bündelt die Skripte aus `js/` ohne Abhängigkeiten zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen; Zeichenketten, Template-Strings, reguläre Ausdrücke und Zeilenumbrüche bleiben unverändert. Die Sprachpakete in `js/lang/` werden nicht mitgebündelt, sondern beim Start und beim Sprachwechsel einzeln nachgeladen. Nach jeder Änderung an Skripten oder Texten `node scripts/build.js` ausführen.
 - Die Anleitung im Spiel und der Startseiten-Knopf „Spielanleitung lesen“ (zwischen Sprachauswahl und Spieloptionen) laden die Markdown-Dateien aus `docs/` (auf der Website unter `/docs/`); ein kleiner Renderer in `js/main.js` wandelt sie in sicheres HTML um.
+- **Mods (nur Daten, kein Code):** JSON-Dateien in `mods/` ändern Werte bestehender Gebäude, ändern bestehende Planeten und fügen neue Planeten und Ereigniskarten hinzu; Beispiele liegen bei. `node scripts/build.js` schreibt die Dateien als Daten nach `js/mods-data.js` (für Browser und Worker), `server.js` liest `mods/*.json` direkt (`EXO_MODS_DIR` änderbar). Ungültige Dateien werden mit Dateiname und Meldung abgelehnt und auf der Startseite angezeigt; das Spiel läuft weiter. Im Multiplayer vergleicht der Server die Kennung der Mod-Daten. Texte aus Mods sind nicht übersetzt; erlaubte Felder und Grenzen stehen in `README.md`.
 - Versionierung: `VERSION`, `CHANGELOG.md` und Git-Tags `vMAJOR.MINOR.PATCH` (siehe README).
 
 ## 15. Lizenz

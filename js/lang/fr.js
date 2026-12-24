@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Une maintenance non payée n'use les bâtiments que de moitié.",
     "+3 research per round": "+3 recherche par tour",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Mène des expériences et collecte des points de recherche. Dépense les points en améliorations dans l’arbre de recherche.",
+    "{count} mods loaded · signature {signature}": "{count} mods chargés · signature {signature}",
+    "Some mods could not be loaded.": "Certains mods n’ont pas pu être chargés.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Les mods de cette salle ne correspondent pas à votre jeu. Utilisez les mêmes mods que l’hôte.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

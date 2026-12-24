@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Matengenezo yasiyolipwa husababisha nusu tu ya uchakavu wa majengo.",
     "+3 research per round": "+3 utafiti kwa raundi",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Hufanya majaribio na kukusanya pointi za utafiti. Tumia pointi kwa maboresho katika mti wa utafiti.",
+    "{count} mods loaded · signature {signature}": "Modi {count} zimepakiwa · saini {signature}",
+    "Some mods could not be loaded.": "Baadhi ya modi hazikuweza kupakiwa.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Modi za chumba hiki hazilingani na mchezo wako. Tumia modi sawa na mwenyeji.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

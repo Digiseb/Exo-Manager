@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Perawatan yang tidak dibayar hanya menyebabkan separuh keausan gedung.",
     "+3 research per round": "+3 riset per ronde",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Melakukan eksperimen dan mengumpulkan poin riset. Pakai poin untuk peningkatan di pohon riset.",
+    "{count} mods loaded · signature {signature}": "{count} mod dimuat · tanda tangan {signature}",
+    "Some mods could not be loaded.": "Beberapa mod gagal dimuat.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Mod di ruang ini tidak cocok dengan permainanmu. Gunakan mod yang sama dengan tuan rumah.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

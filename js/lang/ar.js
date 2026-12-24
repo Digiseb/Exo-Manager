@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "الصيانة غير المدفوعة تسبب نصف التآكل فقط في المباني.",
     "+3 research per round": "+3 أبحاث لكل جولة",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "يجري تجارب ويجمع نقاط البحث. أنفق النقاط على الترقيات في شجرة الأبحاث.",
+    "{count} mods loaded · signature {signature}": "تم تحميل {count} من التعديلات · البصمة {signature}",
+    "Some mods could not be loaded.": "تعذر تحميل بعض التعديلات.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "تعديلات هذه الغرفة لا تطابق لعبتك. استخدم نفس تعديلات المضيف.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

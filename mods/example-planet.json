@@ -1,0 +1,21 @@
+{
+  "id": "example-planet",
+  "name": "Example planet",
+  "version": 1,
+  "description": "Adds one playable planet. Copy this file to make your own planet.",
+  "planets": [
+    {
+      "id": "ember",
+      "name": "Ember-2",
+      "tag": "Mod planet",
+      "description": "A warm volcanic world from a mod. It has a thin atmosphere without oxygen, deep groundwater and rich ore. No animals live here, so no fence is needed.",
+      "atmosphere": true,
+      "oxygen": false,
+      "animals": false,
+      "water": "well",
+      "color": "#ff7a59",
+      "craterBase": 6,
+      "deposits": { "ore": 14, "silicon": 10 }
+    }
+  ]
+}

@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Întreținerea neplătită uzează clădirile doar pe jumătate.",
     "+3 research per round": "+3 cercetare pe rundă",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Face experimente și adună puncte de cercetare. Cheltuiește punctele pe îmbunătățiri în arborea cercetării.",
+    "{count} mods loaded · signature {signature}": "{count} moduri încărcate · semnătură {signature}",
+    "Some mods could not be loaded.": "Unele moduri nu au putut fi încărcate.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Modurile din această cameră nu corespund jocului tău. Folosește aceleași moduri ca gazda.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

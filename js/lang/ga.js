@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Ní dhéanann cothabháil neamhíoctha ach leath an chaitheamh ar fhoirgnimh.",
     "+3 research per round": "+3 taighde gach babhta",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Déanann sé turgnaimh agus bailíonn sé pointí taighde. Caith na pointí ar fheabhsuithe sa chrann taighde.",
+    "{count} mods loaded · signature {signature}": "{count} mod luchtaithe · síniú {signature}",
+    "Some mods could not be loaded.": "Níorbh fhéidir roinnt mod a luchta.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Ní thagann mod an tseomra seo le do chluiche. Bain úsáid as na mod céanna leis an óstach.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

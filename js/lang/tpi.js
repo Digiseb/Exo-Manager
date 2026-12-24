@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "If menenans i no pe, em i bagarim haus long hap tasol.",
     "+3 research per round": "+3 riserch long wanpela raun",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Em i mekim ol eksperimen na i bungim riserch point. Yusim ol point long ol apgret long riserch tri.",
+    "{count} mods loaded · signature {signature}": "{count} mods i lus · sain {signature}",
+    "Some mods could not be loaded.": "Sampela mod i no inap lus.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Ol mod long dispela rum i no stret wantaim gem bilong yu. Yusim wankain mod olsem host.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

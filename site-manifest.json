@@ -3,7 +3,8 @@
   "compatibilityDate": "2026-12-20",
   "modules": [
     { "name": "worker.js", "type": "esm", "path": "worker.js" },
-    { "name": "js/logic.js", "type": "esm", "path": "js/logic.js" }
+    { "name": "js/logic.js", "type": "esm", "path": "js/logic.js" },
+    { "name": "js/mods-data.js", "type": "esm", "path": "js/mods-data.js" }
   ],
   "assetsDirectory": "site-assets",
   "spa": false

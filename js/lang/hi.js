@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "बिना भुगतान वाला रखरखाव इमारतों में केवल आधी टूट-फूट करता है।",
     "+3 research per round": "प्रति राउंड +3 अनुसंधान",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "प्रयोग करता है और अनुसंधान अंक जमा करता है। अंक अनुसंधान वृक्ष के सुधारों पर खर्च करें।",
+    "{count} mods loaded · signature {signature}": "{count} मॉड लोड हुए · हस्ताक्षर {signature}",
+    "Some mods could not be loaded.": "कुछ मॉड लोड नहीं हो सके।",
+    "The mods in this room do not match your game. Use the same mods as the host.": "इस कमरे के मॉड आपके खेल से मेल नहीं खाते। मेज़बान जैसे ही मॉड इस्तेमाल करें।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

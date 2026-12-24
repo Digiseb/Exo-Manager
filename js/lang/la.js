@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Custodia non soluta tantum dimidium damni aedificiis affert.",
     "+3 research per round": "+3 investigatio per gyrum",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Experimenta facit et puncta investigationis colligit. Puncta in emendationes arboris investigationis impende.",
+    "{count} mods loaded · signature {signature}": "{count} modi onerati · signum {signature}",
+    "Some mods could not be loaded.": "Nonnulli modi onerari non potuerunt.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Modi huius conclavis ludo tuo non conveniunt. Iisdem modis utere quibus dominus.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

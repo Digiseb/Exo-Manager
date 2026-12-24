@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Ödenmeyen bakım binalarda yalnızca yarı yıpranmaya yol açar.",
     "+3 research per round": "Tur başına +3 araştırma",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Deneyler yapar ve araştırma puanı toplar. Puanları araştırma ağacındaki yükseltmelere harca.",
+    "{count} mods loaded · signature {signature}": "{count} mod yüklendi · imza {signature}",
+    "Some mods could not be loaded.": "Bazı modlar yüklenemedi.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Bu odadaki modlar oyununla uyuşmuyor. Ev sahibiyle aynı modları kullan.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

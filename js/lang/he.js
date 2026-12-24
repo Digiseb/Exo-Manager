@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "תחזוקה שלא שולמה גורמת רק למחצית הבלאי בבניינים.",
     "+3 research per round": "+3 מחקר לסיבוב",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "עורך ניסויים ואוסף נקודות מחקר. הוצא את הנקודות על שדרוגים בעץ המחקר.",
+    "{count} mods loaded · signature {signature}": "נטענו {count} מודים · חתימה {signature}",
+    "Some mods could not be loaded.": "לא ניתן היה לטעון חלק מהמודים.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "המודים בחדר הזה לא תואמים למשחק שלך. השתמש באותם מודים כמו המארח.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

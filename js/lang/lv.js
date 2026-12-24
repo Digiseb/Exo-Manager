@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Neapmaksāta apkope ēkām nodara tikai pusi nodiluma.",
     "+3 research per round": "+3 pētniecība kārtā",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Veic eksperimentus un vāc pētniecības punktus. Tērē punktus uzlabojumiem pētniecības kokā.",
+    "{count} mods loaded · signature {signature}": "Ielādēti {count} modi · paraksts {signature}",
+    "Some mods could not be loaded.": "Dažus modus neizdevās ielādēt.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Šīs istabas modi neatbilst tavai spēlei. Izmanto tos pašus modus kā saimnieks.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

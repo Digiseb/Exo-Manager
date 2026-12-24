@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Obetalt underhåll sliter bara hälften så mycket på byggnader.",
     "+3 research per round": "+3 forskning per runda",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Gör experiment och samlar forskningspoäng. Använd poängen till uppgraderingar i forskningsträdet.",
+    "{count} mods loaded · signature {signature}": "{count} moddar laddade · signatur {signature}",
+    "Some mods could not be loaded.": "Vissa moddar kunde inte laddas.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Moddarna i det här rummet matchar inte ditt spel. Använd samma moddar som värden.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

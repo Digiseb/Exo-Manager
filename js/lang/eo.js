@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Nepagita prizorgo kaŭzas nur duonon de la eluziĝo de konstruaĵoj.",
     "+3 research per round": "+3 esploro po raŭndo",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Faras eksperimentojn kaj kolektas esplorajn punktojn. Uzu la punktojn por plibonigoj en la esplorarbo.",
+    "{count} mods loaded · signature {signature}": "{count} modoj ŝargitaj · subskribo {signature}",
+    "Some mods could not be loaded.": "Iuj modoj ne povis esti ŝargitaj.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "La modoj de ĉi tiu ĉambro ne kongruas kun via ludo. Uzu la samajn modojn kiel la gastiganto.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

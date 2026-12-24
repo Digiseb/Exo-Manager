@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "未支付的维护只造成一半的建筑磨损。",
     "+3 research per round": "每回合 +3 研究",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "进行实验并收集研究点数。在研究树中把点数花在升级上。",
+    "{count} mods loaded · signature {signature}": "已加载 {count} 个模组 · 签名 {signature}",
+    "Some mods could not be loaded.": "部分模组无法加载。",
+    "The mods in this room do not match your game. Use the same mods as the host.": "此房间的模组与你的游戏不一致。请使用与房主相同的模组。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Manutenzjoni mhux imħallsa tikkawża biss nofs l-użura fuq il-bini.",
     "+3 research per round": "+3 riċerka f’kull rondata",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Jagħmel esperimenti u jiġbor punti tar-riċerka. Uża l-punti għal titjib fis-siġra tar-riċerka.",
+    "{count} mods loaded · signature {signature}": "{count} mods mgħobbija · firma {signature}",
+    "Some mods could not be loaded.": "Xi mods ma setgħux jitgħabbew.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Il-mods ta’ din il-kamra ma jaqblux mal-logħba tiegħek. Uża l-istess mods bħall-ospitant.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

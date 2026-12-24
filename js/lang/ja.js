@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "未払いの保守による建物の摩耗が半分になります。",
     "+3 research per round": "ラウンドごとに研究 +3",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "実験を行い研究ポイントを集めます。ポイントは研究ツリーのアップグレードに使います。",
+    "{count} mods loaded · signature {signature}": "{count} 個の Mod を読み込みました · 署名 {signature}",
+    "Some mods could not be loaded.": "一部の Mod を読み込めませんでした。",
+    "The mods in this room do not match your game. Use the same mods as the host.": "このルームの Mod があなたのゲームと一致しません。ホストと同じ Mod を使ってください。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Na maroroi e sega ni saumaki e kauta mai walega e veimama ni veibure ena vale.",
     "+3 research per round": "+3 na vakadidike ena veivakavulici",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "E cakava na veidewa ka kumuna na pointi ni vakadidike. Vakayagataki na pointi ena veivakatorocaketaki ena kau ni vakadidike.",
+    "{count} mods loaded · signature {signature}": "{count} na mod e lodi · ivakadinikada {signature}",
+    "Some mods could not be loaded.": "E so na mod e sega ni lodi rawa.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Na mod ena valenikoro oqo e sega ni veiganiti kei na nomu qito. Vakayagataka na mod vata kei na turaga ni vale.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -920,5 +920,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Ko te tiaki kāore i utua ka 50 % anake te paunga o ngā whare.",
     "+3 research per round": "+3 rangahau ia rauna",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Ka mahi whakamātautau, ka kohikohi tohu rangahau. Whakamahia ngā tohu ki ngā whakapainga i te rākau rangahau.",
+    "{count} mods loaded · signature {signature}": "Kua utaina ngā mod {count} · waitohu {signature}",
+    "Some mods could not be loaded.": "Kāore i taea ētahi mod te uta.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Kāore ngā mod o tēnei rūma e rite ki tāu kēmu. Whakamahia ngā mod rite ki tā te kaiwhakahaere.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

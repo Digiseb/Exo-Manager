@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Neplačano vzdrževanje povzroči le polovico obrabe stavb.",
     "+3 research per round": "+3 raziskave na krog",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Izvaja poskuse in zbira raziskovalne točke. Porabi točke za izboljšave v raziskovalnem drevesu.",
+    "{count} mods loaded · signature {signature}": "Naloženih modov: {count} · podpis {signature}",
+    "Some mods could not be loaded.": "Nekaterih modov ni bilo mogoče naložiti.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Modi v tej sobi se ne ujemajo s tvojo igro. Uporabi iste mode kot gostitelj.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

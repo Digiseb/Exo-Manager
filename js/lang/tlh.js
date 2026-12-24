@@ -922,5 +922,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "payment Hutlh maintenance 50% wear neH chenmoH.",
     "+3 research per round": "+3 research / round",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "experimentmey chenmoH 'ej research points boS. points research qulDaq upgradesDaq lo'.",
+    "{count} mods loaded · signature {signature}": "{count} mods · {signature}",
+    "Some mods could not be loaded.": "mods 'op lI'be'",
+    "The mods in this room do not match your game. Use the same mods as the host.": "mods roomDaq gamelIj rurbe'. host mods rur lo'.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Maksamaton huolto kuluttaa rakennuksia vain puolet.",
     "+3 research per round": "+3 tutkimusta kierroksella",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Tekee kokeita ja kerää tutkimuspisteitä. Käytä pisteet tutkimuspuun parannuksiin.",
+    "{count} mods loaded · signature {signature}": "{count} modia ladattu · allekirjoitus {signature}",
+    "Some mods could not be loaded.": "Joitakin modeja ei voitu ladata.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Tämän huoneen modit eivät vastaa peliäsi. Käytä samoja modeja kuin isäntä.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

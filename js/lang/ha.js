@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Kulawa da ba a biya ba tana lalata gine-gine rabin kawai.",
     "+3 research per round": "+3 bincike a kowane zagaye",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Yana yin gwaje-gwaje kuma yana tattara maki bincike. Yi amfani da maki don ingantawa a bishiyar bincike.",
+    "{count} mods loaded · signature {signature}": "An ɗora mods {count} · sa hannu {signature}",
+    "Some mods could not be loaded.": "Wasu mods ba a iya ɗora su ba.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Mods na wannan ɗakin ba su dace da wasanka ba. Yi amfani da mods ɗin mai gida.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

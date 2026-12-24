@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "ያልተከፈለ ጥገና በሕንፃዎች ላይ ግማሽ እንክብር ብቻ ያመጣል።",
     "+3 research per round": "በዙር +3 ምርምር",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "ሙከራዎችን ያደርጋል እና የምርምር ነጥቦችን ይሰበስባል። ነጥቦቹን በምርምር ዛፍ ማሻሻያዎች ላይ ይጠቀሙ።",
+    "{count} mods loaded · signature {signature}": "{count} ሞዶች ተጭነዋል · ፊርማ {signature}",
+    "Some mods could not be loaded.": "አንዳንድ ሞዶች ሊጫኑ አልቻሉም።",
+    "The mods in this room do not match your game. Use the same mods as the host.": "የዚህ ክፍል ሞዶች ከጨዋታዎ ጋር አይዛመዱም። እንደ አስተናጋጁ ተመሳሳይ ሞዶችን ይጠቀሙ።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -46,7 +46,7 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ffb454'/%3E%3Ccircle cx='32' cy='32' r='14' fill='%231b1308'/%3E%3Cellipse cx='32' cy='32' rx='27' ry='9' transform='rotate(-24 32 32)' fill='none' stroke='%231b1308' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=1.29.0">
+  <link rel="stylesheet" href="styles.css?v=1.30.0">
 </head>
 <body>
   <!-- Icon-Sprite: alles aus Canvas-Formen bzw. Inline-SVG, keine externen Assets -->
@@ -326,6 +326,7 @@
           <p class="start-action-note" data-i18n="The campaign guides you through three missions, from landing to a thriving colony. Free play is always open – with no mission goal.">The campaign guides you through three missions, from landing to a thriving colony. Free play is always open – with no mission goal.</p>
           <div class="start-sub"><span data-i18n="Campaign">Campaign</span> <span class="start-sub-note" id="campaign-progress"></span></div>
           <div class="campaign-list" id="campaign-list"></div>
+          <div class="mods-box" id="mods-status" role="status" hidden></div>
       </section>
       <section class="start-panel start-saves-panel start-subview" id="start-saves-panel" aria-labelledby="start-saves-title" hidden>
         <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
@@ -381,7 +382,7 @@
       </section>
 
       <p class="start-foot" id="start-foot" data-i18n="Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.">Free play is always available. Campaign missions unlock one after another. After every action the game saves automatically; use “Save” to add your own save slot.</p>
-      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.29.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
+      <p class="start-copyright"><span>Exo-Manager (<span id="app-version">1.30.0</span>)</span> <span data-i18n="by Digiseb is open source software.">by Digiseb is open source software.</span> <a href="LICENSE" target="_blank" rel="noopener" data-i18n="GPLv3 License">GPLv3 License</a> · <a href="https://github.com/Digiseb/Exo-Manager" target="_blank" rel="noopener noreferrer" data-i18n="GitHub repository">GitHub repository</a></p>
     </main>
   </div>
 
@@ -674,6 +675,6 @@
     </div>
   </div>
 
-  <script src="js/app.bundle.js?v=1.29.0" defer></script>
+  <script src="js/app.bundle.js?v=1.30.0" defer></script>
 </body>
 </html>

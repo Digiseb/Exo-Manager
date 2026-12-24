@@ -168,7 +168,7 @@
 
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
   // "unpowered" = Energiemangel (halbe Kraft).
-  const BUILDINGS = Object.freeze({
+  const BASE_BUILDINGS = Object.freeze({
     home: Object.freeze({ id: 'home', category: 'basis', name: 'Habitat', cost: { metal: 6, chips: 1 }, workers: 0, energyGen: 15, housing: 10, oxygenUse: 1, waterUse: 1, satisfaction: 2, icon: 'home', accent: '#ffb454', card: '+10 housing · +15 energy · +2 satisfaction', upkeep: '1 O₂ + 1 water', summary: 'Housing, solar power and satisfaction. Children grow up here.' }),
     oxygen: Object.freeze({ id: 'oxygen', category: 'basis', name: 'Oxygen Habitat', cost: { metal: 6, chips: 2 }, workers: 2, energyUse: 6, oxygen: { powered: 40, unpowered: 20 }, icon: 'oxygen', accent: '#5fdcff', card: '+40 O₂ per round', upkeep: '6 energy', summary: 'Splits rock and produces breathable oxygen.' }),
     greenhouse: Object.freeze({ id: 'greenhouse', category: 'basis', name: 'Greenhouse', cost: { metal: 5, chips: 1 }, workers: 2, energyUse: 6, waterUse: { powered: 10, unpowered: 6 }, food: { powered: 40, unpowered: 20 }, oxygen: { powered: 3, unpowered: 0 }, icon: 'greenhouse', accent: '#8de28d', card: '+40 food · +3 O₂', upkeep: '10 water + 6 energy', summary: 'Food for adults and children. Needs water and energy.' }),
@@ -187,6 +187,8 @@
     recycler: Object.freeze({ id: 'recycler', category: 'industrie', name: 'Recycling Station', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, wasteTreat: { powered: 60, unpowered: 30 }, wastePerMetal: { powered: 30, unpowered: 60 }, icon: 'recycler', accent: '#8de28d', card: 'Cleans 60 waste → 2 metal', upkeep: '6 energy', summary: 'Recycles waste and recovers metal. Keeps hygiene high.' }),
     lab: Object.freeze({ id: 'lab', category: 'industrie', name: 'Research Lab', cost: { metal: 10, chips: 4 }, workers: 3, energyUse: 8, research: { powered: 3, unpowered: 1 }, icon: 'lab', accent: '#b48cff', card: '+3 research per round', upkeep: '8 energy', summary: 'Runs experiments and collects research points. Spend the points on upgrades in the research tree.' }),
   });
+  // Wirksame Tabellen: Mods (mods/*.json) ändern nur diese Kopien, nie die Basis.
+  let BUILDINGS = BASE_BUILDINGS;
 
   const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'lab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
   // Jedes Verarbeitungsgebäude (Schmelze, Halbleiterwerk, Wasserwerk) schafft bis zu
@@ -263,7 +265,7 @@
 
   // Ereigniskarten für Einzelspieler-Runden. Jede Karte bietet zwei Entscheidungen
   // mit einfachen, immer nicht-tödlichen Folgen.
-  const EVENT_CARDS = Object.freeze([
+  const BASE_EVENT_CARDS = Object.freeze([
     Object.freeze({ id: 'dust', title: 'Meteor dust cloud', text: 'A dust cloud from a distant impact drifts over the colony. It carries valuable particles – and a lot of fine grit.', choices: Object.freeze([
       Object.freeze({ label: 'Collect the dust', result: 'Meteor dust collected: valuable raw materials for the colony.', effects: Object.freeze({ silicon: 4, metal: 6 }) }),
       Object.freeze({ label: 'Seal the base and windows', result: 'Base sealed: the settlers stay safe and calm.', effects: Object.freeze({ satisfaction: 3 }) }),
@@ -281,6 +283,7 @@
       Object.freeze({ label: 'Keep it small', result: 'A quiet evening – the settlers are content.', effects: Object.freeze({ satisfaction: 2 }) }),
     ]) }),
   ]);
+  let EVENT_CARDS = BASE_EVENT_CARDS;
 
   // ---------------------------------------------------------------------------
   // Tutorial und Level
@@ -361,7 +364,7 @@
   // water: woher das Wasser kommt – 'ice' (Eis, das geschmolzen wird), 'well'
   // (flüssiges Wasser tief im Boden) oder 'pond' (Teiche an der Oberfläche).
   // Kraterzahl und Vorkommen verändern die Geländeerzeugung.
-  const PLANETS = Object.freeze([
+  const BASE_PLANETS = Object.freeze([
     Object.freeze({
       id: 'kepler', name: 'Kepler-442 b', tag: 'Thin atmosphere', atmosphere: true, oxygen: true, animals: true, atmosphereText: 'thin atmosphere', water: 'ice',
       color: '#ffb454',
@@ -387,6 +390,7 @@
       craterBase: 5, deposits: Object.freeze({ ore: 12, silicon: 12, ice: 9 }),
     }),
   ]);
+  let PLANETS = BASE_PLANETS;
 
   // Woher das Wasser auf einem Planeten kommt: 'ice', 'well' oder 'pond'.
   function planetWater(planet) {
@@ -406,6 +410,271 @@
     for (let i = 0; i < PLANETS.length; i += 1) if (PLANETS[i].id === planetId) return PLANETS[i];
     return PLANETS[0];
   }
+
+  // ---------------------------------------------------------------------------
+  // Mods: Daten aus mods/*.json
+  // ---------------------------------------------------------------------------
+  // Mods sind reine Daten, kein Code. Jede Datei wird geprüft; ungültige Dateien
+  // werden mit Meldung abgelehnt, die übrigen Mods und das Spiel laufen weiter.
+  // Neue Planeten und Ereigniskarten kommen dazu, Gebäude nur mit geänderten
+  // Werten bestehender Typen (Symbole, Baum und Prüfungen sind fest).
+  const MOD_ID_RE = /^[a-z][a-z0-9-]{1,31}$/;
+  const MOD_PLANET_ID_RE = /^[a-z][a-z0-9-]{1,19}$/;
+  const MOD_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+  const MOD_TOP_KEYS = ['id', 'name', 'version', 'description', 'planets', 'buildings', 'events'];
+  const MOD_PLANET_KEYS = ['id', 'name', 'tag', 'description', 'atmosphere', 'oxygen', 'animals', 'atmosphereText', 'water', 'color', 'biome', 'craterBase', 'deposits'];
+  const MOD_EVENT_KEYS = ['id', 'title', 'text', 'choices'];
+  const MOD_CHOICE_KEYS = ['label', 'result', 'effects'];
+  const MOD_EVENT_EFFECTS = ['oxygen', 'food', 'water', 'energy', 'medicine', 'ore', 'silicon', 'ice', 'metal', 'chips', 'satisfaction', 'health'];
+  const MOD_BUILDING_BLOCKED = ['name', 'icon', 'accent', 'category', 'input', 'output', 'feeds'];
+  let MODS = [];
+  let MOD_ERRORS = [];
+  let MOD_SIGNATURE = '00000000';
+
+  function modIsObject(v) { return Boolean(v) && typeof v === 'object' && !Array.isArray(v); }
+  function modHas(obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); }
+  function modUnknownKeys(obj, allowed, where, errors) {
+    Object.keys(obj).forEach(function (key) {
+      if (allowed.indexOf(key) === -1) errors.push(where + ': unknown field "' + key + '"');
+    });
+  }
+  function modNumber(value, field, min, max, integer, errors) {
+    if (typeof value !== 'number' || !isFinite(value)) { errors.push(field + ' must be a number'); return null; }
+    if (integer && Math.floor(value) !== value) { errors.push(field + ' must be a whole number'); return null; }
+    if (value < min || value > max) { errors.push(field + ' must be between ' + min + ' and ' + max); return null; }
+    return value;
+  }
+  function modPlainText(value, field, minLen, maxLen, errors) {
+    if (typeof value !== 'string' || value.trim().length < minLen || value.length > maxLen) {
+      errors.push(field + ' must be a text with ' + minLen + '\u2013' + maxLen + ' characters');
+      return false;
+    }
+    return true;
+  }
+  function applyModPlanet(raw, trial, errors, count) {
+    const where = 'planet ' + (count + 1);
+    if (!modIsObject(raw)) { errors.push(where + ': must be an object'); return; }
+    modUnknownKeys(raw, MOD_PLANET_KEYS, where, errors);
+    if (typeof raw.id !== 'string' || !MOD_PLANET_ID_RE.test(raw.id)) { errors.push(where + ': id must be 2\u201320 lowercase letters, digits or "-"'); return; }
+    const id = raw.id;
+    const w = 'planet "' + id + '"';
+    let fromBase = false, existing = null;
+    for (let i = 0; i < BASE_PLANETS.length; i += 1) if (BASE_PLANETS[i].id === id) { fromBase = true; break; }
+    for (let i = 0; i < trial.length; i += 1) if (trial[i].id === id) { existing = trial[i]; break; }
+    const isOverride = Boolean(existing);
+    if (isOverride && !fromBase) { errors.push(w + ': another mod already defines this planet'); return; }
+    const merged = isOverride ? Object.assign({}, existing) : {
+      id: id, name: '', tag: '', description: '', atmosphere: true, oxygen: true, animals: true,
+      atmosphereText: '', water: 'ice', color: '#9bd8ff', craterBase: 5, deposits: { ore: 12, silicon: 9, ice: 9 },
+    };
+    if (modHas(raw, 'name')) { if (modPlainText(raw.name, w + ': name', 1, 40, errors)) merged.name = raw.name; }
+    else if (!isOverride) errors.push(w + ': name is required');
+    if (modHas(raw, 'tag')) { if (modPlainText(raw.tag, w + ': tag', 1, 60, errors)) merged.tag = raw.tag; }
+    else if (!isOverride) errors.push(w + ': tag is required');
+    if (modHas(raw, 'description')) { if (modPlainText(raw.description, w + ': description', 1, 400, errors)) merged.description = raw.description; }
+    else if (!isOverride) errors.push(w + ': description is required');
+    if (modHas(raw, 'atmosphereText')) { if (modPlainText(raw.atmosphereText, w + ': atmosphereText', 1, 80, errors)) merged.atmosphereText = raw.atmosphereText; }
+    if (modHas(raw, 'color')) {
+      if (typeof raw.color === 'string' && MOD_COLOR_RE.test(raw.color)) merged.color = raw.color;
+      else errors.push(w + ': color must be a colour like "#ffb454"');
+    }
+    ['atmosphere', 'oxygen', 'animals'].forEach(function (key) {
+      if (!modHas(raw, key)) return;
+      if (typeof raw[key] === 'boolean') merged[key] = raw[key];
+      else errors.push(w + ': ' + key + ' must be true or false');
+    });
+    if (!isOverride) {
+      if (!modHas(raw, 'oxygen')) merged.oxygen = merged.atmosphere;
+      if (!modHas(raw, 'animals')) merged.animals = merged.atmosphere;
+    }
+    if (modHas(raw, 'water')) {
+      if (raw.water === 'ice' || raw.water === 'well' || raw.water === 'pond') merged.water = raw.water;
+      else errors.push(w + ': water must be "ice", "well" or "pond"');
+    }
+    if (modHas(raw, 'biome')) {
+      if (raw.biome === 'green') merged.biome = 'green';
+      else errors.push(w + ': biome must be "green"');
+    }
+    if (modHas(raw, 'craterBase')) {
+      const n = modNumber(raw.craterBase, w + ': craterBase', 0, 12, true, errors);
+      if (n !== null) merged.craterBase = n;
+    }
+    if (modHas(raw, 'deposits')) {
+      if (!modIsObject(raw.deposits)) errors.push(w + ': deposits must be an object like {"ore": 12, "silicon": 9}');
+      else {
+        const dep = Object.assign({}, merged.deposits);
+        Object.keys(raw.deposits).forEach(function (res) {
+          if (res !== 'ore' && res !== 'silicon' && res !== 'ice') { errors.push(w + ': deposits has an unknown field "' + res + '"'); return; }
+          const n = modNumber(raw.deposits[res], w + ': deposits.' + res, 0, 24, true, errors);
+          if (n !== null) dep[res] = n;
+        });
+        merged.deposits = dep;
+      }
+    }
+    merged.atmosphereText = merged.atmosphereText || merged.tag;
+    if (isOverride) {
+      for (let i = 0; i < trial.length; i += 1) if (trial[i].id === id) { trial[i] = merged; break; }
+    } else {
+      trial.push(merged);
+    }
+  }
+  function applyModBuilding(raw, trialBuildings, errors, count) {
+    const where = 'building ' + (count + 1);
+    if (!modIsObject(raw)) { errors.push(where + ': must be an object'); return; }
+    if (typeof raw.id !== 'string' || !modHas(BASE_BUILDINGS, raw.id)) { errors.push(where + ': unknown building id'); return; }
+    const id = raw.id, baseDef = BASE_BUILDINGS[id], w = 'building "' + id + '"';
+    const merged = Object.assign({}, trialBuildings[id]);
+    let changes = 0;
+    Object.keys(raw).forEach(function (key) {
+      if (key === 'id') return;
+      const value = raw[key];
+      if (key === 'cost') {
+        if (!modIsObject(value)) { errors.push(w + ': cost must be an object'); return; }
+        Object.keys(value).forEach(function (res) {
+          if (!modHas(baseDef.cost, res)) { errors.push(w + ': cost field "' + res + '" cannot be changed'); return; }
+          const n = modNumber(value[res], w + ': cost.' + res, 0, 999, true, errors);
+          if (n === null) return;
+          merged.cost = Object.assign({}, merged.cost);
+          merged.cost[res] = n;
+          changes += 1;
+        });
+        return;
+      }
+      if (key === 'card' || key === 'upkeep' || key === 'summary') {
+        if (modPlainText(value, w + ': ' + key, 1, 300, errors)) { merged[key] = value; changes += 1; }
+        return;
+      }
+      if (!modHas(baseDef, key) || MOD_BUILDING_BLOCKED.indexOf(key) !== -1) { errors.push(w + ': field "' + key + '" cannot be changed'); return; }
+      const target = baseDef[key];
+      if (typeof target === 'number') {
+        const n = modNumber(value, w + ': ' + key, 0, 9999, true, errors);
+        if (n !== null) { merged[key] = n; changes += 1; }
+        return;
+      }
+      if (modIsObject(target) && modHas(target, 'powered')) {
+        if (!modIsObject(value)) { errors.push(w + ': ' + key + ' must be an object like {"powered": 10, "unpowered": 5}'); return; }
+        const next = Object.assign({}, target);
+        let used = 0;
+        Object.keys(value).forEach(function (part) {
+          if (part !== 'powered' && part !== 'unpowered') { errors.push(w + ': ' + key + ' has an unknown field "' + part + '"'); return; }
+          const n = modNumber(value[part], w + ': ' + key + '.' + part, 0, 9999, true, errors);
+          if (n !== null) { next[part] = n; used += 1; }
+        });
+        if (used) { merged[key] = next; changes += 1; }
+        return;
+      }
+      errors.push(w + ': field "' + key + '" cannot be changed');
+    });
+    if (!changes && !errors.length) errors.push(w + ': no value changed');
+    if (changes) trialBuildings[id] = merged;
+  }
+  function applyModEvent(raw, trialEvents, errors, count) {
+    const where = 'event ' + (count + 1);
+    if (!modIsObject(raw)) { errors.push(where + ': must be an object'); return; }
+    modUnknownKeys(raw, MOD_EVENT_KEYS, where, errors);
+    if (typeof raw.id !== 'string' || !MOD_ID_RE.test(raw.id)) { errors.push(where + ': id must be 2\u201332 lowercase letters, digits or "-"'); return; }
+    const id = raw.id, w = 'event "' + id + '"';
+    for (let i = 0; i < trialEvents.length; i += 1) if (trialEvents[i].id === id) { errors.push(w + ': an event with this id already exists'); return; }
+    if (!modPlainText(raw.title, w + ': title', 1, 120, errors) || !modPlainText(raw.text, w + ': text', 1, 600, errors)) return;
+    if (!Array.isArray(raw.choices) || raw.choices.length < 2 || raw.choices.length > 4) { errors.push(w + ': choices must be a list of 2\u20134 choices'); return; }
+    const choices = [];
+    raw.choices.forEach(function (choice, index) {
+      const cw = w + ': choice ' + (index + 1);
+      if (!modIsObject(choice)) { errors.push(cw + ': must be an object'); return; }
+      modUnknownKeys(choice, MOD_CHOICE_KEYS, cw, errors);
+      modPlainText(choice.label, cw + ': label', 1, 120, errors);
+      modPlainText(choice.result, cw + ': result', 1, 200, errors);
+      if (!modIsObject(choice.effects) || !Object.keys(choice.effects).length) { errors.push(cw + ': effects must be a non-empty object'); return; }
+      const effects = {};
+      Object.keys(choice.effects).forEach(function (res) {
+        if (MOD_EVENT_EFFECTS.indexOf(res) === -1) { errors.push(cw + ': effect "' + res + '" is not allowed'); return; }
+        const n = modNumber(choice.effects[res], cw + ': effects.' + res, -100, 100, true, errors);
+        if (n === null) return;
+        if (n === 0) { errors.push(cw + ': effects.' + res + ' must not be 0'); return; }
+        effects[res] = n;
+      });
+      choices.push({ label: choice.label, result: choice.result, effects: effects });
+    });
+    if (errors.length) return;
+    trialEvents.push({ id: id, title: raw.title, text: raw.text, choices: choices });
+  }
+  function validateMod(data, trialPlanets, trialBuildings, trialEvents) {
+    const errors = [];
+    if (!modIsObject(data)) { errors.push('the file must contain one JSON object'); return errors; }
+    modUnknownKeys(data, MOD_TOP_KEYS, 'mod', errors);
+    if (typeof data.id !== 'string' || !MOD_ID_RE.test(data.id)) errors.push('mod: id must be 3\u201332 lowercase letters, digits or "-"');
+    if (!modPlainText(data.name, 'mod: name', 1, 80, errors)) { /* Meldung steht schon in errors */ }
+    if (modHas(data, 'version')) {
+      if (modNumber(data.version, 'mod: version', 1, 999, true, errors) === null) { /* Meldung steht schon in errors */ }
+    }
+    if (modHas(data, 'description') && (typeof data.description !== 'string' || data.description.length > 300)) errors.push('mod: description must be a text with at most 300 characters');
+    ['planets', 'buildings', 'events'].forEach(function (key) {
+      if (modHas(data, key) && !Array.isArray(data[key])) errors.push('mod: ' + key + ' must be a list');
+    });
+    const total = (Array.isArray(data.planets) ? data.planets.length : 0) + (Array.isArray(data.buildings) ? data.buildings.length : 0) + (Array.isArray(data.events) ? data.events.length : 0);
+    if (!total) errors.push('mod: it has no planets, buildings or events');
+    if (errors.length) return errors;
+    (data.planets || []).forEach(function (raw, i) { applyModPlanet(raw, trialPlanets, errors, i); });
+    (data.buildings || []).forEach(function (raw, i) { applyModBuilding(raw, trialBuildings, errors, i); });
+    (data.events || []).forEach(function (raw, i) { applyModEvent(raw, trialEvents, errors, i); });
+    return errors;
+  }
+  function modCanonical(value) {
+    if (Array.isArray(value)) return '[' + value.map(modCanonical).join(',') + ']';
+    if (modIsObject(value)) return '{' + Object.keys(value).sort().map(function (k) { return JSON.stringify(k) + ':' + modCanonical(value[k]); }).join(',') + '}';
+    return JSON.stringify(value);
+  }
+  function modSignatureFor(list) {
+    const text = modCanonical(list);
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < text.length; i += 1) { hash ^= text.charCodeAt(i); hash = Math.imul(hash, 0x01000193); }
+    return ('00000000' + (hash >>> 0).toString(16)).slice(-8);
+  }
+  // Lädt Dateien [{ name, text }] als Mods. Gibt Kennung, geladene Mod-IDs und
+  // Fehler zurück; wirft nie. Die Basiswerte werden vorher wiederhergestellt.
+  function loadMods(files) {
+    PLANETS = BASE_PLANETS;
+    BUILDINGS = BASE_BUILDINGS;
+    EVENT_CARDS = BASE_EVENT_CARDS;
+    MODS = [];
+    MOD_ERRORS = [];
+    const list = Array.isArray(files) ? files : [];
+    const usedIds = {};
+    list.forEach(function (file, index) {
+      const name = modIsObject(file) && typeof file.name === 'string' && file.name ? file.name : 'mod-' + (index + 1) + '.json';
+      let data;
+      try {
+        if (modIsObject(file) && typeof file.text === 'string') data = JSON.parse(file.text);
+        else if (modIsObject(file) && modHas(file, 'data')) data = file.data;
+        else throw new Error('no JSON text');
+      } catch (error) {
+        MOD_ERRORS.push({ file: name, message: 'Invalid JSON: ' + (error && error.message ? error.message : 'syntax error') });
+        return;
+      }
+      const trialPlanets = PLANETS.slice();
+      const trialBuildings = Object.assign({}, BUILDINGS);
+      const trialEvents = EVENT_CARDS.slice();
+      const errors = validateMod(data, trialPlanets, trialBuildings, trialEvents);
+      const modId = modIsObject(data) && typeof data.id === 'string' ? data.id : '';
+      if (!errors.length && usedIds[modId]) errors.push('mod: id "' + modId + '" is already used by another file');
+      if (errors.length) {
+        errors.forEach(function (message) { MOD_ERRORS.push({ file: name, message: message }); });
+        return;
+      }
+      usedIds[modId] = true;
+      PLANETS = trialPlanets;
+      BUILDINGS = trialBuildings;
+      EVENT_CARDS = trialEvents;
+      MODS.push(JSON.parse(JSON.stringify(data)));
+    });
+    MOD_SIGNATURE = modSignatureFor(MODS);
+    return { mods: MODS.map(function (m) { return m.id; }), errors: MOD_ERRORS.slice(), signature: MOD_SIGNATURE };
+  }
+  function resetMods() { return loadMods([]); }
+  function modInfo() { return { mods: MODS.map(function (m) { return m.id; }), errors: MOD_ERRORS.slice(), signature: MOD_SIGNATURE, count: MODS.length }; }
+  function hasMods() { return MODS.length > 0; }
+  function modSignature() { return MOD_SIGNATURE; }
+  MOD_SIGNATURE = modSignatureFor(MODS);
 
   // ---------------------------------------------------------------------------
   // Gelände
@@ -2969,14 +3238,16 @@
     COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     GAME_MODES, GAME_MODE_ORDER, ENDLESS, SANDBOX_START, normalizeGameMode, normalizeMpGameMode, isEndless, endlessStage, endlessInfo, sandboxStart,
     UPGRADE_BRANCHES, UPGRADES, UPGRADE_ORDER, hasUpgrade, upgradeEffects, buyUpgrade,
-    RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
+    RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, SANDBOX_LEVEL,
+    get BUILDINGS() { return BUILDINGS; }, get PLANETS() { return PLANETS; }, get EVENT_CARDS() { return EVENT_CARDS; },
+    loadMods, resetMods, modInfo, modSignature, hasMods, modCanonical,
     planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
     MAINTENANCE, conditionOf, isRuin, maintenanceDue, repairCostFor, repairBuilding,
     isUtility, isNetTool, toolDef, utilityAt, fenceAt, connectedSet, analyzeNetworks, analyzeFence, buildStartFence, autoConnect, ensureStartConnected, migrateState, tileKey, buildingInfo,
     tutorialStepDone, syncTutorial, tutorialInfo, missingCosts, canPlace, placeBuilding, setFocus,
     computeFlow, forecast, resolveRound, describeRound, describePlacementFailure, describeSelection, describePlacement,
-    EVENT_CARDS, eventCardFor, applyEventChoice,
+    eventCardFor, applyEventChoice,
     balanceText, signed, costText, generateTerrain,
   };
 });

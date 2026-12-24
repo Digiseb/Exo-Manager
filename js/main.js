@@ -18,7 +18,16 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.29.0';
+  const APP_VERSION = '1.30.0';
+
+  // Mods (nur Daten, aus mods/*.json über js/mods-data.js) vor dem Profil laden,
+  // damit ein gespeicherter Mod-Planet gültig bleibt. Fehler stoppen das Spiel nicht.
+  const modsInfo = (function () {
+    try {
+      if (L && typeof L.loadMods === 'function') return L.loadMods((window.Exo && window.Exo.modData) || []);
+    } catch (error) { /* Mods dürfen das Spiel nicht stoppen */ }
+    return { mods: [], errors: [], signature: L && typeof L.modSignature === 'function' ? L.modSignature() : '' };
+  })();
 
   const $ = (id) => document.getElementById(id);
   function tr(text, params) { return T && typeof T.t === 'function' ? T.t(text, params) : String(text === undefined || text === null ? '' : text); }
@@ -1232,6 +1241,24 @@
     el.authError.textContent = '';
   }
 
+  function renderModsStatus() {
+    const box = $('mods-status');
+    if (!box) return;
+    const mods = (modsInfo && modsInfo.mods) || [];
+    const errors = (modsInfo && modsInfo.errors) || [];
+    if (!mods.length && !errors.length) { box.hidden = true; box.innerHTML = ''; return; }
+    const parts = [];
+    if (mods.length) parts.push('<p class="mods-line">' + escapeHtml(tr('{count} mods loaded · signature {signature}', { count: mods.length, signature: modsInfo.signature })) + '</p>');
+    if (errors.length) {
+      parts.push('<p class="mods-line mods-line-bad">' + escapeHtml(tr('Some mods could not be loaded.')) + '</p>');
+      parts.push('<ul class="mods-errors">' + errors.slice(0, 8).map(function (e) {
+        return '<li><code>' + escapeHtml(String(e.file || '')) + '</code>: ' + escapeHtml(String(e.message || '')) + '</li>';
+      }).join('') + '</ul>');
+    }
+    box.innerHTML = parts.join('');
+    box.hidden = false;
+  }
+
   function renderPlanets() {
     el.planetCards.innerHTML = L.PLANETS.map(function (planet) {
       const selected = planet.id === profile.planetId;
@@ -1363,6 +1390,7 @@
       foreign: 'Another player has already built here.',
       tradeTarget: 'This offer is for another player.',
       researchStock: 'You do not have enough semiconductors.',
+      modsMismatch: 'The mods in this room do not match your game. Use the same mods as the host.',
     };
     return tr(map[error] || 'That did not work. Please try again.');
   }
@@ -2055,6 +2083,7 @@
       el.startColony.value = profile.colonyName;
       renderPlanets();
       renderCampaignList();
+      renderModsStatus();
     }
     if (user && startView === 'saves') renderResumeList();
     mpKickSync();

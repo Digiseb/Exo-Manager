@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Neapmokėta priežiūra susidėvi pastatus tik perpus.",
     "+3 research per round": "+3 tyrimai per ratą",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Atlieka eksperimentus ir renka tyrimų taškus. Išleisk taškus patobulinimams tyrimų medyje.",
+    "{count} mods loaded · signature {signature}": "Įkelta modų: {count} · parašas {signature}",
+    "Some mods could not be loaded.": "Kai kurių modų įkelti nepavyko.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Šio kambario modai neatitinka tavo žaidimo. Naudok tuos pačius modus kaip šeimininkas.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

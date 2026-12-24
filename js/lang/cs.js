@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Nezaplacená údržba opotřebuje budovy jen z poloviny.",
     "+3 research per round": "+3 výzkum za kolo",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Provádí pokusy a sbírá body výzkumu. Utrácej body za vylepšení ve stromu výzkumu.",
+    "{count} mods loaded · signature {signature}": "Načteno modů: {count} · podpis {signature}",
+    "Some mods could not be loaded.": "Některé mody se nepodařilo načíst.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Mody v této místnosti neodpovídají tvé hře. Použij stejné mody jako hostitel.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

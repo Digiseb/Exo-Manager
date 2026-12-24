@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Η απλήρωτη συντήρηση προκαλεί μόνο το μισό της φθοράς στα κτίρια.",
     "+3 research per round": "+3 έρευνα ανά γύρο",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Κάνει πειράματα και συλλέγει πόντους έρευνας. Ξόδεψε τους πόντους σε αναβαθμίσεις στο δέντρο έρευνας.",
+    "{count} mods loaded · signature {signature}": "Φορτώθηκαν {count} mods · υπογραφή {signature}",
+    "Some mods could not be loaded.": "Κάποια mods δεν φορτώθηκαν.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Τα mods αυτού του δωματίου δεν ταιριάζουν με το παιχνίδι σου. Χρησιμοποίησε τα ίδια mods με τον οικοδεσπότη.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

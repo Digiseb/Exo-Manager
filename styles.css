@@ -1444,3 +1444,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .event-dialog, .toast { animation: none; }
   .toast { transition: none; }
 }
+
+/* Mods: Status und Fehler auf der Startseite */
+.mods-box {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.mods-line { margin: 0 0 4px; }
+.mods-line:last-child { margin-bottom: 0; }
+.mods-line-bad { color: #ffb3a8; font-weight: 600; }
+.mods-errors { margin: 4px 0 0; padding-left: 18px; }
+.mods-errors li { margin: 2px 0; overflow-wrap: anywhere; }
+.mods-errors code { font-size: 0.85em; }

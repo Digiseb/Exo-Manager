@@ -921,5 +921,8 @@
     "Unpaid maintenance causes only half the wear on buildings.": "Maksmata hooldus kulutab hooneid vaid poole võrra.",
     "+3 research per round": "+3 uurimist voorus",
     "Runs experiments and collects research points. Spend the points on upgrades in the research tree.": "Teeb katseid ja kogub uurimispunkte. Kuluta punktid tehnoloogiapuu täiustustele.",
+    "{count} mods loaded · signature {signature}": "Laaditud {count} modi · allkiri {signature}",
+    "Some mods could not be loaded.": "Mõnda modi ei õnnestunud laadida.",
+    "The mods in this room do not match your game. Use the same mods as the host.": "Selle toa modid ei vasta sinu mängule. Kasuta samu mode nagu peremees.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

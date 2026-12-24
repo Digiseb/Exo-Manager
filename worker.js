@@ -8,8 +8,16 @@
  * Lokal (Node) übernimmt weiterhin server.js.
  */
 import './js/logic.js';
+import './js/mods-data.js';
 
 const L = globalThis.Exo.logic;
+// Mods aus js/mods-data.js (erzeugt von scripts/build.js aus mods/*.json).
+L.loadMods((globalThis.Exo && globalThis.Exo.modData) || []);
+function modsMatch(body) {
+  const sig = body && typeof body.mods === 'string' ? body.mods : '';
+  if (sig === L.modSignature()) return true;
+  return sig === '' && !L.hasMods();
+}
 const COLS = L.COLS, ROWS = L.ROWS;
 const MIN_PLAYERS = 2, MAX_PLAYERS = 4;
 function roundsForGameMode(id) { return L.GAME_MODES[L.normalizeMpGameMode(id)].rounds; }
@@ -214,6 +222,7 @@ function createRoom(body) {
   const key = cleanKey(body.playerKey);
   if (!name) return { ok: false, error: 'name' };
   if (!key) return { ok: false, error: 'playerkey' };
+  if (!modsMatch(body)) return { ok: false, error: 'modsMismatch' };
   const planet = L.getPlanet(body.planetId);
   const maxPlayers = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Math.floor(Number(body.maxPlayers) || MAX_PLAYERS)));
   const gameMode = L.normalizeMpGameMode(body.gameMode);
@@ -223,6 +232,7 @@ function createRoom(body) {
   const room = {
     code: code, planetId: planet.id, seed: 0, status: 'lobby', hostId: player.id,
     maxPlayers: maxPlayers, roundsTotal: roundsForGameMode(gameMode), gameMode: gameMode, round: 1,
+    mods: L.modSignature(),
     createdAt: Date.now(), updatedAt: Date.now(), endedAt: 0,
     players: [player], deposits: {}, trades: [], events: [], ranking: null,
   };
@@ -233,6 +243,7 @@ function createRoom(body) {
 function joinRoom(room, body) {
   const key = cleanKey(body.playerKey);
   if (!key) return { ok: false, error: 'playerkey' };
+  if (!modsMatch(body)) return { ok: false, error: 'modsMismatch' };
   const name = String(body.name === undefined || body.name === null ? '' : body.name).replace(/\s+/g, ' ').trim().slice(0, 20);
   let player = room.players.filter(function (p) { return p.key === key; })[0];
   if (player) {
@@ -304,6 +315,7 @@ function pickBase(terrain, wanted, taken) {
 function startRoom(room, player) {
   if (player.id !== room.hostId) return { ok: false, error: 'host' };
   if (room.status !== 'lobby') return { ok: false, error: 'started' };
+  if (room.mods && room.mods !== L.modSignature()) return { ok: false, error: 'modsMismatch' };
   const members = room.players.filter(function (p) { return p.active; });
   if (members.length < MIN_PLAYERS) return { ok: false, error: 'players' };
 
