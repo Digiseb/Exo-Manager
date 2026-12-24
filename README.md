@@ -12,7 +12,7 @@ Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest 
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
-- **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.29.0`
+- **Version:** siehe [`VERSION`](VERSION) – zuletzt veröffentlicht `1.31.0`
 - **Spielbar im Browser:** <https://exo-manager.freebuff.site> (ohne Login, mit Online-Multiplayer)
 - **Sprachen:** 44 Sprachen: English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski
 - **Lizenz:** GNU GPL v3 – siehe [`LICENSE`](LICENSE)
@@ -209,9 +209,9 @@ Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Pre
 4. Änderungen und Bugfixes sammeln: Es gibt nicht für jede Änderung ein Release. Erst wenn der Besitzer ein Release möchte oder sich genug Änderungen angesammelt haben, wird `dev` nach `main` gemergt.
 5. Für ein Release: Version in [`VERSION`](VERSION) nach Semantic Versioning setzen (für die Preview-Adresse darf sie auf `dev` schon gesetzt sein), die Einträge in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` zu einem Release-Eintrag mit Datum zusammenfassen, `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html`, `desktop/package.json` sowie `desktop/package-lock.json` und (für Tauri) `desktop-tauri/src-tauri/tauri.conf.json` sowie `Cargo.toml` anpassen, committen, `dev` nach `main` mergen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
 6. Danach die Public-Adresse aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
-7. Desktop-Pakete bauen (`node scripts/build-desktop.js linux+win`), ein GitHub-Release für den Tag mit den Paketen anlegen und danach alle älteren GitHub-Releases löschen, sodass nur das neueste Release zum Download steht (die Git-Tags bleiben als Versionshistorie erhalten).
+7. Desktop-Pakete bauen (`node scripts/build-desktop.js linux+win`) und ein GitHub-Release für den Tag mit den Paketen anlegen. Alte Releases und Git-Tags bleiben stehen; neue Releases kommen oben dazu (siehe BACKLOG Punkt 2).
 
-**Nur das neueste Release auf GitHub:** Auf der Releases-Seite steht immer nur das aktuelle Release mit seinen Download-Dateien (AppImage, EXE). Ältere Releases werden beim nächsten Release gelöscht. Die alten Git-Tags bleiben bestehen.
+**Alte Releases bleiben auf GitHub:** Auf der Releases-Seite bleiben ältere Releases mit ihren Download-Dateien (AppImage, EXE) stehen, damit Links weiter funktionieren. Neue Releases kommen oben dazu. Git-Tags werden nicht gelöscht.
 
 Die Preview-Adresse neu veröffentlichen (Branch `dev`, `environment: "preview"`, Site-ID `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`):
 
@@ -260,7 +260,7 @@ Exo-Manager is a free browser base-building and colony simulation game. You land
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
-- **Version:** see [`VERSION`](VERSION) – last released `1.29.0`
+- **Version:** see [`VERSION`](VERSION) – last released `1.31.0`
 - **Play in the browser:** <https://exo-manager.freebuff.site> (no login, with online multiplayer)
 - **Languages:** 44 languages: English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski
 - **License:** GNU GPL v3 – see [`LICENSE`](LICENSE)
@@ -457,9 +457,9 @@ New changes and features go through the branch `dev` and the Preview address fir
 4. Collect changes and bug fixes: there is no release for every change. Only when the owner wants a release or enough changes have piled up is `dev` merged into `main`.
 5. For a release: set the version in [`VERSION`](VERSION) according to Semantic Versioning (it may already be set on `dev` for the Preview address), turn the entries under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md) into one release entry with a date, update `APP_VERSION` in `js/main.js`, the version strings in `index.html`, `desktop/package.json` plus `desktop/package-lock.json` and (for Tauri) `desktop-tauri/src-tauri/tauri.conf.json` plus `Cargo.toml`, commit, merge `dev` into `main`, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
 6. Then publish the Public address from `main` and check the version number with `curl`.
-7. Build the desktop packages (`node scripts/build-desktop.js linux+win`), create a GitHub release for the tag with the packages, and then delete all older GitHub releases so that only the newest release is available for download (the git tags stay as version history).
+7. Build the desktop packages (`node scripts/build-desktop.js linux+win`) and create a GitHub release for the tag with the packages. Old releases and git tags stay; new releases are added on top (see BACKLOG item 2).
 
-**Only the newest release on GitHub:** the releases page always shows only the current release with its download files (AppImage, EXE). Older releases are deleted with the next release. The old git tags stay.
+**Old releases stay on GitHub:** older releases keep their download files (AppImage, EXE) so links keep working. New releases are added on top. Git tags are not deleted.
 
 Publish the Preview address again (branch `dev`, `environment: "preview"`, site ID `3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10`):
 

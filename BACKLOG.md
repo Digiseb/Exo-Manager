@@ -24,7 +24,7 @@ hierher, dann wird gearbeitet.
 Status: **Erledigt**, **In Arbeit**, **Offen**, **Wartet auf Zulieferung** (z. B.
 Konto oder Zertifikat von außen).
 
-Stand: 2026-12-24, Version 1.31.0 auf `dev` (nicht veröffentlicht; letzter Release 1.29.0).
+Stand: 2026-12-24, Version 1.31.0 veröffentlicht (Release v1.31.0; davor 1.29.0).
 
 ## Übersicht
 
@@ -491,7 +491,7 @@ Stand: 2026-12-24, Version 1.31.0 auf `dev` (nicht veröffentlicht; letzter Rele
   2. `cargo install tauri-cli --locked` (für `cargo tauri`).
   3. Systempakete: Linux `sudo apt install libwebkit2gtk-4.1-dev build-essential libgtk-3-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev`; Windows WebView2-Runtime und Visual Studio Build Tools (C++); macOS `xcode-select --install`.
   4. Im Projektordner: `node scripts/build.js`, dann `node scripts/build-tauri.js --prepare`, dann `node scripts/build-tauri.js linux` (oder `win`/`mac`; nur auf dem jeweiligen System). Die Pakete liegen danach unter `desktop-tauri/src-tauri/target/release/bundle/`.
-- **Offen:** erster Bau und Test der Tauri-Pakete auf Linux, Windows und macOS (Start, Spielen, Speichern, Mods, Anleitung, Sprachwechsel, Symbole, Fenstertitel); Größenvergleich mit Electron (EXE 129,7 MB, AppImage 129,6 MB bei v1.29.0); Multiplayer in der Desktop-App; externe Links; Electron erst entfernen, wenn die Tauri-Pakete auf allen drei Plattformen nachweislich funktionieren. Ein Merge nach `main` braucht weiter Zustimmung.
+- **Offen:** erster Bau und Test der Tauri-Pakete auf Linux, Windows und macOS (Start, Spielen, Speichern, Mods, Anleitung, Sprachwechsel, Symbole, Fenstertitel); Größenvergleich mit Electron (EXE 129,7 MB, AppImage 129,6 MB bei v1.29.0); Multiplayer in der Desktop-App; externe Links; Electron erst entfernen, wenn die Tauri-Pakete auf allen drei Plattformen nachweislich funktionieren. Der Stand 1.31.0 ist auf Zustimmung als Website veröffentlicht (Merge nach `main`, Release v1.31.0 am 2026-12-24); die Tauri-Struktur ist noch nicht gebaut.
 
 ### 10. Code-Signing für die Desktop-Apps – Wartet auf Zulieferung
 
