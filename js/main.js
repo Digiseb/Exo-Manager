@@ -2440,7 +2440,7 @@
     if (ev.endless) {
       const e = ev.endless;
       const eLabel = e.roundsToNext > 0
-        ? tr('Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.', { left: e.roundsToNext, chance: Math.round((e.chanceMult - 1) * 100), consume: Math.round((e.consumeMult - 1) * 100) })
+        ? tr('Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.', { left: e.roundsToNext, chance: Math.round(L.ENDLESS.chanceStep * 100), consume: Math.round(L.ENDLESS.consumeStep * 100) })
         : tr('Highest stage reached: incidents and consumption stay at the maximum.');
       threats.push('<div class="threat-row ' + (e.stage > 1 ? 'warn' : 'safe') + '">' +
         '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-round"/></svg></span>' +
