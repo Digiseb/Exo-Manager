@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Michezo iliyoletwa: {count}",
     "No new saves in this backup.": "Hakuna michezo mipya katika nakala hii.",
     "This file is not an Exo-Manager backup.": "Faili hili si nakala ya Exo-Manager.",
+    "Offer to": "Ofa kwa",
+    "Everyone": "Wote",
+    "Counter offer": "Ofa mbadala",
+    "Counter offer to {name}": "Ofa mbadala kwa {name}",
+    "For {name}": "Kwa {name}",
+    "This offer is for another player.": "Ofa hii ni ya mchezaji mwingine.",
+    "Shared research": "Utafiti wa pamoja",
+    "Contribute 1 semiconductor": "Changia semiconductor 1",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Utafiti wa pamoja: {pot} kati ya {goal} semiconductors. Wachangiaji: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Utafiti wa pamoja umekamilika: {names} wanapata {n} ya kuridhika.",
+    "You do not have enough semiconductors.": "Huna semiconductors za kutosha.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

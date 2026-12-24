@@ -872,5 +872,16 @@
     "Saves imported: {count}": "आयात किए गए खेल: {count}",
     "No new saves in this backup.": "इस बैकअप में कोई नया खेल नहीं है।",
     "This file is not an Exo-Manager backup.": "यह फ़ाइल Exo-Manager का बैकअप नहीं है।",
+    "Offer to": "प्रस्ताव किसे",
+    "Everyone": "सभी",
+    "Counter offer": "पलट प्रस्ताव",
+    "Counter offer to {name}": "{name} को पलट प्रस्ताव",
+    "For {name}": "{name} के लिए",
+    "This offer is for another player.": "यह प्रस्ताव दूसरे खिलाड़ी के लिए है।",
+    "Shared research": "साझा शोध",
+    "Contribute 1 semiconductor": "1 सेमीकंडक्टर दें",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "साझा शोध: {goal} में से {pot} सेमीकंडक्टर। योगदानकर्ता: {names}।",
+    "Shared research complete: {names} gain {n} satisfaction.": "साझा शोध पूरा: {names} को {n} संतुष्टि मिली।",
+    "You do not have enough semiconductors.": "आपके पास पर्याप्त सेमीकंडक्टर नहीं हैं।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

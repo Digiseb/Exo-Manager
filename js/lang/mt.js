@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Logħob importat: {count}",
     "No new saves in this backup.": "M'hemm l-ebda logħba ġdida f'dan il-backup.",
     "This file is not an Exo-Manager backup.": "Dan il-fajl mhuwiex backup ta' Exo-Manager.",
+    "Offer to": "Offerta lil",
+    "Everyone": "Kulħadd",
+    "Counter offer": "Kontroofferta",
+    "Counter offer to {name}": "Kontroofferta lil {name}",
+    "For {name}": "Għal {name}",
+    "This offer is for another player.": "Din l-offerta hija għal plejer ieħor.",
+    "Shared research": "Riċerka komuni",
+    "Contribute 1 semiconductor": "Ikkontribwixxi 1 semikonduttur",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Riċerka komuni: {pot} minn {goal} semikondutturi. Kontributuri: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Riċerka komuni kompluta: {names} jiksbu {n} sodisfazzjon.",
+    "You do not have enough semiconductors.": "M'għandekx semikondutturi biżżejjed.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -872,5 +872,16 @@
     "Saves imported: {count}": "已导入游戏：{count}",
     "No new saves in this backup.": "此备份中没有新游戏。",
     "This file is not an Exo-Manager backup.": "此文件不是 Exo-Manager 备份。",
+    "Offer to": "报价给",
+    "Everyone": "所有人",
+    "Counter offer": "还价",
+    "Counter offer to {name}": "向 {name} 还价",
+    "For {name}": "给 {name}",
+    "This offer is for another player.": "这个报价是给另一位玩家的。",
+    "Shared research": "共同研究",
+    "Contribute 1 semiconductor": "贡献 1 个半导体",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "共同研究：{pot}/{goal} 个半导体。贡献者：{names}。",
+    "Shared research complete: {names} gain {n} satisfaction.": "共同研究完成：{names} 获得 {n} 点满意度。",
+    "You do not have enough semiconductors.": "你的半导体不足。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

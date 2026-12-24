@@ -872,5 +872,16 @@
     "Saves imported: {count}": "የገቡ ጨዋታዎች፦ {count}",
     "No new saves in this backup.": "በዚህ ምትኬ ውስጥ አዲስ ጨዋታ የለም።",
     "This file is not an Exo-Manager backup.": "ይህ ፋይል የExo-Manager ምትኬ አይደለም።",
+    "Offer to": "ቅናሽ ለ",
+    "Everyone": "ሁሉም",
+    "Counter offer": "ተቃራኒ ቅናሽ",
+    "Counter offer to {name}": "ተቃራኒ ቅናሽ ለ{name}",
+    "For {name}": "ለ{name}",
+    "This offer is for another player.": "ይህ ቅናሽ ለሌላ ተጫዋች ነው።",
+    "Shared research": "የጋራ ምርምር",
+    "Contribute 1 semiconductor": "1 ሴሚኮንዳክተር አስተዋጽኦ አድርግ",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "የጋራ ምርምር፦ ከ{goal} ሴሚኮንዳክተሮች {pot}። አስተዋጽኦ አድራጊዎች፦ {names}።",
+    "Shared research complete: {names} gain {n} satisfaction.": "የጋራ ምርምር ተጠናቅቋል፦ {names} {n} እርካታ ያገኛሉ።",
+    "You do not have enough semiconductors.": "በቂ ሴሚኮንዳክተሮች የሉህም።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

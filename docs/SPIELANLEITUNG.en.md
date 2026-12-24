@@ -182,6 +182,8 @@ Rules in multiplayer:
 - Everyone plays on the same planet. Each tile and each deposit can be used by only one player. Deposits have a shared stock and are mined by all players together.
 - Each player has their own base and game state. You build in your own area; the server checks every action.
 - **Trade:** offer raw materials or accept an offer. Fair trades give both sides +3 satisfaction; one-sided offers cost the sender 5 satisfaction. Up to 5 open offers per player are possible.
+- **Requests and counter offers:** with "Offer to" you address an offer to everyone or to one player. An offer to you can be accepted or answered with "Counter offer" (resources swapped, recipient is the sender). Only the recipient can accept a targeted offer.
+- **Shared research:** each active colony raises the goal by 3 semiconductors (at least 2). With "Contribute 1 semiconductor" you pay in. When the goal is reached, all contributors gain +4 satisfaction; then a new goal starts.
 - **Rounds:** when you are done, press "Ready for the next round". The round starts as soon as everyone is ready. A player who sends no sign of life for more than 15 seconds (e.g. because the browser is closed) counts as ready and does not block the round. If all players are away, no round continues.
 - The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colonies are judged together; there is no single winner.
 - No account needed: multiplayer remembers your seat in the browser. After a reload (F5) you return automatically to the same room and your seat as long as the game is running.

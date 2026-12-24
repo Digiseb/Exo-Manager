@@ -39,6 +39,9 @@ const TRADE_VALUE = { ore: 1, silicon: 1, ice: 1, metal: 2, chips: 4, food: 2, w
 const TRADE_FAIR_RANGE = 1.5;
 const TRADE_COOP_BONUS = 3;
 const TRADE_GREED_PENALTY = 5;
+// Gemeinsame Forschung: Jede abgegebene Halbleiter-Einheit zählt. Ist das Ziel
+// erreicht, bekommen alle Beitragenden Zufriedenheit gutgeschrieben.
+const RESEARCH_COOP_BONUS = 4;
 function tradeFairness(give, giveAmount, want, wantAmount) {
   const giveValue = (TRADE_VALUE[give] || 1) * giveAmount;
   const wantValue = (TRADE_VALUE[want] || 1) * wantAmount;
@@ -48,6 +51,25 @@ function addSatisfaction(player, delta) {
   if (!player || !player.state) return;
   const value = Number(player.state.satisfaction) || 0;
   player.state.satisfaction = Math.max(0, Math.min(100, Math.round(value + delta)));
+}
+// Gemeinsame Forschung: Ziel und Beitragsstand eines Raums.
+function roomResearch(room) {
+  if (!room.research || typeof room.research !== 'object') room.research = { pot: 0, done: 0, byPlayer: {} };
+  if (!room.research.byPlayer || typeof room.research.byPlayer !== 'object') room.research.byPlayer = {};
+  return room.research;
+}
+function researchGoal(room) {
+  const active = room.players.filter(function (p) { return p.active && !p.eliminated && p.state; }).length;
+  return Math.max(2, active * 3);
+}
+function researchView(room) {
+  const r = roomResearch(room);
+  const by = [];
+  room.players.forEach(function (p) {
+    const amount = Number(r.byPlayer[p.id]) || 0;
+    if (amount > 0) by.push({ id: p.id, name: p.name, amount: amount });
+  });
+  return { goal: researchGoal(room), pot: Number(r.pot) || 0, done: Number(r.done) || 0, by: by };
 }
 const DEPOSIT_RESERVE = { ore: 24, silicon: 24, ice: 24 };
 const BASE_SLOTS = {
@@ -391,7 +413,7 @@ function roomView(room, player) {
     return {
       id: t.id, from: t.from, fromName: t.fromName, give: t.give, giveAmount: t.giveAmount,
       want: t.want, wantAmount: t.wantAmount, status: t.status, to: t.to || null, toName: t.toName || '',
-      createdAt: t.createdAt, resolvedAt: t.resolvedAt || 0,
+      createdAt: t.createdAt, resolvedAt: t.resolvedAt || 0, counterOf: t.counterOf || null,
       fairness: t.fairness || tradeFairness(t.give, t.giveAmount, t.want, t.wantAmount),
     };
   });
@@ -408,6 +430,7 @@ function roomView(room, player) {
     players: players,
     state: state,
     trades: trades,
+    research: researchView(room),
     events: room.events.slice(-25),
     ranking: room.ranking,
   };
@@ -591,13 +614,36 @@ function handleAction(room, player, action) {
     }
     if (!giveAmount || !wantAmount) return { ok: false, error: 'tradeAmount', view: roomView(room, player) };
     if ((player.state.resources[give] || 0) < giveAmount) return { ok: false, error: 'tradeStock', view: roomView(room, player) };
+    // Angebot an einen bestimmten Spieler (Anfrage) oder an alle.
+    let target = null;
+    const toId = String(action.to || '');
+    if (toId) {
+      target = room.players.filter(function (p) { return p.id === toId; })[0];
+      if (!target || target.id === player.id || !target.state || !target.active) {
+        return { ok: false, error: 'tradeTarget', view: roomView(room, player) };
+      }
+    }
+    // Gegenangebot: Antwort auf ein offenes Angebot, das an mich gerichtet ist.
+    let counterOf = null;
+    const counterId = String(action.counterOf || '');
+    if (counterId) {
+      const base = room.trades.filter(function (t) { return t.id === counterId; })[0];
+      if (!base || base.status !== 'open' || base.to !== player.id) {
+        return { ok: false, error: 'tradeGone', view: roomView(room, player) };
+      }
+      if (target && target.id !== base.from) return { ok: false, error: 'tradeTarget', view: roomView(room, player) };
+      if (!target) target = room.players.filter(function (p) { return p.id === base.from; })[0];
+      if (!target || !target.state || !target.active) return { ok: false, error: 'tradeGone', view: roomView(room, player) };
+      counterOf = base.id;
+    }
     const openOwn = room.trades.filter(function (t) { return t.status === 'open' && t.from === player.id; }).length;
     if (openOwn >= 5) return { ok: false, error: 'tradeMany', view: roomView(room, player) };
     room.trades.push({
       id: 't' + randomHex(5), from: player.id, fromName: player.name,
       give: give, giveAmount: giveAmount, want: want, wantAmount: wantAmount,
       fairness: tradeFairness(give, giveAmount, want, wantAmount),
-      status: 'open', to: null, toName: '', createdAt: Date.now(), resolvedAt: 0,
+      status: 'open', to: target ? target.id : null, toName: target ? target.name : '', counterOf: counterOf,
+      createdAt: Date.now(), resolvedAt: 0,
     });
     if (room.trades.length > 120) room.trades.splice(0, room.trades.length - 120);
     room.updatedAt = Date.now();
@@ -615,6 +661,7 @@ function handleAction(room, player, action) {
       offer.resolvedAt = Date.now();
     } else {
       if (offer.from === player.id) return { ok: false, error: 'tradeOwn', view: roomView(room, player) };
+      if (offer.to && offer.to !== player.id) return { ok: false, error: 'tradeTarget', view: roomView(room, player) };
       const giver = room.players.filter(function (p) { return p.id === offer.from; })[0];
       if (!giver || !giver.state || !giver.active) return { ok: false, error: 'tradeGone', view: roomView(room, player) };
       const rGive = giver.state.resources, rWant = player.state.resources;
@@ -651,6 +698,31 @@ function handleAction(room, player, action) {
         give: offer.give, giveAmount: offer.giveAmount, want: offer.want, wantAmount: offer.wantAmount,
         fairness: fairness, bonus: bonus, penalty: penalty,
       });
+      if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
+    }
+    room.updatedAt = Date.now();
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true }, roomView(room, player));
+  }
+
+  if (type === 'researchGive') {
+    const amount = clampInt(action.amount);
+    if (!amount || amount < 1 || amount > 5) return { ok: false, error: 'tradeAmount', view: roomView(room, player) };
+    if ((player.state.resources.chips || 0) < amount) return { ok: false, error: 'researchStock', view: roomView(room, player) };
+    const r = roomResearch(room);
+    player.state.resources.chips -= amount;
+    r.byPlayer[player.id] = (Number(r.byPlayer[player.id]) || 0) + amount;
+    r.pot = (Number(r.pot) || 0) + amount;
+    if (r.pot >= researchGoal(room)) {
+      const names = [];
+      room.players.forEach(function (p) {
+        if ((Number(r.byPlayer[p.id]) || 0) > 0 && p.state) { addSatisfaction(p, RESEARCH_COOP_BONUS); names.push(p.name); }
+      });
+      r.pot = 0;
+      r.byPlayer = {};
+      r.done = (Number(r.done) || 0) + 1;
+      room.events.push({ at: Date.now(), type: 'research', names: names, bonus: RESEARCH_COOP_BONUS });
       if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
     }
     room.updatedAt = Date.now();

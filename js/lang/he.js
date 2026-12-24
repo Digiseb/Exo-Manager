@@ -872,5 +872,16 @@
     "Saves imported: {count}": "משחקים שיובאו: {count}",
     "No new saves in this backup.": "אין משחקים חדשים בגיבוי הזה.",
     "This file is not an Exo-Manager backup.": "הקובץ הזה אינו גיבוי של Exo-Manager.",
+    "Offer to": "הצעה אל",
+    "Everyone": "כולם",
+    "Counter offer": "הצעה נגדית",
+    "Counter offer to {name}": "הצעה נגדית אל {name}",
+    "For {name}": "בשביל {name}",
+    "This offer is for another player.": "ההצעה הזאת מיועדת לשחקן אחר.",
+    "Shared research": "מחקר משותף",
+    "Contribute 1 semiconductor": "תרום 1 מוליך למחצה",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "מחקר משותף: {pot} מתוך {goal} מוליכים למחצה. תורמים: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "המחקר המשותף הושלם: {names} מקבלים {n} שביעות רצון.",
+    "You do not have enough semiconductors.": "אין לך מספיק מוליכים למחצה.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

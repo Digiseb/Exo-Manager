@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importált játékok: {count}",
     "No new saves in this backup.": "Nincs új játék ebben a biztonsági mentésben.",
     "This file is not an Exo-Manager backup.": "Ez a fájl nem Exo-Manager biztonsági mentés.",
+    "Offer to": "Ajánlat",
+    "Everyone": "Mindenki",
+    "Counter offer": "Ellenajánlat",
+    "Counter offer to {name}": "Ellenajánlat {name} részére",
+    "For {name}": "{name} részére",
+    "This offer is for another player.": "Ez az ajánlat egy másik játékosnak szól.",
+    "Shared research": "Közös kutatás",
+    "Contribute 1 semiconductor": "Hozzájárulás 1 félvezetővel",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Közös kutatás: {pot} / {goal} félvezető. Hozzájárulók: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Közös kutatás kész: {names} {n} elégedettséget kap.",
+    "You do not have enough semiconductors.": "Nincs elég félvezetőd.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Εισήχθησαν παιχνίδια: {count}",
     "No new saves in this backup.": "Δεν υπάρχουν νέα παιχνίδια σε αυτό το αντίγραφο ασφαλείας.",
     "This file is not an Exo-Manager backup.": "Αυτό το αρχείο δεν είναι αντίγραφο ασφαλείας του Exo-Manager.",
+    "Offer to": "Προσφορά σε",
+    "Everyone": "Όλοι",
+    "Counter offer": "Αντιπροσφορά",
+    "Counter offer to {name}": "Αντιπροσφορά σε {name}",
+    "For {name}": "Για {name}",
+    "This offer is for another player.": "Αυτή η προσφορά είναι για άλλον παίκτη.",
+    "Shared research": "Κοινή έρευνα",
+    "Contribute 1 semiconductor": "Συνεισφορά 1 ημιαγωγού",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Κοινή έρευνα: {pot} από {goal} ημιαγωγοί. Συνεισφέροντες: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Η κοινή έρευνα ολοκληρώθηκε: {names} κερδίζουν {n} ικανοποίηση.",
+    "You do not have enough semiconductors.": "Δεν έχεις αρκετούς ημιαγωγούς.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

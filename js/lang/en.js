@@ -871,5 +871,16 @@
     "Saves imported: {count}": "Saves imported: {count}",
     "No new saves in this backup.": "No new saves in this backup.",
     "This file is not an Exo-Manager backup.": "This file is not an Exo-Manager backup.",
+    "Offer to": "Offer to",
+    "Everyone": "Everyone",
+    "Counter offer": "Counter offer",
+    "Counter offer to {name}": "Counter offer to {name}",
+    "For {name}": "For {name}",
+    "This offer is for another player.": "This offer is for another player.",
+    "Shared research": "Shared research",
+    "Contribute 1 semiconductor": "Contribute 1 semiconductor",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Shared research complete: {names} gain {n} satisfaction.",
+    "You do not have enough semiconductors.": "You do not have enough semiconductors.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

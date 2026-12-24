@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Cluichí iompórtáilte: {count}",
     "No new saves in this backup.": "Níl aon chluiche nua sa chúltaca seo.",
     "This file is not an Exo-Manager backup.": "Ní cúltaca Exo-Manager é an comhad seo.",
+    "Offer to": "Tairiscint do",
+    "Everyone": "Gach duine",
+    "Counter offer": "Fritairiscint",
+    "Counter offer to {name}": "Fritairiscint do {name}",
+    "For {name}": "Do {name}",
+    "This offer is for another player.": "Tá an tairiscint seo do imreoir eile.",
+    "Shared research": "Taighde comhroinnte",
+    "Contribute 1 semiconductor": "Cuir 1 leathsheoltóir leis",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Taighde comhroinnte: {pot} as {goal} leathsheoltóirí. Rannpháirtithe: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Tá an taighde comhroinnte críochnaithe: faigheann {names} {n} sástacht.",
+    "You do not have enough semiconductors.": "Níl go leor leathsheoltóirí agat.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

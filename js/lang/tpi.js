@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Ol sev gem i kam insait: {count}",
     "No new saves in this backup.": "I no gat nupela sev gem long dispela backup.",
     "This file is not an Exo-Manager backup.": "Dispela fail i no wanpela backup bilong Exo-Manager.",
+    "Offer to": "Ofa long",
+    "Everyone": "Olgeta",
+    "Counter offer": "Kontra ofa",
+    "Counter offer to {name}": "Kontra ofa long {name}",
+    "For {name}": "Bilong {name}",
+    "This offer is for another player.": "Dispela ofa i bilong narapela pilai.",
+    "Shared research": "Wok reserch wantaim",
+    "Contribute 1 semiconductor": "Givim 1 semikondakta",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Wok reserch wantaim: {pot} bilong {goal} semikondakta. Ol i givim: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Wok reserch wantaim i pinis: {names} i kisim {n} satisfaction.",
+    "You do not have enough semiconductors.": "I no gat inap semikondakta bilong yu.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

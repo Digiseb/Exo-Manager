@@ -871,5 +871,16 @@
     "Saves imported: {count}": "Kua kawe mai ngā kēmu: {count}",
     "No new saves in this backup.": "Kāore he kēmu hou i tēnei putunga.",
     "This file is not an Exo-Manager backup.": "Ehara tēnei kōnae i te putunga o Exo-Manager.",
+    "Offer to": "Tuku ki",
+    "Everyone": "Te katoa",
+    "Counter offer": "Tuku whakautu",
+    "Counter offer to {name}": "Tuku whakautu ki a {name}",
+    "For {name}": "Mō {name}",
+    "This offer is for another player.": "Mō tētahi atu kaitākaro tēnei tuku.",
+    "Shared research": "Rangahau tahi",
+    "Contribute 1 semiconductor": "Tukua 1 semiconductor",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Rangahau tahi: {pot} o {goal} semiconductor. Ngā kaikawe: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Kua oti te rangahau tahi: ka riro i a {names} {n} ngākau pai.",
+    "You do not have enough semiconductors.": "Kāore i te nui ngā semiconductor mōu.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

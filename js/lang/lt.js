@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importuoti žaidimai: {count}",
     "No new saves in this backup.": "Šioje atsarginėje kopijoje nėra naujų žaidimų.",
     "This file is not an Exo-Manager backup.": "Šis failas nėra Exo-Manager atsarginė kopija.",
+    "Offer to": "Pasiūlyti kam",
+    "Everyone": "Visi",
+    "Counter offer": "Priešpasiūlymas",
+    "Counter offer to {name}": "Priešpasiūlymas {name}",
+    "For {name}": "{name}",
+    "This offer is for another player.": "Šis pasiūlymas skirtas kitam žaidėjui.",
+    "Shared research": "Bendri tyrimai",
+    "Contribute 1 semiconductor": "Įnešti 1 puslaidininkį",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Bendri tyrimai: {pot} iš {goal} puslaidininkių. Dalyviai: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Bendri tyrimai baigti: {names} gauna {n} pasitenkinimo.",
+    "You do not have enough semiconductors.": "Tu neturi pakankamai puslaidininkių.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

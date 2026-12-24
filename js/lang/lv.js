@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importētās spēles: {count}",
     "No new saves in this backup.": "Šajā dublējumkopijā nav jaunu spēļu.",
     "This file is not an Exo-Manager backup.": "Šis fails nav Exo-Manager dublējumkopija.",
+    "Offer to": "Piedāvājums kam",
+    "Everyone": "Visi",
+    "Counter offer": "Pretpiedāvājums",
+    "Counter offer to {name}": "Pretpiedāvājums {name}",
+    "For {name}": "{name}",
+    "This offer is for another player.": "Šis piedāvājums ir citam spēlētājam.",
+    "Shared research": "Kopīga pētniecība",
+    "Contribute 1 semiconductor": "Iemaksāt 1 pusvadītāju",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Kopīga pētniecība: {pot} no {goal} pusvadītājiem. Dalībnieki: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Kopīga pētniecība pabeigta: {names} iegūst {n} apmierinātību.",
+    "You do not have enough semiconductors.": "Tev nav pietiekami daudz pusvadītāju.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

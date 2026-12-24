@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Opgeslagen spellen geïmporteerd: {count}",
     "No new saves in this backup.": "Geen nieuwe spellen in deze back-up.",
     "This file is not an Exo-Manager backup.": "Dit bestand is geen back-up van Exo-Manager.",
+    "Offer to": "Aanbod aan",
+    "Everyone": "Iedereen",
+    "Counter offer": "Tegenbod",
+    "Counter offer to {name}": "Tegenbod aan {name}",
+    "For {name}": "Voor {name}",
+    "This offer is for another player.": "Dit aanbod is voor een andere speler.",
+    "Shared research": "Gezamenlijk onderzoek",
+    "Contribute 1 semiconductor": "1 halfgeleider bijdragen",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Gezamenlijk onderzoek: {pot} van {goal} halfgeleiders. Bijdragers: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Gezamenlijk onderzoek voltooid: {names} krijgen {n} tevredenheid.",
+    "You do not have enough semiconductors.": "Je hebt niet genoeg halfgeleiders.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

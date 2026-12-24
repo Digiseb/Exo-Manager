@@ -34,7 +34,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 2 | Release-Regel: alte Releases stehen lassen | Erledigt | klein |
 | 3 | Spielstand-Sicherung: Export und Import als JSON | Erledigt | klein |
 | 4 | PWA: Offline-Modus und Installation | Erledigt | mittel |
-| 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Offen | groß |
+| 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Erledigt | groß |
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Offen | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Offen | groß |
 | 8 | Modding über JSON-Dateien | Offen | groß |
@@ -139,7 +139,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   blieb die zuletzt gewählte Sprache (Kroatisch) gesetzt. Keine Fehler
   gefunden, keine Änderung nötig.
 
-### 5. Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung – Offen
+### 5. Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung – Erledigt (2026-12-24)
 
 - **Ziel:** Mehr Miteinander: Spieler können sich abgestimmt helfen, ohne
   freien Chat.
@@ -155,6 +155,22 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 - **Prüfung:** lokaler Mehrspieler-Test wie `/tmp/exo/mp-test.js`; Build und
   Check; Browser-Test mit zwei Spielern.
 - **Vorher:** Entwurf mit Regeln und Bildschirmtexten zur Zustimmung.
+- **Stand:** Umgesetzt. Regeln in `server.js` und `worker.js`: `tradeOffer`
+  nimmt `to` (Spieler-ID) und `counterOf` (Antwort auf ein Angebot an einen
+  selbst) an; `tradeAccept` lehnt gezielte Angebote für andere Spieler ab
+  (`tradeTarget`). Neue Aktion `researchGive` (1–5 Halbleiter) mit Ziel
+  3 je aktive Kolonie (mindestens 2), +4 Zufriedenheit für alle Beitragenden
+  bei Erreichen und neuem Ziel danach. Oberfläche: Auswahl „Angebot an“,
+  Knopf „Gegenangebot“ an eingehenden Anfragen, Forschungsleiste mit
+  Beitragsknopf im Handelsbereich. 11 neue Texte in 44 Sprachen, README,
+  CHANGELOG und Anleitung (DE/EN) ergänzt.
+- **Geprüft:** Build und Check ohne Fehler (875 Schlüssel, 44 Sprachen).
+  Node-Test gegen `server.js` mit drei Spielern bestanden: Ziel 9, Alpha 5
+  + Beta 4 Halbleiter → beide +4 Zufriedenheit, Gamma nichts, Ereignis
+  `research`; Fehlerfälle (Menge 6, zu wenig Halbleiter) abgelehnt; gezieltes
+  Angebot Alpha → Beta, Gamma kann nicht annehmen, Selbstangebot abgelehnt;
+  Gegenangebot Beta → Alpha, Gamma kann nicht kontern, Alpha nimmt an, beide
+  +3. Nicht geprüft: Klickstrecke im Browser mit zwei echten Spielern.
 
 ### 6. Freies Spiel mit steigender Schwierigkeit (Endlos) – Offen
 

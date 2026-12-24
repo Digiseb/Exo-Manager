@@ -66,6 +66,7 @@
   let startView = 'home'; // Startseite: 'home' | 'new' | 'saves' | 'mp' | 'auth' | 'stats'
   let authIntent = 'new'; // nach der Anmeldung: 'new' (neues Spiel) oder 'saves' (weiterspielen)
   let mp = null; // laufende Multiplayer-Sitzung: { code, token, view, inGame, ... }
+  let tradeCounter = null; // Gegenangebot in Vorbereitung: { id, from }
   let mpServerOk = null; // null = noch unbekannt, true/false = Server erreichbar?
   const hotkeyMap = {};
 
@@ -974,7 +975,7 @@
     profile = P.saveProfile(profile);
     T.apply(document);
     // Sichtbare Fehlermeldungen in der alten Sprache ausblenden; sie werden bei der nächsten Aktion neu gesetzt.
-    ['mp-error', 'trade-error', 'start-error', 'auth-error'].forEach(function (id) {
+    ['mp-error', 'trade-error', 'research-error', 'start-error', 'auth-error'].forEach(function (id) {
       const box = $(id);
       if (box && !box.hidden) { box.hidden = true; box.textContent = ''; }
     });
@@ -1291,6 +1292,8 @@
       tradeAmount: 'Enter an amount between 1 and 99.',
       tradeRes: 'Choose two different resources.',
       foreign: 'Another player has already built here.',
+      tradeTarget: 'This offer is for another player.',
+      researchStock: 'You do not have enough semiconductors.',
     };
     return tr(map[error] || 'That did not work. Please try again.');
   }
@@ -1518,6 +1521,7 @@
         else if (ev.bonus) tradeLine += ' ' + tr('Trade accepted: both colonies gain {n} satisfaction.', { n: ev.bonus });
         parts.push(tradeLine);
       }
+      else if (ev.type === 'research') parts.push(tr('Shared research complete: {names} gain {n} satisfaction.', { names: (ev.names || []).join(', '), n: ev.bonus || 4 }));
       else if (ev.type === 'deposit') parts.push(tr('Deposit {kind} at {coord} is used up.', { kind: tr(L.DEPOSIT_NAMES[ev.kind] || ev.kind), coord: L.coordLabel(ev.x, ev.y) }));
       else if (ev.type === 'eliminated') parts.push(tr('{name} lost the colony.', { name: ev.name }));
       else if (ev.type === 'left') parts.push(tr('{name} left the game.', { name: ev.name }));
@@ -1539,18 +1543,27 @@
     const view = mp.view;
     const youId = view.you.id;
     const trades = view.trades || [];
-    const open = trades.filter(function (t) { return t.status === 'open'; });
-    const done = trades.filter(function (t) { return t.status !== 'open'; }).slice(-3).reverse();
+    // Gezielte Angebote sehen nur Absender und Empfänger.
+    const visible = function (t) { return !t.to || t.to === youId || t.from === youId; };
+    const open = trades.filter(function (t) { return t.status === 'open' && visible(t); });
+    const done = trades.filter(function (t) { return t.status !== 'open' && visible(t); }).slice(-3).reverse();
     $('trade-note').textContent = open.length ? '(' + open.length + ')' : '';
     let html = '';
     if (!open.length && !done.length) html = '<p class="trade-empty">' + escapeHtml(tr('No offers yet. Make an offer to the other players.')) + '</p>';
     open.forEach(function (t) {
       const own = t.from === youId;
       const fairTag = '<span class="trade-tag' + (t.fairness === 'oneSided' ? ' is-one-sided' : '') + '">' + escapeHtml(tr(t.fairness === 'oneSided' ? 'One-sided' : 'Fair deal')) + '</span>';
-      const line = fairTag + '<b>' + escapeHtml(t.fromName) + '</b> ' + escapeHtml(tr('gives')) + ' <b>' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + '</b> → <b>' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + '</b>';
-      const action = own
-        ? '<button class="mini-btn" type="button" data-trade-cancel="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Cancel offer')) + '</button>'
-        : '<button class="mini-btn" type="button" data-trade-accept="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Accept')) + '</button>';
+      const forTag = t.to ? ' <span class="trade-for">' + escapeHtml(tr('For {name}', { name: t.toName || '—' })) + '</span>' : '';
+      const line = fairTag + '<b>' + escapeHtml(t.fromName) + '</b>' + forTag + ' ' + escapeHtml(tr('gives')) + ' <b>' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + '</b> → <b>' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + '</b>';
+      let action;
+      if (own) {
+        action = '<button class="mini-btn" type="button" data-trade-cancel="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Cancel offer')) + '</button>';
+      } else if (t.to && t.to === youId) {
+        action = '<button class="mini-btn" type="button" data-trade-accept="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Accept')) + '</button>' +
+          '<button class="mini-btn" type="button" data-trade-counter="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Counter offer')) + '</button>';
+      } else {
+        action = '<button class="mini-btn" type="button" data-trade-accept="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Accept')) + '</button>';
+      }
       html += '<div class="trade-item"><span class="trade-text">' + line + '</span><span class="trade-actions">' + action + '</span></div>';
     });
     done.forEach(function (t) {
@@ -1559,13 +1572,70 @@
     });
     listEl.innerHTML = html;
     // Auswahllisten bei jedem Aufbau neu beschriften (Sprachwechsel), Auswahl bleibt erhalten.
-    const giveSel = $('trade-give'), wantSel = $('trade-want');
+    const giveSel = $('trade-give'), wantSel = $('trade-want'), toSel = $('trade-to');
     if (giveSel && wantSel) {
       const giveVal = giveSel.value || 'ore';
       const wantVal = wantSel.value || 'metal';
       giveSel.innerHTML = resourceOptions(giveVal);
       wantSel.innerHTML = resourceOptions(wantVal);
     }
+    if (toSel) {
+      const keep = toSel.value || '';
+      let opts = '<option value="">' + escapeHtml(tr('Everyone')) + '</option>';
+      (view.players || []).forEach(function (p) {
+        if (p.id === youId || p.eliminated) return;
+        opts += '<option value="' + escapeHtml(p.id) + '"' + (p.id === keep ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
+      });
+      toSel.innerHTML = opts;
+      // Ein Gegenangebot gilt nur, solange der Empfänger noch der Antwortende ist.
+      if (tradeCounter && tradeCounter.from !== toSel.value) resetTradeCounter();
+    }
+    renderMpResearch(view);
+  }
+
+  function resetTradeCounter() {
+    tradeCounter = null;
+    const hint = $('trade-counter');
+    if (hint) { hint.hidden = true; hint.textContent = ''; }
+  }
+
+  // Gemeinsame Forschung: Fortschritt, Beitragende und Knopf für einen Halbleiter.
+  function renderMpResearch(view) {
+    const box = $('mp-research');
+    if (!box || !view) return;
+    const r = view.research || { goal: 2, pot: 0, done: 0, by: [] };
+    const progress = $('research-progress');
+    const fill = $('research-fill');
+    const text = $('research-text');
+    const btn = $('research-give');
+    const bar = box.querySelector('.research-bar');
+    const pct = r.goal > 0 ? Math.max(0, Math.min(100, Math.round((r.pot / r.goal) * 100))) : 0;
+    if (progress) progress.textContent = '(' + r.pot + ' / ' + r.goal + ')';
+    if (fill) fill.style.width = pct + '%';
+    if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    const names = (r.by || []).map(function (b) { return b.name + ' (' + b.amount + ')'; }).join(', ') || '—';
+    if (text) text.textContent = tr('Shared research: {pot} of {goal} semiconductors. Contributors: {names}.', { pot: r.pot, goal: r.goal, names: names });
+    const chips = view.state && view.state.resources ? Number(view.state.resources.chips) || 0 : 0;
+    if (btn) btn.disabled = !(view.room && view.room.status === 'playing') || chips < 1;
+  }
+
+  function startTradeCounter(id) {
+    if (!mp || !mp.view) return;
+    const t = (mp.view.trades || []).filter(function (offer) { return offer.id === id && offer.status === 'open'; })[0];
+    if (!t || !t.to || t.to !== mp.view.you.id) return;
+    setMpError('trade-error', '');
+    const giveSel = $('trade-give'), wantSel = $('trade-want'), toSel = $('trade-to');
+    const giveAmt = $('trade-give-amt'), wantAmt = $('trade-want-amt');
+    if (!giveSel || !wantSel || !toSel) return;
+    // Gegenangebot: Ressourcen tauschen, Empfänger ist der Absender des Angebots.
+    giveSel.value = t.want;
+    wantSel.value = t.give;
+    if (giveAmt) giveAmt.value = String(Math.max(1, Math.min(99, t.wantAmount || 1)));
+    if (wantAmt) wantAmt.value = String(Math.max(1, Math.min(99, t.giveAmount || 1)));
+    toSel.value = t.from;
+    tradeCounter = { id: t.id, from: t.from };
+    const hint = $('trade-counter');
+    if (hint) { hint.textContent = tr('Counter offer to {name}', { name: t.fromName }); hint.hidden = false; }
   }
 
   function updateMpChrome() {
@@ -1841,11 +1911,18 @@
     const give = $('trade-give').value, want = $('trade-want').value;
     const ga = Math.floor(Number($('trade-give-amt').value));
     const wa = Math.floor(Number($('trade-want-amt').value));
+    const toSel = $('trade-to');
+    const to = toSel ? toSel.value : '';
     if (give === want) { setMpError('trade-error', mpErrorText('tradeRes')); return; }
     if (!(ga >= 1 && ga <= 99) || !(wa >= 1 && wa <= 99)) { setMpError('trade-error', mpErrorText('tradeAmount')); return; }
-    mpAct({ type: 'tradeOffer', give: give, giveAmount: ga, want: want, wantAmount: wa }).then(function (res) {
+    const action = { type: 'tradeOffer', give: give, giveAmount: ga, want: want, wantAmount: wa };
+    if (to) action.to = to;
+    if (tradeCounter && tradeCounter.from === to) action.counterOf = tradeCounter.id;
+    mpAct(action).then(function (res) {
       if (!mp) return;
-      if (!res.ok) setMpError('trade-error', mpErrorText(res.error));
+      if (!res.ok) { setMpError('trade-error', mpErrorText(res.error)); return; }
+      resetTradeCounter();
+      if (toSel) toSel.value = '';
     });
   }
 
@@ -1854,6 +1931,14 @@
     mpAct({ type: type, tradeId: id }).then(function (res) {
       if (!mp) return;
       if (!res.ok) setMpError('trade-error', mpErrorText(res.error));
+    });
+  }
+
+  function researchGive() {
+    setMpError('research-error', '');
+    mpAct({ type: 'researchGive', amount: 1 }).then(function (res) {
+      if (!mp) return;
+      if (!res.ok) setMpError('research-error', mpErrorText(res.error));
     });
   }
 
@@ -2899,8 +2984,14 @@
       const acceptBtn = e.target.closest ? e.target.closest('[data-trade-accept]') : null;
       if (acceptBtn) { tradeRespond('tradeAccept', acceptBtn.getAttribute('data-trade-accept')); return; }
       const cancelBtn = e.target.closest ? e.target.closest('[data-trade-cancel]') : null;
-      if (cancelBtn) tradeRespond('tradeCancel', cancelBtn.getAttribute('data-trade-cancel'));
+      if (cancelBtn) { tradeRespond('tradeCancel', cancelBtn.getAttribute('data-trade-cancel')); return; }
+      const counterBtn = e.target.closest ? e.target.closest('[data-trade-counter]') : null;
+      if (counterBtn) startTradeCounter(counterBtn.getAttribute('data-trade-counter'));
     });
+    if ($('trade-to')) $('trade-to').addEventListener('change', function () {
+      if (tradeCounter && $('trade-to').value !== tradeCounter.from) resetTradeCounter();
+    });
+    if ($('research-give')) $('research-give').addEventListener('click', researchGive);
     $('trade-offer').addEventListener('click', tradeOffer);
     $('mp-leave').addEventListener('click', mpLeaveRoom);
 

@@ -872,5 +872,16 @@
     "Saves imported: {count}": "インポートした保存データ: {count}",
     "No new saves in this backup.": "このバックアップに新しい保存データはありません。",
     "This file is not an Exo-Manager backup.": "このファイルは Exo-Manager のバックアップではありません。",
+    "Offer to": "相手",
+    "Everyone": "全員",
+    "Counter offer": "カウンターオファー",
+    "Counter offer to {name}": "{name} へカウンターオファー",
+    "For {name}": "{name} 宛て",
+    "This offer is for another player.": "この申し出は別のプレイヤー向けです。",
+    "Shared research": "共同研究",
+    "Contribute 1 semiconductor": "半導体を1つ提供",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "共同研究: {goal} 個中 {pot} 個の半導体。貢献者: {names}。",
+    "Shared research complete: {names} gain {n} satisfaction.": "共同研究完了: {names} が満足度 {n} を得ます。",
+    "You do not have enough semiconductors.": "半導体が足りません。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

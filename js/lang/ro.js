@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Jocuri importate: {count}",
     "No new saves in this backup.": "Nu există jocuri noi în această copie de siguranță.",
     "This file is not an Exo-Manager backup.": "Acest fișier nu este o copie de siguranță Exo-Manager.",
+    "Offer to": "Ofertă către",
+    "Everyone": "Toți",
+    "Counter offer": "Contraofertă",
+    "Counter offer to {name}": "Contraofertă către {name}",
+    "For {name}": "Pentru {name}",
+    "This offer is for another player.": "Această ofertă este pentru alt jucător.",
+    "Shared research": "Cercetare comună",
+    "Contribute 1 semiconductor": "Contribuie cu 1 semiconductor",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Cercetare comună: {pot} din {goal} semiconductori. Contribuitori: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Cercetarea comună s-a încheiat: {names} primesc {n} satisfacție.",
+    "You do not have enough semiconductors.": "Nu ai suficienți semiconductori.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

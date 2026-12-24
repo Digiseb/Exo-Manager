@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importované hry: {count}",
     "No new saves in this backup.": "V tejto zálohe nie sú žiadne nové hry.",
     "This file is not an Exo-Manager backup.": "Tento súbor nie je záloha Exo-Manager.",
+    "Offer to": "Ponuka pre",
+    "Everyone": "Všetci",
+    "Counter offer": "Protiponuka",
+    "Counter offer to {name}": "Protiponuka pre {name}",
+    "For {name}": "Pre {name}",
+    "This offer is for another player.": "Táto ponuka je pre iného hráča.",
+    "Shared research": "Spoločný výskum",
+    "Contribute 1 semiconductor": "Pridať 1 polovodič",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Spoločný výskum: {pot} z {goal} polovodičov. Prispievatelia: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Spoločný výskum dokončený: {names} získajú {n} spokojnosti.",
+    "You do not have enough semiconductors.": "Nemáš dosť polovodičov.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

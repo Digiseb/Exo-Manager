@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importerade spel: {count}",
     "No new saves in this backup.": "Inga nya spel i denna säkerhetskopia.",
     "This file is not an Exo-Manager backup.": "Den här filen är ingen Exo-Manager-säkerhetskopia.",
+    "Offer to": "Erbjud till",
+    "Everyone": "Alla",
+    "Counter offer": "Motbud",
+    "Counter offer to {name}": "Motbud till {name}",
+    "For {name}": "Till {name}",
+    "This offer is for another player.": "Det här erbjudandet är till en annan spelare.",
+    "Shared research": "Gemensam forskning",
+    "Contribute 1 semiconductor": "Bidra med 1 halvledare",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Gemensam forskning: {pot} av {goal} halvledare. Bidragsgivare: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Gemensam forskning klar: {names} får {n} nöjdhet.",
+    "You do not have enough semiconductors.": "Du har inte tillräckligt med halvledare.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

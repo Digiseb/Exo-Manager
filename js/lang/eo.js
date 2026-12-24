@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importitaj ludoj: {count}",
     "No new saves in this backup.": "Neniu nova ludo en ĉi tiu sekurkopio.",
     "This file is not an Exo-Manager backup.": "Ĉi tiu dosiero ne estas sekurkopio de Exo-Manager.",
+    "Offer to": "Oferti al",
+    "Everyone": "Ĉiuj",
+    "Counter offer": "Kontraŭoferto",
+    "Counter offer to {name}": "Kontraŭoferto al {name}",
+    "For {name}": "Por {name}",
+    "This offer is for another player.": "Ĉi tiu oferto estas por alia ludanto.",
+    "Shared research": "Komuna esplorado",
+    "Contribute 1 semiconductor": "Kontribui 1 duonkonduktaĵon",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Komuna esplorado: {pot} el {goal} duonkonduktaĵoj. Kontribuantoj: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Komuna esplorado finita: {names} ricevas {n} da kontenteco.",
+    "You do not have enough semiconductors.": "Vi ne havas sufiĉe da duonkonduktaĵoj.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

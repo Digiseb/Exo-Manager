@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Tuodut pelit: {count}",
     "No new saves in this backup.": "Tässä varmuuskopiossa ei ole uusia pelejä.",
     "This file is not an Exo-Manager backup.": "Tämä tiedosto ei ole Exo-Manager-varmuuskopio.",
+    "Offer to": "Tarjous kenelle",
+    "Everyone": "Kaikki",
+    "Counter offer": "Vastatarjous",
+    "Counter offer to {name}": "Vastatarjous käyttäjälle {name}",
+    "For {name}": "Käyttäjälle {name}",
+    "This offer is for another player.": "Tämä tarjous on toiselle pelaajalle.",
+    "Shared research": "Yhteinen tutkimus",
+    "Contribute 1 semiconductor": "Anna 1 puolijohde",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Yhteinen tutkimus: {pot} / {goal} puolijohdetta. Osallistujat: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Yhteinen tutkimus valmis: {names} saavat {n} tyytyväisyyttä.",
+    "You do not have enough semiconductors.": "Sinulla ei ole tarpeeksi puolijohteita.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

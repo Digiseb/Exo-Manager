@@ -873,5 +873,16 @@
     "Saves imported: {count}": "saved gamemey importlu': {count}",
     "No new saves in this backup.": "backupvamDaq chu' gamemey pagh.",
     "This file is not an Exo-Manager backup.": "filevam Exo-Manager backup 'oHbe'.",
+    "Offer to": "nobmeH 'Iv",
+    "Everyone": "Hoch",
+    "Counter offer": "qelmeH nobmeH",
+    "Counter offer to {name}": "{name} qelmeH nobmeH",
+    "For {name}": "{name} vaD",
+    "This offer is for another player.": "nobmeH latlh gamer vaD.",
+    "Shared research": "tayqeq Qul",
+    "Contribute 1 semiconductor": "1 semiconductor nob",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "tayqeq Qul: {pot}/{goal} semiconductors. Contributors: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "tayqeq Qul rIn: {names} {n} satisfaction Hev.",
+    "You do not have enough semiconductors.": "semiconductors 'Iq Daghaj.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

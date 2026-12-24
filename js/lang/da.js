@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Importerede spil: {count}",
     "No new saves in this backup.": "Ingen nye spil i denne sikkerhedskopi.",
     "This file is not an Exo-Manager backup.": "Denne fil er ikke en Exo-Manager-sikkerhedskopi.",
+    "Offer to": "Tilbud til",
+    "Everyone": "Alle",
+    "Counter offer": "Modtilbud",
+    "Counter offer to {name}": "Modtilbud til {name}",
+    "For {name}": "Til {name}",
+    "This offer is for another player.": "Dette tilbud er til en anden spiller.",
+    "Shared research": "Fælles forskning",
+    "Contribute 1 semiconductor": "Bidrag med 1 halvleder",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Fælles forskning: {pot} af {goal} halvledere. Bidragydere: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Fælles forskning fuldført: {names} får {n} tilfredshed.",
+    "You do not have enough semiconductors.": "Du har ikke nok halvledere.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

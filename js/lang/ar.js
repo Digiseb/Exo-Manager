@@ -872,5 +872,16 @@
     "Saves imported: {count}": "تم استيراد الألعاب المحفوظة: {count}",
     "No new saves in this backup.": "لا توجد ألعاب جديدة في هذه النسخة الاحتياطية.",
     "This file is not an Exo-Manager backup.": "هذا الملف ليس نسخة احتياطية من Exo-Manager.",
+    "Offer to": "عرض إلى",
+    "Everyone": "الجميع",
+    "Counter offer": "عرض مضاد",
+    "Counter offer to {name}": "عرض مضاد إلى {name}",
+    "For {name}": "لـ {name}",
+    "This offer is for another player.": "هذا العرض مخصص للاعب آخر.",
+    "Shared research": "بحث مشترك",
+    "Contribute 1 semiconductor": "ساهم بـ 1 أشباه موصلات",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "البحث المشترك: {pot} من {goal} أشباه موصلات. المساهمون: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "اكتمل البحث المشترك: {names} يكسبون {n} رضا.",
+    "You do not have enough semiconductors.": "ليس لديك ما يكفي من أشباه الموصلات.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

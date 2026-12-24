@@ -872,5 +872,16 @@
     "Saves imported: {count}": "İçe aktarılan oyunlar: {count}",
     "No new saves in this backup.": "Bu yedekte yeni oyun yok.",
     "This file is not an Exo-Manager backup.": "Bu dosya bir Exo-Manager yedeği değil.",
+    "Offer to": "Teklif kime",
+    "Everyone": "Herkes",
+    "Counter offer": "Karşı teklif",
+    "Counter offer to {name}": "{name} için karşı teklif",
+    "For {name}": "{name} için",
+    "This offer is for another player.": "Bu teklif başka bir oyuncu için.",
+    "Shared research": "Ortak araştırma",
+    "Contribute 1 semiconductor": "1 yarı iletken katkı yap",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Ortak araştırma: {goal} yarı iletkenden {pot}. Katkıda bulunanlar: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Ortak araştırma tamamlandı: {names} {n} memnuniyet kazanır.",
+    "You do not have enough semiconductors.": "Yeterli yarı iletkenin yok.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

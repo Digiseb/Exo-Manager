@@ -504,9 +504,18 @@
           <div class="trade-form">
             <label class="trade-field"><span data-i18n="Give">Give</span><span class="trade-line"><select id="trade-give"></select><input id="trade-give-amt" type="number" min="1" max="99" step="1" value="5" aria-label="Amount" data-i18n-aria-label="Amount"></span></label>
             <label class="trade-field"><span data-i18n="Want">Want</span><span class="trade-line"><select id="trade-want"></select><input id="trade-want-amt" type="number" min="1" max="99" step="1" value="5" aria-label="Amount" data-i18n-aria-label="Amount"></span></label>
+            <label class="trade-field"><span data-i18n="Offer to">Offer to</span><select id="trade-to"></select></label>
+            <p class="trade-counter" id="trade-counter" hidden></p>
             <button id="trade-offer" class="btn btn-secondary trade-offer" type="button" data-i18n="Offer">Offer</button>
           </div>
           <p class="start-error" id="trade-error" role="alert" hidden></p>
+          <div class="research-box" id="mp-research">
+            <h4 class="research-title"><span data-i18n="Shared research">Shared research</span> <span class="card-note" id="research-progress"></span></h4>
+            <div class="bar research-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Shared research" data-i18n-aria-label="Shared research"><span id="research-fill"></span></div>
+            <p class="research-text" id="research-text"></p>
+            <button id="research-give" class="btn btn-secondary research-give" type="button" data-i18n="Contribute 1 semiconductor">Contribute 1 semiconductor</button>
+            <p class="start-error" id="research-error" role="alert" hidden></p>
+          </div>
         </section>
       </aside>
 

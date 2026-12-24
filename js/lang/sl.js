@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Uvožene igre: {count}",
     "No new saves in this backup.": "V tej varnostni kopiji ni novih iger.",
     "This file is not an Exo-Manager backup.": "Ta datoteka ni varnostna kopija Exo-Manager.",
+    "Offer to": "Ponudba za",
+    "Everyone": "Vsi",
+    "Counter offer": "Protiponudba",
+    "Counter offer to {name}": "Protiponudba za {name}",
+    "For {name}": "Za {name}",
+    "This offer is for another player.": "Ta ponudba je za drugega igralca.",
+    "Shared research": "Skupne raziskave",
+    "Contribute 1 semiconductor": "Prispevaj 1 polprevodnik",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Skupne raziskave: {pot} od {goal} polprevodnikov. Prispevajoči: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Skupne raziskave končane: {names} dobijo {n} zadovoljstva.",
+    "You do not have enough semiconductors.": "Nimaš dovolj polprevodnikov.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Zaimportowane gry: {count}",
     "No new saves in this backup.": "Brak nowych gier w tej kopii zapasowej.",
     "This file is not an Exo-Manager backup.": "Ten plik nie jest kopią zapasową Exo-Manager.",
+    "Offer to": "Oferta dla",
+    "Everyone": "Wszyscy",
+    "Counter offer": "Kontroferta",
+    "Counter offer to {name}": "Kontroferta dla {name}",
+    "For {name}": "Dla {name}",
+    "This offer is for another player.": "Ta oferta jest dla innego gracza.",
+    "Shared research": "Wspólne badania",
+    "Contribute 1 semiconductor": "Dodaj 1 półprzewodnik",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Wspólne badania: {pot} z {goal} półprzewodników. Współtwórcy: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Wspólne badania ukończone: {names} zyskują {n} zadowolenia.",
+    "You do not have enough semiconductors.": "Nie masz dość półprzewodników.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

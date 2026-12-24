@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Imporditud mängud: {count}",
     "No new saves in this backup.": "Selles varukoopias pole uusi mänge.",
     "This file is not an Exo-Manager backup.": "See fail ei ole Exo-Manageri varukoopia.",
+    "Offer to": "Pakkumine kellele",
+    "Everyone": "Kõik",
+    "Counter offer": "Vastupakkumine",
+    "Counter offer to {name}": "Vastupakkumine kasutajale {name}",
+    "For {name}": "Kasutajale {name}",
+    "This offer is for another player.": "See pakkumine on teisele mängijale.",
+    "Shared research": "Ühine teadustöö",
+    "Contribute 1 semiconductor": "Anneta 1 pooljuht",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Ühine teadustöö: {pot} / {goal} pooljuhti. Panustajad: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Ühine teadustöö valmis: {names} saavad {n} rahulolu.",
+    "You do not have enough semiconductors.": "Sul pole piisavalt pooljuhte.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

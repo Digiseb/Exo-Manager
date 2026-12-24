@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Импортирани игри: {count}",
     "No new saves in this backup.": "В това резервно копие няма нови игри.",
     "This file is not an Exo-Manager backup.": "Този файл не е резервно копие на Exo-Manager.",
+    "Offer to": "Оферта към",
+    "Everyone": "Всички",
+    "Counter offer": "Насрещна оферта",
+    "Counter offer to {name}": "Насрещна оферта към {name}",
+    "For {name}": "За {name}",
+    "This offer is for another player.": "Тази оферта е за друг играч.",
+    "Shared research": "Съвместно изследване",
+    "Contribute 1 semiconductor": "Дай 1 полупроводник",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Съвместно изследване: {pot} от {goal} полупроводника. Участници: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Съвместното изследване е готово: {names} получават {n} удовлетворение.",
+    "You do not have enough semiconductors.": "Нямаш достатъчно полупроводници.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

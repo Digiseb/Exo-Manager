@@ -872,5 +872,16 @@
     "Saves imported: {count}": "An shigo da wasanni: {count}",
     "No new saves in this backup.": "Babu sabon wasa a wannan ajiyar.",
     "This file is not an Exo-Manager backup.": "Wannan fayil ɗin ba ajiyar Exo-Manager ba ce.",
+    "Offer to": "Tayin ga",
+    "Everyone": "Kowa",
+    "Counter offer": "Tayin na akasin",
+    "Counter offer to {name}": "Tayin na akasin ga {name}",
+    "For {name}": "Don {name}",
+    "This offer is for another player.": "Wannan tayin na wani ɗan wasa ne.",
+    "Shared research": "Bincike na haɗin gwiwa",
+    "Contribute 1 semiconductor": "Ba da semiconductor 1",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Bincike na haɗin gwiwa: {pot} cikin {goal} semiconductors. Masu ba da gudumawa: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "An kammala bincike na haɗin gwiwa: {names} suna samun {n} gamsuwa.",
+    "You do not have enough semiconductors.": "Ba ka da isassun semiconductors.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

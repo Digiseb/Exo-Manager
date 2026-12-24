@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Permainan tersimpan diimpor: {count}",
     "No new saves in this backup.": "Tidak ada permainan baru dalam cadangan ini.",
     "This file is not an Exo-Manager backup.": "Berkas ini bukan cadangan Exo-Manager.",
+    "Offer to": "Tawarkan kepada",
+    "Everyone": "Semua",
+    "Counter offer": "Tawaran balasan",
+    "Counter offer to {name}": "Tawaran balasan kepada {name}",
+    "For {name}": "Untuk {name}",
+    "This offer is for another player.": "Tawaran ini untuk pemain lain.",
+    "Shared research": "Riset bersama",
+    "Contribute 1 semiconductor": "Sumbangkan 1 semikonduktor",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Riset bersama: {pot} dari {goal} semikonduktor. Penyumbang: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Riset bersama selesai: {names} mendapat {n} kepuasan.",
+    "You do not have enough semiconductors.": "Kamu tidak punya cukup semikonduktor.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

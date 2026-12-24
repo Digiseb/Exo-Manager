@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Ludi importati: {count}",
     "No new saves in this backup.": "Nulli ludi novi in hoc exemplari.",
     "This file is not an Exo-Manager backup.": "Hic fasciculus exemplar Exo-Manager non est.",
+    "Offer to": "Offerre ad",
+    "Everyone": "Omnes",
+    "Counter offer": "Contra oblationem",
+    "Counter offer to {name}": "Contra oblationem ad {name}",
+    "For {name}": "Pro {name}",
+    "This offer is for another player.": "Haec oblatio alteri lusori est.",
+    "Shared research": "Investigatio communis",
+    "Contribute 1 semiconductor": "Conferre 1 semiconductorem",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Investigatio communis: {pot} ex {goal} semiconductoribus. Contributores: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Investigatio communis completa: {names} {n} satisfactionem accipiunt.",
+    "You do not have enough semiconductors.": "Non satis semiconductores habes.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Ta'aloga ua aumai: {count}",
     "No new saves in this backup.": "E leai ni ta'aloga fou i lenei kopi.",
     "This file is not an Exo-Manager backup.": "O le faila lea e le o se kopi a Exo-Manager.",
+    "Offer to": "Ofa i",
+    "Everyone": "Tagata uma",
+    "Counter offer": "Ofa toe tali",
+    "Counter offer to {name}": "Ofa toe tali i {name}",
+    "For {name}": "Mo {name}",
+    "This offer is for another player.": "O lenei ofa e mo se isi tagata taalo.",
+    "Shared research": "Su'esu'ega fa'atasi",
+    "Contribute 1 semiconductor": "Sau ia 1 semiconductor",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Su'esu'ega fa'atasi: {pot} mai {goal} semiconductor. Tagata sao: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Ua mae'a le su'esu'ega fa'atasi: e maua e {names} le {n} fa'amalieina.",
+    "You do not have enough semiconductors.": "E le lava au semiconductor.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

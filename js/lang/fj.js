@@ -872,5 +872,16 @@
     "Saves imported: {count}": "Sa import na qito maroroi: {count}",
     "No new saves in this backup.": "Sega ni dua na qito vou ena iyaya oqo.",
     "This file is not an Exo-Manager backup.": "Na faili oqo e sega ni iyaya ni Exo-Manager.",
+    "Offer to": "iSolisoli vei",
+    "Everyone": "Kece",
+    "Counter offer": "iSolisoli vosa",
+    "Counter offer to {name}": "iSolisoli vosa vei {name}",
+    "For {name}": "Me {name}",
+    "This offer is for another player.": "Na iSolisoli oqo e me dua tale na dauqito.",
+    "Shared research": "Vakadidike vata",
+    "Contribute 1 semiconductor": "Solia 1 semikondakita",
+    "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Vakadidike vata: {pot} mai {goal} semikondakita. Era solia: {names}.",
+    "Shared research complete: {names} gain {n} satisfaction.": "Sa oti na vakadidike vata: era rawata na {names} e {n} marau.",
+    "You do not have enough semiconductors.": "Sega ni inap na semikondakita vei iko.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
