@@ -14,6 +14,10 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 
 - 18 weitere Sprachen: Hebräisch (Rechts-nach-links-Anzeige), Schwedisch, Finnisch, Polnisch, Dänisch, Niederländisch, Estnisch, Lettisch, Litauisch, Maltesisch, Slowakisch, Slowenisch, Tschechisch, Ungarisch, Bulgarisch, Irisch, Rumänisch und Kroatisch. Damit hat Exo-Manager 44 Sprachen. Jede neue Sprache hat ein eigenes Sprachpaket in `js/lang/`, einen Knopf auf der Startseite und eine Anleitung in `docs/`. Die Sprachwechsel-Zeilen und die Sprachliste im Abschnitt „Startseite“ aller Anleitungen sowie README und Projektstruktur sind angepasst.
 
+### Geändert
+
+- Rover: Der Rover fährt nicht mehr auf den Anschlüssen (Weg, Rohr und Kabel) zwischen Basis und Gebäuden. Stattdessen startet er ab und zu am Forschungslabor, fährt über freies Gelände hinaus, hält an einigen Stellen zum Erkunden und kehrt zum Labor zurück. Er meidet Gebäude, Anschlussfelder, Zäune, Gewässer und fremde Felder. Ohne arbeitendes Forschungslabor bleibt er im Labor. Der Rover ist nur Darstellung und ändert keine Spielwerte.
+
 ### Behoben
 
 - Anleitungen: Der Abschnitt „Startseite“ nennt jetzt in allen Sprachfassungen 44 Sprachknöpfe statt 26 und weist bei Arabisch und Hebräisch auf die Rechts-nach-links-Anzeige hin. Die README nennt in der Entwickler-Doku jetzt ebenfalls 44 Sprachpakete und 44 Anleitungen.

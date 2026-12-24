@@ -4649,47 +4649,202 @@ ctx.stroke();
 }
 ctx.restore();
 }
-function roverStops(state, logic) {
-if (!state || !Array.isArray(state.buildings) || !logic || typeof logic.analyzeNetworks !== 'function') return [];
+const ROVER_CYCLE_MS = 56000;
+const ROVER_TRIP_MS = 22000;
+const ROVER_DWELL_MS = 1100;
+const ROVER_CACHE = { key: '', plan: null };
+function roverCellKey(x, y) { return x + ',' + y; }
+function roverInBounds(x, y) { return x >= 0 && y >= 0 && x < MAP_COLS && y < MAP_ROWS; }
+function roverPath(sx, sy, gx, gy, blocked) {
+if (!roverInBounds(sx, sy) || !roverInBounds(gx, gy)) return null;
+if (sx === gx && sy === gy) return [{ x: sx, y: sy }];
+const startKey = roverCellKey(sx, sy);
+const goalKey = roverCellKey(gx, gy);
+const prev = new Map([[startKey, '']]);
+const queue = [{ x: sx, y: sy }];
+const steps = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
+let head = 0;
+while (head < queue.length) {
+const cur = queue[head++];
+const curKey = roverCellKey(cur.x, cur.y);
+for (let i = 0; i < steps.length; i += 1) {
+const dx = steps[i][0], dy = steps[i][1];
+const nx = cur.x + dx, ny = cur.y + dy;
+if (!roverInBounds(nx, ny)) continue;
+const nextKey = roverCellKey(nx, ny);
+if (prev.has(nextKey)) continue;
+if (nextKey !== goalKey && blocked.has(nextKey)) continue;
+if (dx !== 0 && dy !== 0) {
+if (blocked.has(roverCellKey(cur.x + dx, cur.y)) || blocked.has(roverCellKey(cur.x, cur.y + dy))) continue;
+}
+prev.set(nextKey, curKey);
+if (nextKey === goalKey) {
+const out = [{ x: nx, y: ny }];
+let k = curKey;
+while (k && k !== startKey) {
+const parts = k.split(',');
+out.push({ x: Number(parts[0]), y: Number(parts[1]) });
+k = prev.get(k);
+}
+out.push({ x: sx, y: sy });
+out.reverse();
+return out;
+}
+queue.push({ x: nx, y: ny });
+}
+}
+return null;
+}
+function roverBlockedSet(state, logic) {
+const blocked = new Set();
+if (state.base) blocked.add(roverCellKey(state.base.x, state.base.y));
+const buildings = state.buildings || [];
+for (let i = 0; i < buildings.length; i += 1) blocked.add(roverCellKey(buildings[i].x, buildings[i].y));
+const links = (state.networks && state.networks.link) || [];
+for (let i = 0; i < links.length; i += 1) blocked.add(roverCellKey(links[i].x, links[i].y));
+const fences = (state.networks && state.networks.fence) || [];
+for (let i = 0; i < fences.length; i += 1) blocked.add(roverCellKey(fences[i].x, fences[i].y));
+for (let y = 0; y < MAP_ROWS; y += 1) {
+for (let x = 0; x < MAP_COLS; x += 1) {
+const tile = logic && typeof logic.tileAt === 'function' ? logic.tileAt(state, x, y) : null;
+if (tile && tile.kind === 'pond') blocked.add(roverCellKey(x, y));
+if (logic && typeof logic.isForeignTile === 'function' && logic.isForeignTile(state, x, y)) blocked.add(roverCellKey(x, y));
+}
+}
+return blocked;
+}
+function buildRoverPlan(state, lab, blocked, cycleIndex) {
+const seed = (state.seed || 0) ^ Math.imul(cycleIndex + 1, 2654435761) ^ Math.imul((lab.id || 0) + 1, 40503);
+const rng = mulberry32(seed >>> 0);
+const candidates = [];
+for (let y = 1; y < MAP_ROWS - 1; y += 1) {
+for (let x = 1; x < MAP_COLS - 1; x += 1) {
+const d = Math.abs(x - lab.x) + Math.abs(y - lab.y);
+if (d < 2 || d > 6) continue;
+if (blocked.has(roverCellKey(x, y))) continue;
+candidates.push({ x: x, y: y });
+}
+}
+for (let i = candidates.length - 1; i > 0; i -= 1) {
+const j = Math.floor(rng() * (i + 1));
+const tmp = candidates[i]; candidates[i] = candidates[j]; candidates[j] = tmp;
+}
+const route = [{ x: lab.x, y: lab.y }];
+const stopIndices = [];
+const chosen = [];
+let cur = route[0];
+for (let i = 0; i < candidates.length && chosen.length < 3; i += 1) {
+const c = candidates[i];
+if (chosen.some(function (t) { return Math.abs(t.x - c.x) + Math.abs(t.y - c.y) < 3; })) continue;
+const path = roverPath(cur.x, cur.y, c.x, c.y, blocked);
+if (!path || path.length < 2) continue;
+for (let p = 1; p < path.length; p += 1) route.push(path[p]);
+stopIndices.push(route.length - 1);
+chosen.push(c);
+cur = c;
+}
+if (!chosen.length) return null;
+const back = roverPath(cur.x, cur.y, lab.x, lab.y, blocked);
+if (!back || back.length < 2) return null;
+for (let p = 1; p < back.length; p += 1) route.push(back[p]);
+const points = route.map(function (p) {
+return { x: p.x * CELL + CELL / 2, y: p.y * CELL + CELL / 2 };
+});
+const segs = [];
+let totalLen = 0;
+for (let i = 0; i < points.length - 1; i += 1) {
+const a = points[i], b = points[i + 1];
+const dx = b.x - a.x, dy = b.y - a.y;
+const len = Math.hypot(dx, dy);
+if (len < 0.01) continue;
+segs.push({ a: a, b: b, len: len, angle: Math.atan2(dy, dx), toIndex: i + 1, stopAfter: 0, start: 0, end: 0 });
+totalLen += len;
+}
+if (!segs.length || totalLen < 1) return null;
+const stops = new Set(stopIndices);
+const dwellTotal = stops.size * ROVER_DWELL_MS;
+const driveMs = Math.max(2500, ROVER_TRIP_MS - dwellTotal);
+let t = 0;
+for (let i = 0; i < segs.length; i += 1) {
+const seg = segs[i];
+const dur = driveMs * (seg.len / totalLen);
+seg.start = t;
+seg.end = t + dur;
+t = seg.end;
+if (stops.has(seg.toIndex) && i < segs.length - 1) {
+seg.stopAfter = ROVER_DWELL_MS;
+t += seg.stopAfter;
+}
+}
+return { lab: lab, segs: segs, stopIndices: stopIndices };
+}
+function sampleRoverPlan(plan, elapsed) {
+if (!plan || !plan.segs.length || elapsed < 0 || elapsed >= ROVER_TRIP_MS) return null;
+const segs = plan.segs;
+for (let i = 0; i < segs.length; i += 1) {
+const seg = segs[i];
+if (elapsed < seg.start) {
+const prev = segs[i - 1];
+if (!prev) return null;
+const still = clamp(elapsed - prev.end, 0, prev.stopAfter || 0);
+return { x: prev.b.x, y: prev.b.y, angle: prev.angle, scan: prev.stopAfter ? still / prev.stopAfter : 0 };
+}
+if (elapsed <= seg.end) {
+const f = seg.end > seg.start ? (elapsed - seg.start) / (seg.end - seg.start) : 1;
+return { x: seg.a.x + (seg.b.x - seg.a.x) * f, y: seg.a.y + (seg.b.y - seg.a.y) * f, angle: seg.angle, scan: 0 };
+}
+}
+return null;
+}
+function roverExcursion(state, logic, now) {
+if (!state || !state.base || !Array.isArray(state.buildings) || !logic || typeof logic.analyzeNetworks !== 'function') return null;
+const cycleIndex = Math.floor(now / ROVER_CYCLE_MS);
+const elapsed = now - cycleIndex * ROVER_CYCLE_MS;
+if (elapsed < 0 || elapsed >= ROVER_TRIP_MS) return null;
 let net;
-try { net = logic.analyzeNetworks(state); } catch (error) { return []; }
-const stops = [];
+try { net = logic.analyzeNetworks(state); } catch (error) { return null; }
+const labs = [];
 for (let i = 0; i < state.buildings.length; i += 1) {
 const b = state.buildings[i];
-if (!b || (b.x === state.base.x && b.y === state.base.y)) continue;
-if (typeof logic.isRuin === 'function' && logic.isRuin(b)) continue;
+if (!b || b.type !== 'lab') continue;
 const st = net.status ? net.status[b.id] : null;
-if (st && st.connected) stops.push(b);
+if (st && st.operational) labs.push(b);
 }
-return stops;
+if (!labs.length) return null;
+const lab = labs[Math.abs((state.seed || 0) + cycleIndex) % labs.length];
+const blocked = roverBlockedSet(state, logic);
+const links = (state.networks && state.networks.link) || [];
+const fences = (state.networks && state.networks.fence) || [];
+let key = cycleIndex + '|' + (state.seed || 0) + '|' + lab.id + ',' + lab.x + ',' + lab.y;
+key += '|' + state.buildings.map(function (b) { return b.x + ',' + b.y + ',' + b.type + ',' + (logic.isRuin && logic.isRuin(b) ? 'r' : 'o'); }).join(';');
+key += '|' + links.map(function (t) { return t.x + ',' + t.y; }).join(';');
+key += '|' + fences.map(function (t) { return t.x + ',' + t.y; }).join(';');
+key += '|' + (state.mp && Array.isArray(state.mp.blocked) ? state.mp.blocked.map(function (t) { return t.x + ',' + t.y; }).join(';') : '');
+if (ROVER_CACHE.key !== key) {
+ROVER_CACHE.key = key;
+ROVER_CACHE.plan = buildRoverPlan(state, lab, blocked, cycleIndex);
 }
-function drawRover(ctx, state, stops, now) {
-const slot = Math.floor(now / 16000);
-const b = stops[slot % stops.length];
-const cycle = (now % 16000) / 16000;
-const t = cycle < 0.5 ? cycle * 2 : (1 - cycle) * 2;
-const x0 = state.base.x * CELL + CELL / 2, y0 = state.base.y * CELL + CELL / 2 + 15;
-const x1 = b.x * CELL + CELL / 2, y1 = b.y * CELL + CELL / 2 + 15;
-const dx = x1 - x0, dy = y1 - y0;
-const lenH = Math.abs(dx), lenV = Math.abs(dy);
-const d = t * Math.max(1, lenH + lenV);
-let x, y, angle;
-if (d <= lenH) {
-x = x0 + (dx >= 0 ? 1 : -1) * d; y = y0;
-angle = dx >= 0 ? 0 : Math.PI;
-} else {
-x = x1; y = y0 + (dy >= 0 ? 1 : -1) * (d - lenH);
-angle = dy >= 0 ? Math.PI / 2 : -Math.PI / 2;
+return sampleRoverPlan(ROVER_CACHE.plan, elapsed);
 }
-if (cycle >= 0.5) angle += Math.PI;
+function drawRover(ctx, rover) {
+if (rover.scan > 0) {
+const ring = clamp(rover.scan, 0, 1);
 ctx.save();
-ctx.translate(x, y);
-ctx.rotate(angle);
-ctx.scale(1.35, 1.35);
+ctx.strokeStyle = 'rgba(95, 220, 255, ' + ((1 - ring) * 0.65).toFixed(3) + ')';
+ctx.lineWidth = 1.6;
+ctx.beginPath();
+ctx.arc(rover.x, rover.y, 10 + ring * 15, 0, TAU);
+ctx.stroke();
+ctx.restore();
+}
+ctx.save();
+ctx.translate(rover.x, rover.y);
 ctx.fillStyle = 'rgba(0,0,0,0.25)';
 ctx.beginPath();
-ctx.ellipse(0, 6, 10, 3.5, 0, 0, TAU);
+ctx.ellipse(0, 6, 11, 4, 0, 0, TAU);
 ctx.fill();
+ctx.rotate(rover.angle);
+ctx.scale(1.35, 1.35);
 ctx.fillStyle = '#e8edf5';
 rr(ctx, -9, -6, 18, 10, 3);
 ctx.fill();
@@ -4864,9 +5019,9 @@ if (!ruin && working && AMBIENT_TYPES.indexOf(b.type) !== -1) ambient = true;
 ctx.restore();
 }
 drawFenceOnBuildings(ctx, state);
-const stops = reducedMotion ? [] : roverStops(state, logic);
-if (stops.length) {
-drawRover(ctx, state, stops, now);
+const rover = reducedMotion ? null : roverExcursion(state, logic, now);
+if (rover) {
+drawRover(ctx, rover);
 ambient = true;
 }
 drawEnvironment(ctx, env, now);
