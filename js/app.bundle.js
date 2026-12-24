@@ -278,11 +278,39 @@ const GAME_MODES = Object.freeze({
 fast: Object.freeze({ id: 'fast', name: 'Fast', rounds: 8, startMult: 1.5, consumptionMult: 1.0 }),
 standard: Object.freeze({ id: 'standard', name: 'Standard', rounds: 16, startMult: 1, consumptionMult: 0.6 }),
 hard: Object.freeze({ id: 'hard', name: 'Hard', rounds: 24, startMult: 0.8, consumptionMult: 0.6 }),
+endless: Object.freeze({ id: 'endless', name: 'Endless', rounds: 0, startMult: 1, consumptionMult: 0.6, endless: true }),
 });
-const GAME_MODE_ORDER = Object.freeze(['fast', 'standard', 'hard']);
+const GAME_MODE_ORDER = Object.freeze(['fast', 'standard', 'hard', 'endless']);
+const ENDLESS = Object.freeze({ stageRounds: 8, maxStage: 11, chanceStep: 0.12, consumeStep: 0.06, extraDeathStep: 2, maxExtraDeaths: 3 });
 const SANDBOX_START = Object.freeze({ oxygen: 180, food: 260, water: 240, energy: 80, medicine: 4, ore: 2, silicon: 2, ice: 2, metal: 60, chips: 8, wastewater: 0 });
 function normalizeGameMode(id) {
 return Object.prototype.hasOwnProperty.call(GAME_MODES, id) ? id : 'standard';
+}
+function normalizeMpGameMode(id) {
+const id2 = normalizeGameMode(id);
+return GAME_MODES[id2].endless ? 'standard' : id2;
+}
+function isEndless(state) {
+if (!state || state.mode !== 'sandbox') return false;
+return Boolean(GAME_MODES[normalizeGameMode(state.gameMode)].endless);
+}
+function endlessStage(state) {
+if (!isEndless(state)) return 1;
+const done = Math.max(0, Math.floor(state.roundsCompleted || 0));
+return Math.min(ENDLESS.maxStage, Math.floor(done / ENDLESS.stageRounds) + 1);
+}
+function endlessInfo(state) {
+if (!isEndless(state)) return null;
+const stage = endlessStage(state);
+const steps = stage - 1;
+const done = Math.max(0, Math.floor(state.roundsCompleted || 0));
+const roundsToNext = stage >= ENDLESS.maxStage ? 0 : (Math.floor(done / ENDLESS.stageRounds) + 1) * ENDLESS.stageRounds - done;
+return {
+stage: stage, max: ENDLESS.maxStage, roundsToNext: roundsToNext,
+chanceMult: 1 + steps * ENDLESS.chanceStep,
+consumeMult: 1 + steps * ENDLESS.consumeStep,
+extraDeaths: Math.min(ENDLESS.maxExtraDeaths, Math.floor(steps / ENDLESS.extraDeathStep)),
+};
 }
 function sandboxStart(modeId) {
 const mode = GAME_MODES[normalizeGameMode(modeId)];
@@ -1452,7 +1480,8 @@ const net = analyzeNetworks(state);
 const status = net.status;
 const fence = analyzeFence(state);
 const modeDef = state.mode === 'sandbox' ? GAME_MODES[normalizeGameMode(state.gameMode)] : null;
-const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) - 1e-9));
+const endless = endlessInfo(state);
+const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) * (endless ? endless.consumeMult : 1) - 1e-9));
 const on = {};
 for (let i = 0; i < ORDER.length; i += 1) on[ORDER[i]] = 0;
 let energyGeneration = BASE_ENERGY;
@@ -1706,19 +1735,21 @@ const popTotal = flow.population.total;
 const safety = focus.id === 'safety';
 const animals = animalsOn(state);
 const tier = level.sandbox ? 0 : level.index;
-const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
+const end = endlessInfo(state);
+const danger = end ? end.chanceMult : 1;
+const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) + (end ? end.stage - 1 : 0) - (safety ? focus.beastReduction : 0));
 const enclosed = Boolean(flow.fence && flow.fence.enclosed);
 const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 25) - (safety ? focus.medicineReduction : 0));
 const available = state.resources.medicine + flow.medicine.produced;
-const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
+const beastsChance = (!animals || level.tutorial) ? 0 : clamp((level.beastsChance + Math.min(0.1, popTotal * 0.003)) * danger, 0, 0.6);
 const wasteHygieneRisk = Math.min(0.15, (flow.waste ? flow.waste.hygienePenalty : 0) * 0.004);
 const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0) + wasteHygieneRisk;
 const wasteRisk = Math.min(0.25, Math.max(0, flow.wastewater.after - WASTE_NOTICE) / 500);
-const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
-const incidentChance = level.tutorial ? 0 : clamp((level.incidentChance || 0) + Math.min(0.05, popTotal * 0.001), 0, 0.3) * (safety ? 0.6 : 1);
+const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance * danger + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
+const incidentChance = level.tutorial ? 0 : clamp(((level.incidentChance || 0) + Math.min(0.05, popTotal * 0.001)) * danger, 0, 0.45) * (safety ? 0.6 : 1);
 const pandemicActive = Boolean(state.pandemic && state.pandemic.roundsLeft > 0);
 const fortuneChance = level.tutorial ? 0 : (scripted || pandemicActive ? 0 : (level.fortuneChance || 0));
-const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.5);
+const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) * danger + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.6);
 const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus) : 0;
 return {
 scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
@@ -1732,6 +1763,7 @@ chance: pandemicActive ? 1 : (scripted ? 0 : pandemicChance), active: pandemicAc
 roundsLeft: pandemicActive ? state.pandemic.roundsLeft : 0, deaths: pandemicDeaths,
 quarantined: Boolean(focus.pandemicMult), safe: pandemicActive ? pandemicDeaths === 0 : false,
 },
+endless: end,
 wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
 wasteRisk,
 };
@@ -1903,6 +1935,7 @@ satisfactionDelta += bonus.satisfaction;
 event = { type: 'fortune', kind, outcome: 'bonus', title: 'Medical team from Earth!', bonus, deaths: 0 };
 }
 } else if (eventType === 'incident') {
+const incidentHurt = 1 + (info.endless ? info.endless.extraDeaths : 0);
 let kinds = INCIDENT_ORDER;
 if (dustWasActive) kinds = INCIDENT_ORDER.filter(function (k) { return k !== 'comet'; });
 const pick = kinds[Math.floor(nextRandom(state) * kinds.length) % kinds.length];
@@ -1912,7 +1945,7 @@ if (safety) {
 event = { type: 'incident', kind: 'murder', outcome: 'caught', title: 'Murderer caught', deaths: 0 };
 satisfactionDelta -= 2;
 } else {
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 event = { type: 'incident', kind: 'murder', outcome: 'killed', title: 'Murder in the colony', deaths };
 satisfactionDelta -= 10; healthDelta -= 2;
 }
@@ -1924,11 +1957,11 @@ return b && st && st.operational && !isRuin(b);
 if (targets.length) {
 const victim = targets[Math.floor(nextRandom(state) * targets.length) % targets.length];
 victim.condition = 0; victim.neglect = 0;
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 event = { type: 'incident', kind: 'explosion', outcome: 'blown', title: 'Explosion', deaths, building: { id: victim.id, type: victim.type } };
 satisfactionDelta -= 7;
 } else {
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
 satisfactionDelta -= 5;
 }
@@ -1965,15 +1998,15 @@ break;
 }
 let ruinedCount = 0;
 for (let i = 0; i < damaged.length; i += 1) if (damaged[i].ruined) ruinedCount += 1;
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 satisfactionDelta -= 8; healthDelta -= 3;
 event = { type: 'incident', kind: 'quake', outcome: 'quake', title: 'Earthquake', deaths, damaged, ruined: ruinedCount };
 } else if (pick === 'game') {
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 event = { type: 'incident', kind: 'game', outcome: 'deadly', title: 'Dangerous game', deaths };
 satisfactionDelta -= 6; healthDelta -= 3;
 } else {
-const deaths = killFromPop(pop, 1);
+const deaths = killFromPop(pop, incidentHurt);
 event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
 satisfactionDelta -= 5;
 }
@@ -2676,7 +2709,7 @@ return { tone: 'good', text: tr('{name} built.', { name }), detail: base };
 }
 return {
 COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
-GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
+GAME_MODES, GAME_MODE_ORDER, ENDLESS, SANDBOX_START, normalizeGameMode, normalizeMpGameMode, isEndless, endlessStage, endlessInfo, sandboxStart,
 RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
 planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
 createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,
@@ -6779,16 +6812,19 @@ const MODE_DESCRIPTIONS = {
 fast: 'Fast: many starting resources, high consumption, short game with {rounds} rounds in multiplayer.',
 standard: 'Standard: medium starting resources, lower consumption, {rounds} rounds in multiplayer.',
 hard: 'Hard: few starting resources, low consumption, long tough game with {rounds} rounds in multiplayer.',
+endless: 'Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.',
 };
 function modeInfo(id) { return L.GAME_MODES[L.normalizeGameMode(id)]; }
 function modeLabel(id) { return tr(modeInfo(id).name); }
-function modeDescription(id) { const m = modeInfo(id); return tr(MODE_DESCRIPTIONS[m.id], { rounds: m.rounds }); }
-function fillModeSelect(select, value) {
+function modeDescription(id) { const m = modeInfo(id); return tr(MODE_DESCRIPTIONS[m.id], { rounds: m.rounds || L.ENDLESS.stageRounds }); }
+function fillModeSelect(select, value, mp) {
 if (!select) return;
-select.innerHTML = L.GAME_MODE_ORDER.map(function (id) {
+const order = L.GAME_MODE_ORDER.filter(function (id) { return !mp || !modeInfo(id).endless; });
+select.innerHTML = order.map(function (id) {
 return '<option value="' + id + '">' + escapeHtml(modeLabel(id)) + '</option>';
 }).join('');
-select.value = L.normalizeGameMode(value);
+const wanted = mp ? L.normalizeMpGameMode(value) : L.normalizeGameMode(value);
+select.value = wanted;
 }
 function updateModeNotes() {
 const startNote = $('start-mode-note');
@@ -6799,8 +6835,8 @@ if (mpNote && el.mpMode) mpNote.textContent = modeDescription(el.mpMode.value);
 function renderModeSelects() {
 const startVal = el.startMode ? el.startMode.value : (profile.gameMode || 'standard');
 const mpVal = el.mpMode ? el.mpMode.value : 'standard';
-fillModeSelect(el.startMode, startVal);
-fillModeSelect(el.mpMode, mpVal);
+fillModeSelect(el.startMode, startVal, false);
+fillModeSelect(el.mpMode, mpVal, true);
 updateModeNotes();
 }
 const GUIDE_FILES = {
@@ -7817,7 +7853,7 @@ const name = mpPlayerName();
 if (!name) { setMpError('mp-error', mpErrorText('name'), el.mpName); return; }
 const planetId = el.mpPlanet.value;
 const maxPlayers = Number(el.mpMax.value) || 4;
-const gameMode = L.normalizeGameMode(el.mpMode ? el.mpMode.value : 'standard');
+const gameMode = L.normalizeMpGameMode(el.mpMode ? el.mpMode.value : 'standard');
 MP.createRoom(name, planetId, maxPlayers, gameMode).then(function (res) {
 if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
 mpNewSession(res.code, res.token, res.view);
@@ -8200,7 +8236,7 @@ setRes('food', 'chip-food', 'res-food', 'sub-food', r.food, perRound(f.food.net)
 setRes('water', 'chip-water', 'res-water', 'sub-water', r.water, perRound(f.water.net), f.water.net < 0 ? 'neg' : f.water.net > 0 ? 'pos' : '', f.water.shortagePeople ? 'danger' : f.water.net < 0 ? 'warn' : '');
 setRes('energy', 'chip-energy', 'res-energy', 'sub-energy', r.energy, perRound(f.energy.net), f.energy.net < 0 ? 'neg' : 'pos', f.powerShortage ? 'danger' : f.energy.net < 0 ? 'warn' : '');
 setRes('population', 'chip-population', 'res-population', 'sub-population', pop.total, tr('{adults} adults · {children} children', { adults: pop.adults, children: pop.children }), '', pop.total >= level.target ? 'good' : '');
-setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
+setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, L.isEndless(state) ? tr('Endless · Stage {stage}', { stage: L.endlessStage(state) }) : tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
 ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste', 'research'].forEach(function (key) {
 $( 'stock-' + key).textContent = r[key] || 0;
 });
@@ -8221,9 +8257,9 @@ prevRes[key] = r[key];
 if (prevRes.medicine !== undefined && prevRes.medicine !== r.medicine) flashChip('stock-chip-medicine');
 prevRes.medicine = r.medicine;
 el.levelTabs.innerHTML = levelTabHtml();
-$('mission-eyebrow').textContent = state.mode === 'sandbox' ? tr('Free play · Sandbox') : tr('Mission {n} · {subtitle}', { n: level.index + 1, subtitle: tr(level.subtitle) });
+$('mission-eyebrow').textContent = L.isEndless(state) ? tr('Free play · Endless') : (state.mode === 'sandbox' ? tr('Free play · Sandbox') : tr('Mission {n} · {subtitle}', { n: level.index + 1, subtitle: tr(level.subtitle) }));
 $('mission-name').textContent = tr(level.name);
-$('mission-intro').textContent = tr(level.intro);
+$('mission-intro').textContent = L.isEndless(state) ? tr('The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.', { rounds: L.ENDLESS.stageRounds }) : tr(level.intro);
 const planetNow = L.getPlanet(state.planetId);
 $('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
 $('goal-current').textContent = pop.total;
@@ -8354,6 +8390,16 @@ $('flow-note').textContent = (f.powerShortage ? tr('Energy shortage ahead') : tr
 (f.energy && f.energy.dust ? ' · ' + tr('Comet dust: solar arrays produce no power') : '');
 function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
 const threats = [];
+if (ev.endless) {
+const e = ev.endless;
+const eLabel = e.roundsToNext > 0
+? tr('Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.', { left: e.roundsToNext, chance: Math.round((e.chanceMult - 1) * 100), consume: Math.round((e.consumeMult - 1) * 100) })
+: tr('Highest stage reached: incidents and consumption stay at the maximum.');
+threats.push('<div class="threat-row ' + (e.stage > 1 ? 'warn' : 'safe') + '">' +
+'<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-round"/></svg></span>' +
+'<span class="threat-main"><b>' + escapeHtml(tr('Stage {stage} of {max}', { stage: e.stage, max: e.max })) + '</b><small>' + escapeHtml(eLabel) + '</small></span>' +
+'<span class="threat-pill">' + escapeHtml(tr('Endless')) + '</span></div>');
+}
 const b = ev.beasts;
 const bDanger = b.animals && (b.chance >= 0.35 || (ev.scripted === 'beasts') || (!b.safe && b.chance >= 0.15));
 let bLabel;
@@ -8450,7 +8496,7 @@ el.logList.innerHTML = state.log.slice().reverse().slice(0, 4).map(function (ent
 return '<li data-tone="' + entry.tone + '"><span class="log-dot"></span><span class="log-round">' + escapeHtml(tr('R{n}', { n: entry.round })) + '</span><span>' + escapeHtml(entry.key ? tr(entry.key, entry.params || {}) : entry.text) + '</span></li>';
 }).join('');
 }
-$('round-sub').textContent = tr('Round {round} · {mode} · Goal: {target} inhabitants', { round: state.round, mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target });
+$('round-sub').textContent = tr('Round {round} · {mode} · Goal: {target} inhabitants', { round: state.round, mode: state.mode === 'sandbox' ? (L.isEndless(state) ? tr('Endless') : tr('Sandbox')) : tr('Mission {n}', { n: level.index + 1 }), target: level.target });
 if (mp && mp.inGame) updateMpChrome();
 renderBuildingInfo();
 updateReadout();

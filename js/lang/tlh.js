@@ -884,5 +884,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "tayqeq Qul: {pot}/{goal} semiconductors. Contributors: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "tayqeq Qul rIn: {names} {n} satisfaction Hev.",
     "You do not have enough semiconductors.": "semiconductors 'Iq Daghaj.",
+    "Endless": "pIn",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "pIn: free play, rond limit Hutlh. Hoch {rounds} rond poH chu' tagh: wanI' law'choH je QatlhchoH, 'ej consumption SIgh. multiplayervaD rondmey mI' fixed ratlh.",
+    "Endless · Stage {stage}": "pIn · mIw {stage}",
+    "Stage {stage} of {max}": "mIw {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "tugh mIw: {left} rond. wanI' +{chance} %, consumption +{consume} %.",
+    "Free play · Endless": "free play · pIn",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "mIw nI'oS ghaj: wanI' consumption je maxDaq ratlh.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "rond limit Hutlh. Hoch {rounds} rond poH wanI' HoSqu' je chu' mIw tagh.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

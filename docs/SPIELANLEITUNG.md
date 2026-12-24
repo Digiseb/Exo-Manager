@@ -33,7 +33,7 @@ Weitere Hinweise:
 
 - **Konten:** Konto anlegen oder mit Benutzername und Code anmelden. Den Code bekommst du einmal angezeigt und er dient als Passwort. Bewahre ihn gut auf. Konten und Spielstände liegen nur im Browser (localStorage). Wenn du die Browserdaten löschst, sind sie weg. Der Multiplayer braucht kein Konto.
 - **Kampagne:** Liste der Missionen mit Fortschritt. Eine Mission wird erst frei, wenn die vorige gewonnen wurde.
-- **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
+- **Spielmodus:** Im freien Spiel und im Multiplayer wählst du Schnell, Standard oder Schwer, im freien Spiel zusätzlich Endlos. Der Modus bestimmt Startvorräte und Verbrauch, im Multiplayer auch die Rundenzahl; die Kampagne hat feste Werte.
 - **Anleitung auf der Startseite:** Der Knopf „Spielanleitung lesen“ zwischen der Sprachauswahl und den drei Spieloptionen öffnet die Anleitung in der gewählten Sprache, ohne ein Spiel zu starten.
 - **Anleitung im Spiel:** Der Knopf „Anleitung“ oben im Header öffnet die Spielanleitung in der gewählten Sprache, ohne das Spiel zu verlassen. Schließen mit „Schließen“, `Esc` oder einem Klick daneben.
 - **Sprache:** Die Startseite zeigt 44 Sprachknöpfe; bei Arabisch und Hebräisch läuft die Oberfläche von rechts nach links. Im Spiel wechselst du die Sprache oben rechts. Mit „Zurück“ kommst du von jedem Unterfenster zur Startseite.
@@ -84,8 +84,11 @@ Die **Prognose** und das **Gleichgewicht** rechts zeigen vor der Runde, was pass
 | Schnell | 8 | ×1,5 (270 O₂, 390 Nahrung, 360 Wasser, 120 Energie, 90 Metall, 12 Halbleiter) | ×1,0 |
 | Standard | 16 | ×1,0 (180 O₂, 260 Nahrung, 240 Wasser, 80 Energie, 60 Metall, 8 Halbleiter) | ×0,6 |
 | Schwer | 24 | ×0,8 (144 O₂, 208 Nahrung, 192 Wasser, 64 Energie, 48 Metall, 6 Halbleiter) | ×0,6 |
+| Endlos (nur Einzelspieler) | – | ×1,0 (wie Standard) | ×0,6, je Stufe +6 % |
 
 Der Faktor auf die Startvorräte gilt auch für Medizin, Erz, Silizium und Eis (Standard: 4 / 2 / 2 / 2). Der Verbrauch pro Person gilt für Nahrung, Wasser und Sauerstoff und wird aufgerundet; Gebäudeunterhalt und der Verbrauch von Wohnhabitäten bleiben unverändert. In der Kampagne gilt ×1,0.
+
+**Endlos-Modus (nur freies Spiel im Einzelspieler):** Es gibt kein Rundenlimit. Alle 8 abgeschlossenen Runden steigt die Stufe, höchstens bis Stufe 11. Je Stufe werden Zwischenfälle, Tierangriffe, Infektionen und Pandemien um 12 % wahrscheinlicher, der Verbrauch pro Person steigt um 6 %, Tierangriffe werden stärker und ab Stufe 3 kosten Zwischenfälle mehr als einen Bewohner (höchstens 4). Die Gefahrenleiste zeigt die aktuelle Stufe und die Prognose bis zur nächsten Stufe. Im Multiplayer bleibt die feste Rundenzahl.
 
 - **O₂ (Sauerstoff):** Jeder Bewohner atmet 1 O₂ pro Runde (mal Modusfaktor), jedes Wohnhabitat braucht zusätzlich 1 O₂. Fällt der Vorrat auf 0, stirbt ein Bewohner.
 - **Nahrung:** Erwachsene essen 2, Kinder 1 Nahrung pro Runde (mal Modusfaktor). Mangel senkt Zufriedenheit und Gesundheit.

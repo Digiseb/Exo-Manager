@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Kopīga pētniecība: {pot} no {goal} pusvadītājiem. Dalībnieki: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Kopīga pētniecība pabeigta: {names} iegūst {n} apmierinātību.",
     "You do not have enough semiconductors.": "Tev nav pietiekami daudz pusvadītāju.",
+    "Endless": "Bezgalīgs",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Bezgalīgs: brīva spēle bez kāršu ierobežojuma. Ik pēc {rounds} kārtām sākas jauns līmenis: negadījumi kļūst biežāki un smagāki, un patēriņš pieaug. Daudzspēlētāju režīmā kāršu skaits paliek nemainīgs.",
+    "Endless · Stage {stage}": "Bezgalīgs · Līmenis {stage}",
+    "Stage {stage} of {max}": "Līmenis {stage} no {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Nākamais līmenis pēc {left} kārtām: negadījumi +{chance} % biežāki, patēriņš +{consume} %.",
+    "Free play · Endless": "Brīva spēle · Bezgalīgs",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Sasniegts augstākais līmenis: negadījumi un patēriņš paliek maksimumā.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Spēlei nav kāršu ierobežojuma. Ik pēc {rounds} kārtām sākas jauns līmenis ar lielākām briesmām.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

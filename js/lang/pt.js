@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Investigação conjunta: {pot} de {goal} semicondutores. Contribuintes: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Investigação conjunta concluída: {names} ganham {n} de satisfação.",
     "You do not have enough semiconductors.": "Não tens semicondutores suficientes.",
+    "Endless": "Sem fim",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Sem fim: jogo livre sem limite de rondas. A cada {rounds} rondas começa um novo nível: os incidentes ficam mais prováveis e mais duros e o consumo sobe. O multijogador mantém o número fixo de rondas.",
+    "Endless · Stage {stage}": "Sem fim · Nível {stage}",
+    "Stage {stage} of {max}": "Nível {stage} de {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Próximo nível em {left} rondas: incidentes +{chance} % mais prováveis, consumo +{consume} %.",
+    "Free play · Endless": "Jogo livre · Sem fim",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Nível máximo atingido: incidentes e consumo ficam no máximo.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "A partida não tem limite de rondas. A cada {rounds} rondas começa um novo nível com perigos mais fortes.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

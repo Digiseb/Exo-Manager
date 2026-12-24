@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Riset bersama: {pot} dari {goal} semikonduktor. Penyumbang: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Riset bersama selesai: {names} mendapat {n} kepuasan.",
     "You do not have enough semiconductors.": "Kamu tidak punya cukup semikonduktor.",
+    "Endless": "Tanpa akhir",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Tanpa akhir: permainan bebas tanpa batas ronde. Setiap {rounds} ronde dimulai tingkat baru: insiden lebih mungkin terjadi dan lebih keras, konsumsi naik. Mode multipemain tetap memakai jumlah ronde yang tetap.",
+    "Endless · Stage {stage}": "Tanpa akhir · Tingkat {stage}",
+    "Stage {stage} of {max}": "Tingkat {stage} dari {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Tingkat berikutnya dalam {left} ronde: insiden +{chance} % lebih mungkin, konsumsi +{consume} %.",
+    "Free play · Endless": "Permainan bebas · Tanpa akhir",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Tingkat tertinggi tercapai: insiden dan konsumsi tetap di maksimum.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Permainan ini tidak punya batas ronde. Setiap {rounds} ronde dimulai tingkat baru dengan bahaya yang lebih kuat.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

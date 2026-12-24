@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "البحث المشترك: {pot} من {goal} أشباه موصلات. المساهمون: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "اكتمل البحث المشترك: {names} يكسبون {n} رضا.",
     "You do not have enough semiconductors.": "ليس لديك ما يكفي من أشباه الموصلات.",
+    "Endless": "بلا نهاية",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "بلا نهاية: لعب حر دون حد للجولات. كل {rounds} جولات تبدأ مرحلة جديدة: تصبح الحوادث أكثر احتمالاً وأشد، ويرتفع الاستهلاك. يحتفظ اللعب الجماعي بعدد جولاته الثابت.",
+    "Endless · Stage {stage}": "بلا نهاية · المرحلة {stage}",
+    "Stage {stage} of {max}": "المرحلة {stage} من {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "المرحلة التالية بعد {left} جولة: الحوادث +{chance} % احتمالاً، الاستهلاك +{consume} %.",
+    "Free play · Endless": "لعب حر · بلا نهاية",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "تم الوصول إلى أعلى مرحلة: تبقى الحوادث والاستهلاك عند الحد الأقصى.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "لا يوجد حد للجولات. كل {rounds} جولات تبدأ مرحلة جديدة بمخاطر أقوى.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

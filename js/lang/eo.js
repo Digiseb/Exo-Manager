@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Komuna esplorado: {pot} el {goal} duonkonduktaĵoj. Kontribuantoj: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Komuna esplorado finita: {names} ricevas {n} da kontenteco.",
     "You do not have enough semiconductors.": "Vi ne havas sufiĉe da duonkonduktaĵoj.",
+    "Endless": "Senfina",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Senfina: libera ludo sen limo de raŭndoj. Ĉiujn {rounds} raŭndojn komenciĝas nova stadio: okazaĵoj iĝas pli verŝajnaj kaj pli akraj, konsumo kreskas. En la retludo restas fiksa nombro de raŭndoj.",
+    "Endless · Stage {stage}": "Senfina · Stadio {stage}",
+    "Stage {stage} of {max}": "Stadio {stage} el {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Sekva stadio post {left} raŭndoj: okazaĵoj +{chance} % pli verŝajnaj, konsumo +{consume} %.",
+    "Free play · Endless": "Libera ludo · Senfina",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Plej alta stadio atingita: okazaĵoj kaj konsumo restas je la maksimumo.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "La ludo havas neniun limon de raŭndoj. Ĉiujn {rounds} raŭndojn komenciĝas nova stadio kun pli fortaj danĝeroj.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

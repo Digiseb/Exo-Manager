@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Cercetare comună: {pot} din {goal} semiconductori. Contribuitori: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Cercetarea comună s-a încheiat: {names} primesc {n} satisfacție.",
     "You do not have enough semiconductors.": "Nu ai suficienți semiconductori.",
+    "Endless": "Fără sfârșit",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Fără sfârșit: joc liber fără limită de runde. La fiecare {rounds} runde începe un nivel nou: incidentele devin mai probabile și mai dure, iar consumul crește. În multiplayer numărul de runde rămâne fix.",
+    "Endless · Stage {stage}": "Fără sfârșit · Nivel {stage}",
+    "Stage {stage} of {max}": "Nivel {stage} din {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Următorul nivel în {left} runde: incidente +{chance} % mai probabile, consum +{consume} %.",
+    "Free play · Endless": "Joc liber · Fără sfârșit",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "S-a atins nivelul maxim: incidentele și consumul rămân la maxim.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Jocul nu are limită de runde. La fiecare {rounds} runde începe un nivel nou cu pericole mai puternice.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

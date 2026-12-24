@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Bendri tyrimai: {pot} iš {goal} puslaidininkių. Dalyviai: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Bendri tyrimai baigti: {names} gauna {n} pasitenkinimo.",
     "You do not have enough semiconductors.": "Tu neturi pakankamai puslaidininkių.",
+    "Endless": "Begalinis",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Begalinis: laisvas žaidimas be raundų limito. Kas {rounds} raundų prasideda naujas lygis: incidentai tampa dažnesni ir sunkesni, vartojimas auga. Daugiažaidėjų režime raundų skaičius nesikeičia.",
+    "Endless · Stage {stage}": "Begalinis · Lygis {stage}",
+    "Stage {stage} of {max}": "Lygis {stage} iš {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Kitas lygis po {left} raundų: incidentai +{chance} % dažnesni, vartojimas +{consume} %.",
+    "Free play · Endless": "Laisvas žaidimas · Begalinis",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Pasiektas aukščiausias lygis: incidentai ir vartojimas lieka maksimuma.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Žaidimas neturi raundų limito. Kas {rounds} raundų prasideda naujas lygis su stipresniais pavojais.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

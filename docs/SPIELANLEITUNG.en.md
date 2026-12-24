@@ -33,7 +33,7 @@ More information:
 
 - **Accounts:** create an account or sign in with user name and code. The code is shown once and works as a password. Keep it safe. Accounts and saves exist only in the browser (localStorage). If you delete the browser data, they are gone. Multiplayer does not need an account.
 - **Campaign:** list of missions with progress. A mission unlocks only after the previous one is won.
-- **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
+- **Game mode:** in free play and multiplayer you choose Fast, Standard or Hard, and in free play also Endless. The mode sets starting resources and consumption, and in multiplayer also the number of rounds; the campaign has fixed values.
 - **Guide on the start page:** the "Read the game guide" button between the language choice and the three play options opens the guide in the selected language without starting a game.
 - **Guide in the game:** the "Guide" button at the top of the header opens the game guide in the selected language without leaving the game. Close it with "Close", `Esc` or a click next to it.
 - **Language:** the start screen shows 44 language buttons; with Arabic and Hebrew the interface runs from right to left. In the game you change the language at the top right. "Back" returns from any subwindow to the start screen.
@@ -84,8 +84,11 @@ The **forecast** and the **balance** on the right show what will happen before t
 | Fast | 8 | ×1.5 (270 O₂, 390 food, 360 water, 120 energy, 90 metal, 12 semiconductors) | ×1.0 |
 | Standard | 16 | ×1.0 (180 O₂, 260 food, 240 water, 80 energy, 60 metal, 8 semiconductors) | ×0.6 |
 | Hard | 24 | ×0.8 (144 O₂, 208 food, 192 water, 64 energy, 48 metal, 6 semiconductors) | ×0.6 |
+| Endless (single player only) | – | ×1.0 (same as Standard) | ×0.6, +6 % per stage |
 
 The starting resource factor also applies to medicine, ore, silicon and ice (Standard: 4 / 2 / 2 / 2). Consumption per person applies to food, water and oxygen and is rounded up; building upkeep and the consumption of habitats stay unchanged. The campaign uses ×1.0.
+
+**Endless mode (free play in single player only):** there is no round limit. Every 8 completed rounds the stage rises, up to stage 11. Per stage, incidents, animal attacks, infections and pandemics become 12 % more likely, consumption per person rises by 6 %, animal attacks become stronger and from stage 3 incidents cost more than one inhabitant (at most 4). The threat panel shows the current stage and the forecast up to the next stage. Multiplayer keeps its fixed number of rounds.
 
 - **O₂ (oxygen):** every inhabitant breathes 1 O₂ per round (times the mode factor), and every habitat needs an extra 1 O₂. If the stock falls to 0, an inhabitant dies.
 - **Food:** adults eat 2, children 1 food per round (times the mode factor). A shortage lowers satisfaction and health.

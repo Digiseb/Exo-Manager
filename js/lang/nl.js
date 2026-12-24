@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Gezamenlijk onderzoek: {pot} van {goal} halfgeleiders. Bijdragers: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Gezamenlijk onderzoek voltooid: {names} krijgen {n} tevredenheid.",
     "You do not have enough semiconductors.": "Je hebt niet genoeg halfgeleiders.",
+    "Endless": "Eindeloos",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Eindeloos: vrij spelen zonder rondenlimiet. Elke {rounds} ronden begint een nieuw niveau: incidenten worden waarschijnlijker en heftiger en het verbruik stijgt. Multiplayer houdt zijn vaste aantal ronden.",
+    "Endless · Stage {stage}": "Eindeloos · Niveau {stage}",
+    "Stage {stage} of {max}": "Niveau {stage} van {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Volgend niveau over {left} ronden: incidenten +{chance} % waarschijnlijker, verbruik +{consume} %.",
+    "Free play · Endless": "Vrij spelen · Eindeloos",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Hoogste niveau bereikt: incidenten en verbruik blijven op het maximum.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Het spel heeft geen rondenlimiet. Elke {rounds} ronden begint een nieuw niveau met zwaardere gevaren.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

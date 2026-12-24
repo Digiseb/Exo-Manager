@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Wok reserch wantaim: {pot} bilong {goal} semikondakta. Ol i givim: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Wok reserch wantaim i pinis: {names} i kisim {n} satisfaction.",
     "You do not have enough semiconductors.": "I no gat inap semikondakta bilong yu.",
+    "Endless": "Ino pinis",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Ino pinis: fri plei i no gat mak bilong raun. Long olgeta {rounds} raun, wanpela nupela levo i kirap: ol samting i kamap i kamap moa na strong moa, na yusim i go antap. Multiplayer i holim namba bilong raun.",
+    "Endless · Stage {stage}": "Ino pinis · Levo {stage}",
+    "Stage {stage} of {max}": "Levo {stage} bilong {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Narapela levo long {left} raun: ol samting +{chance} %, yusim +{consume} %.",
+    "Free play · Endless": "Fri plei · Ino pinis",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Namba levo i winim pinis: ol samting na yusim i stap long namba antap.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Gem i no gat mak bilong raun. Long olgeta {rounds} raun, wanpela nupela levo i kirap wantaim ol strongpela risti.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

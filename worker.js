@@ -12,7 +12,7 @@ import './js/logic.js';
 const L = globalThis.Exo.logic;
 const COLS = L.COLS, ROWS = L.ROWS;
 const MIN_PLAYERS = 2, MAX_PLAYERS = 4;
-function roundsForGameMode(id) { return L.GAME_MODES[L.normalizeGameMode(id)].rounds; }
+function roundsForGameMode(id) { return L.GAME_MODES[L.normalizeMpGameMode(id)].rounds; }
 const COLORS = ['#ffb454', '#5fdcff', '#8de28d', '#ff8fa3'];
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
@@ -216,7 +216,7 @@ function createRoom(body) {
   if (!key) return { ok: false, error: 'playerkey' };
   const planet = L.getPlanet(body.planetId);
   const maxPlayers = Math.max(MIN_PLAYERS, Math.min(MAX_PLAYERS, Math.floor(Number(body.maxPlayers) || MAX_PLAYERS)));
-  const gameMode = L.normalizeGameMode(body.gameMode);
+  const gameMode = L.normalizeMpGameMode(body.gameMode);
   let code = '';
   do { code = randomCode(); } while (db.rooms[code]);
   const player = makePlayer(name, key, 0);

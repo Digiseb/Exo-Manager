@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Gemensam forskning: {pot} av {goal} halvledare. Bidragsgivare: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Gemensam forskning klar: {names} får {n} nöjdhet.",
     "You do not have enough semiconductors.": "Du har inte tillräckligt med halvledare.",
+    "Endless": "Utan slut",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Utan slut: fritt spel utan rundgräns. Varje {rounds} rundor börjar en ny nivå: incidenter blir mer sannolika och hårdare och förbrukningen stiger. Multiplayer behåller sitt fasta antal rundor.",
+    "Endless · Stage {stage}": "Utan slut · Nivå {stage}",
+    "Stage {stage} of {max}": "Nivå {stage} av {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Nästa nivå om {left} rundor: incidenter +{chance} % mer sannolika, förbrukning +{consume} %.",
+    "Free play · Endless": "Fritt spel · Utan slut",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Högsta nivån nådd: incidenter och förbrukning stannar på max.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Spelet har ingen rundgräns. Varje {rounds} rundor börjar en ny nivå med starkare faror.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Riċerka komuni: {pot} minn {goal} semikondutturi. Kontributuri: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Riċerka komuni kompluta: {names} jiksbu {n} sodisfazzjon.",
     "You do not have enough semiconductors.": "M'għandekx semikondutturi biżżejjed.",
+    "Endless": "Mingħajr tmiem",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Mingħajr tmiem: logħob ħieles mingħajr limitu ta' dawriet. Kull {rounds} dawriet jibda livell ġdid: l-inċidenti jsiru aktar probabbli u aktar qawwi, u l-konsum jiżdied. Fil-multipayer in-numru tad-dawriet jibqa' fiss.",
+    "Endless · Stage {stage}": "Mingħajr tmiem · Livell {stage}",
+    "Stage {stage} of {max}": "Livell {stage} minn {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Il-livell li jmiss fi {left} dawriet: inċidenti +{chance} % aktar probabbli, konsum +{consume} %.",
+    "Free play · Endless": "Logħob ħieles · Mingħajr tmiem",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Intlaħaq l-ogħla livell: inċidenti u konsum jibqgħu fil-massimu.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Il-logħba m'għandhiex limitu ta' dawriet. Kull {rounds} dawriet jibda livell ġdid b'perikli aktar qawwija.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Bincike na haɗin gwiwa: {pot} cikin {goal} semiconductors. Masu ba da gudumawa: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "An kammala bincike na haɗin gwiwa: {names} suna samun {n} gamsuwa.",
     "You do not have enough semiconductors.": "Ba ka da isassun semiconductors.",
+    "Endless": "Babu iyaka",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Babu iyaka: wasa kyauta ba iyakar zagaye. Kowane zagaye {rounds}, sabon mataki yana farawa: abubuwan da suka faru suna da yuwuwar fiye da haka kuma suna da tsanani, kuma amfani yana karuwa. Wasa da yawa yana riƙe da adadin zagaye da aka tsayar.",
+    "Endless · Stage {stage}": "Babu iyaka · Mataki {stage}",
+    "Stage {stage} of {max}": "Mataki {stage} cikin {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Mataki na gaba cikin zagaye {left}: abubuwan da suka faru +{chance} %, amfani +{consume} %.",
+    "Free play · Endless": "Wasa kyauta · Babu iyaka",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "An kai mataki mafi girma: abubuwan da suka faru da amfani suna zama a kololuwa.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Wasan bai da iyakar zagaye. Kowane zagaye {rounds}, sabon mataki yana farawa da hatsari masu tsanani.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

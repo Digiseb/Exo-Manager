@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Vakadidike vata: {pot} mai {goal} semikondakita. Era solia: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Sa oti na vakadidike vata: era rawata na {names} e {n} marau.",
     "You do not have enough semiconductors.": "Sega ni inap na semikondakita vei iko.",
+    "Endless": "Sega ni icavata",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Sega ni icavata: qito galala sega ni iyala ni veivakavulici. E vei {rounds} veivakavulici e tekivu e dua na tabana vou: na veika e yaco eratou sa rawarawa cake ka kaukauwa cake, ka na tubu na vakayagataki. Na qito levu e maroroya na ikuri ni veivakavulici.",
+    "Endless · Stage {stage}": "Sega ni icavata · Tabana {stage}",
+    "Stage {stage} of {max}": "Tabana {stage} mai {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Na tabana ka tarava ena {left} veivakavulici: veika e yaco +{chance} %, vakayagataki +{consume} %.",
+    "Free play · Endless": "Qito galala · Sega ni icavata",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Sa yacova na tabana cecere duadua: veika e yaco kei na vakayagataki era na tiko ga ena cecere duadua.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Na qito e sega ni iyala ni veivakavulici. E vei {rounds} veivakavulici e tekivu e dua na tabana vou kei na leqa kaukauwa cake.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

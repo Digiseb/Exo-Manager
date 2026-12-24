@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Совместные исследования: {pot} из {goal} полупроводников. Участники: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Совместные исследования завершены: {names} получают {n} к удовлетворению.",
     "You do not have enough semiconductors.": "У тебя недостаточно полупроводников.",
+    "Endless": "Бесконечно",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Бесконечно: свободная игра без лимита раундов. Каждые {rounds} раундов начинается новый этап: происшествия становятся вероятнее и жёстче, расход растёт. В сетевой игре число раундов остаётся фиксированным.",
+    "Endless · Stage {stage}": "Бесконечно · Этап {stage}",
+    "Stage {stage} of {max}": "Этап {stage} из {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Следующий этап через {left} раундов: происшествия +{chance} % вероятнее, расход +{consume} %.",
+    "Free play · Endless": "Свободная игра · Бесконечно",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Достигнут максимальный этап: происшествия и расход остаются на максимуме.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "В игре нет лимита раундов. Каждые {rounds} раундов начинается новый этап с более сильными опасностями.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Yhteinen tutkimus: {pot} / {goal} puolijohdetta. Osallistujat: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Yhteinen tutkimus valmis: {names} saavat {n} tyytyväisyyttä.",
     "You do not have enough semiconductors.": "Sinulla ei ole tarpeeksi puolijohteita.",
+    "Endless": "Loputon",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Loputon: vapaa peli ilman kierrosrajaa. Joka {rounds} kierroksen jälkeen alkaa uusi taso: tapauksista tulee todennäköisempiä ja kovempia ja kulutus kasvaa. Moninpelissä kierrosmäärä pysyy samana.",
+    "Endless · Stage {stage}": "Loputon · Taso {stage}",
+    "Stage {stage} of {max}": "Taso {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Seuraava taso {left} kierroksen päästä: tapaukset +{chance} % todennäköisempiä, kulutus +{consume} %.",
+    "Free play · Endless": "Vapaa peli · Loputon",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Korkein taso saavutettu: tapaukset ja kulutus pysyvät maksimissa.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Pelissä ei ole kierrosrajaa. Joka {rounds} kierroksen jälkeen alkaa uusi taso, jossa on kovemmat vaarat.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

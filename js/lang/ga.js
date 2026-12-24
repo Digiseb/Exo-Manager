@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Taighde comhroinnte: {pot} as {goal} leathsheoltóirí. Rannpháirtithe: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Tá an taighde comhroinnte críochnaithe: faigheann {names} {n} sástacht.",
     "You do not have enough semiconductors.": "Níl go leor leathsheoltóirí agat.",
+    "Endless": "Gan deireadh",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Gan deireadh: saorchluiche gan teorainn babhtaí. Gach {rounds} babhtaí tosaíonn leibhéal nua: bíonn teagmhais níos dóchúla agus níos déine agus méadaíonn an tomhaltas. Coimeádann an ilimreoir a líon seasta babhtaí.",
+    "Endless · Stage {stage}": "Gan deireadh · Leibhéal {stage}",
+    "Stage {stage} of {max}": "Leibhéal {stage} as {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "An chéad leibhéal eile i {left} babhtaí: teagmhais +{chance} % níos dóchúla, tomhaltas +{consume} %.",
+    "Free play · Endless": "Saorchluiche · Gan deireadh",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Baineadh am leibhéal is airde: fanann teagmhais agus tomhaltas ag an uasmhéid.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Níl aon teorainn babhtaí sa chluiche. Gach {rounds} babhtaí tosaíonn leibhéal nua le contúirtí níos láidre.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

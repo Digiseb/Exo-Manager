@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "साझा शोध: {goal} में से {pot} सेमीकंडक्टर। योगदानकर्ता: {names}।",
     "Shared research complete: {names} gain {n} satisfaction.": "साझा शोध पूरा: {names} को {n} संतुष्टि मिली।",
     "You do not have enough semiconductors.": "आपके पास पर्याप्त सेमीकंडक्टर नहीं हैं।",
+    "Endless": "अंतहीन",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "अंतहीन: बिना राउंड सीमा वाला मुक्त खेल। हर {rounds} राउंड पर नया चरण शुरू होता है: घटनाएं अधिक संभावित और कठिन होती हैं, खपत बढ़ती है। मल्टीप्लेयर में राउंड की संख्या तय रहती है।",
+    "Endless · Stage {stage}": "अंतहीन · चरण {stage}",
+    "Stage {stage} of {max}": "चरण {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "अगला चरण {left} राउंड में: घटनाएं +{chance} % अधिक संभावित, खपत +{consume} %।",
+    "Free play · Endless": "मुक्त खेल · अंतहीन",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "अधिकतम चरण पूरा: घटनाएं और खपत अपने उच्चतम स्तर पर रहते हैं।",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "इस खेल में कोई राउंड सीमा नहीं है। हर {rounds} राउंड पर अधिक कठिन खतरों वाला नया चरण शुरू होता है।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

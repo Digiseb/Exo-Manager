@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Spoločný výskum: {pot} z {goal} polovodičov. Prispievatelia: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Spoločný výskum dokončený: {names} získajú {n} spokojnosti.",
     "You do not have enough semiconductors.": "Nemáš dosť polovodičov.",
+    "Endless": "Nekonečno",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Nekonečno: voľná hra bez limitu kôl. Každých {rounds} kôl začína nová úroveň: udalosti sú pravdepodobnejšie a tvrdšie a spotreba rastie. V multiplayery zostáva počet kôl pevný.",
+    "Endless · Stage {stage}": "Nekonečno · Úroveň {stage}",
+    "Stage {stage} of {max}": "Úroveň {stage} z {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Ďalšia úroveň o {left} kôl: udalosti +{chance} % pravdepodobnejšie, spotreba +{consume} %.",
+    "Free play · Endless": "Voľná hra · Nekonečno",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Dosiahnutá najvyššia úroveň: udalosti a spotreba zostávajú na maxime.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Hra nemá limit kôl. Každých {rounds} kôl začína nová úroveň s tvrdšími nebezpečenstvami.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

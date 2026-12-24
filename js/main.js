@@ -711,16 +711,20 @@
     fast: 'Fast: many starting resources, high consumption, short game with {rounds} rounds in multiplayer.',
     standard: 'Standard: medium starting resources, lower consumption, {rounds} rounds in multiplayer.',
     hard: 'Hard: few starting resources, low consumption, long tough game with {rounds} rounds in multiplayer.',
+    endless: 'Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.',
   };
   function modeInfo(id) { return L.GAME_MODES[L.normalizeGameMode(id)]; }
   function modeLabel(id) { return tr(modeInfo(id).name); }
-  function modeDescription(id) { const m = modeInfo(id); return tr(MODE_DESCRIPTIONS[m.id], { rounds: m.rounds }); }
-  function fillModeSelect(select, value) {
+  function modeDescription(id) { const m = modeInfo(id); return tr(MODE_DESCRIPTIONS[m.id], { rounds: m.rounds || L.ENDLESS.stageRounds }); }
+  // Im Multiplayer fehlt „Endlos“: Dort gibt es immer eine feste Rundenzahl.
+  function fillModeSelect(select, value, mp) {
     if (!select) return;
-    select.innerHTML = L.GAME_MODE_ORDER.map(function (id) {
+    const order = L.GAME_MODE_ORDER.filter(function (id) { return !mp || !modeInfo(id).endless; });
+    select.innerHTML = order.map(function (id) {
       return '<option value="' + id + '">' + escapeHtml(modeLabel(id)) + '</option>';
     }).join('');
-    select.value = L.normalizeGameMode(value);
+    const wanted = mp ? L.normalizeMpGameMode(value) : L.normalizeGameMode(value);
+    select.value = wanted;
   }
   function updateModeNotes() {
     const startNote = $('start-mode-note');
@@ -731,8 +735,8 @@
   function renderModeSelects() {
     const startVal = el.startMode ? el.startMode.value : (profile.gameMode || 'standard');
     const mpVal = el.mpMode ? el.mpMode.value : 'standard';
-    fillModeSelect(el.startMode, startVal);
-    fillModeSelect(el.mpMode, mpVal);
+    fillModeSelect(el.startMode, startVal, false);
+    fillModeSelect(el.mpMode, mpVal, true);
     updateModeNotes();
   }
 
@@ -1836,7 +1840,7 @@
     if (!name) { setMpError('mp-error', mpErrorText('name'), el.mpName); return; }
     const planetId = el.mpPlanet.value;
     const maxPlayers = Number(el.mpMax.value) || 4;
-    const gameMode = L.normalizeGameMode(el.mpMode ? el.mpMode.value : 'standard');
+    const gameMode = L.normalizeMpGameMode(el.mpMode ? el.mpMode.value : 'standard');
     MP.createRoom(name, planetId, maxPlayers, gameMode).then(function (res) {
       if (!res.ok) { setMpError('mp-error', mpErrorText(res.error)); return; }
       mpNewSession(res.code, res.token, res.view);
@@ -2259,7 +2263,7 @@
     setRes('water', 'chip-water', 'res-water', 'sub-water', r.water, perRound(f.water.net), f.water.net < 0 ? 'neg' : f.water.net > 0 ? 'pos' : '', f.water.shortagePeople ? 'danger' : f.water.net < 0 ? 'warn' : '');
     setRes('energy', 'chip-energy', 'res-energy', 'sub-energy', r.energy, perRound(f.energy.net), f.energy.net < 0 ? 'neg' : 'pos', f.powerShortage ? 'danger' : f.energy.net < 0 ? 'warn' : '');
     setRes('population', 'chip-population', 'res-population', 'sub-population', pop.total, tr('{adults} adults · {children} children', { adults: pop.adults, children: pop.children }), '', pop.total >= level.target ? 'good' : '');
-    setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
+    setRes('round', 'chip-round', 'res-round', 'sub-round', state.round, L.isEndless(state) ? tr('Endless · Stage {stage}', { stage: L.endlessStage(state) }) : tr('{mode} · Goal {target}', { mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target }), '', '');
 
     // Lager (inklusive Medikamente)
     ['ore', 'silicon', 'ice', 'metal', 'chips', 'medicine', 'wastewater', 'waste', 'research'].forEach(function (key) {
@@ -2286,9 +2290,9 @@
 
     // Mission
     el.levelTabs.innerHTML = levelTabHtml();
-    $('mission-eyebrow').textContent = state.mode === 'sandbox' ? tr('Free play · Sandbox') : tr('Mission {n} · {subtitle}', { n: level.index + 1, subtitle: tr(level.subtitle) });
+    $('mission-eyebrow').textContent = L.isEndless(state) ? tr('Free play · Endless') : (state.mode === 'sandbox' ? tr('Free play · Sandbox') : tr('Mission {n} · {subtitle}', { n: level.index + 1, subtitle: tr(level.subtitle) }));
     $('mission-name').textContent = tr(level.name);
-    $('mission-intro').textContent = tr(level.intro);
+    $('mission-intro').textContent = L.isEndless(state) ? tr('The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.', { rounds: L.ENDLESS.stageRounds }) : tr(level.intro);
     const planetNow = L.getPlanet(state.planetId);
     $('board-sub').textContent = tr('{cols} × {rows} tiles · {atmosphere}', { cols: L.COLS, rows: L.ROWS, atmosphere: tr(state.atmosphereText || planetNow.atmosphereText) });
     $('goal-current').textContent = pop.total;
@@ -2432,6 +2436,17 @@
     // Gefahrenlage
     function pct(p) { return Math.round(Math.max(0, Math.min(1, p)) * 100) + ' %'; }
     const threats = [];
+    // Endlos-Modus: aktuelle Stufe und Prognose bis zur nächsten Stufe.
+    if (ev.endless) {
+      const e = ev.endless;
+      const eLabel = e.roundsToNext > 0
+        ? tr('Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.', { left: e.roundsToNext, chance: Math.round((e.chanceMult - 1) * 100), consume: Math.round((e.consumeMult - 1) * 100) })
+        : tr('Highest stage reached: incidents and consumption stay at the maximum.');
+      threats.push('<div class="threat-row ' + (e.stage > 1 ? 'warn' : 'safe') + '">' +
+        '<span class="threat-ico"><svg class="icon" viewBox="0 0 24 24"><use href="#i-round"/></svg></span>' +
+        '<span class="threat-main"><b>' + escapeHtml(tr('Stage {stage} of {max}', { stage: e.stage, max: e.max })) + '</b><small>' + escapeHtml(eLabel) + '</small></span>' +
+        '<span class="threat-pill">' + escapeHtml(tr('Endless')) + '</span></div>');
+    }
     const b = ev.beasts;
     const bDanger = b.animals && (b.chance >= 0.35 || (ev.scripted === 'beasts') || (!b.safe && b.chance >= 0.15));
     let bLabel;
@@ -2538,7 +2553,7 @@
     }
 
     // Runden-Unterzeile
-    $('round-sub').textContent = tr('Round {round} · {mode} · Goal: {target} inhabitants', { round: state.round, mode: state.mode === 'sandbox' ? tr('Sandbox') : tr('Mission {n}', { n: level.index + 1 }), target: level.target });
+    $('round-sub').textContent = tr('Round {round} · {mode} · Goal: {target} inhabitants', { round: state.round, mode: state.mode === 'sandbox' ? (L.isEndless(state) ? tr('Endless') : tr('Sandbox')) : tr('Mission {n}', { n: level.index + 1 }), target: level.target });
     if (mp && mp.inGame) updateMpChrome();
     renderBuildingInfo();
     updateReadout();

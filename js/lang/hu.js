@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Közös kutatás: {pot} / {goal} félvezető. Hozzájárulók: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Közös kutatás kész: {names} {n} elégedettséget kap.",
     "You do not have enough semiconductors.": "Nincs elég félvezetőd.",
+    "Endless": "Végtelen",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Végtelen: szabad játék körlimit nélkül. Minden {rounds} kör után új szint kezdődik: az események valószínűbbek és keményebbek lesznek, a fogyasztás nő. A többjátékos módban a körök száma változatlan marad.",
+    "Endless · Stage {stage}": "Végtelen · Szint {stage}",
+    "Stage {stage} of {max}": "Szint {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Következő szint {left} kör múlva: események +{chance} % valószínűbbek, fogyasztás +{consume} %.",
+    "Free play · Endless": "Szabad játék · Végtelen",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Elérted a legmagasabb szintet: az események és a fogyasztás a maximumon marad.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "A játéknak nincs körlimite. Minden {rounds} kör után új szint kezdődik erősebb veszélyekkel.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "የጋራ ምርምር፦ ከ{goal} ሴሚኮንዳክተሮች {pot}። አስተዋጽኦ አድራጊዎች፦ {names}።",
     "Shared research complete: {names} gain {n} satisfaction.": "የጋራ ምርምር ተጠናቅቋል፦ {names} {n} እርካታ ያገኛሉ።",
     "You do not have enough semiconductors.": "በቂ ሴሚኮንዳክተሮች የሉህም።",
+    "Endless": "ያለ መጨረሻ",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "ያለ መጨረሻ፦ የዙር ገደብ የሌለው ነጻ ጨዋታ። በየ{rounds} ዙር አዲስ ደረጃ ይጀምራል፦ ክስተቶች ይበልጥ ይቻላሉ እና ይከብዳሉ፣ ፍጆታም ይጨምራል። በብዙ ተጫዋች የዙሮች ብዛት ቋሚ ነው።",
+    "Endless · Stage {stage}": "ያለ መጨረሻ · ደረጃ {stage}",
+    "Stage {stage} of {max}": "ደረጃ {stage} ከ{max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "ቀጣይ ደረጃ በ{left} ዙር፦ ክስተቶች +{chance} %፣ ፍጆታ +{consume} %።",
+    "Free play · Endless": "ነጻ ጨዋታ · ያለ መጨረሻ",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "ከፍተኛው ደረጃ ደርሷል፦ ክስተቶችና ፍጆታ በከፍተኛው ይቆያሉ።",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "ጨዋታው የዙር ገደብ የለውም። በየ{rounds} ዙር አዲስ ደረጃ በጠንካራ አደጋዎች ይጀምራል።",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

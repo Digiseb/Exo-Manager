@@ -40,12 +40,46 @@
     fast: Object.freeze({ id: 'fast', name: 'Fast', rounds: 8, startMult: 1.5, consumptionMult: 1.0 }),
     standard: Object.freeze({ id: 'standard', name: 'Standard', rounds: 16, startMult: 1, consumptionMult: 0.6 }),
     hard: Object.freeze({ id: 'hard', name: 'Hard', rounds: 24, startMult: 0.8, consumptionMult: 0.6 }),
+    endless: Object.freeze({ id: 'endless', name: 'Endless', rounds: 0, startMult: 1, consumptionMult: 0.6, endless: true }),
   });
-  const GAME_MODE_ORDER = Object.freeze(['fast', 'standard', 'hard']);
+  const GAME_MODE_ORDER = Object.freeze(['fast', 'standard', 'hard', 'endless']);
+  // Endlos-Modus (nur Einzelspieler): Alle 8 abgeschlossenen Runden steigt die Stufe
+  // (höchstens Stufe 11). Jede Stufe macht Zwischenfälle und Krankheiten wahrscheinlicher
+  // und härter und erhöht den Verbrauch. Der Multiplayer behält seine feste Rundenzahl.
+  const ENDLESS = Object.freeze({ stageRounds: 8, maxStage: 11, chanceStep: 0.12, consumeStep: 0.06, extraDeathStep: 2, maxExtraDeaths: 3 });
   // Startvorräte im freien Spiel und im Multiplayer (Basis für den Modus Standard).
   const SANDBOX_START = Object.freeze({ oxygen: 180, food: 260, water: 240, energy: 80, medicine: 4, ore: 2, silicon: 2, ice: 2, metal: 60, chips: 8, wastewater: 0 });
   function normalizeGameMode(id) {
     return Object.prototype.hasOwnProperty.call(GAME_MODES, id) ? id : 'standard';
+  }
+  // Im Multiplayer gilt immer eine feste Rundenzahl; „Endlos“ gilt nur im Einzelspieler.
+  function normalizeMpGameMode(id) {
+    const id2 = normalizeGameMode(id);
+    return GAME_MODES[id2].endless ? 'standard' : id2;
+  }
+  function isEndless(state) {
+    if (!state || state.mode !== 'sandbox') return false;
+    return Boolean(GAME_MODES[normalizeGameMode(state.gameMode)].endless);
+  }
+  function endlessStage(state) {
+    if (!isEndless(state)) return 1;
+    const done = Math.max(0, Math.floor(state.roundsCompleted || 0));
+    return Math.min(ENDLESS.maxStage, Math.floor(done / ENDLESS.stageRounds) + 1);
+  }
+  // Stufe, Fortschritt bis zur nächsten Stufe und die Faktoren der Stufe. Null, wenn
+  // das Spiel nicht im Endlos-Modus läuft.
+  function endlessInfo(state) {
+    if (!isEndless(state)) return null;
+    const stage = endlessStage(state);
+    const steps = stage - 1;
+    const done = Math.max(0, Math.floor(state.roundsCompleted || 0));
+    const roundsToNext = stage >= ENDLESS.maxStage ? 0 : (Math.floor(done / ENDLESS.stageRounds) + 1) * ENDLESS.stageRounds - done;
+    return {
+      stage: stage, max: ENDLESS.maxStage, roundsToNext: roundsToNext,
+      chanceMult: 1 + steps * ENDLESS.chanceStep,
+      consumeMult: 1 + steps * ENDLESS.consumeStep,
+      extraDeaths: Math.min(ENDLESS.maxExtraDeaths, Math.floor(steps / ENDLESS.extraDeathStep)),
+    };
   }
   function sandboxStart(modeId) {
     const mode = GAME_MODES[normalizeGameMode(modeId)];
@@ -1433,7 +1467,8 @@
     // Verbrauch je Person: nur im freien Spiel und im Multiplayer über den Modus
     // geregelt; die Kampagne bleibt bei ihren festen Werten.
     const modeDef = state.mode === 'sandbox' ? GAME_MODES[normalizeGameMode(state.gameMode)] : null;
-    const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) - 1e-9));
+    const endless = endlessInfo(state);
+    const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) * (endless ? endless.consumeMult : 1) - 1e-9));
 
     // Nur angeschlossene Gebäude arbeiten. "on" zählt die betriebsbereiten Anlagen je Typ.
     const on = {};
@@ -1754,19 +1789,23 @@
     const animals = animalsOn(state);
     // Freies Spiel und Multiplayer laufen ohne Missionsstufe: Ereignisse bleiben mild.
     const tier = level.sandbox ? 0 : level.index;
-    const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) - (safety ? focus.beastReduction : 0));
+    // Endlos-Modus: Ab Stufe 2 steigen Ereignischance, Angriffsstärke, Verbrauch und
+    // die Zahl der Todesfälle bei Zwischenfällen.
+    const end = endlessInfo(state);
+    const danger = end ? end.chanceMult : 1;
+    const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) + (end ? end.stage - 1 : 0) - (safety ? focus.beastReduction : 0));
     const enclosed = Boolean(flow.fence && flow.fence.enclosed);
     const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 25) - (safety ? focus.medicineReduction : 0));
     const available = state.resources.medicine + flow.medicine.produced;
-    const beastsChance = (!animals || level.tutorial) ? 0 : clamp(level.beastsChance + Math.min(0.1, popTotal * 0.003), 0, 0.6);
+    const beastsChance = (!animals || level.tutorial) ? 0 : clamp((level.beastsChance + Math.min(0.1, popTotal * 0.003)) * danger, 0, 0.6);
     // Überbelegung bedeutet schlechte Hygiene und erhöht die Ansteckungsgefahr deutlich.
     const wasteHygieneRisk = Math.min(0.15, (flow.waste ? flow.waste.hygienePenalty : 0) * 0.004);
     const hygieneRisk = Math.min(0.35, flow.housing.overcrowdRatio * 0.7) + (flow.housing.overcrowded ? 0.05 : 0) + wasteHygieneRisk;
     const wasteRisk = Math.min(0.25, Math.max(0, flow.wastewater.after - WASTE_NOTICE) / 500);
-    const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
+    const infectionChance = level.tutorial ? 0 : clamp(level.infectionChance * danger + wasteRisk + hygieneRisk + (flow.water.shortagePeople ? 0.1 : 0) + (flow.counts.clinic === 0 ? 0.02 : 0), 0, 0.8);
     // Zwischenfälle: kleine Katastrophen (Unfall, Mord, tödliches Spiel, Explosion,
     // Sauerstoffleck). Die Politik Sicherheit senkt das Risiko.
-    const incidentChance = level.tutorial ? 0 : clamp((level.incidentChance || 0) + Math.min(0.05, popTotal * 0.001), 0, 0.3) * (safety ? 0.6 : 1);
+    const incidentChance = level.tutorial ? 0 : clamp(((level.incidentChance || 0) + Math.min(0.05, popTotal * 0.001)) * danger, 0, 0.45) * (safety ? 0.6 : 1);
     // Pandemie: bricht ohne Impfstoff aus und dauert mehrere Runden. Überbelegung und
     // schlechte Hygiene erhöhen das Risiko. Die Politik Quarantäne senkt Todesfälle
     // und verkürzt den Ausbruch, kostet aber massiv Produktivität.
@@ -1774,7 +1813,7 @@
     // Glücksfälle: positives Gegenstück zu den Zwischenfällen. Kein Glücksfall im
     // Tutorial, in Runden mit festem Ereignis oder während einer Pandemie.
     const fortuneChance = level.tutorial ? 0 : (scripted || pandemicActive ? 0 : (level.fortuneChance || 0));
-    const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.5);
+    const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) * danger + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.6);
     const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus) : 0;
     return {
       scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
@@ -1788,6 +1827,7 @@
         roundsLeft: pandemicActive ? state.pandemic.roundsLeft : 0, deaths: pandemicDeaths,
         quarantined: Boolean(focus.pandemicMult), safe: pandemicActive ? pandemicDeaths === 0 : false,
       },
+      endless: end,
       wastewaterHigh: flow.wastewater.after > WASTE_NOTICE,
       wasteRisk,
     };
@@ -1982,6 +2022,8 @@
     } else if (eventType === 'incident') {
       // Zwischenfälle: kleine Geschichten aus der Kolonie. Manche enden tödlich.
       // Ein zweiter Kometeneinschlag während des Staubs wird zum Unfall.
+      // Im Endlos-Modus kosten Zwischenfälle ab höheren Stufen mehr als einen Bewohner.
+      const incidentHurt = 1 + (info.endless ? info.endless.extraDeaths : 0);
       let kinds = INCIDENT_ORDER;
       if (dustWasActive) kinds = INCIDENT_ORDER.filter(function (k) { return k !== 'comet'; });
       const pick = kinds[Math.floor(nextRandom(state) * kinds.length) % kinds.length];
@@ -1991,7 +2033,7 @@
           event = { type: 'incident', kind: 'murder', outcome: 'caught', title: 'Murderer caught', deaths: 0 };
           satisfactionDelta -= 2;
         } else {
-          const deaths = killFromPop(pop, 1);
+          const deaths = killFromPop(pop, incidentHurt);
           event = { type: 'incident', kind: 'murder', outcome: 'killed', title: 'Murder in the colony', deaths };
           satisfactionDelta -= 10; healthDelta -= 2;
         }
@@ -2003,11 +2045,11 @@
         if (targets.length) {
           const victim = targets[Math.floor(nextRandom(state) * targets.length) % targets.length];
           victim.condition = 0; victim.neglect = 0;
-          const deaths = killFromPop(pop, 1);
+          const deaths = killFromPop(pop, incidentHurt);
           event = { type: 'incident', kind: 'explosion', outcome: 'blown', title: 'Explosion', deaths, building: { id: victim.id, type: victim.type } };
           satisfactionDelta -= 7;
         } else {
-          const deaths = killFromPop(pop, 1);
+          const deaths = killFromPop(pop, incidentHurt);
           event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
           satisfactionDelta -= 5;
         }
@@ -2047,15 +2089,15 @@
         }
         let ruinedCount = 0;
         for (let i = 0; i < damaged.length; i += 1) if (damaged[i].ruined) ruinedCount += 1;
-        const deaths = killFromPop(pop, 1);
+        const deaths = killFromPop(pop, incidentHurt);
         satisfactionDelta -= 8; healthDelta -= 3;
         event = { type: 'incident', kind: 'quake', outcome: 'quake', title: 'Earthquake', deaths, damaged, ruined: ruinedCount };
       } else if (pick === 'game') {
-        const deaths = killFromPop(pop, 1);
+        const deaths = killFromPop(pop, incidentHurt);
         event = { type: 'incident', kind: 'game', outcome: 'deadly', title: 'Dangerous game', deaths };
         satisfactionDelta -= 6; healthDelta -= 3;
       } else {
-        const deaths = killFromPop(pop, 1);
+        const deaths = killFromPop(pop, incidentHurt);
         event = { type: 'incident', kind: 'accident', outcome: 'killed', title: 'Workplace accident', deaths };
         satisfactionDelta -= 5;
       }
@@ -2847,7 +2889,7 @@
 
   return {
     COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
-    GAME_MODES, GAME_MODE_ORDER, SANDBOX_START, normalizeGameMode, sandboxStart,
+    GAME_MODES, GAME_MODE_ORDER, ENDLESS, SANDBOX_START, normalizeGameMode, normalizeMpGameMode, isEndless, endlessStage, endlessInfo, sandboxStart,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,

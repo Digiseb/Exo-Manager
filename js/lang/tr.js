@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Ortak araştırma: {goal} yarı iletkenden {pot}. Katkıda bulunanlar: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Ortak araştırma tamamlandı: {names} {n} memnuniyet kazanır.",
     "You do not have enough semiconductors.": "Yeterli yarı iletkenin yok.",
+    "Endless": "Sonsuz",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Sonsuz: tur sınırı olmayan serbest oyun. Her {rounds} turda yeni bir aşama başlar: olaylar daha olası ve daha ağır olur, tüketim artar. Çok oyunculu modda tur sayısı sabit kalır.",
+    "Endless · Stage {stage}": "Sonsuz · Aşama {stage}",
+    "Stage {stage} of {max}": "Aşama {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Sonraki aşama {left} tur sonra: olaylar +{chance} % daha olası, tüketim +{consume} %.",
+    "Free play · Endless": "Serbest oyun · Sonsuz",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "En yüksek aşamaya ulaşıldı: olaylar ve tüketim en yüksek seviyede kalır.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Bu oyunda tur sınırı yok. Her {rounds} turda daha güçlü tehlikelerle yeni bir aşama başlar.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

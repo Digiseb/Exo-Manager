@@ -35,7 +35,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 3 | Spielstand-Sicherung: Export und Import als JSON | Erledigt | klein |
 | 4 | PWA: Offline-Modus und Installation | Erledigt | mittel |
 | 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Erledigt | groß |
-| 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Offen | mittel |
+| 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Erledigt | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Offen | groß |
 | 8 | Modding über JSON-Dateien | Offen | groß |
 | 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
@@ -172,7 +172,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   Gegenangebot Beta → Alpha, Gamma kann nicht kontern, Alpha nimmt an, beide
   +3. Nicht geprüft: Klickstrecke im Browser mit zwei echten Spielern.
 
-### 6. Freies Spiel mit steigender Schwierigkeit (Endlos) – Offen
+### 6. Freies Spiel mit steigender Schwierigkeit (Endlos) – Erledigt (2026-12-24)
 
 - **Ziel:** Langzeitmotivation. Das freie Spiel im Einzelspieler läuft schon
   ohne Rundenlimit; neu ist, dass die Gefahren mit der Zeit härter werden.
@@ -184,6 +184,29 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   `styles.css`, `js/lang/*.js`, Anleitungen, `README.md`, `CHANGELOG.md`.
 - **Prüfung:** Logik-Test über viele Runden (Schwierigkeit steigt, Spiel
   bleibt spielbar), Build und Check.
+- **Stand:** Umgesetzt. Neuer Modus `endless` in `GAME_MODES` (nur freies Spiel
+  im Einzelspieler; Multiplayer bildet ihn über `normalizeMpGameMode` auf
+  Standard ab, feste Rundenzahl bleibt). In `js/logic.js` steigt die Stufe
+  alle 8 abgeschlossenen Runden (höchstens Stufe 11): Chance auf
+  Zwischenfälle, Tiere, Infektionen und Pandemien ×(1 + 0,12 je Stufe),
+  Verbrauch ×(1 + 0,06 je Stufe), Tierangriffe +1 Stärke je Stufe,
+  Zwischenfälle ab Stufe 3 mit mehr Todesfällen (höchstens 4 je Fall).
+  Oberfläche: „Endlos“ in der Modusauswahl (nicht im Multiplayer), Anzeige
+  „Endlos · Stufe {stage}“ in der Rundenanzeige, neue Zeile in der
+  Gefahrenleiste mit Stufe und Prognose bis zur nächsten Stufe, Hinweis im
+  Missionsfeld. 8 neue Texte in 44 Sprachen, README, CHANGELOG und Anleitung
+  (DE/EN) ergänzt.
+- **Geprüft:** Build und Check ohne Fehler (883 Schlüssel, 44 Sprachen).
+  Node-Test `endless-test.js` bestanden: Endlos über 72 Runden ohne Gebäude
+  (Ressourcen aufgefrischt, Politik Sicherheit) → Stufe 1 bis 9, Stufe
+  wechselt genau alle 8 Runden, Chancen- und Verbrauchsfaktor steigen
+  monoton (Stufe 8: ×1,84 / ×1,42, Stufe 11: ×2,2 / ×1,6), ab Stufe 8 drei
+  Zusatztote je Zwischenfall, Deckel bei Stufe 11; Standard, Schnell und
+  Schwer über 60 Runden ohne Stufe und mit unveränderten Werten; Kampagne
+  ohne Endlos-Daten; Multiplayer-Fallback geprüft (Raum mit „endless“ wird
+  Standard mit 16 Runden, „hard“ bleibt 24). Server-Test `mp-mode-test.js`
+  bestanden. Nicht geprüft: Klickstrecke im Browser (Modusauswahl, Anzeige
+  der Stufe live) und echtes Langzeitspiel mit Gebäuden.
 
 ### 7. Forschungsbaum mit gezielten Upgrades – Offen
 

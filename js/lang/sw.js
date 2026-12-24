@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Utafiti wa pamoja: {pot} kati ya {goal} semiconductors. Wachangiaji: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Utafiti wa pamoja umekamilika: {names} wanapata {n} ya kuridhika.",
     "You do not have enough semiconductors.": "Huna semiconductors za kutosha.",
+    "Endless": "Milele",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Milele: mchezo huru bila kikomo cha raundi. Kila raundi {rounds}, hatua mpya huanza: matukio yanakuwa na uwezekano mkubwa na magumu zaidi, na matumizi yanaongezeka. Mchezo wa wengi hubaki na idadi maalum ya raundi.",
+    "Endless · Stage {stage}": "Milele · Hatua {stage}",
+    "Stage {stage} of {max}": "Hatua {stage} kati ya {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Hatua inayofuata baada ya raundi {left}: matukio +{chance} % zaidi, matumizi +{consume} %.",
+    "Free play · Endless": "Mchezo huru · Milele",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Umefikia hatua ya juu: matukio na matumizi yanabaki kwenye kiwango cha juu.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Mchezo hauna kikomo cha raundi. Kila raundi {rounds}, hatua mpya huanza na hatari kali zaidi.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

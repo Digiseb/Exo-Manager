@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Спільні дослідження: {pot} з {goal} напівпровідників. Учасники: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Спільні дослідження завершено: {names} отримують {n} задоволення.",
     "You do not have enough semiconductors.": "У тебе недостатньо напівпровідників.",
+    "Endless": "Нескінченно",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Нескінченно: вільна гра без обмеження раундів. Кожні {rounds} раундів починається новий етап: пригоди стають імовірнішими й жорсткішими, витрати зростають. У мережевій грі кількість раундів фіксована.",
+    "Endless · Stage {stage}": "Нескінченно · Етап {stage}",
+    "Stage {stage} of {max}": "Етап {stage} з {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Наступний етап через {left} раундів: пригоди +{chance} % імовірніші, витрати +{consume} %.",
+    "Free play · Endless": "Вільна гра · Нескінченно",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Досягнуто останній етап: пригоди й витрати лишаються на максимумі.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Гра не має обмеження раундів. Кожні {rounds} раундів починається новий етап із сильнішими небезпеками.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

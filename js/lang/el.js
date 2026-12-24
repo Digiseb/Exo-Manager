@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Κοινή έρευνα: {pot} από {goal} ημιαγωγοί. Συνεισφέροντες: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Η κοινή έρευνα ολοκληρώθηκε: {names} κερδίζουν {n} ικανοποίηση.",
     "You do not have enough semiconductors.": "Δεν έχεις αρκετούς ημιαγωγούς.",
+    "Endless": "Άπειρο",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Άπειρο: ελεύθερο παιχνίδι χωρίς όριο γύρων. Κάθε {rounds} γύρους ξεκινά νέο επίπεδο: τα συμβάντα γίνονται πιθανότερα και σκληρότερα και η κατανάλωση αυξάνεται. Στο πολλών παικτών ο αριθμός γύρων μένει σταθερός.",
+    "Endless · Stage {stage}": "Άπειρο · Επίπεδο {stage}",
+    "Stage {stage} of {max}": "Επίπεδο {stage} από {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Επόμενο επίπεδο σε {left} γύρους: συμβάντα +{chance} % πιθανότερα, κατανάλωση +{consume} %.",
+    "Free play · Endless": "Ελεύθερο παιχνίδι · Άπειρο",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Έφτασες στο ανώτερο επίπεδο: συμβάντα και κατανάλωση μένουν στο μέγιστο.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Το παιχνίδι δεν έχει όριο γύρων. Κάθε {rounds} γύρους ξεκινά νέο επίπεδο με ισχυρότερους κινδύνους.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

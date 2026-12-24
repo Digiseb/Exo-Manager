@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Investigatio communis: {pot} ex {goal} semiconductoribus. Contributores: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Investigatio communis completa: {names} {n} satisfactionem accipiunt.",
     "You do not have enough semiconductors.": "Non satis semiconductores habes.",
+    "Endless": "Infinitum",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Infinitum: ludus liber sine limite gyrorum. Post {rounds} gyros novus gradus incipit: eventa crebriora et duriora fiunt, sumptus crescit. In ludo plurium certus gyrorum numerus manet.",
+    "Endless · Stage {stage}": "Infinitum · Gradus {stage}",
+    "Stage {stage} of {max}": "Gradus {stage} ex {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Proximus gradus post {left} gyros: eventa +{chance} % crebriora, sumptus +{consume} %.",
+    "Free play · Endless": "Ludus liber · Infinitum",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Summus gradus attactus: eventa et sumptus in maximo manent.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Ludus nullum gyrorum limitem habet. Post {rounds} gyros novus gradus cum periculis fortioribus incipit.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "מחקר משותף: {pot} מתוך {goal} מוליכים למחצה. תורמים: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "המחקר המשותף הושלם: {names} מקבלים {n} שביעות רצון.",
     "You do not have enough semiconductors.": "אין לך מספיק מוליכים למחצה.",
+    "Endless": "אין סוף",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "אין סוף: משחק חופשי בלי הגבלת סיבובים. כל {rounds} סיבובים מתחיל שלב חדש: התקלות נעשות סבירות יותר וקשות יותר, והצריכה עולה. במולטיפלייר נשאר מספר הסיבובים הקבוע.",
+    "Endless · Stage {stage}": "אין סוף · שלב {stage}",
+    "Stage {stage} of {max}": "שלב {stage} מתוך {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "השלב הבא בעוד {left} סיבובים: תקלות +{chance} % סבירות יותר, צריכה +{consume} %.",
+    "Free play · Endless": "משחק חופשי · אין סוף",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "הגעת לשלב הגבוה ביותר: התקלות והצריכה נשארות במקסימום.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "למשחק אין הגבלת סיבובים. כל {rounds} סיבובים מתחיל שלב חדש עם סכנות חזקות יותר.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

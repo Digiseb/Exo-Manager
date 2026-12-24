@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Su'esu'ega fa'atasi: {pot} mai {goal} semiconductor. Tagata sao: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Ua mae'a le su'esu'ega fa'atasi: e maua e {names} le {n} fa'amalieina.",
     "You do not have enough semiconductors.": "E le lava au semiconductor.",
+    "Endless": "E leai se gataaga",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "E leai se gataaga: ta'aloga saoloto e leai se fa'atapula'aina o ta'amilosaga. I ta'amilosaga ta'i {rounds}, e amata se tulaga fou: ua sili atu ona faigofie ma mamafa me tutupu mea, ma ua siitia le fa'aaogaina. I le ta'aloga to'atele e tumau le aofa'i o ta'amilosaga.",
+    "Endless · Stage {stage}": "E leai se gataaga · Tulaga {stage}",
+    "Stage {stage} of {max}": "Tulaga {stage} mai {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "O le isi tulaga i totonu o ta'amilosaga e {left}: mea tutupu +{chance} %, fa'aaogaina +{consume} %.",
+    "Free play · Endless": "Ta'aloga saoloto · E leai se gataaga",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Ua ausia le tulaga aupito maualuga: mea tutupu ma le fa'aaogaina e tumau i le maualuga.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "E leai se fa'atapula'aina o ta'amilosaga. I ta'amilosaga ta'i {rounds}, e amata se tulaga fou ma fa'alavelave mamafa atu.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

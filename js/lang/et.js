@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Ühine teadustöö: {pot} / {goal} pooljuhti. Panustajad: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Ühine teadustöö valmis: {names} saavad {n} rahulolu.",
     "You do not have enough semiconductors.": "Sul pole piisavalt pooljuhte.",
+    "Endless": "Lõputu",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Lõputu: vaba mäng ilma voorude piirita. Iga {rounds} vooru järel algab uus tase: juhtumid muutuvad tõenäolisemaks ja raskemaks ning tarbimine kasvab. Mitmikmängus jääb voorude arv samaks.",
+    "Endless · Stage {stage}": "Lõputu · Tase {stage}",
+    "Stage {stage} of {max}": "Tase {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Järgmine tase {left} vooru pärast: juhtumid +{chance} % tõenäolisemad, tarbimine +{consume} %.",
+    "Free play · Endless": "Vaba mäng · Lõputu",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Kõrgeim tase saavutatud: juhtumid ja tarbimine jäävad maksimumile.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Mängul pole voorupiiri. Iga {rounds} vooru järel algab uus tase tugevamate ohtudega.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

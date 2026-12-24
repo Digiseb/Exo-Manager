@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "共同研究: {goal} 個中 {pot} 個の半導体。貢献者: {names}。",
     "Shared research complete: {names} gain {n} satisfaction.": "共同研究完了: {names} が満足度 {n} を得ます。",
     "You do not have enough semiconductors.": "半導体が足りません。",
+    "Endless": "エンドレス",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "エンドレス：ラウンド上限のないフリープレイ。{rounds} ラウンドごとに新しい段階が始まり、出来事は起こりやすく厳しくなり、消費も増えます。マルチプレイのラウンド数は固定のままです。",
+    "Endless · Stage {stage}": "エンドレス · 段階 {stage}",
+    "Stage {stage} of {max}": "段階 {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "次の段階まであと {left} ラウンド：出来事 +{chance} %、消費 +{consume} %。",
+    "Free play · Endless": "フリープレイ · エンドレス",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "最高段階に到達：出来事と消費は最大のままです。",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "ラウンド上限はありません。{rounds} ラウンドごとに、より危険な新しい段階が始まります。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

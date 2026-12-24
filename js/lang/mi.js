@@ -882,5 +882,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Rangahau tahi: {pot} o {goal} semiconductor. Ngā kaikawe: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Kua oti te rangahau tahi: ka riro i a {names} {n} ngākau pai.",
     "You do not have enough semiconductors.": "Kāore i te nui ngā semiconductor mōu.",
+    "Endless": "Mutunga kore",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Mutunga kore: tākaro kore utu, kāore he here mō ngā rauna. Ia {rounds} rauna ka tīmata he taumata hou: ka kaha ake te tūpono me puta ngā maero, ka pakeke ake, ā, ka piki te whakamahi. Ka mau tonu te maha o ngā rauna o te tākaro tokomaha.",
+    "Endless · Stage {stage}": "Mutunga kore · Taumata {stage}",
+    "Stage {stage} of {max}": "Taumata {stage} o {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Te taumata e whai ake nei: {left} rauna. Maero +{chance} %, whakamahi +{consume} %.",
+    "Free play · Endless": "Tākaro kore utu · Mutunga kore",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Kua tae ki te taumata teitei: ka noho ngā maero me te whakamahi ki te taumata teitei.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Kāore he here rauna mō te tākaro. Ia {rounds} rauna ka tīmata he taumata hou, he kino ake ngā mōrearea.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

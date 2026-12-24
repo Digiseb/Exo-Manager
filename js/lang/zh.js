@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "共同研究：{pot}/{goal} 个半导体。贡献者：{names}。",
     "Shared research complete: {names} gain {n} satisfaction.": "共同研究完成：{names} 获得 {n} 点满意度。",
     "You do not have enough semiconductors.": "你的半导体不足。",
+    "Endless": "无尽",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "无尽：没有回合上限的自由模式。每 {rounds} 回合开始一个新阶段：事件更频繁也更严重，消耗上升。多人模式保持固定的回合数。",
+    "Endless · Stage {stage}": "无尽 · 阶段 {stage}",
+    "Stage {stage} of {max}": "阶段 {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "距离下一阶段还有 {left} 回合：事件概率 +{chance} %，消耗 +{consume} %。",
+    "Free play · Endless": "自由模式 · 无尽",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "已达最高阶段：事件和消耗保持在最高水平。",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "本局没有回合上限。每 {rounds} 回合开始一个危险更强的新阶段。",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

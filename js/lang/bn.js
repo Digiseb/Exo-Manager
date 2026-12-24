@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "যৌথ গবেষণা: {goal}-এর মধ্যে {pot} সেমিকন্ডাক্টর। অবদানকারী: {names}।",
     "Shared research complete: {names} gain {n} satisfaction.": "যৌথ গবেষণা শেষ: {names} {n} সন্তুষ্টি পায়।",
     "You do not have enough semiconductors.": "তোমার পর্যাপ্ত সেমিকন্ডাক্টর নেই।",
+    "Endless": "অসীম",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "অসীম: রাউন্ডের সীমা ছাড়া মুক্ত খেলা। প্রতি {rounds} রাউন্ডে নতুন স্তর শুরু হয়: ঘটনা আরও সম্ভাব্য ও কঠিন হয় এবং খরচ বাড়ে। মাল্টিপ্লেয়ারে রাউন্ডের সংখ্যা নির্দিষ্ট থাকে।",
+    "Endless · Stage {stage}": "অসীম · স্তর {stage}",
+    "Stage {stage} of {max}": "স্তর {stage} / {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "পরের স্তর {left} রাউন্ডে: ঘটনা +{chance} % বেশি সম্ভাব্য, খরচ +{consume} %।",
+    "Free play · Endless": "মুক্ত খেলা · অসীম",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "সর্বোচ্চ স্তরে পৌঁছেছ: ঘটনা ও খরচ সর্বোচ্চ স্তরে থাকে।",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "এই খেলায় রাউন্ডের কোনো সীমা নেই। প্রতি {rounds} রাউন্ডে আরও কঠিন বিপদ নিয়ে নতুন স্তর শুরু হয়।",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);

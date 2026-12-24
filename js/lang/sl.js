@@ -883,5 +883,13 @@
     "Shared research: {pot} of {goal} semiconductors. Contributors: {names}.": "Skupne raziskave: {pot} od {goal} polprevodnikov. Prispevajoči: {names}.",
     "Shared research complete: {names} gain {n} satisfaction.": "Skupne raziskave končane: {names} dobijo {n} zadovoljstva.",
     "You do not have enough semiconductors.": "Nimaš dovolj polprevodnikov.",
+    "Endless": "Brez konca",
+    "Endless: free play without a round limit. Every {rounds} rounds a new stage begins: incidents become more likely and stronger, and consumption rises. Multiplayer keeps its fixed number of rounds.": "Brez konca: prosto igranje brez omejitve krogov. Vsakih {rounds} krogov se začne nova stopnja: dogodki postanejo bolj verjetni in težji, poraba pa naraste. V večigralskem načinu ostane število krogov nespremenjeno.",
+    "Endless · Stage {stage}": "Brez konca · Stopnja {stage}",
+    "Stage {stage} of {max}": "Stopnja {stage} od {max}",
+    "Next stage in {left} rounds: incidents +{chance} % more likely, consumption +{consume} %.": "Naslednja stopnja čez {left} krogov: dogodki +{chance} % bolj verjetni, poraba +{consume} %.",
+    "Free play · Endless": "Prosto igranje · Brez konca",
+    "Highest stage reached: incidents and consumption stay at the maximum.": "Dosežena najvišja stopnja: dogodki in poraba ostanejo na največji vrednosti.",
+    "The run has no round limit. Every {rounds} rounds a new stage starts with stronger dangers.": "Igra nima omejitve krogov. Vsakih {rounds} krogov se začne nova stopnja z močnejšimi nevarnostmi.",
   });
 })(typeof globalThis !== 'undefined' ? globalThis : this);
