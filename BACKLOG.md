@@ -24,7 +24,7 @@ hierher, dann wird gearbeitet.
 Status: **Erledigt**, **In Arbeit**, **Offen**, **Wartet auf Zulieferung** (z. B.
 Konto oder Zertifikat von außen).
 
-Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
+Stand: 2026-12-24, Version 1.30.0 auf `dev` (nicht veröffentlicht; letzter Release 1.29.0).
 
 ## Übersicht
 
@@ -37,7 +37,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Erledigt | groß |
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Erledigt | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Erledigt (2026-12-24) | groß |
-| 8 | Modding über JSON-Dateien | In Arbeit | groß |
+| 8 | Modding über JSON-Dateien | Erledigt (2026-12-24) | groß |
 | 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
 | 10 | Code-Signing für die Desktop-Apps | Wartet auf Zulieferung | mittel |
 | 11 | Echtzeit-Updates im Multiplayer über Server-Sent Events | Erledigt | – |
@@ -304,7 +304,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   und Check.
 - **Vorher:** Entwurf des Baums mit Kosten und Wirkung zur Zustimmung.
 
-### 8. Modding über JSON-Dateien – In Arbeit
+### 8. Modding über JSON-Dateien – Erledigt (2026-12-24)
 
 - **Ziel:** Eigene Planeten, Gebäudewerte und Ereigniskarten ohne Änderung am
   Quellcode.
@@ -348,6 +348,63 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   Meldung abgelehnt, Spiel bleibt intakt; Server-Test: Multiplayer-Raum mit
   abweichenden Daten wird abgelehnt; Build und Check; Browser-Prüfung auf
   der Preview (Mod-Planet, Mod-Werte, Fehleranzeige).
+- **Stand (2026-12-24):** Umgesetzt wie entworfen, auf `dev` committet
+  (`faf5c65`, `b742d77`), Version 1.30.0.
+  - `js/logic.js`: Mod-Prüfung und Mischung (`loadMods`, `resetMods`,
+    `modInfo`, `modSignature`, `hasMods`); `PLANETS`, `BUILDINGS`,
+    `EVENT_CARDS` sind wirksame Tabellen über den unveränderten Basiswerten.
+    Planeten neu oder geändert, Gebäude nur Werte bestehender Typen,
+    Ereigniskarten neu mit 2–4 Entscheidungen. Ungültige Dateien werden mit
+    Dateiname und Meldung abgelehnt, gültige bleiben aktiv.
+  - `mods/example-planet.json`, `mods/example-buildings.json`,
+    `mods/example-events.json` als Beispiele; `js/mods-data.js` (erzeugt
+    von `scripts/build.js`), `site-manifest.json` um dieses Modul ergänzt.
+  - `server.js` liest `mods/*.json` direkt (`EXO_MODS_DIR`); `worker.js`
+    nutzt `js/mods-data.js`. Raum erstellen, Beitreten und Start prüfen die
+    Mod-Kennung (`modsMismatch`); alte Clients ohne Kennung werden nur
+    akzeptiert, wenn der Server keine Mods hat.
+  - `js/mp.js` sendet die Kennung; `js/main.js` lädt Mods vor dem Profil,
+    zeigt Mods und Fehler auf der Startseite (alle Ansichten),
+    `mpErrorText` kennt `modsMismatch`; `index.html`, `styles.css` ergänzt.
+  - `js/lang/*.js`: 3 neue Texte in allen 44 Sprachen (maschinell, nicht
+    muttersprachlich geprüft).
+  - Version 1.30.0: `VERSION`, `js/main.js` (`APP_VERSION`), `index.html`
+    (`?v=1.30.0`, Versionsanzeige), `desktop/package.json` und Lock,
+    `sw.js` (Cache über den Build); README DE/EN, Anleitung DE/EN (Abschnitte
+    11 und 14), CHANGELOG ergänzt.
+- **Geprüft (2026-12-24):**
+  - `node scripts/build.js` (9 Dateien, 3 Mod-Dateien) und
+    `node scripts/check.js`: `files=63 packs=44 keys=916 plurals=46
+    loadtests=4 used=589 guides=44 fail=0`.
+  - Logik-Test `mods-test.js` (`MODS_TEST_OK`): Beispiele laden
+    (Kennung `9fbe6e37`, 3 Mods, 0 Fehler), Mod-Planet spielbar (Runde,
+    Prognose, Gelände), geänderte Gebäudewerte in der Prognose (Energie 80 →
+    85), Mod-Ereigniskarte mit beiden Entscheidungen, 9 Fehlerfälle
+    (kaputtes JSON, kein Objekt, unbekanntes Gebäude, Wert außerhalb des
+    Bereichs, gesperrtes Feld, ungültige Planeten-ID, doppelte Ereignis-ID,
+    unbekannte Wirkung, doppelte Mod-ID) mit Meldungen und ohne Schaden,
+    Text mit `<script>` bleibt Text, Signatur stabil und unabhängig von der
+    Schlüsselreihenfolge, Planeten-Änderung ohne Verlust anderer Felder,
+    Zurücksetzen, unbekannter Planet fällt auf Kepler zurück.
+  - Server-Test `mp-mods-test.js` (`MP_MODS_TEST_OK`): mit Mods werden
+    Raum erstellen und Beitreten ohne, mit falscher oder mit Basis-Kennung
+    abgelehnt (`modsMismatch`), mit Kennung `9fbe6e37` angenommen
+    (auch Mod-Planet `ember`), Start und Aktion gehen; ohne Mods wird ein
+    alter Client ohne Kennung angenommen, Mod-Kennung abgelehnt.
+  - Browser-Prüfung auf der Preview (Version 1.30.0, neues Bundle):
+    Startseite zeigt „3 mods loaded · signature 9fbe6e37“ bzw. auf Deutsch
+    „3 Mods geladen · Kennung 9fbe6e37“, `Exo.logic` kennt 5 Planeten
+    (inkl. `ember`), Solar 30 Energie und 5 Ereigniskarten; freies Spiel auf
+    `ember` startet (Atmosphäre ja, Sauerstoff nein, Tiere nein, Ember-2);
+    Multiplayer-API auf der Preview: ohne und mit falscher Kennung
+    `modsMismatch`, mit Kennung Raum auf `ember` erstellt, Beitreten mit
+    falscher Kennung abgelehnt, mit richtiger angenommen, Start ok.
+  - Nicht geprüft: Fehlerliste auf der Startseite mit einer wirklich
+    kaputten Mod-Datei im Browser (nur Logik-Test; Anzeige im Browser leer,
+    weil die Beispiele gültig sind); neues Modul `js/mods-data.js` im
+    Worker nur über den Preview-Test (Raum erstellen und Start), nicht
+    separat in der Cloud; `EXO_MODS_DIR` im Browser (nur Server);
+    Übersetzungen nicht muttersprachlich geprüft.
 
 ### 9. Desktop-Apps: Tauri statt Electron – Offen
 
