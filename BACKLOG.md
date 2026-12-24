@@ -279,7 +279,15 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   - Server-Test `mp-upgrade-test.js` (`MP_UPGRADE_TEST_OK`): Aktion
     `upgrade` im Raum lehnt unbekannte ID, fehlende Voraussetzung und zu
     wenig Punkte mit den richtigen Codes ab; andere Aktionen gehen weiter.
-  - Browser-Prüfung auf der Preview (siehe Bericht).
+  - Browser-Prüfung auf der Preview (neues Bundle per Cache-Abfrage):
+    „Forschungsbaum“-Karte vorhanden, 8 Knöpfe in 4 Zweigen, Stufe 2
+    gesperrt mit „Benötigt …“ und nicht klickbar; Klick ohne Punkte →
+    Hinweis „Nicht genug Forschungspunkte.“; mit 20 Punkten Solaranlagen
+    (6 Punkte, Stand 14), Energienetz (10 Punkte, Stand 4) gekauft, beide
+    „Erforscht“; Impfstoff mit 4 Punkten abgelehnt; Texte auf Deutsch,
+    Französisch und Englisch geprüft. Dabei einen Fehler gefunden und
+    behoben (Sprachwechsel beschriftete die Knöpfe nicht neu, Commit
+    `2898295`), danach erneut geprüft.
   - Nicht geprüft: Erfolgreicher Kauf über die Multiplayer-Aktion im
     Server (Logik deckt den Kauf ab, im Server nur die Fehlerfälle
     getestet); echte Klickstrecke mit erspielten Forschungspunkten über
