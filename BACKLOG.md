@@ -126,7 +126,18 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   setzt die Version in `sw.js`, `server.js` und `worker.js` liefern Manifest
   und Service Worker richtig aus, `scripts/check.js` prüft auch `sw.js`.
   README, CHANGELOG und Anleitung (DE/EN) ergänzt. Build und Check laufen
-  ohne Fehler. Browser-Prüfung folgt nach der Veröffentlichung der Preview.
+  ohne Fehler. Browser-Prüfung auf der Preview (24.12.2026): Service Worker
+  ist aktiv, Cache `exo-manager-1.29.0` enthält App-Hülle und geladene
+  Sprachpakete; nach `context.setOffline(true)` lud die Seite offline neu und
+  zeigte die Startseite mit 44 Sprachknöpfen. Nicht geprüft: Installation auf
+  einem echten Handy oder Tablet.
+- **Sprachwahl auf der Startseite geprüft (24.12.2026):** Im Browser alle 44
+  Sprachknöpfe der Reihe nach angeklickt. Bei allen 44 wurde die Sprache
+  gesetzt: `html lang`, `dir` (Arabisch und Hebräisch `rtl`, sonst `ltr`),
+  `aria-pressed`, gespeicherter Wert in `localStorage` und die Überschrift
+  „Choose your language“ wechselte in die gewählte Sprache. Nach dem Neuladen
+  blieb die zuletzt gewählte Sprache (Kroatisch) gesetzt. Keine Fehler
+  gefunden, keine Änderung nötig.
 
 ### 5. Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung – Offen
 
