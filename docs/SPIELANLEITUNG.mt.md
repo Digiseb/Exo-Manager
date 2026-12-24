@@ -15,7 +15,7 @@ Tmexxi kolonja fuq pjaneta aljena. Il-ġlieda kontra l-ġuħ, in-nuqqas ta 'ilma
   - **Breakout:** immira 75 abitant, ibda b'bini ppreparat u ċint.
   - **Resistenza:** mira 90 abitant, kolonja kbira taħt kundizzjonijiet iebsa.
 - **Free play:** sandbox mingħajr mira tal-missjoni. Minn 100 abitant il-mira tgħodd bħala milħuqa, iżda tista 'tkompli tibni.
-- **Multiplayer:** 2–4 plejers fuq pjaneta kondiviża. In-numru ta 'rawnds ġej mill-modalità tal-logħba (Fast 8, Standard 16, Hard 24); wara dan, l-akbar kolonja tirbaħ.
+- **Multiplayer:** 2–4 plejers fuq pjaneta kondiviża. In-numru ta 'rawnds ġej mill-modalità tal-logħba (Fast 8, Standard 16, Hard 24) Wara, tilgħabu flimkien, u m'hemm ebda rebbieħ wieħed.
 
 Missjoni tintrebaħ hekk kif tintlaħaq il-popolazzjoni fil-mira. Tintilef meta l-ebda abitant ma jkun ħaj aktar.
 
@@ -181,9 +181,9 @@ Regoli fil-multiplayer:
 
 - Kulħadd jilgħab fuq l-istess pjaneta. Kull maduma u kull depożitu jistgħu jintużaw minn plejer wieħed biss. Id-depożiti għandhom stokk kondiviż u huma estratti mill-atturi kollha flimkien.
 - Kull plejer għandu l-bażi u l-istat tal-logħba tiegħu stess. Inti tibni fiż-żona tiegħek; is-server jiċċekkja kull azzjoni.
-- **Kummerċ:** toffri materja prima jew taċċetta offerta. Sa 5 offerti miftuħa għal kull plejer huma possibbli.
+- **Kummerċ:** toffri materja prima jew taċċetta offerta. Sa 5 offerti miftuħa għal kull plejer huma possibbli. Skambji ġusti jagħtu +3 sodisfazzjon liż-żewġ naħat; offerti unilaterali jieħdu 5 sodisfazzjon minn min jibgħathom.
 - **Rounds:** meta tkun lest, agħfas "Les għall-rawnd li jmiss". Ir-rawnd jibda malli kulħadd ikun lest. Plejer li ma jibgħat l-ebda sinjal ta’ ħajja għal aktar minn 15-il sekonda (eż. għax il-browser ikun magħluq) jgħodd bħala lest u ma jimblokkax ir-rawnd. Jekk il-plejers kollha huma barra, l-ebda rawnd ma jkompli.
-- In-numru ta 'rawnds ġej mill-modalità tal-logħba: Fast 8, Standard 16, Hard 24. Wara l-aħħar rawnd, tirbaħ il-kolonja bl-aktar abitanti; fuq rabta, is-sodisfazzjon u s-saħħa jiddeċiedu.
+- In-numru ta 'rawnds ġej mill-modalità tal-logħba: Fast 8, Standard 16, Hard 24. Wara l-aħħar rawnd, il-kolonji jiġu vvalutati flimkien; m'hemm ebda rebbieħ wieħed.
 - Ebda kont meħtieġ: multiplayer jiftakar is-siġġu tiegħek fil-browser. Wara reload (F5) tirritorna awtomatikament fl-istess kamra u s-sedil tiegħek sakemm il-logħba tkun qed taħdem.
 - **Sessjoni link:** fil-lobby u matul il-logħba, "Kopja sessjoni link" tikkopja link li fiha l-kodiċi tal-kamra u l-aċċess personali tiegħek. Iftaħ fl-istess browser jew ieħor (eż. tab jew apparat ieħor) biex tkompli bħala l-istess plejer. L-aċċess joqgħod fil-framment tal-URL wara l-`#` u ma jintbagħatx lis-server bħala parti mill-indirizz; il-logħba tibgħatha biss fl-intestatura `Authorization` jew fil-korp tat-talba. Taqsamx il-link ma' plejers oħra, jew huma jieħdu s-siġġu tiegħek.
 

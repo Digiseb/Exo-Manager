@@ -15,7 +15,7 @@ Te vezetsz egy kolóniát egy idegen bolygón. Küzdve az éhséggel, vízhiánn
   - **Kitörés:** célozzon meg 75 lakost, kezdje előkészített épületekkel és kerítéssel.
   - **Kitartás:** 90 lakost céloz meg, nagy kolóniát nehéz körülmények között.
 - **Ingyenes játék:** Sandbox küldetéscél nélkül. 100 lakostól elértnek számít a cél, de lehet építkezni.
-- **Többjátékos:** 2–4 játékos egy közös bolygón. A körök száma a játékmódból származik (Gyors 8, Standard 16, Hard 24); utána a legnagyobb kolónia nyer.
+- **Többjátékos:** 2–4 játékos egy közös bolygón. A körök száma a játékmódból származik (Gyors 8, Standard 16, Hard 24) Utána együtt játszotok, és nincs egyetlen győztes.
 
 A küldetést azonnal megnyerjük, amint elérjük a célcsoportot. Elvész, amikor már egyetlen lakó sem él.
 
@@ -181,9 +181,9 @@ Szabályok többjátékos játékban:
 
 - Mindenki ugyanazon a bolygón játszik. Minden lapkát és befizetést csak egy játékos használhat fel. A betétek megosztott készlettel rendelkeznek, és az összes játékos együtt bányászja.
 - Minden játékosnak megvan a saját alap- és játékállapota. A saját területeden építkezel; a szerver minden műveletet ellenőriz.
-- **Kereskedelem:** nyersanyagokat ajánl fel vagy fogad el egy ajánlatot. Játékosonként legfeljebb 5 nyitott ajánlat lehetséges.
+- **Kereskedelem:** nyersanyagokat ajánl fel vagy fogad el egy ajánlatot. Játékosonként legfeljebb 5 nyitott ajánlat lehetséges. A tisztességes cserék +3 elégedettséget adnak mindkét félnek; az egyoldalú ajánlatok 5 elégedettségbe kerülnek a küldőnek.
 - **Körök:** Ha végzett, nyomja meg a "Kész a következő fordulóra" gombot. A kör kezdődik, amint mindenki készen áll. Az a játékos, aki 15 másodpercnél tovább nem küld magáról életjelet (például mert a böngésző be van zárva), késznek számít, és nem blokkolja a kört. Ha minden játékos távol van, nem folytatódik a kör.
-- A körök száma a játékmódból származik: Gyors 8, Standard 16, Kemény 24. Az utolsó kör után a legtöbb lakosú kolónia nyer; döntetlennél az elégedettség és az egészség dönt.
+- A körök száma a játékmódból származik: Gyors 8, Standard 16, Kemény 24. Az utolsó kör után a kolóniákat együtt értékelik; nincs egyetlen győztes.
 - Nincs szükség fiókra: a többjátékos megjegyzi a helyet a böngészőben. Újratöltés után (F5) automatikusan visszatérsz ugyanabba a szobába és a helyedre, amíg a játék fut.
 - **Session link:** a hallban és a játék során a „Másolási munkamenet linkje” egy linket másol, amely tartalmazza a szoba kódját és az Ön személyes hozzáférését. Nyissa meg ugyanabban vagy egy másik böngészőben (például egy másik lapon vagy eszközön), hogy ugyanazzal a lejátszóval folytathassa. A hozzáférés a `#` utáni URL-részletben található, és nem a cím részeként kerül elküldésre a szervernek; a játék csak az `Authorization` fejlécben vagy kéréstörzsben küldi el. Ne oszd meg a linket más játékosokkal, különben elfoglalják a helyedet.
 

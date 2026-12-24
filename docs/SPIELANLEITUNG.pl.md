@@ -15,7 +15,7 @@ Prowadzisz kolonię na obcej planecie. Walcząc z głodem, niedoborami wody, nie
   - **Przebicie:** obierz za cel 75 mieszkańców, zacznij od przygotowanych budynków i ogrodzenia.
   - **Wytrzymałość:** obiera za cel 90 mieszkańców, duża kolonia żyjąca w trudnych warunkach.
 - **Darmowa gra:** piaskownica bez celu misji. Od 100 mieszkańców cel uznaje się za osiągnięty, ale możesz budować dalej.
-- **Multiplayer:** 2–4 graczy na wspólnej planecie. Liczba rund wynika z trybu gry (Szybki 8, Standardowy 16, Trudny 24); następnie wygrywa największa kolonia.
+- **Multiplayer:** 2–4 graczy na wspólnej planecie. Liczba rund wynika z trybu gry (Szybki 8, Standardowy 16, Trudny 24) Potem gracie razem i nie ma jednego zwycięzcy.
 
 Misję wygrywa się w momencie osiągnięcia populacji docelowej. Przepada, gdy nie żyje już żaden mieszkaniec.
 
@@ -181,9 +181,9 @@ Zasady w trybie wieloosobowym:
 
 - Wszyscy grają na tej samej planecie. Z każdej płytki i każdego depozytu może korzystać tylko jeden gracz. Złoża mają wspólne zasoby i są wydobywane wspólnie przez wszystkich graczy.
 - Każdy gracz ma swoją własną bazę i stan gry. Budujesz na swoim terenie; serwer sprawdza każdą akcję.
-- **Handel:** oferuj surowce lub przyjmij ofertę. Możliwe jest maksymalnie 5 otwartych ofert na gracza.
+- **Handel:** oferuj surowce lub przyjmij ofertę. Możliwe jest maksymalnie 5 otwartych ofert na gracza. Uczciwe wymiany dają +3 zadowolenia obu stronom; jednostronne oferty kosztują nadawcę 5 zadowolenia.
 - **Rundy:** kiedy skończysz, naciśnij „Gotowy do następnej rundy”. Runda rozpoczyna się, gdy wszyscy będą gotowi. Gracz, który nie daje znaku życia przez dłużej niż 15 sekund (np. z powodu zamkniętej przeglądarki) liczy się jako gotowy i nie blokuje rundy. Jeśli wszyscy gracze są nieobecni, żadna runda nie jest kontynuowana.
-- Liczba rund wynika z trybu gry: Szybki 8, Standardowy 16, Trudny 24. Po ostatniej rundzie wygrywa kolonia z największą liczbą mieszkańców; na remis decyduje satysfakcja i zdrowie.
+- Liczba rund wynika z trybu gry: Szybki 8, Standardowy 16, Trudny 24. Po ostatniej rundzie kolonie są oceniane razem; nie ma jednego zwycięzcy.
 - Konto nie jest potrzebne: tryb wieloosobowy zapamiętuje Twoje miejsce w przeglądarce. Po ponownym załadowaniu (F5) automatycznie powracasz do tego samego pokoju i na swoje miejsce, dopóki gra jest uruchomiona.
 - **Link do sesji:** w lobby i podczas gry opcja „Kopiuj link do sesji” kopiuje link zawierający kod pokoju i Twój osobisty dostęp. Otwórz go w tej samej lub innej przeglądarce (np. na innej karcie lub urządzeniu), aby kontynuować jako ten sam gracz. Dostęp znajduje się we fragmencie adresu URL po `#` i nie jest wysyłany do serwera jako część adresu; gra wysyła go tylko w nagłówku `Authorization` lub treści żądania. Nie udostępniaj linku innym graczom, w przeciwnym razie przejmą oni Twoje miejsce.
 

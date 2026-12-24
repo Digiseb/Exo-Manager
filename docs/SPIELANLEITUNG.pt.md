@@ -15,7 +15,7 @@ Diriges uma colónia num planeta alienígena. A lutar contra a fome, a falta de 
   - **Rutura:** objetivo de 75 habitantes, começa com edifícios preparados e uma vedação.
   - **Resistência:** objetivo de 90 habitantes, uma colónia grande em condições duras.
 - **Jogo livre:** sandbox sem objetivo de missão. A partir de 100 habitantes o objetivo conta como alcançado, mas podes continuar a construir.
-- **Multijogador:** 2–4 jogadores num planeta partilhado. O número de rondas vem do modo de jogo (Rápido 8, Padrão 16, Difícil 24); depois disso, ganha a maior colónia.
+- **Multijogador:** 2–4 jogadores num planeta partilhado. O número de rondas vem do modo de jogo (Rápido 8, Padrão 16, Difícil 24) Depois jogam juntos e não há um único vencedor.
 
 Uma missão ganha-se assim que a população-alvo é alcançada. Perde-se quando já não há nenhum habitante vivo.
 
@@ -179,9 +179,9 @@ Regras no multijogador:
 
 - Todos jogam no mesmo planeta. Cada célula e cada depósito só podem ser usados por um jogador. Os depósitos têm uma reserva partilhada e são explorados por todos os jogadores em conjunto.
 - Cada jogador tem a sua própria base e o seu próprio estado de jogo. Construis na tua zona; o servidor verifica cada ação.
-- **Negociação:** oferece matérias-primas ou aceita uma oferta. São possíveis até 5 ofertas abertas por jogador.
+- **Negociação:** oferece matérias-primas ou aceita uma oferta. São possíveis até 5 ofertas abertas por jogador. Trocas justas dão +3 de satisfação aos dois lados; ofertas unilaterais custam 5 de satisfação a quem as faz.
 - **Rondas:** quando terminares, prime «Pronto para a próxima ronda». A ronda começa assim que todos estiverem prontos. Um jogador que não dê sinal de vida durante mais de 15 segundos (p. ex. porque o navegador foi fechado) conta como pronto e não bloqueia a ronda. Se todos os jogadores estiverem ausentes, nenhuma ronda continua.
-- O número de rondas vem do modo de jogo: Rápido 8, Padrão 16, Difícil 24. Depois da última ronda, ganha a colónia com mais habitantes; em caso de empate, decidem a satisfação e a saúde.
+- O número de rondas vem do modo de jogo: Rápido 8, Padrão 16, Difícil 24. Após a última rodada, as colónias são avaliadas em conjunto; não há um único vencedor.
 - Não é precisa conta: o multijogador recorda o teu lugar no navegador. Após recarregar (F5) voltas automaticamente à mesma sala e ao teu lugar enquanto o jogo estiver a decorrer.
 - **Ligação da sessão:** no lobby e durante o jogo, «Copiar ligação da sessão» copia uma ligação que contém o código da sala e o teu acesso pessoal. Abre-a no mesmo navegador ou noutro (p. ex. outro separador ou dispositivo) para continuares como o mesmo jogador. O acesso fica no fragmento do URL depois do `#` e não é enviado ao servidor como parte do endereço; o jogo envia-o apenas no cabeçalho `Authorization` ou no corpo do pedido. Não partilhes a ligação com outros jogadores, senão eles tomam o teu lugar.
 

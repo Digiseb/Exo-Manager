@@ -337,7 +337,7 @@
       <section class="start-panel mp-panel start-subview" id="mp-panel" hidden aria-labelledby="mp-title">
         <button class="start-back" type="button" data-start-back><span aria-hidden="true">←</span><span data-i18n="Back">Back</span></button>
         <h2 class="start-title" id="mp-title"><span data-i18n="Multiplayer">Multiplayer</span> <span class="start-sub-note" data-i18n="2–4 players on one planet">2–4 players on one planet</span></h2>
-        <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources with the others, and have the largest colony after the last round to win.</p>
+        <p class="mp-lead" data-i18n="Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources and help the others: fair deals raise satisfaction on both sides, and one-sided offers cost the sender satisfaction.">Land together on one planet. Every tile and every deposit can only be used by one player. Trade resources and help the others: fair deals raise satisfaction on both sides, and one-sided offers cost the sender satisfaction.</p>
         <p class="start-error" id="mp-offline" hidden data-i18n="Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.">Multiplayer needs the game server. Start it with &quot;node server.js&quot; and open the game through the server address.</p>
         <div id="mp-home">
           <div class="mp-name-row" id="mp-name-field" hidden>
@@ -487,6 +487,7 @@
         </section>
         <section class="card mp-card" id="trade-card" hidden>
           <h3 class="card-title"><span data-i18n="Trade">Trade</span> <span class="card-note" id="trade-note"></span></h3>
+          <p class="trade-note" data-i18n="Fair deals raise satisfaction on both sides. One-sided offers cost the sender satisfaction.">Fair deals raise satisfaction on both sides. One-sided offers cost the sender satisfaction.</p>
           <div class="trade-list" id="trade-list"></div>
           <div class="trade-form">
             <label class="trade-field"><span data-i18n="Give">Give</span><span class="trade-line"><select id="trade-give"></select><input id="trade-give-amt" type="number" min="1" max="99" step="1" value="5" aria-label="Amount" data-i18n-aria-label="Amount"></span></label>

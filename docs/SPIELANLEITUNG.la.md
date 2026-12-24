@@ -15,7 +15,7 @@ Coloniam in planeta alieno ducis. Contra famem, aquae inopiam, oxygenii inopiam,
   - **Eruptio:** propositum 75 incolae, initium cum aedificiis praeparatis et saepe.
   - **Constantia:** propositum 90 incolae, colonia magna sub condicionibus duris.
 - **Ludus liber:** arca harenae sine proposito missionis. Ab 100 incolis propositum attactum habetur, sed aedificare pergere potes.
-- **Ludus multorum:** 2–4 lusores in communi planeta. Numerus orbium ex modo ludi venit (Celer 8, Sollemnis 16, Difficilis 24); deinde maxima colonia vincit.
+- **Ludus multorum:** 2–4 lusores in communi planeta. Numerus orbium ex modo ludi venit (Celer 8, Sollemnis 16, Difficilis 24) Deinde simul luditis, et unus victor non est.
 
 Missio vincitur simulac populatio destinata attingitur. Amittitur cum nemo incola iam vivit.
 
@@ -179,9 +179,9 @@ Regulae in ludo multorum:
 
 - Omnes in eodem planeta ludunt. Quaeque tessera et quaeque fodina ab uno lusore tantum adhiberi potest. Fodinae copiam communem habent et ab omnibus lusoribus simul effodiuntur.
 - Quisque lusor suam basim et suum statum ludi habet. In area tua aedificas; servus quamque actionem inspicit.
-- **Commercium:** copias offer aut oblationem accipe. Ad 5 oblationes apertas per lusorem possibiles sunt.
+- **Commercium:** copias offer aut oblationem accipe. Ad 5 oblationes apertas per lusorem possibiles sunt. Commercia aequa utrique parti +3 satisfactionem dant; oblationes iniquae 5 satisfactionem mittenti auferunt.
 - **Orbes:** ubi finieris, preme "Paratus ad orbem proximum". Orbis incipit simulac omnes parati sunt. Lusor qui per plus quam 15 secundas nullum signum vitae mittit (ex. gr. quod navigatrum clausum est) paratus habetur et orbem non impedit. Si omnes lusores absunt, nullus orbis pergit.
-- Numerus orbium ex modo ludi venit: Celer 8, Sollemnis 16, Difficilis 24. Post ultimum orbem colonia plurimorum incolarum vincit; in pari numero, satisfactio et valetudo decidunt.
+- Numerus orbium ex modo ludi venit: Celer 8, Sollemnis 16, Difficilis 24. Post ultimum orbem coloniae simul aestimantur; unus victor non est.
 - Ratione non opus est: ludus multorum sedem tuam in navigatro meminit. Post renovationem (F5) sponte ad idem conclave et sedem tuam redis, dum ludus currit.
 - **Nexus sessionis:** in vestibulo et in ludo, "Nexum sessionis exscribere" nexum exscribit qui codicem conclavis et accessum tuum personalem continet. Eum in eodem aut alio navigatro aperi (ex. gr. alia tabella aut instrumento) ut ut idem lusor pergas. Accessus in fragmento URL post `#` sedet neque ad servum tamquam pars inscriptionis mittitur; ludus eum tantum in capite `Authorization` aut in corpore petitionis mittit. Nexum cum aliis lusoribus ne partitus sis, ne sedem tuam occupent.
 

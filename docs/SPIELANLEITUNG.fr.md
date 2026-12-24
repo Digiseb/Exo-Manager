@@ -15,7 +15,7 @@ Tu diriges une colonie sur une planète étrangère. Face à la faim, au manque 
   - **Élan :** objectif 75 habitants, départ avec des bâtiments préparés et une clôture.
   - **Persévérance :** objectif 90 habitants, grande colonie dans des conditions difficiles.
 - **Jeu libre :** bac à sable sans objectif de mission. À partir de 100 habitants, l'objectif est considéré comme atteint, mais tu peux continuer à construire.
-- **Multijoueur :** 2 à 4 joueurs sur une planète commune. Le nombre de tours dépend du mode de jeu (Rapide 8, Standard 16, Difficile 24) ; ensuite, la plus grande colonie gagne.
+- **Multijoueur :** 2 à 4 joueurs sur une planète commune. Le nombre de tours dépend du mode de jeu (Rapide 8, Standard 16, Difficile 24) Ensuite, vous jouez ensemble et il n'y a pas de gagnant individuel.
 
 Une mission est gagnée dès que la population cible est atteinte. Elle est perdue quand plus aucun habitant n'est en vie.
 
@@ -179,9 +179,9 @@ Règles du multijoueur :
 
 - Tout le monde joue sur la même planète. Chaque case et chaque gisement ne peut être utilisé que par un seul joueur. Les gisements ont un stock commun et sont exploités par tous les joueurs ensemble.
 - Chaque joueur a sa propre base et sa propre partie. Chacun construit dans sa propre zone ; le serveur vérifie chaque action.
-- **Échange :** propose des matières premières ou accepte une offre. Jusqu'à 5 offres ouvertes par joueur sont possibles.
+- **Échange :** propose des matières premières ou accepte une offre. Jusqu'à 5 offres ouvertes par joueur sont possibles. Les échanges équitables donnent +3 de satisfaction aux deux côtés ; les offres unilatérales coûtent 5 de satisfaction à leur auteur.
 - **Tours :** quand tu as fini, appuie sur « Prêt pour le tour suivant ». Le tour commence dès que tout le monde est prêt. Un joueur qui n'envoie aucun signe de vie pendant plus de 15 secondes (par ex. parce que le navigateur est fermé) compte comme prêt et ne bloque pas le tour. Si tous les joueurs sont absents, aucun tour ne continue.
-- Le nombre de tours dépend du mode de jeu : Rapide 8, Standard 16, Difficile 24. Après le dernier tour, la colonie avec le plus d'habitants gagne ; en cas d'égalité, la satisfaction et la santé décident.
+- Le nombre de tours dépend du mode de jeu : Rapide 8, Standard 16, Difficile 24. Après le dernier tour, les colonies sont évaluées ensemble ; il n'y a pas de gagnant individuel.
 - Pas de compte nécessaire : le multijoueur retient ta place dans le navigateur. Après un rechargement (F5), tu reviens automatiquement dans le même salon et à ta place tant que la partie est en cours.
 - **Lien de session :** dans le salon et pendant la partie, « Copier le lien de session » copie un lien qui contient le code du salon et ton accès personnel. Ouvre-le dans le même navigateur ou dans un autre (par ex. autre onglet ou autre appareil) pour continuer en tant que même joueur. L'accès se trouve dans le fragment d'URL après le `#` et n'est pas envoyé au serveur dans l'adresse ; le jeu l'envoie uniquement dans l'en-tête `Authorization` ou dans le corps de la requête. Ne partage pas le lien avec d'autres joueurs, sinon ils prendront ta place.
 

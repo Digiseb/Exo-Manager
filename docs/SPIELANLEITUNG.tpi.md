@@ -15,7 +15,7 @@ Yu i lidim wanpela koloni long wanpela narapela graun. Yu pait long hangre, sot 
   - **Kamap aut:** gol 75 manmeri, stat wantaim ol bilding i redi pinis na wanpela banis.
   - **Stap strong:** gol 90 manmeri, bikpela koloni long hatpela kondisi.
 - **Fri plei:** sandbox i no gat misin gol. Stat long 100 manmeri gol i kamap pinis, tasol yu inap wokim moa.
-- **Multiplayer:** 2–4 pleia long wanpela planet i skelim. Namba bilong ol raun i kam long mod bilong gem (Spid 8, Standard 16, Hat 24); bihain long dispela, koloni i bikpela moa i win.
+- **Multiplayer:** 2–4 pleia long wanpela planet i skelim. Namba bilong ol raun i kam long mod bilong gem (Spid 8, Standard 16, Hat 24) Bihain yupela pilai wantaim, na i no gat wanpela winman tasol.
 
 Misin i win long taim populesen gol i kamap. Em i lus long taim nogat wanpela manmeri i stap laip.
 
@@ -179,9 +179,9 @@ Ol lo long multiplayer:
 
 - Olgeta i plei long wankis planet. Wanwan tile na wanwan deposit i nap yusim tasol wanpela pleia. Ol deposit i gat stok i skelim na olgeta pleia i mainim wantaim.
 - Wanwan pleia i gat base bilong em yet na stet bilong gem bilong em yet. Yu wokim long hap bilong yu yet; seva i sekim wanwan aksen.
-- **Traiding:** ofim ol raw material o aksepim wanpela ofa. Inap 5pela ofa i op long wanwan pleia.
+- **Traiding:** ofim ol raw material o aksepim wanpela ofa. Inap 5pela ofa i op long wanwan pleia. Stretpela traiding i givim +3 amamas long tupela sait; wanpela sait tasol ofa i daunim 5 amamas bilong man i salim.
 - **Ol raun:** long taim yu pinis, presim "Redi long neks raun". Raun i stat long taim olgeta i redi. Wanpela pleia i no givim wanpela sain bilong laip long moa long 15 sekon (olsem long taim brusa i pas) i kaun olsem redi na i no pasim raun. Sapos olgeta pleia i ausait, nogat raun i go het.
-- Namba bilong ol raun i kam long mod bilong gem: Spid 8, Standard 16, Hat 24. Bihain long laspela raun, koloni i gat planti manmeri moa i win; sapos i draw, amamas na helt i makim.
+- Namba bilong ol raun i kam long mod bilong gem: Spid 8, Standard 16, Hat 24. Bihain long laspela raun ol koloni i skelim wantaim; i no gat wanpela winman tasol.
 - Nogat akaut nid: multiplayer i holim sia bilong yu long brusa. Bihain long rilod (F5) yu go bek otomatik long wankis rum na sia bilong yu, long taim gem i ran.
 - **Sesen link:** long lobby na long taim bilong gem, "Kopi sesen link" i kopim wanpela link i gat kod bilong rum na akses bilong yu yet. Opim long wankis brusa o narapela brusa (olsem narapela tab o divais) bilong go het olsem wankis pleia. Akses i stap insait long URL hap bihain long `#` na i no go long seva olsem hap bilong adres; gem i sendim em tasol long `Authorization` header o long bodi bilong rikues. No soim dispela link long ol narapela pleia, nogut ol i kisim sia bilong yu.
 

@@ -16,6 +16,22 @@ function roundsForGameMode(id) { return L.GAME_MODES[L.normalizeGameMode(id)].ro
 const COLORS = ['#ffb454', '#5fdcff', '#8de28d', '#ff8fa3'];
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
+// Gemeinsames Spiel: Faire Tausche belohnen beide Seiten. Einseitige Angebote
+// (mehr Wert verlangt als gegeben) kosten den Absender Zufriedenheit.
+const TRADE_VALUE = { ore: 1, silicon: 1, ice: 1, metal: 2, chips: 4, food: 2, water: 1, oxygen: 2, energy: 1, medicine: 4 };
+const TRADE_FAIR_RANGE = 1.5;
+const TRADE_COOP_BONUS = 3;
+const TRADE_GREED_PENALTY = 5;
+function tradeFairness(give, giveAmount, want, wantAmount) {
+  const giveValue = (TRADE_VALUE[give] || 1) * giveAmount;
+  const wantValue = (TRADE_VALUE[want] || 1) * wantAmount;
+  return wantValue > giveValue * TRADE_FAIR_RANGE ? 'oneSided' : 'fair';
+}
+function addSatisfaction(player, delta) {
+  if (!player || !player.state) return;
+  const value = Number(player.state.satisfaction) || 0;
+  player.state.satisfaction = Math.max(0, Math.min(100, Math.round(value + delta)));
+}
 const DEPOSIT_RESERVE = { ore: 24, silicon: 24, ice: 24 };
 const BASE_SLOTS = {
   2: [{ x: 3, y: 3 }, { x: 12, y: 8 }],
@@ -382,6 +398,7 @@ function roomView(room, player) {
       id: t.id, from: t.from, fromName: t.fromName, give: t.give, giveAmount: t.giveAmount,
       want: t.want, wantAmount: t.wantAmount, status: t.status, to: t.to || null, toName: t.toName || '',
       createdAt: t.createdAt, resolvedAt: t.resolvedAt || 0,
+      fairness: t.fairness || tradeFairness(t.give, t.giveAmount, t.want, t.wantAmount),
     };
   });
   return {
@@ -418,13 +435,12 @@ function endRoom(room) {
       eliminated: !!p.eliminated, buildings: p.state.buildings.length,
     };
   });
-  list.sort(function (a, b) {
-    return (b.population - a.population) || (b.satisfaction - a.satisfaction) || (b.health - a.health);
-  });
+  // Gemeinsames Ergebnis: keine Rangliste mit Sieger, nur eine neutrale Übersicht.
+  list.sort(function (a, b) { return a.name.localeCompare(b.name); });
   room.ranking = list;
   room.players.forEach(function (p) { p.ready = false; });
   room.updatedAt = Date.now();
-  room.events.push({ at: Date.now(), type: 'ended', winner: list.length ? list[0].name : '' });
+  room.events.push({ at: Date.now(), type: 'ended' });
   if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
 }
 
@@ -586,6 +602,7 @@ function handleAction(room, player, action) {
     room.trades.push({
       id: 't' + randomHex(5), from: player.id, fromName: player.name,
       give: give, giveAmount: giveAmount, want: want, wantAmount: wantAmount,
+      fairness: tradeFairness(give, giveAmount, want, wantAmount),
       status: 'open', to: null, toName: '', createdAt: Date.now(), resolvedAt: 0,
     });
     if (room.trades.length > 120) room.trades.splice(0, room.trades.length - 120);
@@ -616,13 +633,25 @@ function handleAction(room, player, action) {
       rWant[offer.give] = (rWant[offer.give] || 0) + offer.giveAmount;
       rWant[offer.want] -= offer.wantAmount;
       rGive[offer.want] = (rGive[offer.want] || 0) + offer.wantAmount;
+      const fairness = tradeFairness(offer.give, offer.giveAmount, offer.want, offer.wantAmount);
+      let bonus = 0, penalty = 0;
+      if (fairness === 'oneSided') {
+        penalty = TRADE_GREED_PENALTY;
+        addSatisfaction(giver, -penalty);
+      } else {
+        bonus = TRADE_COOP_BONUS;
+        addSatisfaction(giver, bonus);
+        addSatisfaction(player, bonus);
+      }
       offer.status = 'accepted';
+      offer.fairness = fairness;
       offer.to = player.id;
       offer.toName = player.name;
       offer.resolvedAt = Date.now();
       room.events.push({
         at: Date.now(), type: 'trade', from: offer.fromName, to: player.name,
         give: offer.give, giveAmount: offer.giveAmount, want: offer.want, wantAmount: offer.wantAmount,
+        fairness: fairness, bonus: bonus, penalty: penalty,
       });
       if (room.events.length > 80) room.events.splice(0, room.events.length - 80);
     }

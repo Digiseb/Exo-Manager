@@ -15,7 +15,7 @@ Du leder en koloni på en främmande planet. Bekämpa hunger, vattenbrist, syreb
   - **Utbrott:** rikta in sig på 75 invånare, börja med iordningställda byggnader och ett staket.
   - **Uthållighet:** mål 90 invånare, en stor koloni under svåra förhållanden.
 - **Fritt spel:** sandlåda utan ett uppdragsmål. Från 100 invånare räknas målet som uppnått, men du kan fortsätta bygga.
-- **Multiplayer:** 2–4 spelare på en delad planet. Antalet omgångar kommer från spelläget (snabb 8, standard 16, hård 24); efter det vinner den största kolonin.
+- **Multiplayer:** 2–4 spelare på en delad planet. Antalet omgångar kommer från spelläget (snabb 8, standard 16, hård 24) Sedan spelar ni tillsammans, och det finns ingen enskild vinnare.
 
 Ett uppdrag är vunnet så snart målpopulationen är nådd. Den går förlorad när ingen invånare längre lever.
 
@@ -181,9 +181,9 @@ Regler i multiplayer:
 
 - Alla spelar på samma planet. Varje bricka och varje insättning kan endast användas av en spelare. Insättningar har ett delat lager och bryts av alla spelare tillsammans.
 - Varje spelare har sin egen bas och spelstatus. Du bygger i ditt eget område; servern kontrollerar varje åtgärd.
-- **Handel:** erbjuda råvaror eller acceptera ett erbjudande. Upp till 5 öppna erbjudanden per spelare är möjliga.
+- **Handel:** erbjuda råvaror eller acceptera ett erbjudande. Upp till 5 öppna erbjudanden per spelare är möjliga. Rättvisa byten ger +3 tillfredsställelse till båda sidor; ensidiga erbjudanden kostar avsändaren 5 tillfredsställelse.
 - **Omgångar:** när du är klar trycker du på "Redo för nästa omgång". Omgången startar så fort alla är redo. En spelare som inte skickar något livstecken på mer än 15 sekunder (t.ex. för att webbläsaren är stängd) räknas som redo och blockerar inte omgången. Om alla spelare är borta fortsätter ingen omgång.
-- Antalet omgångar kommer från spelläget: Fast 8, Standard 16, Hard 24. Efter den sista omgången vinner kolonin med flest invånare; på slips, tillfredsställelse och hälsa avgör.
+- Antalet omgångar kommer från spelläget: Fast 8, Standard 16, Hard 24. Efter sista rundan bedöms kolonierna tillsammans; det finns ingen enskild vinnare.
 - Inget konto behövs: multiplayer kommer ihåg din plats i webbläsaren. Efter en omladdning (F5) återgår du automatiskt till samma rum och din plats så länge spelet pågår.
 - **Sessionslänk:** i lobbyn och under spelet kopierar "Kopiera sessionslänk" en länk som innehåller rumskoden och din personliga åtkomst. Öppna den i samma eller en annan webbläsare (t.ex. en annan flik eller enhet) för att fortsätta som samma spelare. Åtkomsten sitter i URL-fragmentet efter `#` och skickas inte till servern som en del av adressen; spelet skickar det bara i `Authorization`-huvudet eller förfrågan. Dela inte länken med andra spelare, annars kommer de att ta över din plats.
 

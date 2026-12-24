@@ -15,7 +15,7 @@ alien yuQDaq kolonI Daghun. Hunger, bIQ puS, O₂ puS, 'energI puS, diseases, wi
   - **Breakout:** 75 ghotpu' target, ghuHpu'bogh qachmey 'ej veH je tagh.
   - **Endurance:** 90 ghotpu' target, tIn kolonI, hard conditions.
 - **Free play:** mission target Hutlh sandbox. 100 ghotpu'vo' target rIn 'e' luqel, 'ach chenmoHlaH taH.
-- **Multiplayer:** wa' yuQDaq 2–4 playermey. rondmey game modevo' 'el (Fast 8, Standard 16, Hard 24); ret tIn law' kolonI Qap.
+- **Multiplayer:** wa' yuQDaq 2–4 playermey. rondmey game modevo' 'el (Fast 8, Standard 16, Hard 24) ret tay' bISup, 'ej wa' QapwI' tu'be'.
 
 Target ghotpu' DachavDI' mission Davlu'. ghot 'anbe'DI' mission luj.
 
@@ -179,9 +179,9 @@ Multiplayer rules:
 
 - Hoch wa' yuQDaq gameS. Hoch tile deposit je wa' player neH lo'laH. Deposits shared stock ghaj 'ej Hoch playermey tay' buq.
 - Hoch player joj waw' game state je ghaj. areaDaq chenmoH; server Hoch action legh.
-- **Trade:** raw materials offer pagh offer laq. 5 open offers max playerDaq.
+- **Trade:** raw materials offer pagh offer laq. 5 open offers max playerDaq. fair trademey both sides +3 satisfaction nob; one-sided offers sender 5 satisfaction lu'.
 - **rondmey:** rInDI' "Ready for next round" yI'uy. Hoch ready mo'DI' rond tagh. 15 seconds latlh yIn sign qonbogh player (e.g. browser SoQmo'lu') ready 'e' luqel 'ej rond botbe'. Hoch playermey DatDI' rond taHbe'.
-- rondmey game modevo' 'el: Fast 8, Standard 16, Hard 24. last rond ret ghotpu' law' ghajbogh kolonI Qap; tie 'oHDI' satisfaction health je wIv.
+- rondmey game modevo' 'el: Fast 8, Standard 16, Hard 24. last rond ret kolonImey tay' noHlu'; wa' QapwI' tu'be'.
 - account po'be': multiplayer browserDaq seatlIj pol. reload (F5) ret game vum 'e' taHv IS roomDaq seatlIj je automatic chegh.
 - **Session link:** lobbyDaq gameDaq je "Copy session link" link copy: room code personal access je ghaj. browser rur pagh browser pImDaq (e.g. tab pIm pagh device pIm) poSmoH 'ej player rur taH. access `#` ret URL fragmentDaq 'oH 'ej address part serverDaq ngeHlu'be'; game `Authorization` header pagh request bodyDaq neH ngeH. link latlh playermeyvaD yIcha'Qo', seatlIj lutI'laH.
 

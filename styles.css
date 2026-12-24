@@ -1194,6 +1194,9 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 .trade-empty { margin: 0; padding: 8px; border-radius: 10px; border: 1px dashed rgba(148, 170, 204, 0.28); color: var(--muted); font-size: 11px; text-align: center; }
 .trade-item { display: flex; flex-direction: column; gap: 5px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); font-size: 11px; line-height: 1.4; }
 .trade-item.is-done { opacity: 0.62; }
+.trade-note { margin: 0 0 8px; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.trade-tag { display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(141, 226, 141, 0.45); color: #b9f0b9; font-size: 9.5px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; vertical-align: middle; }
+.trade-tag.is-one-sided { border-color: rgba(255, 143, 163, 0.55); color: #ffb9c6; }
 .trade-text { color: var(--muted-2); }
 .trade-text b { color: #eef3fb; }
 .trade-actions { display: flex; gap: 5px; flex-wrap: wrap; }
@@ -1208,7 +1211,7 @@ button:focus-visible, .build-card:focus-visible { outline: 2px solid #ffe2ad; ou
 
 /* Rangliste im Ende-Dialog */
 .end-stats.is-ranking { grid-template-columns: minmax(0, 1fr); }
-.end-stats.is-ranking > div { display: grid; grid-template-columns: 22px 11px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.end-stats.is-ranking > div { display: grid; grid-template-columns: 11px minmax(0, 1fr) auto; align-items: center; gap: 8px; }
 .end-stats.is-ranking span, .end-stats.is-ranking b { display: inline; margin: 0; font-size: 12.5px; }
 .end-stats.is-ranking .mp-rank-pos { font-size: 13px; font-weight: 850; color: #ffe3b8; }
 

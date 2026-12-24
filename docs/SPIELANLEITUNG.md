@@ -15,7 +15,7 @@ Du führst eine Kolonie auf einem fremden Planeten. Im Kampf gegen Hunger, Wasse
   - **Aufbruch:** Ziel 75 Bewohner, Start mit vorbereiteten Gebäuden und Zaun.
   - **Beständigkeit:** Ziel 90 Bewohner, große Kolonie bei harten Bedingungen.
 - **Freies Spiel:** Sandkasten ohne Missionsziel. Ab 100 Bewohnern gilt das Ziel als erreicht, du kannst aber weiterbauen.
-- **Multiplayer:** 2–4 Spieler auf einem gemeinsamen Planeten. Die Rundenzahl kommt aus dem Spielmodus (Schnell 8, Standard 16, Schwer 24); danach gewinnt die größte Kolonie.
+- **Multiplayer:** 2–4 Spieler auf einem gemeinsamen Planeten. Die Rundenzahl kommt aus dem Spielmodus (Schnell 8, Standard 16, Schwer 24); danach spielt ihr zusammen: Es gibt keinen einzelnen Sieger.
 
 Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist verloren, wenn kein Bewohner mehr lebt.
 
@@ -181,9 +181,9 @@ Regeln im Multiplayer:
 
 - Alle spielen auf demselben Planeten. Jedes Feld und jedes Vorkommen kann nur ein Spieler nutzen. Vorkommen haben einen gemeinsamen Vorrat und werden von allen Spielern zusammen abgebaut.
 - Jeder Spieler hat eine eigene Basis und einen eigenen Spielstand. Jeder baut in seinem eigenen Bereich; der Server prüft jede Aktion.
-- **Handel:** Biete Rohstoffe an oder nimm ein Angebot an. Pro Spieler sind bis zu 5 offene Angebote möglich.
+- **Handel:** Biete Rohstoffe an oder nimm ein Angebot an. Faire Tauschgeschäfte geben beiden Seiten +3 Zufriedenheit; einseitige Angebote kosten den Absender 5 Zufriedenheit. Pro Spieler sind bis zu 5 offene Angebote möglich.
 - **Runden:** Bist du fertig, drückst du „Bereit für die nächste Runde“. Die Runde beginnt, sobald alle bereit sind. Wer länger als 15 Sekunden kein Lebenszeichen sendet (z. B. weil der Browser geschlossen ist), gilt als bereit und blockiert die Runde nicht. Sind alle Spieler abwesend, läuft keine Runde weiter.
-- Die Rundenzahl kommt aus dem Spielmodus: Schnell 8, Standard 16, Schwer 24. Nach der letzten Runde gewinnt die Kolonie mit den meisten Bewohnern; bei Gleichstand entscheiden Zufriedenheit und Gesundheit.
+- Die Rundenzahl kommt aus dem Spielmodus: Schnell 8, Standard 16, Schwer 24. Nach der letzten Runde werden die Kolonien gemeinsam bewertet; es gibt keinen einzelnen Sieger.
 - Kein Konto nötig: Der Multiplayer merkt sich deinen Platz im Browser. Nach einem Neuladen (F5) kehrst du automatisch in denselben Raum und auf deinen Platz zurück, solange das Spiel läuft.
 - **Sitzungslink:** In der Lobby und im laufenden Spiel kopierst du mit „Sitzungslink kopieren“ einen Link, der Raumcode und deinen persönlichen Zugang enthält. Öffne ihn im selben oder in einem anderen Browser (z. B. anderer Tab oder anderes Gerät), um als derselbe Spieler weiterzuspielen. Der Zugang steht im URL-Fragment nach dem `#` und wird nicht als Teil der Adresse an den Server geschickt; das Spiel sendet ihn nur im `Authorization`-Header oder im Anfrage-Body. Teile den Link nicht mit anderen Spielern, sonst übernehmen sie deinen Platz.
 

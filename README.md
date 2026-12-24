@@ -8,7 +8,7 @@
 
 ## Deutsch
 
-Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten gegeneinander spielen.
+Exo-Manager ist ein kostenloses Aufbau- und Koloniespiel im Browser. Du landest auf einem fremden Planeten, baust Wohnhabitate, Wasserversorgung, Energie, Nahrung und Schutz auf und führst deine Kolonie durch drei Missionen oder ins freie Spiel. Mehrere Spieler können auf einem gemeinsamen Planeten zusammenarbeiten. Das Spiel ist auf Miteinander angelegt: Faire Tauschgeschäfte belohnen beide Seiten, einseitige Angebote kosten den Absender Zufriedenheit, und am Ende gibt es keinen einzelnen Sieger.
 
 Das Spiel läuft vollständig im Browser (HTML, CSS, JavaScript, Canvas). Es gibt keine externen Bibliotheken und keine Schriftarten von außen. Die Browser-Skripte bündelt `node scripts/build.js` ohne zusätzliche Pakete zu `js/app.bundle.js` und entfernt dabei Kommentare, Einrückung und Leerzeilen. Jedes Sprachpaket wird erst beim Start oder beim Sprachwechsel einzeln geladen.
 
@@ -86,7 +86,7 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 - Glücksfälle als Gegenstück zu den Zwischenfällen: Ein Frachter von der Erde bringt Nahrung, Wasser und Süßigkeiten (Zufriedenheit steigt), ein Ernte-Segen bringt mehr Nahrung, ein Meteorschauer liefert Metall und Halbleiter, ein Heiratsboom hebt Zufriedenheit und Geburtenfortschritt, ein spontanes Fest steigert die Zufriedenheit (kostet etwas Nahrung) und ein Genesungstrupp von der Erde bringt Medikamente und Gesundheit. Höchstens ein Glücksfall pro Runde, nie in derselben Runde wie ein Zwischenfall, Tierangriff, eine Infektion oder Pandemie; die Gefahrenlage zeigt die Chance als eigenen Eintrag.
 - Politik mit acht Optionen für die Kolonie (darunter Familie, Geschlechtertrennung, Geburtenkontrolle gegen Überbevölkerung und Quarantäne gegen Pandemien).
 - Benutzerkonten und Spielstände im Browser (localStorage), Autosave und bis zu 10 eigene Speicherplätze.
-- Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, Handel, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus.
+- Multiplayer für 2–4 Spieler mit gemeinsamem Planeten, kooperativem Handel statt Wettrennen, Session-Link zum Wiedereinstieg und 8, 16 oder 24 Runden je nach Modus. Das Spiel ist nicht wettbewerblich: Faire Tausche geben beiden Seiten +3 Zufriedenheit, einseitige Angebote kosten den Absender 5 Zufriedenheit. Nach der letzten Runde gibt es keinen einzelnen Sieger, sondern eine gemeinsame Übersicht.
 - 44 Sprachen (Arabisch und Hebräisch mit Rechts-nach-links-Anzeige, dazu Klingon in lateinischer Umschrift); jedes Sprachpaket wird beim Start und beim Sprachwechsel einzeln geladen. Texte mit Zahlen nutzen Pluralformen je nach Zahl (`Intl.PluralRules`), etwa im Russischen, Ukrainischen, Griechischen, Arabischen und Polnischen. Dazu Tastaturbedienung und reduzierte Bewegung.
 
 Die vollständige Anleitung steht in 44 Sprachen in `docs/` bereit; die Links stehen oben unter „Spielanleitung“.
@@ -243,7 +243,7 @@ Exo-Manager steht unter der GNU General Public License, Version 3 (`GPL-3.0-only
 
 ## English
 
-Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can compete on a shared planet.
+Exo-Manager is a free browser base-building and colony simulation game. You land on an alien planet, build habitats, water supply, energy, food and protection, and lead your colony through three missions or into free play. Several players can work together on a shared planet. The game is built around cooperation: fair trades reward both sides, one-sided offers cost the sender satisfaction, and there is no single winner at the end.
 
 The game runs entirely in the browser (HTML, CSS, JavaScript, Canvas). There are no external libraries and no external fonts. `node scripts/build.js` bundles the browser scripts into `js/app.bundle.js` without extra packages and removes comments, indentation and blank lines. Each language pack is loaded separately at start or when the language changes.
 
@@ -321,7 +321,7 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 - Good fortune as the counterpart to incidents: a freighter from Earth brings food, water and sweets (satisfaction rises), a harvest blessing brings more food, a meteor shower yields metal and semiconductors, a wedding boom lifts satisfaction and birth progress, a spontaneous festival raises satisfaction (costs some food), and a medical team from Earth brings medicine and health. At most one good fortune per round, never in the same round as an incident, animal attack, infection or pandemic; the threat panel shows the chance in its own entry.
 - Politics with eight colony options (including family, gender segregation, birth control against overpopulation and quarantine against pandemics).
 - User accounts and saves in the browser (localStorage), autosave and up to 10 own save slots.
-- Multiplayer for 2–4 players with a shared planet, trade, a session link to rejoin and 8, 16 or 24 rounds depending on the mode.
+- Multiplayer for 2–4 players with a shared planet, cooperative trade instead of a race, a session link to rejoin and 8, 16 or 24 rounds depending on the mode. The game is not competitive: fair trades give both sides +3 satisfaction, and one-sided offers cost the sender 5 satisfaction. After the last round there is no single winner, only a shared summary.
 - 44 languages (Arabic and Hebrew with right-to-left layout, Klingon in romanized form); each language pack is loaded separately at start and when the language changes. Texts with numbers use plural forms selected by the number (`Intl.PluralRules`), for example in Russian, Ukrainian, Greek, Arabic and Polish. Plus keyboard control and reduced motion.
 
 The full guide is available in 44 languages in `docs/`; the links are above under "Game guide".

@@ -15,7 +15,7 @@ Ka ārahi koe i tētahi koroni i runga i tētahi aorangi. I a koe e whawhai ana 
   - **Huringa:** whāinga 75 kainoho, ka tīmata me ngā whare kua rite me tētahi taiapa.
   - **Manawanui:** whāinga 90 kainoho, he koroni nui i raro i ngā āhuatanga pakeke.
 - **Tākaro noa:** he pouaka noa, kāore he whāinga mīhana. Mai i te 100 kainoho ka kiia kua eke te whāinga, engari ka taea tonu te hanga.
-- **Tākaro takitini:** 2–4 kaitākaro i te aorangi kotahi. Ko te maha o ngā rauna nō te aratau kēmu (Tere 8, Māori 16, Pakeke 24); i muri i tērā, ka toa te koroni nui rawa.
+- **Tākaro takitini:** 2–4 kaitākaro i te aorangi kotahi. Ko te maha o ngā rauna nō te aratau kēmu (Tere 8, Māori 16, Pakeke 24) Whai muri i tērā ka takaro tahi koutou, kāore he toa kotahi.
 
 Ka toa te mīhana ina tae ki te taupori whāinga. Ka hinga ina kāore he kainoho e ora ana.
 
@@ -179,9 +179,9 @@ Ngā ture i te tākaro takitini:
 
 - Ka tākaro te katoa i te aorangi kotahi. Ka taea e te kaitākaro kotahi anake te whakamahi i ia tapuwae, i ia putunga rānei. He taonga tohatoha ō ngā putunga, ā, ka keri tahi ngā kaitākaro katoa.
 - He pū me tōna ake āhua kēmu tō ia kaitākaro. Ka hanga koe i tō ake rohe; ka tirotiro te tūmau i ia mahi.
-- **Hokohoko:** tukua he rawa māori, whakaaetia rānei tētahi tuku. Kia 5 ngā tuku tuwhera mō ia kaitākaro.
+- **Hokohoko:** tukua he rawa māori, whakaaetia rānei tētahi tuku. Kia 5 ngā tuku tuwhera mō ia kaitākaro. Ko ngā whakawhitinga tika ka hoatu +3 harikoa ki ngā taha e rua; ko ngā tuku kotahi-taha ka tango 5 harikoa i te kaituku.
 - **Ngā rauna:** ina oti koe, pēhia te "Kua reri mō te rauna panuku". Ka tīmata te rauna ina reri te katoa. Ko te kaitākaro kāore e tuku tohu ora mō te 15 hēkona neke atu (hei tauira, kua katia te pūtirotiro) ka kiia kua reri, ā, kāore e aukati i te rauna. Ki te ngaro ngā kaitākaro katoa, kāore he rauna e haere tonu ana.
-- Ko te maha o ngā rauna nō te aratau kēmu: Tere 8, Māori 16, Pakeke 24. I muri i te rauna whakamutunga, ka toa te koroni e nui rawa ana ngā kainoho; ki te ōrite, mā te harikoa me te hauora e whakatau.
+- Ko te maha o ngā rauna nō te aratau kēmu: Tere 8, Māori 16, Pakeke 24. Whai muri i te rauna whakamutunga ka arotakehia ngā koroni tahi; kāore he toa kotahi.
 - Kāore he pūkete e hiahiatia: ka maumahara te tākaro takitini i tō nohoanga i te pūtirotiro. I muri i te whakahou (F5), ka hoki aunoa koe ki te rūma kotahi me tō nohoanga ina rere tonu ana te kēmu.
 - **Hononga wāhanga:** i te rūma tatari me te kēmu, ka tārua te "Tārua te hononga wāhanga" i tētahi hononga kei roto te nama rūma me tō urunga ake. Whakatuwheratia i taua pūtirotiro, i tētahi atu rānei (hei tauira, he ripa kē, he pūrere kē) kia haere tonu ai koe hei kaitākaro kotahi. Kei te wāhanga URL i muri i te `#` te urunga, ā, kāore e tukuna ki te tūmau hei wāhanga o te wāhitau; ka tukuna e te kēmu i te pane `Authorization`, i te tinana tono rānei anake. Kaua e tohatoha te hononga ki ētahi atu kaitākaro, kei riro rātou i tō nohoanga.
 

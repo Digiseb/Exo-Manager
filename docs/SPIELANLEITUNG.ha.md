@@ -15,7 +15,7 @@ Kana jagorantar mazauni a wata duniyar waje. Yayin yaƙi da yunwa, karancin ruwa
   - **Ficewa:** manufa mazauna 75, farawa da gine-gine shirye da shinge.
   - **Jurewa:** manufa mazauna 90, babban mazauni a cikin yanayi mai tsanani.
 - **Wasa kyauta:** sandbox ba tare da manufar aiki ba. Daga mazauna 100 ana ɗaukar manufar an cimma ta, amma za ka iya ci gaba da ginawa.
-- **Wasa tare:** 'yan wasa 2–4 a duniya ɗaya. Yawan zagayen yana fitowa daga yanayin wasa (Mai sauri 8, Daidaitacce 16, Mai wahala 24); bayan haka, mazauni mafi girma ya yi nasara.
+- **Wasa tare:** 'yan wasa 2–4 a duniya ɗaya. Yawan zagayen yana fitowa daga yanayin wasa (Mai sauri 8, Daidaitacce 16, Mai wahala 24) Bayan haka kuna wasa tare, kuma babu mai nasara ɗaya.
 
 Ana cin aikin da zarar an kai yawan jama'ar da ake so. Ana rasa shi idan babu wani mazauni da ya tsira.
 
@@ -179,9 +179,9 @@ Dokoki a wasa tare:
 
 - Kowa na wasa a duniya ɗaya. Kowane fili da kowane ma'adani ɗan wasa ɗaya ne kawai zai iya amfani da shi. Ma'adanai suna da ajiya ta gama gari kuma dukkan 'yan wasa suna hako su tare.
 - Kowane ɗan wasa yana da nasa tushe da nasa yanayin wasa. Kana ginawa a yankinka; uwar garken tana duba kowane aiki.
-- **Ciniki:** ba da kayan danyo ko karɓi tayin. Har zuwa tayin buɗe 5 ga kowane ɗan wasa.
+- **Ciniki:** ba da kayan danyo ko karɓi tayin. Har zuwa tayin buɗe 5 ga kowane ɗan wasa. Ciniki na adalci yana ba ɓangarorin biyu +3 gamsuwa; tayin mai gefe ɗaya yana rage wa mai aikawa gamsuwa 5.
 - **Zagaye:** idan ka gama, danna "Shirye don zagaye na gaba". Zagayen yana farawa da zarar kowa ya shirya. Ɗan wasan da bai bayar da alamar rai ba fiye da daƙiƙa 15 (misali saboda an rufe burauza) ana ɗaukar shi a matsayin shirye kuma ba ya hana zagayen. Idan dukkan 'yan wasa sun tafi, babu zagayen da zai ci gaba.
-- Yawan zagayen yana fitowa daga yanayin wasa: Mai sauri 8, Daidaitacce 16, Mai wahala 24. Bayan zagayen ƙarshe, mazaunin da ya fi yawan mazauna zai yi nasara; idan sun yi daidai, gamsuwa da lafiya ne ke yanke hukunci.
+- Yawan zagayen yana fitowa daga yanayin wasa: Mai sauri 8, Daidaitacce 16, Mai wahala 24. Bayan zagaye na ƙarshe ana auna mazauna tare; babu mai nasara ɗaya.
 - Ba a bukatar asusu: wasa tare yana tunawa da wurinka a burauza. Bayan sabunta shafi (F5) kana komawa daki ɗaya da wurinka kai tsaye muddin wasan na gudana.
 - **Hanyar haɗin zama:** a cikin daki da lokacin wasa, "Kwafi hanyar haɗin zama" na kwafin hanyar da ke ɗauke da lambar daki da damarka ta sirri. Buɗe ta a burauza ɗaya ko wata (misali wani shafuka ko wata na'ura) don ci gaba a matsayin ɗan wasa ɗaya. Dama tana cikin sashin URL bayan `#` kuma ba a tura ta zuwa uwar garken a matsayin ɓangaren adireshin ba; wasan yana tura ta ne kawai a kan `Authorization` ko jikin buƙata. Kada ka raba hanyar da sauran 'yan wasa, in ba haka ba za su karɓi wurinka.
 

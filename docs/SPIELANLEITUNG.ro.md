@@ -15,7 +15,7 @@ Conduci o colonie pe o planetă extraterestră. Combaterea foametei, a lipsei de
   - **Breakout:** vizați 75 de locuitori, începeți cu clădiri pregătite și un gard.
   - **Endurance:** vizați 90 de locuitori, o colonie mare în condiții grele.
 - **Joc gratuit:** cutie cu nisip fără o țintă de misiune. De la 100 de locuitori, ținta contează ca fiind atinsă, dar poți continua să construiești.
-- **Multiplayer:** 2-4 jucători pe o planetă comună. Numărul de runde provine din modul de joc (Fast 8, Standard 16, Hard 24); după aceea, cea mai mare colonie câștigă.
+- **Multiplayer:** 2-4 jucători pe o planetă comună. Numărul de runde provine din modul de joc (Fast 8, Standard 16, Hard 24) Apoi jucați împreună și nu există un singur câștigător.
 
 O misiune este câștigată imediat ce populația țintă este atinsă. Se pierde atunci când nici un locuitor nu mai este în viață.
 
@@ -181,9 +181,9 @@ Reguli în multiplayer:
 
 - Toată lumea joacă pe aceeași planetă. Fiecare piesă și fiecare depozit pot fi folosite de un singur jucător. Depozitele au un stoc comun și sunt extrase de toți jucătorii împreună.
 - Fiecare jucător are propria bază și stare de joc. Construiți în propria zonă; serverul verifică fiecare acțiune.
-- **Comerț:** oferiți materii prime sau acceptați o ofertă. Sunt posibile până la 5 oferte deschise per jucător.
+- **Comerț:** oferiți materii prime sau acceptați o ofertă. Sunt posibile până la 5 oferte deschise per jucător. Schimburile corecte dau +3 satisfacție ambelor părți; ofertele unilaterale costă expeditorul 5 satisfacție.
 - **Runde:** când ați terminat, apăsați „Gata pentru runda următoare”. Runda începe imediat ce toată lumea este pregătită. Un jucător care nu trimite niciun semn de viață mai mult de 15 secunde (de exemplu, deoarece browserul este închis) se consideră gata și nu blochează runda. Dacă toți jucătorii sunt plecați, nicio rundă nu continuă.
-- Numărul de runde provine din modul de joc: Fast 8, Standard 16, Hard 24. După ultima rundă, câștigă colonia cu cei mai mulți locuitori; la cravată, satisfacția și sănătatea decid.
+- Numărul de runde provine din modul de joc: Fast 8, Standard 16, Hard 24. După ultima rundă coloniile sunt evaluate împreună; nu există un singur câștigător.
 - Nu este nevoie de cont: multiplayer își amintește locul în browser. După o reîncărcare (F5) te întorci automat în aceeași cameră și în locul tău atâta timp cât jocul rulează.
 - **Link de sesiune:** în hol și în timpul jocului, „Copiere linkul sesiune” copiază un link care conține codul camerei și accesul tău personal. Deschideți-l în același browser sau în alt browser (de exemplu, altă filă sau dispozitiv) pentru a continua ca același player. Accesul se află în fragmentul URL după `#` și nu este trimis la server ca parte a adresei; jocul îl trimite numai în antetul `Authorization` sau în corpul cererii. Nu partajați linkul cu alți jucători, altfel aceștia vă vor prelua locul.
 

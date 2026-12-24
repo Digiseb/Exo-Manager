@@ -15,7 +15,7 @@ Kamu memimpin sebuah koloni di planet asing. Melawan kelaparan, kekurangan air, 
   - **Terobosan:** target 75 penduduk, mulai dengan bangunan siap pakai dan pagar.
   - **Ketahanan:** target 90 penduduk, koloni besar dalam kondisi berat.
 - **Permainan bebas:** sandbox tanpa target misi. Mulai 100 penduduk target dianggap tercapai, tetapi kamu tetap bisa membangun.
-- **Multipemain:** 2–4 pemain di satu planet bersama. Jumlah ronde ditentukan mode permainan (Cepat 8, Standar 16, Sulit 24); setelah itu, koloni terbesar menang.
+- **Multipemain:** 2–4 pemain di satu planet bersama. Jumlah ronde ditentukan mode permainan (Cepat 8, Standar 16, Sulit 24) Setelah itu kalian bermain bersama, dan tidak ada satu pemenang.
 
 Misi dimenangkan begitu target populasi tercapai. Misi gagal bila tidak ada lagi penduduk yang hidup.
 
@@ -179,9 +179,9 @@ Aturan di multipemain:
 
 - Semua bermain di planet yang sama. Setiap petak dan setiap endapan hanya bisa dipakai satu pemain. Endapan punya stok bersama dan ditambang semua pemain bersama.
 - Setiap pemain punya pangkalan dan kondisi permainan sendiri. Kamu membangun di area sendiri; server memeriksa setiap aksi.
-- **Berdagang:** tawarkan bahan mentah atau terima tawaran. Hingga 5 tawaran terbuka per pemain.
+- **Berdagang:** tawarkan bahan mentah atau terima tawaran. Hingga 5 tawaran terbuka per pemain. Tukar yang adil memberi +3 kepuasan kepada kedua pihak; tawaran sepihak mengurangi 5 kepuasan pengirimnya.
 - **Ronde:** bila selesai, tekan "Siap untuk ronde berikutnya". Ronde dimulai begitu semua pemain siap. Pemain yang tidak memberi tanda hidup lebih dari 15 detik (mis. karena browser ditutup) dihitung siap dan tidak menahan ronde. Jika semua pemain pergi, ronde tidak berlanjut.
-- Jumlah ronde ditentukan mode permainan: Cepat 8, Standar 16, Sulit 24. Setelah ronde terakhir, koloni dengan penduduk terbanyak menang; bila seri, kepuasan dan kesehatan yang menentukan.
+- Jumlah ronde ditentukan mode permainan: Cepat 8, Standar 16, Sulit 24. Setelah ronde terakhir para koloni dinilai bersama; tidak ada satu pemenang.
 - Tidak perlu akun: multipemain mengingat kursimu di browser. Setelah memuat ulang (F5) kamu kembali otomatis ke ruang yang sama dan kursimu selama permainan berjalan.
 - **Tautan sesi:** di lobi dan selama permainan, "Salin tautan sesi" menyalin tautan yang berisi kode ruang dan akses pribadimu. Buka di browser yang sama atau lain (mis. tab atau perangkat lain) untuk melanjutkan sebagai pemain yang sama. Akses berada di fragmen URL setelah `#` dan tidak dikirim ke server sebagai bagian alamat; permainan mengirimnya hanya di header `Authorization` atau isi permintaan. Jangan bagikan tautan ini kepada pemain lain, karena mereka akan mengambil alih kursimu.
 

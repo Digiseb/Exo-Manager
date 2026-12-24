@@ -15,7 +15,7 @@ Vediete kolóniu na cudzej planéte. V boji proti hladu, nedostatku vody, kyslí
   - **Únik:** zacieľte na 75 obyvateľov, začnite s pripravenými budovami a plotom.
   - **Výdrž:** cieľ 90 obyvateľov, veľká kolónia v ťažkých podmienkach.
 - **Hra zadarmo:** pieskovisko bez cieľa misie. Od 100 obyvateľov sa cieľ počíta ako dosiahnutý, ale môžete pokračovať v budovaní.
-- **Multiplayer:** 2–4 hráči na spoločnej planéte. Počet kôl vychádza z herného režimu (Rýchlych 8, Štandardných 16, Ťažkých 24); potom vyhráva najväčšia kolónia.
+- **Multiplayer:** 2–4 hráči na spoločnej planéte. Počet kôl vychádza z herného režimu (Rýchlych 8, Štandardných 16, Ťažkých 24) Potom hráte spolu a neexistuje jeden víťaz.
 
 Misia je vyhraná hneď po dosiahnutí cieľovej populácie. Stratí sa, keď už nie je nažive žiadny obyvateľ.
 
@@ -181,9 +181,9 @@ Pravidlá v hre pre viacerých hráčov:
 
 - Všetci hrajú na rovnakej planéte. Každú dlaždicu a každý vklad môže použiť iba jeden hráč. Vklady majú spoločnú zásobu a ťažia ich všetci hráči spoločne.
 - Každý hráč má svoju vlastnú základňu a herný stav. Staviate vo vlastnej oblasti; server kontroluje každú akciu.
-- **Obchod:** ponúknite suroviny alebo prijmite ponuku. K dispozícii je až 5 otvorených ponúk na hráča.
+- **Obchod:** ponúknite suroviny alebo prijmite ponuku. K dispozícii je až 5 otvorených ponúk na hráča. Čestné výmeny dávajú obom stranám +3 spokojnosti; jednostranné ponuky stoja odosielateľa 5 spokojnosti.
 - **Kolá:** Keď skončíte, stlačte „Pripravený na ďalšie kolo“. Kolo začína hneď, ako sú všetci pripravení. Hráč, ktorý nepošle žiadne známky života dlhšie ako 15 sekúnd (napr. preto, že je zatvorený prehliadač), sa počíta ako pripravený a neblokuje kolo. Ak sú všetci hráči preč, žiadne kolo nepokračuje.
-- Počet kôl pochádza z herného režimu: Fast 8, Standard 16, Hard 24. Po poslednom kole vyhráva kolónia s najväčším počtom obyvateľov; na kravate rozhoduje spokojnosť a zdravie.
+- Počet kôl pochádza z herného režimu: Fast 8, Standard 16, Hard 24. Po poslednom kole sa kolónie hodnotia spoločne; neexistuje jeden víťaz.
 - Nie je potrebný žiadny účet: hra pre viacerých hráčov si pamätá vaše miesto v prehliadači. Po opätovnom načítaní (F5) sa automaticky vrátite do tej istej miestnosti a na svoje miesto, kým hra beží.
 - **Odkaz na reláciu:** v lobby a počas hry „Kopírovať odkaz na reláciu“ skopíruje odkaz, ktorý obsahuje kód miestnosti a váš osobný prístup. Ak chcete pokračovať ako rovnaký prehrávač, otvorte ho v rovnakom alebo inom prehliadači (napr. na inej karte alebo zariadení). Prístup sa nachádza vo fragmente URL za `#` a nie je odoslaný na server ako súčasť adresy; hra ho odošle iba v hlavičke `Authorization` alebo v tele žiadosti. Nezdieľajte odkaz s ostatnými hráčmi, inak vám prevezmú miesto.
 

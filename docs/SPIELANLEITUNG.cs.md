@@ -15,7 +15,7 @@ Vedete kolonii na cizí planetě. V boji s hladem, nedostatkem vody, kyslíkem, 
   - **Průběh:** zacilte na 75 obyvatel, začněte s připravenými budovami a plotem.
   - **Výdrž:** zaměřte se na 90 obyvatel, což je velká kolonie v těžkých podmínkách.
 - **Hra zdarma:** sandbox bez cíle mise. Od 100 obyvatel se cíl počítá jako dosažený, ale můžete pokračovat ve stavbě.
-- **Multiplayer:** 2–4 hráči na sdílené planetě. Počet kol vychází z herního režimu (Fast 8, Standard 16, Hard 24); poté vyhrává největší kolonie.
+- **Multiplayer:** 2–4 hráči na sdílené planetě. Počet kol vychází z herního režimu (Fast 8, Standard 16, Hard 24) Poté hrajete společně a není jeden vítěz.
 
 Mise je vyhrána, jakmile je dosaženo cílové populace. Ztratí se, když už není naživu žádný obyvatel.
 
@@ -181,9 +181,9 @@ Pravidla v multiplayeru:
 
 - Všichni hrají na stejné planetě. Každou destičku a každý vklad může použít pouze jeden hráč. Vklady mají sdílenou zásobu a těží je všichni hráči společně.
 - Každý hráč má svou vlastní základnu a herní stav. Stavíte ve své vlastní oblasti; server kontroluje každou akci.
-- **Obchod:** nabídněte suroviny nebo přijměte nabídku. Je možné až 5 otevřených nabídek na hráče.
+- **Obchod:** nabídněte suroviny nebo přijměte nabídku. Je možné až 5 otevřených nabídek na hráče. Čestné výměny dávají oběma stranám +3 spokojenosti; jednostranné nabídky stojí odesílatele 5 spokojenosti.
 - **Kola:** až budete hotovi, stiskněte "Připraveno na další kolo". Kolo začíná, jakmile jsou všichni připraveni. Hráč, který nevyšle žádné známky života déle než 15 sekund (např. protože je zavřený prohlížeč), se počítá jako připravený a kolo neblokuje. Pokud jsou všichni hráči pryč, žádné kolo nepokračuje.
-- Počet kol vychází z herního režimu: Rychlý 8, Standardní 16, Těžký 24. Po posledním kole vyhrává kolonie s největším počtem obyvatel; na remíze rozhoduje spokojenost a zdraví.
+- Počet kol vychází z herního režimu: Rychlý 8, Standardní 16, Těžký 24. Po posledním kole se kolonie hodnotí společně; není jeden vítěz.
 - Není potřeba žádný účet: multiplayer si pamatuje vaše místo v prohlížeči. Po opětovném načtení (F5) se automaticky vrátíte do stejné místnosti a svého sedadla, dokud hra běží.
 - **Odkaz na relaci:** v lobby a během hry „Kopírovat odkaz relace“ zkopíruje odkaz, který obsahuje kód místnosti a váš osobní přístup. Otevřete jej ve stejném nebo jiném prohlížeči (např. na jiné kartě nebo zařízení), abyste mohli pokračovat jako stejný přehrávač. Přístup se nachází ve fragmentu URL za `#` a není odeslán na server jako součást adresy; hra jej odešle pouze v hlavičce `Authorization` nebo v těle požadavku. Nesdílejte odkaz s ostatními hráči, nebo ti převezmou vaše místo.
 

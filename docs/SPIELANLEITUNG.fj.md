@@ -15,7 +15,7 @@ O iko o kauta e dua na koloni ena vuravura tani. Ena veivala kei na viakana, leq
   - **Toso Cake:** inaki 75 lewenivanua, tekivu ena vale sa vakarau kei na bā.
   - **Vosota:** inaki 90 lewenivanua, koloni levu ena veigauna dredre.
 - **Qito salasala:** sandbox sega ni inaki ni misioni. Mai na 100 lewenivanua sa inaki oti, ia e rawa ni toso ga na tara.
-- **Multiplayer:** 2–4 na dauqito ena vuravura vata. Na naba ni rauni e lako mai na mode ni qito (Totolo 8, Standard 16, Dredre 24); muri na kena, na koloni levu cake e qaqa.
+- **Multiplayer:** 2–4 na dauqito ena vuravura vata. Na naba ni rauni e lako mai na mode ni qito (Totolo 8, Standard 16, Dredre 24) Muri na kena, dou qito vata, ka se dua ga na dauqaqa.
 
 Na misioni e qaqa kevaka sa yacovi na inaki ni lewenivanua. E sega kevaka sa sega ni dua e bula.
 
@@ -179,9 +179,9 @@ Lawa ena multiplayer:
 
 - Na tamata kece era qito ena vuravura vata. Na yavu yadua kei na ilavo yadua e rawa ni vakayagataki e dua walega na dauqito. Na ilavo e tiko na kena stoka vata ka qeli vata kece na dauqito.
 - Na dauqito yadua e tiko nona kambi kei na kena ituvaki ni qito. O tara ena nomu vanua; na server e raica na cakacaka kece.
-- **Veisolisoli:** solia na iyaya makawa se ciqoma e dua na iSolisoli. E rawa ni yacova 5 na iSolisoli dolavi vei na dauqito yadua.
+- **Veisolisoli:** solia na iyaya makawa se ciqoma e dua na iSolisoli. E rawa ni yacova 5 na iSolisoli dolavi vei na dauqito yadua. Na veisolisoli dodonu e solia +3 marau vei rau ruarua; na ivola ni veiqati e lausa 5 marau mai vei na dau ni solia.
 - **Rauni:** kevaka o sa cava, kiliki "Vakarau me baleta na rauni tarava". Na rauni e tekivu sara ga kevaka era sa vakarau kece. E dua na dauqito e sega ni tukuna e dua na ivakadinadina ni bula ena loma ni 15 na sekodi (vaka na kena sa coko na browser) e kilai me sa vakarau ka sega ni tarova na rauni. Kevaka era sa tani kece na dauqito, e sega ni toso na rauni.
-- Na naba ni rauni e lako mai na mode ni qito: Totolo 8, Standard 16, Dredre 24. Muri na rauni iotioti, na koloni e levu cake na lewenivanua e qaqa; kevaka e tautauvata, na marau kei na bula era lewa.
+- Na naba ni rauni e lako mai na mode ni qito: Totolo 8, Standard 16, Dredre 24. Muri na rauni iotioti, era vakadidike vata na koloni; se dua ga na dauqaqa.
 - Sega ni gadrevi na akaude: na multiplayer e maroroya nomu idabedabe ena browser. Muri na reload (F5) o lesu vakaitau ki na rumu vata kei na nomu idabedabe kevaka na qito e cakacaka tiko.
 - **Link ni session:** ena lobby kei na loma ni qito, na "Vakacokona na link ni session" e vakacokona e dua na link e tiko na code ni rumu kei na nomu curu vakataki iko. Dolava ena browser vata se ena dua tale (vaka na dua tale na tab se iyaya) me toso vaka na dauqito vata ga. Na curu e tiko ena URL fragment muri na `#` ka sega ni sereki ki na server vaka na kena wasewase ni address; na qito e sereki walega ena `Authorization` header se ena request body. Kakua ni wasea na link vei na vo ni dauqito, de ra taura na nomu idabedabe.
 

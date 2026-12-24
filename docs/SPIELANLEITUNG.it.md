@@ -15,7 +15,7 @@ Guidi una colonia su un pianeta alieno. Lottando contro fame, carenza d'acqua, c
   - **Ripartenza:** obiettivo 75 abitanti, si parte con edifici già pronti e una recinzione.
   - **Tenacia:** obiettivo 90 abitanti, una colonia grande in condizioni difficili.
 - **Gioco libero:** sandbox senza obiettivo di missione. Da 100 abitanti l'obiettivo conta come raggiunto, ma puoi continuare a costruire.
-- **Multigiocatore:** 2–4 giocatori su un pianeta condiviso. Il numero di turni dipende dalla modalità di gioco (Veloce 8, Standard 16, Difficile 24); poi vince la colonia più grande.
+- **Multigiocatore:** 2–4 giocatori su un pianeta condiviso. Il numero di turni dipende dalla modalità di gioco (Veloce 8, Standard 16, Difficile 24) Poi giocate insieme e non c'è un solo vincitore.
 
 Una missione è vinta appena si raggiunge la popolazione obiettivo. È persa quando non è più vivo nessun abitante.
 
@@ -179,9 +179,9 @@ Regole nel multigiocatore:
 
 - Tutti giocano sullo stesso pianeta. Ogni casella e ogni giacimento possono essere usati da un solo giocatore. I giacimenti hanno scorte condivise e vengono estratti da tutti i giocatori insieme.
 - Ogni giocatore ha una propria base e un proprio stato di gioco. Costruisci nella tua zona; il server controlla ogni azione.
-- **Commercio:** offri materie prime o accetta un'offerta. Sono possibili fino a 5 offerte aperte per giocatore.
+- **Commercio:** offri materie prime o accetta un'offerta. Sono possibili fino a 5 offerte aperte per giocatore. Gli scambi equi danno +3 soddisfazione a entrambe le parti; le offerte unilaterali costano 5 soddisfazione a chi le propone.
 - **Turni:** quando hai finito, premi "Pronto per il turno successivo". Il turno parte appena tutti sono pronti. Un giocatore che non dà segno di vita per più di 15 secondi (es. perché il browser è chiuso) conta come pronto e non blocca il turno. Se tutti i giocatori sono assenti, nessun turno prosegue.
-- Il numero di turni dipende dalla modalità di gioco: Veloce 8, Standard 16, Difficile 24. Dopo l'ultimo turno vince la colonia con più abitanti; in caso di parità decidono soddisfazione e salute.
+- Il numero di turni dipende dalla modalità di gioco: Veloce 8, Standard 16, Difficile 24. Dopo l'ultimo turno le colonie vengono valutate insieme; non c'è un solo vincitore.
 - Non serve un account: il multigiocatore ricorda il tuo posto nel browser. Dopo un ricaricamento (F5) torni automaticamente nella stessa stanza e nel tuo posto finché la partita è in corso.
 - **Link della sessione:** nella sala d'attesa e durante la partita, "Copia link della sessione" copia un link che contiene il codice stanza e il tuo accesso personale. Aprilo nello stesso browser o in un altro (es. un'altra scheda o un altro dispositivo) per continuare come lo stesso giocatore. L'accesso si trova nel frammento dell'URL dopo `#` e non viene inviato al server come parte dell'indirizzo; il gioco lo invia solo nell'intestazione `Authorization` o nel corpo della richiesta. Non condividere il link con altri giocatori, altrimenti prenderanno il tuo posto.
 

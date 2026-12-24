@@ -15,7 +15,7 @@ Johdat siirtokuntaa vieraalla planeetalla. Taistelut nälkää, vesipulaa, happi
   - **Breakout:** Tavoittele 75 asukasta, aloita valmiista rakennuksista ja aidasta.
   - **Kestävyys:** Tavoitteena on 90 asukasta, suuri siirtokunta vaikeissa olosuhteissa.
 - **Ilmainen peli:** hiekkalaatikko ilman tehtäväkohdetta. 100 asukkaasta lähtien tavoite lasketaan saavutetuksi, mutta rakentamista voi jatkaa.
-- **Monipeli:** 2–4 pelaajaa jaetulla planeetalla. Kierrosten määrä tulee pelitilasta (Fast 8, Standard 16, Hard 24); sen jälkeen suurin siirtokunta voittaa.
+- **Monipeli:** 2–4 pelaajaa jaetulla planeetalla. Kierrosten määrä tulee pelitilasta (Fast 8, Standard 16, Hard 24) Sen jälkeen pelaatte yhdessä, eikä yksittäistä voittajaa ole.
 
 Tehtävä voitetaan heti, kun kohderyhmä saavutetaan. Se katoaa, kun yksikään asukas ei ole enää elossa.
 
@@ -181,9 +181,9 @@ Säännöt moninpelissä:
 
 - Kaikki pelaavat samalla planeetalla. Jokaisen laatan ja jokaisen talletuksen voi käyttää vain yksi pelaaja. Talletuksilla on yhteinen osake, ja kaikki pelaajat louhivat niitä yhdessä.
 - Jokaisella pelaajalla on oma perus- ja pelitilansa. Rakennat omalla alueellasi; palvelin tarkistaa jokaisen toiminnon.
-- **Kauppa:** tarjoa raaka-aineita tai hyväksy tarjous. Jopa 5 avointa tarjousta pelaajaa kohden on mahdollista.
+- **Kauppa:** tarjoa raaka-aineita tai hyväksy tarjous. Jopa 5 avointa tarjousta pelaajaa kohden on mahdollista. Reilut vaihdot antavat +3 tyytyväisyyttä molemmille puolille; yksipuoliset tarjoukset maksavat lähettäjälle 5 tyytyväisyyttä.
 - **Kierrokset:** kun olet valmis, paina "Valmis seuraavaan kierrokseen". Kierros alkaa heti, kun kaikki ovat valmiita. Pelaaja, joka ei lähetä elonmerkkiä yli 15 sekuntiin (esim. koska selain on kiinni), lasketaan valmiiksi eikä estä kierrosta. Jos kaikki pelaajat ovat poissa, kierrosta ei jatketa.
-- Kierrosten määrä tulee pelitilasta: Fast 8, Standard 16, Hard 24. Viimeisen kierroksen jälkeen eniten asukkaita sisältävä siirtokunta voittaa; tasapelissä tyytyväisyys ja terveys ratkaisevat.
+- Kierrosten määrä tulee pelitilasta: Fast 8, Standard 16, Hard 24. Viimeisen kierroksen jälkeen siirtokunnat arvioidaan yhdessä; yksittäistä voittajaa ei ole.
 - Tiliä ei tarvita: moninpeli muistaa paikkasi selaimessa. Uudelleenlatauksen (F5) jälkeen palaat automaattisesti samaan huoneeseen ja istuimellesi niin kauan kuin peli on käynnissä.
 - **Istunnon linkki:** aulassa ja pelin aikana "Kopioi istuntolinkki" kopioi linkin, joka sisältää huonekoodin ja henkilökohtaisen pääsysi. Avaa se samassa tai toisessa selaimessa (esim. toisessa välilehdessä tai laitteessa) jatkaaksesi samana soittimena. Pääsy on URL-osaan numeron `#` jälkeen, eikä sitä lähetetä palvelimelle osana osoitetta; peli lähettää sen vain `Authorization` otsikossa tai pyynnön tekstiosassa. Älä jaa linkkiä muille pelaajille, tai he ottavat paikkasi.
 

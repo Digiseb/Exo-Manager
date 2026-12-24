@@ -15,7 +15,7 @@ Unaongoza koloni kwenye sayari ngeni. Ukikabiliana na njaa, uhaba wa maji, uhaba
   - **Kuanza:** lengo wakazi 75, kuanza na majengo yaliyoandaliwa na uzio.
   - **Ustahimilivu:** lengo wakazi 90, koloni kubwa chini ya hali ngumu.
 - **Mchezo huru:** sanduku la mchanga lisilo na lengo la dhamira. Kuanzia wakazi 100 lengo linachukuliwa kuwa limefikiwa, lakini unaweza kuendelea kujenga.
-- **Wachezaji wengi:** wachezaji 2–4 kwenye sayari moja. Idadi ya raundi inatoka kwenye hali ya mchezo (Haraka 8, Kawaida 16, Ngumu 24); baada ya hapo, koloni kubwa zaidi inashinda.
+- **Wachezaji wengi:** wachezaji 2–4 kwenye sayari moja. Idadi ya raundi inatoka kwenye hali ya mchezo (Haraka 8, Kawaida 16, Ngumu 24) Baada ya hapo mnacheza pamoja, na hakuna mshindi mmoja.
 
 Dhamira inashindwa mara tu idadi lengwa ya watu inapofikiwa. Inashindikana wakazi wote wanapokufa.
 
@@ -179,9 +179,9 @@ Sheria kwa wachezaji wengi:
 
 - Kila mtu anacheza kwenye sayari moja. Kila tile na kila hazina inaweza kutumika na mchezaji mmoja tu. Hazina zina hifadhi ya pamoja na huchimbwa na wachezaji wote pamoja.
 - Kila mchezaji ana kambi kuu yake na hali yake ya mchezo. Unajenga katika eneo lako; seva hukagua kila kitendo.
-- **Biashara:** toa malighafi au kubali ofa. Hadi ofa 5 wazi kwa kila mchezaji zinawezekana.
+- **Biashara:** toa malighafi au kubali ofa. Hadi ofa 5 wazi kwa kila mchezaji zinawezekana. Mabadilishano ya haki yanawapa pande zote +3 kuridhika; ofa za upande mmoja zinamwondolea mtumaji 5 kuridhika.
 - **Raundi:** ukimaliza, bonyeza "Tayari kwa raundi inayofuata". Raundi huanza mara tu kila mtu akiwa tayari. Mchezaji asiyetuma ishara yoyote ya uhai kwa zaidi ya sekunde 15 (mf. kwa sababu kivinjari kimefungwa) huhesabiwa kama tayari na hazuii raundi. Wachezaji wote wakiwa mbali, hakuna raundi inayoendelea.
-- Idadi ya raundi inatoka kwenye hali ya mchezo: Haraka 8, Kawaida 16, Ngumu 24. Baada ya raundi ya mwisho, koloni yenye wakazi wengi zaidi inashinda; ikiwa sawa, kuridhika na afya huamua.
+- Idadi ya raundi inatoka kwenye hali ya mchezo: Haraka 8, Kawaida 16, Ngumu 24. Baada ya raundi ya mwisho makoloni yanatathminiwa pamoja; hakuna mshindi mmoja.
 - Hakuna akaunti inayohitajika: wachezaji wengi hukumbuka nafasi yako kwenye kivinjari. Baada ya kupakia upya (F5) unarudi kiotomatiki kwenye chumba kile kile na nafasi yako maadili mchezo unaendelea.
 - **Kiungo cha kipindi:** kwenye chumba cha kusubiri na wakati wa mchezo, "Nakili kiungo cha kipindi" hunakili kiungo chenye msimbo wa chumba na ufikiaji wako binafsi. Kifungue kwenye kivinjari kile kile au kingine (mf. tabo nyingine au kifaa kingine) ili kuendelea kama mchezaji yule yule. Ufikiaji uko kwenye sehemu ya URL baada ya `#` na hautumwa kwenye seva kama sehemu ya anwani; mchezo huituma tu kwenye kichwa cha `Authorization` au mwili wa ombi. Usishiriki kiungo hiki na wachezaji wengine, au watachukua nafasi yako.
 

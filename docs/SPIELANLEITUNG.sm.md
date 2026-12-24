@@ -15,7 +15,7 @@ E te ta'ita'ia se koloni i se paneta ese. O le tauiviga ma le fia'a'ai, le le la
   - **Breakout:** sini 75 tagata nonofo, amata i fale ua saunia ma se pa.
   - **Endurance:** sini 90 tagata nonofo, se koloni tele i tulaga faigata.
 - **Ta'aloga saoloto:** sandbox e leai se sini misiona. Mai le 100 tagata nofo ua ausia le sini, ae e mafai ona e fa'aauau le fau.
-- **Multiplayer:** 2–4 tagata ta'alo i le paneta e tasi. O le numera o ta'amilosaga e mai le faiga ta'aloga (Vave 8, Standard 16, Faigata 24); pe a uma, e manumalo le koloni e sili ona tele.
+- **Multiplayer:** 2–4 tagata ta'alo i le paneta e tasi. O le numera o ta'amilosaga e mai le faiga ta'aloga (Vave 8, Standard 16, Faigata 24) A mavae lena, e te ta'alo faatasi, ma e leai se manumalo e to'atasi.
 
 E manumalo se misiona pe a ausia le sini o tagata. E faia'ina pe a leai se tagata nofo e ola.
 
@@ -179,9 +179,9 @@ Tulafono i le multiplayer:
 
 - E ta'alo uma i le paneta e tasi. E na'o le tasi le tagata ta'alo e mafai ona fa'aaogaina fasi uma ma 'oa uma. O 'oa e iai se fa'aputu fa'asoa ma e eliina fa'atasi e tagata ta'alo uma.
 - E tofu le tagata ta'alo ma lana fa'avae ma lana tulaga ta'aloga. E te fau i lou lava vaega; e siaki e le server gaioiga uma.
-- **Feutana'i:** ofo atu mea mata pe talia se ofa. E mafai ona iai e o'o i le 5 ofa tatala a le tagata ta'alo ta'itasi.
+- **Feutana'i:** ofo atu mea mata pe talia se ofa. E mafai ona iai e o'o i le 5 ofa tatala a le tagata ta'alo ta'itasi. O fefaataua'iga tonu e avatu +3 fiafia i itu uma e lua; o ofo faapitoa e aveese 5 fiafia mai i le na te faia.
 - **Ta'amilosaga:** pe a uma, oomi le „Sauni mo le ta'amilosaga sosoo“. E amata le ta'amilosaga pe a sauni tagata uma. O se tagata ta'alo e le lafo mai se fa'ailoga ola mo le silia i le 15 sekone (fa'ata'ita'iga ona ua tapuni le browser) e faitauina o sauni ma e le poloka le ta'amilosaga. Afai e o ese tagata ta'alo uma, e le fa'aauau se ta'amilosaga.
-- O le numera o ta'amilosaga e mai le faiga ta'aloga: Vave 8, Standard 16, Faigata 24. Pe a mavae le ta'amilosaga mulimuli, e manumalo le koloni e sili ona tele tagata nonofo; a tutusa, o le fiafia ma le soifua e filifili.
+- O le numera o ta'amilosaga e mai le faiga ta'aloga: Vave 8, Standard 16, Faigata 24. A mavae le ta'amilosaga mulimuli, e iloilo faatasi koloni; e leai se manumalo e to'atasi.
 - E le mana'omia se tala: e manatua e le multiplayer lou nofoa i le browser. Pe a mavae se toe uta (F5) e te toe fo'i otometi i le potu lava lea ma lou nofoa pea o lo'o tamo'e le ta'aloga.
 - **Sootaga o le sauniga:** i le potu fa'atali ma i le taimi o le ta'aloga, o le „Kopi le sootaga o le sauniga“ e kopi ai se sootaga o lo'o i ai le code o le potu ma lau ulufale patino. Tatala i le browser lava lea po'o se isi browser (fa'ata'ita'iga se isi tab po'o se masini) e fa'aauau ai o le tagata ta'alo lava lea. O lo'o i le vaega o le URL pe a uma le `#` le ulufale ma e le lafoina i le server o se vaega o le tuatusi; e lafoina e le ta'aloga i le `Authorization` header po'o le tino o le talosaga. Aua le fa'asoa le sootaga i isi tagata ta'alo, ne'i latou fa'aaogaina lou nofoa.
 

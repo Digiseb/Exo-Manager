@@ -15,7 +15,7 @@ Tá tú i gceannas ar choilíneacht ar phláinéid eachtrannach. Ag troid i gcoi
   - **Briseadh amach:** sprioc 75 áitritheoir, cuir tús le foirgnimh ullmhaithe agus fál.
   - ** Seasmhacht:** sprioc 90 áitritheoir, coilíneacht mhór faoi choinníollacha crua.
 - ** Súgradh saor in aisce: ** bosca gainimh gan sprioc misin. Ó 100 áitritheoir san áireamh tá an sprioc bainte amach, ach is féidir leat leanúint ar aghaidh ag tógáil.
-- **Il-imreoir:** 2-4 imreoir ar phláinéid roinnte. Tagann líon na babhtaí as an modh cluiche (Fast 8, Standard 16, Hard 24); ina dhiaidh sin, bhuaigh an choilíneacht is mó.
+- **Il-imreoir:** 2-4 imreoir ar phláinéid roinnte. Tagann líon na babhtaí as an modh cluiche (Fast 8, Standard 16, Hard 24) Ina dhiaidh sin imríonn sibh le chéile, agus níl aon bhuaiteoir amháin ann.
 
 Buaitear misean chomh luath agus a shroichtear an spriocdhaonra. Cailltear é nuair nach bhfuil aon áitritheoir beo a thuilleadh.
 
@@ -181,9 +181,9 @@ Rialacha il-imreora:
 
 - Imríonn gach duine ar an phláinéid céanna. Is féidir le imreoir amháin gach tíl agus gach taisce a úsáid. Tá stoc comhroinnte ag taiscí agus déanann na himreoirí go léir iad a bhaint amach le chéile.
 - Tá a mbonn agus a staid chluiche féin ag gach imreoir. Tógann tú i do cheantar féin; seiceálann an freastalaí gach gníomh.
-- **Trádáil:** tairg amhábhair nó glac le tairiscint. Is féidir suas le 5 thairiscint oscailte in aghaidh an imreora.
+- **Trádáil:** tairg amhábhair nó glac le tairiscint. Is féidir suas le 5 thairiscint oscailte in aghaidh an imreora. Tugann margaí cothroma +3 sásamh don dá thaobh; cailleann tairiscintí aon-taobhacha 5 sásamh don seoltóir.
 - **Babhtaí:** nuair a bheidh tú críochnaithe, brúigh "Réidh don chéad bhabhta eile". Tosaíonn an babhta chomh luath agus a bhíonn gach duine réidh. Áireamh imreoir nach seolann aon chomhartha beatha ar feadh níos mó ná 15 soicind (m.sh. toisc go bhfuil an brabhsálaí dúnta) mar réidh agus ní bhacann an babhta. Má tá na himreoirí ar fad as baile, ní leanann aon bhabhta ar aghaidh.
-- Tagann líon na mbabhtaí as an modh cluiche: Fast 8, Standard 16, Hard 24. Tar éis an bhabhta deireanach, bhuaigh an choilíneacht leis an líon is mó áitritheoirí; ar comhionannas vótaí, socraíonn sásamh agus sláinte.
+- Tagann líon na mbabhtaí as an modh cluiche: Fast 8, Standard 16, Hard 24. Tar éis an bhabhta dheireanaigh measúnaítear na coilíneachtaí le chéile; níl aon bhuaiteoir amháin ann.
 - Níl gá le cuntas: cuimhníonn il-imreoir ar do shuíochán sa bhrabhsálaí. Tar éis athlódála (F5) filleann tú go huathoibríoch ar an seomra céanna agus ar do shuíochán fad is atá an cluiche ar siúl.
 - **Nasc seisiúin:** sa stocaireacht agus le linn an chluiche, déanann "Cóipeáil nasc seisiúin" nasc ina bhfuil cód an tseomra agus do rochtain phearsanta. Oscail sa bhrabhsálaí céanna nó brabhsálaí eile é (m.sh. cluaisín nó gléas eile) chun leanúint ar aghaidh mar an t-imreoir céanna. Suíonn an rochtain sa bhlúire URL tar éis an `#` agus ní sheoltar chuig an bhfreastalaí í mar chuid den seoladh; ní sheolann an cluiche é ach sa cheanntásc `Authorization` nó sa chomhlacht iarratais. Ná roinn an nasc le himreoirí eile, nó glacfaidh siad seilbh ar do shuíochán.
 

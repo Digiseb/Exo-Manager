@@ -15,7 +15,7 @@ Jūs vadovaujate kolonijai svetimoje planetoje. Kovojant su badu, vandens trūku
   - **Išsilaužimas:** taikykite į 75 gyventojus, pradėkite nuo paruoštų pastatų ir tvoros.
   - **Ištvermė:** taikykite į 90 gyventojų, didelę koloniją sunkiomis sąlygomis.
 - **Laisvas žaidimas:** smėlio dėžė be misijos taikinio. Nuo 100 gyventojų tikslas laikomas pasiektu, bet jūs galite ir toliau kurti.
-- **Kelių žaidėjų:** 2–4 žaidėjai bendroje planetoje. Raundų skaičius gaunamas iš žaidimo režimo (greitas 8, standartinis 16, sunkus 24); po to laimi didžiausia kolonija.
+- **Kelių žaidėjų:** 2–4 žaidėjai bendroje planetoje. Raundų skaičius gaunamas iš žaidimo režimo (greitas 8, standartinis 16, sunkus 24) Tada žaidžiate kartu ir nėra vieno nugalėtojo.
 
 Misija laimima, kai tik pasiekiama tikslinė populiacija. Ji prarandama, kai nebegyva nė vieno gyventojo.
 
@@ -181,9 +181,9 @@ Kelių žaidėjų žaidimo taisyklės:
 
 - Visi žaidžia toje pačioje planetoje. Kiekvieną plytelę ir kiekvieną indėlį gali panaudoti tik vienas žaidėjas. Indėliai turi bendrą atsargą ir juos iškasa visi žaidėjai kartu.
 - Kiekvienas žaidėjas turi savo bazę ir žaidimo būseną. Statote savo teritorijoje; serveris tikrina kiekvieną veiksmą.
-- **Prekyba:** siūlykite žaliavas arba priimkite pasiūlymą. Galimi iki 5 atvirų pasiūlymų vienam žaidėjui.
+- **Prekyba:** siūlykite žaliavas arba priimkite pasiūlymą. Galimi iki 5 atvirų pasiūlymų vienam žaidėjui. Sąžiningi mainai duoda +3 pasitenkinimo abiem pusėms; vienpusiai pasiūlymai atima iš siuntėjo 5 pasitenkinimo.
 - **Raundai:** kai baigsite, paspauskite "Pasiruošę kitam turui". Turas prasideda, kai tik visi bus pasiruošę. Žaidėjas, kuris nesiunčia gyvybės ženklo ilgiau nei 15 sekundžių (pvz., dėl to, kad naršyklė uždaryta), laikomas pasiruošusiu ir neblokuoja raundo. Jei visi žaidėjai yra išvykę, raundas netęsiamas.
-- Raundų skaičius gaunamas iš žaidimo režimo: Fast 8, Standard 16, Hard 24. Po paskutinio raundo laimi daugiausia gyventojų turinti kolonija; ant kaklaraiščio, pasitenkinimas ir sveikata nusprendžia.
+- Raundų skaičius gaunamas iš žaidimo režimo: Fast 8, Standard 16, Hard 24. Po paskutinio raundo kolonijos vertinamos kartu; nėra vieno nugalėtojo.
 - Paskyros nereikia: kelių žaidėjų režimas įsimena jūsų vietą naršyklėje. Po perkrovimo (F5) jūs automatiškai grįžtate į tą patį kambarį ir savo vietą, kol žaidimas vyksta.
 - **Seanso nuoroda:** fojė ir žaidimo metu „Kopijuoti seanso nuorodą“ nukopijuoja nuorodą, kurioje yra kambario kodas ir jūsų asmeninė prieiga. Atidarykite jį toje pačioje ar kitoje naršyklėje (pvz., kitame skirtuke ar įrenginyje), kad galėtumėte tęsti kaip tas pats grotuvas. Prieiga yra URL fragmente po `#` ir nėra siunčiama į serverį kaip adreso dalis; žaidimas jį siunčia tik `Authorization` antraštėje arba užklausos turinyje. Nesidalinkite nuoroda su kitais žaidėjais, nes jie užims jūsų vietą.
 

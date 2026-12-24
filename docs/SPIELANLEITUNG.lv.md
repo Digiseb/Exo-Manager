@@ -15,7 +15,7 @@ Jūs vadāt koloniju uz svešas planētas. Cīnoties ar badu, ūdens trūkumu, s
   - **Izlaušanās:** mērķējiet uz 75 iedzīvotājiem, sāciet ar sagatavotām ēkām un žogu.
   - **Izturība:** mērķis ir 90 iedzīvotāji, liela kolonija smagos apstākļos.
 - **Bezmaksas spēle:** smilšu kaste bez misijas mērķa. No 100 iedzīvotājiem mērķis tiek uzskatīts par sasniegtu, bet jūs varat turpināt būvēt.
-- **Vairākspēlētāji:** 2–4 spēlētāji uz kopīgas planētas. Raundu skaits nāk no spēles režīma (Fast 8, Standard 16, Hard 24); pēc tam uzvar lielākā kolonija.
+- **Vairākspēlētāji:** 2–4 spēlētāji uz kopīgas planētas. Raundu skaits nāk no spēles režīma (Fast 8, Standard 16, Hard 24) Pēc tam jūs spēlējat kopā, un nav viena uzvarētāja.
 
 Misija tiek uzvarēta, tiklīdz tiek sasniegta mērķa grupa. Tas tiek zaudēts, kad vairs nav dzīvs neviens iedzīvotājs.
 
@@ -181,9 +181,9 @@ Noteikumi vairāku spēlētāju spēlē:
 
 - Visi spēlē uz vienas planētas. Katru flīzi un katru iemaksu var izmantot tikai viens spēlētājs. Noguldījumiem ir kopīgs krājums, un tos iegūst visi spēlētāji kopā.
 - Katram spēlētājam ir savs bāzes un spēles stāvoklis. Jūs būvējat savā teritorijā; serveris pārbauda katru darbību.
-- **Tirdzniecība:** piedāvājiet izejvielas vai pieņemiet piedāvājumu. Katram spēlētājam ir iespējami līdz 5 atvērtiem piedāvājumiem.
+- **Tirdzniecība:** piedāvājiet izejvielas vai pieņemiet piedāvājumu. Katram spēlētājam ir iespējami līdz 5 atvērtiem piedāvājumiem. Godīgas apmaiņas dod +3 apmierinātību abām pusēm; vienpusīgi piedāvājumi atņem sūtītājam 5 apmierinātību.
 - **Rounds:** kad esat pabeidzis, nospiediet "Gatavs nākamajai kārtai". Raunds sākas, tiklīdz visi ir gatavi. Spēlētājs, kurš nesūta dzīvības zīmi ilgāk par 15 sekundēm (piemēram, tāpēc, ka pārlūkprogramma ir aizvērta), tiek uzskatīts par gatavs un nebloķē raundu. Ja visi spēlētāji ir izbraukumā, raunds neturpinās.
-- Raundu skaits nāk no spēles režīma: Fast 8, Standard 16, Hard 24. Pēc pēdējās kārtas uzvar kolonija ar visvairāk iedzīvotāju; par neizšķirtu, izšķir gandarījums un veselība.
+- Raundu skaits nāk no spēles režīma: Fast 8, Standard 16, Hard 24. Pēc pēdējās kārtas kolonijas vērtē kopā; nav viena uzvarētāja.
 - Konts nav nepieciešams: vairāku spēlētāju spēle atceras jūsu vietu pārlūkprogrammā. Pēc pārlādēšanas (F5) jūs automātiski atgriežaties tajā pašā telpā un savā vietā, kamēr spēle darbojas.
 - **Sesijas saite:** vestibilā un spēles laikā "Kopēt sesijas saiti" tiek kopēta saite, kas satur telpas kodu un jūsu personīgo piekļuvi. Atveriet to tajā pašā vai citā pārlūkprogrammā (piemēram, citā cilnē vai ierīcē), lai turpinātu ar to pašu atskaņotāju. Piekļuve atrodas URL fragmentā pēc `#` un netiek nosūtīta serverim kā adreses daļa; spēle to nosūta tikai `Authorization` galvenē vai pieprasījuma pamattekstā. Nekopīgojiet saiti ar citiem spēlētājiem, pretējā gadījumā viņi pārņems jūsu vietu.
 

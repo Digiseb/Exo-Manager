@@ -15,7 +15,7 @@ Sa juhid kolooniat võõral planeedil. Võideldes nälja, veepuuduse, hapnikupuu
   - **Murre:** sihtige 75 elanikku, alustage ettevalmistatud hoonetest ja aiast.
   - **Vastupidavus:** sihtige 90 elanikku, rasketes tingimustes suur koloonia.
 - **Tasuta mängimine:** liivakast ilma missiooni sihtmärgita. Alates 100 elanikust loetakse eesmärk saavutatuks, kuid võite jätkata ehitamist.
-- **Mitmemängija:** 2–4 mängijat ühisel planeedil. Ringide arv tuleb mängurežiimist (Fast 8, Standard 16, Hard 24); pärast seda võidab suurim koloonia.
+- **Mitmemängija:** 2–4 mängijat ühisel planeedil. Ringide arv tuleb mängurežiimist (Fast 8, Standard 16, Hard 24) Seejärel mängite koos ja ühtset võitjat ei ole.
 
 Missioon võidetakse kohe, kui sihtrühm on saavutatud. See on kadunud, kui ükski elanik pole enam elus.
 
@@ -181,9 +181,9 @@ Mitmikmängu reeglid:
 
 - Kõik mängivad samal planeedil. Iga klotsi ja iga sissemakset saab kasutada ainult üks mängija. Hoiustel on jagatud aktsia ja need kaevandavad kõik mängijad koos.
 - Igal mängijal on oma baas ja mängu olek. Ehitate oma piirkonnas; server kontrollib iga toimingut.
-- **Kaubelge:** pakkuge toorainet või nõustuge pakkumisega. Ühe mängija kohta on võimalik kuni 5 avatud pakkumist.
+- **Kaubelge:** pakkuge toorainet või nõustuge pakkumisega. Ühe mängija kohta on võimalik kuni 5 avatud pakkumist. Õiglased vahetused annavad mõlemale poolele +3 rahulolu; ühepoolsed pakkumised võtavad saatjalt 5 rahulolu.
 - **Ringid:** kui olete lõpetanud, vajutage "Valmis järgmiseks ringiks". Ring algab kohe, kui kõik on valmis. Mängija, kes rohkem kui 15 sekundi jooksul endast elumärki ei saada (nt brauseri sulgemise tõttu), loetakse valmisolekuks ja vooru ei blokeeri. Kui kõik mängijad on eemal, siis ükski ring ei jätku.
-- Ringide arv tuleneb mängurežiimist: Fast 8, Standard 16, Hard 24. Pärast viimast vooru võidab enim elanikke omav koloonia; viigi korral otsustavad rahulolu ja tervis.
+- Ringide arv tuleneb mängurežiimist: Fast 8, Standard 16, Hard 24. Pärast viimast vooru hinnatakse kolooniaid koos; ühtset võitjat ei ole.
 - Kontot pole vaja: mitmikmäng jätab teie koha brauseris meelde. Pärast uuesti laadimist (F5) naasete automaatselt samasse ruumi ja oma kohale, kuni mäng kestab.
 - **Seansi link:** fuajees ja mängu ajal kopeerib "Kopeeri seansi link" lingi, mis sisaldab ruumi koodi ja teie isiklikku juurdepääsu. Sama mängijana jätkamiseks avage see samas või teises brauseris (nt teises vahekaardis või seadmes). Juurdepääs asub URL-i fragmendis pärast `#` ja seda ei saadeta serverisse aadressi osana; mäng saadab selle ainult päises `Authorization` või päringu kehas. Ärge jagage linki teiste mängijatega, vastasel juhul võtavad nad teie koha üle.
 

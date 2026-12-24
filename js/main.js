@@ -1468,12 +1468,17 @@
     const events = (view.events || []).slice(-3).reverse();
     const parts = [];
     events.forEach(function (ev) {
-      if (ev.type === 'trade') parts.push(tr('{from} gave {to} {giveAmount} {give} for {wantAmount} {want}.', { from: ev.from, to: ev.to, give: tr(L.RESOURCE_NAMES[ev.give] || ev.give), giveAmount: ev.giveAmount, want: tr(L.RESOURCE_NAMES[ev.want] || ev.want), wantAmount: ev.wantAmount }));
+      if (ev.type === 'trade') {
+        let tradeLine = tr('{from} gave {to} {giveAmount} {give} for {wantAmount} {want}.', { from: ev.from, to: ev.to, give: tr(L.RESOURCE_NAMES[ev.give] || ev.give), giveAmount: ev.giveAmount, want: tr(L.RESOURCE_NAMES[ev.want] || ev.want), wantAmount: ev.wantAmount });
+        if (ev.fairness === 'oneSided') tradeLine += ' ' + tr('One-sided offer: {name} loses {n} satisfaction.', { name: ev.from, n: ev.penalty || 5 });
+        else if (ev.bonus) tradeLine += ' ' + tr('Trade accepted: both colonies gain {n} satisfaction.', { n: ev.bonus });
+        parts.push(tradeLine);
+      }
       else if (ev.type === 'deposit') parts.push(tr('Deposit {kind} at {coord} is used up.', { kind: tr(L.DEPOSIT_NAMES[ev.kind] || ev.kind), coord: L.coordLabel(ev.x, ev.y) }));
       else if (ev.type === 'eliminated') parts.push(tr('{name} lost the colony.', { name: ev.name }));
       else if (ev.type === 'left') parts.push(tr('{name} left the game.', { name: ev.name }));
       else if (ev.type === 'join') parts.push(tr('{name} joined the room.', { name: ev.name }));
-      else if (ev.type === 'ended' && ev.winner) parts.push(tr('The game has ended. {name} wins.', { name: ev.winner }));
+      else if (ev.type === 'ended') parts.push(tr('The game has ended. The colonies supported each other.'));
     });
     return parts.slice(0, 3).map(function (line) { return '<span>' + escapeHtml(line) + '</span>'; }).join('<br>');
   }
@@ -1497,7 +1502,8 @@
     if (!open.length && !done.length) html = '<p class="trade-empty">' + escapeHtml(tr('No offers yet. Make an offer to the other players.')) + '</p>';
     open.forEach(function (t) {
       const own = t.from === youId;
-      const line = '<b>' + escapeHtml(t.fromName) + '</b> ' + escapeHtml(tr('gives')) + ' <b>' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + '</b> → <b>' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + '</b>';
+      const fairTag = '<span class="trade-tag' + (t.fairness === 'oneSided' ? ' is-one-sided' : '') + '">' + escapeHtml(tr(t.fairness === 'oneSided' ? 'One-sided' : 'Fair deal')) + '</span>';
+      const line = fairTag + '<b>' + escapeHtml(t.fromName) + '</b> ' + escapeHtml(tr('gives')) + ' <b>' + t.giveAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.give] || t.give)) + '</b> → <b>' + t.wantAmount + ' ' + escapeHtml(tr(L.RESOURCE_NAMES[t.want] || t.want)) + '</b>';
       const action = own
         ? '<button class="mini-btn" type="button" data-trade-cancel="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Cancel offer')) + '</button>'
         : '<button class="mini-btn" type="button" data-trade-accept="' + escapeHtml(t.id) + '">' + escapeHtml(tr('Accept')) + '</button>';
@@ -1566,8 +1572,8 @@
     renderMpTrades();
     // Missionskarte zeigt im Multiplayer das gemeinsame Ziel.
     $('mission-eyebrow').textContent = tr('Multiplayer · Round {round} of {total}', { round: room.round, total: room.roundsTotal });
-    $('mission-name').textContent = tr('Colony race');
-    $('mission-intro').textContent = tr('Mode: {mode}. Be the largest colony after {total} rounds. Every tile and every deposit can only be used by one player.', { mode: modeLabel(room.gameMode), total: room.roundsTotal });
+    $('mission-name').textContent = tr('Shared colony');
+    $('mission-intro').textContent = tr('Mode: {mode}. Play together for {total} rounds. Every tile and every deposit can only be used by one player.', { mode: modeLabel(room.gameMode), total: room.roundsTotal });
     el.levelTabs.innerHTML = '<span class="level-tab is-active"><b>∞</b><span>' + escapeHtml(tr('Multiplayer · {planet}', { planet: room.planetName })) + '</span></span>';
   }
 
@@ -1628,18 +1634,15 @@
     if (!view || !view.ranking || mp.rankingShown) return;
     mp.rankingShown = true;
     const you = view.you;
-    const winner = view.ranking[0];
-    const won = Boolean(winner && winner.playerId === you.id);
-    el.dialog.classList.toggle('is-won', won);
-    el.dialog.classList.toggle('is-lost', !won);
+    el.dialog.classList.remove('is-won', 'is-lost');
     $('end-badge').textContent = tr('Multiplayer finished');
-    $('end-title').textContent = won ? tr('You win the colony race!') : (winner ? tr('{name} wins the colony race.', { name: winner.name }) : tr('Multiplayer finished'));
-    $('end-text').textContent = tr('{rounds} rounds on {planet} are over. The largest colony wins.', { rounds: view.room.roundsTotal, planet: view.room.planetName });
+    $('end-title').textContent = tr('The colonies stand together.');
+    $('end-text').textContent = tr('{rounds} rounds on {planet} are over. The colonies supported each other.', { rounds: view.room.roundsTotal, planet: view.room.planetName });
     const unlockEl = $('end-unlock');
     if (unlockEl) { unlockEl.textContent = ''; unlockEl.hidden = true; }
     el.endStats.classList.add('is-ranking');
-    el.endStats.innerHTML = view.ranking.map(function (r, i) {
-      return '<div><span class="mp-rank-pos">' + (i + 1) + '</span><span class="mp-dot" style="background:' + escapeHtml(r.color) + '"></span>' +
+    el.endStats.innerHTML = view.ranking.map(function (r) {
+      return '<div><span class="mp-dot" style="background:' + escapeHtml(r.color) + '"></span>' +
         '<span>' + escapeHtml(r.name) + (r.playerId === you.id ? ' (' + escapeHtml(tr('You')) + ')' : '') + (r.eliminated ? ' · ' + escapeHtml(tr('Out')) : '') + '</span>' +
         '<b>' + r.population + ' ' + escapeHtml(tr('Inhabitants')) + '</b></div>';
     }).join('');
@@ -1698,7 +1701,7 @@
     }
     box.innerHTML =
       '<div class="mp-lobby-head"><div><span class="eyebrow">' + escapeHtml(tr('Room code')) + '</span><div class="mp-code-big">' + escapeHtml(room.code) + '</div></div>' +
-      '<div class="mp-lobby-meta">' + escapeHtml(tr('{planet} · {count} of {max} players', { planet: room.planetName, count: members.length, max: room.maxPlayers })) + '<br>' + escapeHtml(tr('{mode} · {rounds} rounds · the largest colony wins', { mode: modeLabel(room.gameMode), rounds: room.roundsTotal })) + '</div></div>' +
+      '<div class="mp-lobby-meta">' + escapeHtml(tr('{planet} · {count} of {max} players', { planet: room.planetName, count: members.length, max: room.maxPlayers })) + '<br>' + escapeHtml(tr('{mode} · {rounds} rounds · play together', { mode: modeLabel(room.gameMode), rounds: room.roundsTotal })) + '</div></div>' +
       '<ul class="mp-lobby-list">' + list + '</ul>' +
       '<div class="mp-lobby-actions">' + actions + '<button class="btn btn-ghost" type="button" data-mp-copy-link>' + escapeHtml(tr('Copy session link')) + '</button>' + '<button class="btn btn-ghost" type="button" data-mp-leave>' + escapeHtml(tr('Leave room')) + '</button></div>';
   }

@@ -15,7 +15,7 @@ Yabancı bir gezegende bir koloni yönetirsin. Açlık, su kıtlığı, oksijen 
   - **Çıkış:** hedef 75 sakin, hazır binalar ve bir çitle başlar.
   - **Dayanıklılık:** hedef 90 sakin, zor koşullarda büyük bir koloni.
 - **Serbest oyun:** görev hedefi olmayan kum havuzu. 100 sakinden itibaren hedefe ulaşılmış sayılır, ama inşa etmeye devam edebilirsin.
-- **Çok oyunculu:** ortak bir gezegende 2–4 oyuncu. Tur sayısı oyun modundan gelir (Hızlı 8, Standart 16, Zor 24); ardından en büyük koloni kazanır.
+- **Çok oyunculu:** ortak bir gezegende 2–4 oyuncu. Tur sayısı oyun modundan gelir (Hızlı 8, Standart 16, Zor 24) Ardından birlikte oynarsınız ve tek bir kazanan yoktur.
 
 Bir görev, hedef nüfusa ulaşıldığında kazanılır. Hiç sakin kalmadığında kaybedilir.
 
@@ -179,9 +179,9 @@ Bir kuyruklu yıldız çarpması gökyüzünü 3 tur boyunca karartır: güneş 
 
 - Herkes aynı gezegende oynar. Her kare ve her yatak yalnızca bir oyuncu tarafından kullanılabilir. Yatakların ortak stoğu vardır ve tüm oyuncular tarafından birlikte çıkarılır.
 - Her oyuncunun kendi üssü ve oyun durumu vardır. Kendi alanında inşa edersin; sunucu her işlemi denetler.
-- **Takas:** hammadde teklif et veya bir teklifi kabul et. Oyuncu başına en fazla 5 açık teklif olabilir.
+- **Takas:** hammadde teklif et veya bir teklifi kabul et. Oyuncu başına en fazla 5 açık teklif olabilir. Adil takaslar iki tarafa da +3 memnuniyet verir; tek taraflı teklifler gönderene 5 memnuniyet kaybettirir.
 - **Turlar:** bitirdiğinde „Sonraki tura hazır“a bas. Tur, herkes hazır olur olmaz başlar. 15 saniyeden uzun süre yaşam belirtisi göndermeyen oyuncu (örn. tarayıcı kapalı olduğu için) hazır sayılır ve turu engellemez. Tüm oyuncular uzaktaysa hiçbir tur devam etmez.
-- Tur sayısı oyun modundan gelir: Hızlı 8, Standart 16, Zor 24. Son turdan sonra en çok sakini olan koloni kazanır; eşitlikte memnuniyet ve sağlık karar verir.
+- Tur sayısı oyun modundan gelir: Hızlı 8, Standart 16, Zor 24. Son turdan sonra koloniler birlikte değerlendirilir; tek bir kazanan yoktur.
 - Hesap gerekmez: çok oyunculu mod oturumunu tarayıcıda hatırlar. Yeniden yüklemeden (F5) sonra oyun sürdüğü sürece otomatik olarak aynı odaya ve kendi yerine dönersin.
 - **Oturum bağlantısı:** lobide ve oyun sırasında „Oturum bağlantısını kopyala“, oda kodunu ve kişisel erişimini içeren bir bağlantı kopyalar. Aynı oyuncu olarak devam etmek için onu aynı veya başka bir tarayıcıda (örn. başka bir sekme ya da cihaz) aç. Erişim, adresin `#` sonrasındaki URL parçasında bulunur ve adresin parçası olarak sunucuya gönderilmez; oyun onu yalnızca `Authorization` başlığında veya istek gövdesinde gönderir. Bağlantıyı diğer oyuncularla paylaşma, yoksa senin yerini alırlar.
 

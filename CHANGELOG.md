@@ -16,6 +16,7 @@ Hier sammeln sich die Änderungen bis zum nächsten Release. Beim Release werden
 
 ### Geändert
 
+- Gemeinsames Spiel statt Wettbewerb: Das Spiel ist auf Miteinander angelegt. Faire Tauschgeschäfte geben beiden Kolonien +3 Zufriedenheit, einseitige Angebote (mehr Wert verlangt als gegeben) kosten den Absender 5 Zufriedenheit. Jedes offene Angebot zeigt „Fairer Handel“ oder „Einseitig“. Am Spielende gibt es keinen einzelnen Sieger mehr; die Übersicht bewertet die Kolonien gemeinsam und zeigt keine Rangplätze. Startseite, Lobby, Missionskarte, Spielende, Meldungen, README und alle 44 Anleitungen sind angepasst.
 - Rover: Der Rover fährt nicht mehr auf den Anschlüssen (Weg, Rohr und Kabel) zwischen Basis und Gebäuden. Stattdessen startet er ab und zu am Forschungslabor, fährt über freies Gelände hinaus, hält an einigen Stellen zum Erkunden und kehrt zum Labor zurück. Er meidet Gebäude, Anschlussfelder, Zäune, Gewässer und fremde Felder. Ohne arbeitendes Forschungslabor bleibt er im Labor. Der Rover ist nur Darstellung und ändert keine Spielwerte.
 
 ### Behoben

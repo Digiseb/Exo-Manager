@@ -15,7 +15,7 @@ Du leder en koloni på en fremmed planet. Når du bekæmper sult, vandmangel, il
   - **Udbrud:** mål 75 indbyggere, start med forberedte bygninger og et hegn.
   - **Udholdenhed:** mål 90 indbyggere, en stor koloni under hårde forhold.
 - **Fri leg:** sandkasse uden et missionsmål. Fra 100 indbyggere tæller målet som nået, men du kan blive ved med at bygge.
-- **Multiplayer:** 2-4 spillere på en delt planet. Antallet af runder kommer fra spiltilstanden (hurtig 8, standard 16, hård 24); derefter vinder den største koloni.
+- **Multiplayer:** 2-4 spillere på en delt planet. Antallet af runder kommer fra spiltilstanden (hurtig 8, standard 16, hård 24) Derefter spiller I sammen, og der er ingen enkelt vinder.
 
 En mission er vundet, så snart målgruppen er nået. Det går tabt, når ingen indbygger længere er i live.
 
@@ -181,9 +181,9 @@ Regler i multiplayer:
 
 - Alle spiller på den samme planet. Hver brik og hver indbetaling kan kun bruges af én spiller. Indskud har en delt bestand og udvindes af alle spillere sammen.
 - Hver spiller har deres egen base og spiltilstand. Du bygger i dit eget område; serveren kontrollerer hver handling.
-- **Handel:** Tilbyd råvarer eller accepter et tilbud. Op til 5 åbne tilbud pr. spiller er mulige.
+- **Handel:** Tilbyd råvarer eller accepter et tilbud. Op til 5 åbne tilbud pr. spiller er mulige. Retfærdige handler giver +3 tilfredshed til begge sider; ensidige tilbud koster afsenderen 5 tilfredshed.
 - **Runder:** når du er færdig, skal du trykke på "Klar til næste runde". Runden starter så snart alle er klar. En spiller, der ikke sender noget livstegn i mere end 15 sekunder (f.eks. fordi browseren er lukket), tæller som klar og blokerer ikke runden. Hvis alle spillere er væk, fortsætter ingen runde.
-- Antallet af runder kommer fra spiltilstanden: Hurtig 8, Standard 16, Hård 24. Efter sidste runde vinder kolonien med flest indbyggere; på slips bestemmer tilfredshed og helbred.
+- Antallet af runder kommer fra spiltilstanden: Hurtig 8, Standard 16, Hård 24. Efter sidste runde vurderes kolonierne sammen; der er ingen enkelt vinder.
 - Ingen konto nødvendig: Multiplayer husker din plads i browseren. Efter en genindlæsning (F5) vender du automatisk tilbage til det samme rum og din plads, så længe spillet kører.
 - **Sessionslink:** i lobbyen og under spillet kopierer "Kopiér sessionslink" et link, der indeholder rumkoden og din personlige adgang. Åbn den i den samme eller en anden browser (f.eks. en anden fane eller enhed) for at fortsætte som den samme afspiller. Adgangen sidder i URL-fragmentet efter `#` og sendes ikke til serveren som en del af adressen; spillet sender det kun i `Authorization`-headeren eller anmodningsteksten. Del ikke linket med andre spillere, ellers vil de overtage din plads.
 

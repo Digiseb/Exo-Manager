@@ -15,7 +15,7 @@ Diriges una colonia en un planeta extranjero. Luchando contra el hambre, la falt
   - **Despegue:** objetivo 75 habitantes, empiezas con edificios preparados y una valla.
   - **Resistencia:** objetivo 90 habitantes, colonia grande en condiciones duras.
 - **Juego libre:** caja de arena sin objetivo de misión. A partir de 100 habitantes el objetivo se considera alcanzado, pero puedes seguir construyendo.
-- **Multijugador:** de 2 a 4 jugadores en un planeta compartido. El número de rondas depende del modo de juego (Rápido 8, Estándar 16, Difícil 24); después gana la colonia más grande.
+- **Multijugador:** de 2 a 4 jugadores en un planeta compartido. El número de rondas depende del modo de juego (Rápido 8, Estándar 16, Difícil 24) Después jugáis juntos y no hay un ganador individual.
 
 Una misión se gana en cuanto se alcanza la población objetivo. Se pierde cuando ya no queda vivo ningún habitante.
 
@@ -179,9 +179,9 @@ Reglas en multijugador:
 
 - Todos juegan en el mismo planeta. Cada casilla y cada yacimiento solo puede usarlo un jugador. Los yacimientos tienen una reserva común y los explotan todos los jugadores juntos.
 - Cada jugador tiene su propia base y su propia partida. Cada uno construye en su propia zona; el servidor comprueba cada acción.
-- **Comercio:** ofrece materias primas o acepta una oferta. Por jugador se permiten hasta 5 ofertas abiertas.
+- **Comercio:** ofrece materias primas o acepta una oferta. Por jugador se permiten hasta 5 ofertas abiertas. Los tratos justos dan +3 de satisfacción a ambos lados; las ofertas abusivas cuestan 5 de satisfacción a quien las hace.
 - **Rondas:** cuando termines, pulsa «Listo para la siguiente ronda». La ronda empieza en cuanto todos están listos. Quien no envía señal de vida durante más de 15 segundos (p. ej. porque cerró el navegador) cuenta como listo y no bloquea la ronda. Si todos los jugadores están ausentes, ninguna ronda continúa.
-- El número de rondas depende del modo de juego: Rápido 8, Estándar 16, Difícil 24. Después de la última ronda gana la colonia con más habitantes; en caso de empate deciden la satisfacción y la salud.
+- El número de rondas depende del modo de juego: Rápido 8, Estándar 16, Difícil 24. Después de la última ronda, las colonias se valoran en conjunto; no hay un ganador individual.
 - No hace falta cuenta: el multijugador recuerda tu puesto en el navegador. Tras recargar (F5) vuelves automáticamente a la misma sala y a tu puesto mientras la partida siga en curso.
 - **Enlace de sesión:** en la sala de espera y durante la partida, «Copiar enlace de sesión» copia un enlace que contiene el código de la sala y tu acceso personal. Ábrelo en el mismo navegador o en otro (p. ej. otra pestaña u otro dispositivo) para seguir como el mismo jugador. El acceso va en el fragmento de URL después del `#` y no se envía al servidor como parte de la dirección; el juego solo lo envía en la cabecera `Authorization` o en el cuerpo de la petición. No compartas el enlace con otros jugadores o ocuparán tu puesto.
 

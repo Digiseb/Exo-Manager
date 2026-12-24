@@ -15,7 +15,7 @@ Vi gvidas kolonion sur fremda planedo. Batalante kontraŭ malsato, manko de akvo
   - **Eksalto:** celo 75 loĝantoj, starto kun pretaj konstruaĵoj kaj barilo.
   - **Eltenemo:** celo 90 loĝantoj, granda kolonio sub malfacilaj kondiĉoj.
 - **Libera ludo:** sabloludejo sen misia celo. De 100 loĝantoj la celo validas kiel atingita, sed vi povas daŭre konstrui.
-- **Plurludado:** 2–4 ludantoj sur komuna planedo. La nombro de rondoj venas el la ludreĝimo (Rapida 8, Norma 16, Malfacila 24); poste la plej granda kolonio venkas.
+- **Plurludado:** 2–4 ludantoj sur komuna planedo. La nombro de rondoj venas el la ludreĝimo (Rapida 8, Norma 16, Malfacila 24) Poste vi ludas kune, kaj ne estas unu sola venkinto.
 
 Misio estas venkita tuj kiam la cela loĝantaro estas atingita. Ĝi estas perdita kiam neniu loĝanto plu vivas.
 
@@ -179,9 +179,9 @@ Reguloj en plurludado:
 
 - Ĉiuj ludas sur la sama planedo. Ĉiu kahelo kaj ĉiu trovejo povas esti uzata nur de unu ludanto. Trovejoj havas komunan stokon kaj estas minataj de ĉiuj ludantoj kune.
 - Ĉiu ludanto havas sian propran bazon kaj ludstaton. Vi konstruas en via propra areo; la servilo kontrolas ĉiun agon.
-- **Komerco:** ofertu krudmaterialojn aŭ akceptu oferton. Ĝis 5 malfermitaj ofertoj por ludanto eblas.
+- **Komerco:** ofertu krudmaterialojn aŭ akceptu oferton. Ĝis 5 malfermitaj ofertoj por ludanto eblas. Justaj interŝanĝoj donas +3 kontenton al ambaŭ flankoj; unuflankaj proponoj kostas 5 kontenton al la sendinto.
 - **Rondoj:** kiam vi finis, premu "Preta por la sekva rondo". La rondo komenciĝas tuj kiam ĉiuj estas pretaj. Ludanto, kiu ne sendas vivsignon dum pli ol 15 sekundoj (ekz. ĉar la retumilo estas fermita), validas kiel preta kaj ne blokas la rondon. Se ĉiuj ludantoj forestas, neniu rondo daŭras.
-- La nombro de rondoj venas el la ludreĝimo: Rapida 8, Norma 16, Malfacila 24. Post la lasta rondo la kolonio kun plej multaj loĝantoj venkas; ĉe egaleco decidas kontento kaj sano.
+- La nombro de rondoj venas el la ludreĝimo: Rapida 8, Norma 16, Malfacila 24. Post la lasta raŭndo la kolonioj estas taksataj kune; ne estas unu sola venkinto.
 - Konto ne necesas: plurludado memoras vian sidlokon en la retumilo. Post reŝargo (F5) vi aŭtomate revenas al la sama ĉambro kaj via sidloko dum la ludo funkcias.
 - **Seancligilo:** en la antaŭĉambro kaj dum la ludo, "Kopii seancligilon" kopias ligilon, kiu enhavas la ĉambran kodon kaj vian personan aliron. Malfermu ĝin en la sama aŭ alia retumilo (ekz. alia langeto aŭ aparato) por daŭrigi kiel la sama ludanto. La aliro sidas en la URL-fragmento post la `#` kaj ne estas sendata al la servilo kiel parto de la adreso; la ludo sendas ĝin nur en la `Authorization`-kapo aŭ petkorpo. Ne kunhavigu la ligilon kun aliaj ludantoj, aŭ ili transprenos vian sidlokon.
 

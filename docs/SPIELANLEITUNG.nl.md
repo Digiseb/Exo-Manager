@@ -15,7 +15,7 @@ Je leidt een kolonie op een buitenaardse planeet. Door honger, watertekorten, zu
   - **Breakout:** richt zich op 75 inwoners, begin met voorbereide gebouwen en een hek.
   - **Endurance:** target 90 inwoners, een grote kolonie onder zware omstandigheden.
 - **Gratis spelen:** sandbox zonder missiedoel. Vanaf 100 inwoners geldt het doel als bereikt, maar je kunt blijven bouwen.
-- **Multiplayer:** 2-4 spelers op een gedeelde planeet. Het aantal rondes komt van de spelmodus (Snel 8, Standaard 16, Hard 24); daarna wint de grootste kolonie.
+- **Multiplayer:** 2-4 spelers op een gedeelde planeet. Het aantal rondes komt van de spelmodus (Snel 8, Standaard 16, Hard 24) Daarna spelen jullie samen, en er is geen enkele winnaar.
 
 Een missie wordt gewonnen zodra de doelpopulatie is bereikt. Het gaat verloren als er geen bewoner meer in leven is.
 
@@ -181,9 +181,9 @@ Regels in multiplayer:
 
 - Iedereen speelt op dezelfde planeet. Elke tegel en elke storting kan door slechts één speler worden gebruikt. Deposito's hebben een gedeelde voorraad en worden door alle spelers samen gedolven.
 - Elke speler heeft zijn eigen basis- en spelstatus. Je bouwt in je eigen omgeving; de server controleert elke actie.
-- **Handel:** grondstoffen aanbieden of een bod accepteren. Er zijn maximaal 5 openstaande aanbiedingen per speler mogelijk.
+- **Handel:** grondstoffen aanbieden of een bod accepteren. Er zijn maximaal 5 openstaande aanbiedingen per speler mogelijk. Eerlijke ruilen geven +3 tevredenheid aan beide kanten; eenzijdige aanbiedingen kosten de afzender 5 tevredenheid.
 - **Rondes:** als je klaar bent, druk je op "Klaar voor de volgende ronde". De ronde begint zodra iedereen klaar is. Een speler die langer dan 15 seconden geen teken van leven verzendt (bijvoorbeeld omdat de browser gesloten is), geldt als gereed en blokkeert de ronde niet. Als alle spelers weg zijn, gaat er geen ronde verder.
-- Het aantal rondes komt voort uit de spelmodus: Snel 8, Standaard 16, Hard 24. Na de laatste ronde wint de kolonie met de meeste inwoners; bij gelijkspel beslissen tevredenheid en gezondheid.
+- Het aantal rondes komt voort uit de spelmodus: Snel 8, Standaard 16, Hard 24. Na de laatste ronde worden de kolonies samen beoordeeld; er is geen enkele winnaar.
 - Geen account nodig: multiplayer onthoudt je stoel in de browser. Na een herlaadbeurt (F5) keer je automatisch terug naar dezelfde kamer en je stoel zolang het spel loopt.
 - **Sessielink:** in de lobby en tijdens het spel kopieert "Kopieer sessielink" een link die de kamercode en uw persoonlijke toegang bevat. Open het in dezelfde of een andere browser (bijvoorbeeld een ander tabblad of apparaat) om door te gaan als dezelfde speler. De toegang bevindt zich in het URL-fragment na de `#` en wordt niet als onderdeel van het adres naar de server verzonden; het spel verzendt het alleen in de `Authorization` header of verzoektekst. Deel de link niet met andere spelers, anders nemen zij uw stoel over.
 

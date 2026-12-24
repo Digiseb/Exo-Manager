@@ -15,7 +15,7 @@ Vi vodite koloniju na stranoj planeti. Boreći se protiv gladi, nestašice vode,
   - **Bijeg:** ciljajte 75 stanovnika, počnite s pripremljenim zgradama i ogradom.
   - **Izdržljivost:** cilj je 90 stanovnika, velika kolonija u teškim uvjetima.
 - **Besplatna igra:** sandbox bez cilja misije. Od 100 stanovnika cilj se računa kao postignut, ali možete nastaviti graditi.
-- **Multiplayer:** 2-4 igrača na zajedničkom planetu. Broj rundi dolazi iz načina igre (Brzi 8, Standardni 16, Teški 24); nakon toga pobjeđuje najveća kolonija.
+- **Multiplayer:** 2-4 igrača na zajedničkom planetu. Broj rundi dolazi iz načina igre (Brzi 8, Standardni 16, Teški 24) Zatim igrate zajedno i nema jednog pobjednika.
 
 Misija se dobiva čim se dosegne ciljna populacija. Izgubljena je kada nijedan stanovnik više nije živ.
 
@@ -181,9 +181,9 @@ Pravila u igri za više igrača:
 
 - Svi igraju na istoj planeti. Svaku pločicu i svaki depozit može koristiti samo jedan igrač. Depoziti imaju zajedničku zalihu i rudare ih svi igrači zajedno.
 - Svaki igrač ima svoju bazu i stanje igre. Vi gradite u svom području; poslužitelj provjerava svaku radnju.
-- **Trgovina:** ponudite sirovine ili prihvatite ponudu. Moguće je do 5 otvorenih ponuda po igraču.
+- **Trgovina:** ponudite sirovine ili prihvatite ponudu. Moguće je do 5 otvorenih ponuda po igraču. Poštene razmjene daju +3 zadovoljstva objema stranama; jednostrane ponude stoje pošiljatelja 5 zadovoljstva.
 - **Runde:** kada ste gotovi, pritisnite "Spreman za sljedeću rundu". Runda počinje čim su svi spremni. Igrač koji ne daje znakove života dulje od 15 sekundi (npr. jer je preglednik zatvoren) računa se kao spreman i ne blokira rundu. Ako su svi igrači odsutni, runda se ne nastavlja.
-- Broj rundi dolazi iz načina igre: Fast 8, Standard 16, Hard 24. Nakon zadnje runde pobjeđuje kolonija s najviše stanovnika; o neriješenom rezultatu odlučuju zadovoljstvo i zdravlje.
+- Broj rundi dolazi iz načina igre: Fast 8, Standard 16, Hard 24. Nakon posljednjeg kruga kolonije se ocjenjuju zajedno; nema jednog pobjednika.
 - Račun nije potreban: igra za više igrača pamti vaše mjesto u pregledniku. Nakon ponovnog učitavanja (F5) automatski se vraćate u istu sobu i na svoje mjesto sve dok igra traje.
 - **Veza za sesiju:** u predvorju i tijekom igre, "Kopiraj vezu za sesiju" kopira vezu koja sadrži šifru sobe i vaš osobni pristup. Otvorite ga u istom ili drugom pregledniku (npr. drugoj kartici ili uređaju) da nastavite kao isti igrač. Pristup se nalazi u fragmentu URL-a nakon `#` i ne šalje se poslužitelju kao dio adrese; igra ga šalje samo u zaglavlju `Authorization` ili tijelu zahtjeva. Nemojte dijeliti vezu s drugim igračima ili će oni preuzeti vaše mjesto.
 

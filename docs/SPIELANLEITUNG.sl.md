@@ -15,7 +15,7 @@ Vodiš kolonijo na tujem planetu. V boju proti lakoti, pomanjkanju vode, kisika,
   - **Breakout:** ciljajte na 75 prebivalcev, začnite s pripravljenimi zgradbami in ograjo.
   - **Vzdržljivost:** ciljajte na 90 prebivalcev, veliko kolonijo v težkih razmerah.
 - **Brezplačna igra:** peskovnik brez tarče misije. Od 100 prebivalcev se šteje, da je cilj dosežen, vendar lahko nadaljujete z gradnjo.
-- **Več igralcev:** 2–4 igralci na skupnem planetu. Število krogov izhaja iz igralnega načina (hitro 8, standardno 16, težko 24); po tem zmaga največja kolonija.
+- **Več igralcev:** 2–4 igralci na skupnem planetu. Število krogov izhaja iz igralnega načina (hitro 8, standardno 16, težko 24) Nato igrate skupaj in ni enega zmagovalca.
 
 Misija je osvojena takoj, ko je dosežena ciljna populacija. Izgubi se, ko noben prebivalec ni več živ.
 
@@ -181,9 +181,9 @@ Pravila v igri za več igralcev:
 
 - Vsi igrajo na istem planetu. Vsako ploščico in vsak depozit lahko uporabi samo en igralec. Depoziti imajo skupno zalogo in jih rudarijo vsi igralci skupaj.
 - Vsak igralec ima svojo bazo in stanje igre. Gradite na svojem območju; strežnik preveri vsako dejanje.
-- **Trgovina:** ponudite surovine ali sprejmite ponudbo. Na igralca je možnih do 5 odprtih ponudb.
+- **Trgovina:** ponudite surovine ali sprejmite ponudbo. Na igralca je možnih do 5 odprtih ponudb. Poštene izmenjave dajo +3 zadovoljstva obema stranema; enostranske ponudbe pošiljatelju vzamejo 5 zadovoljstva.
 - **Kroge:** ko končate, pritisnite »Pripravljen za naslednji krog«. Krog se začne takoj, ko so vsi pripravljeni. Igralec, ki ne daje znakov življenja več kot 15 sekund (npr. ker je brskalnik zaprt), se šteje kot pripravljen in ne blokira runde. Če so vsi igralci odsotni, se krog ne nadaljuje.
-- Število krogov izhaja iz načina igre: Fast 8, Standard 16, Hard 24. Po zadnjem krogu zmaga kolonija z največ prebivalci; o neodločenem izidu odločata zadovoljstvo in zdravje.
+- Število krogov izhaja iz načina igre: Fast 8, Standard 16, Hard 24. Po zadnjem krogu se kolonije ocenjujejo skupaj; ni enega zmagovalca.
 - Račun ni potreben: igra za več igralcev si zapomni vaš sedež v brskalniku. Po ponovnem nalaganju (F5) se samodejno vrnete v isto sobo in na svoj sedež, dokler igra poteka.
 - **Povezava do seje:** v preddverju in med igro »Kopiraj povezavo do seje« kopira povezavo, ki vsebuje kodo sobe in vaš osebni dostop. Odprite ga v istem ali drugem brskalniku (npr. drugem zavihku ali napravi), da nadaljujete kot isti igralec. Dostop je v fragmentu URL-ja za `#` in ni poslan strežniku kot del naslova; igra ga pošlje samo v glavi `Authorization` ali telesu zahteve. Ne delite povezave z drugimi igralci, sicer bodo prevzeli vaše mesto.
 

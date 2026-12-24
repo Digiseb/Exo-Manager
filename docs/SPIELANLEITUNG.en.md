@@ -15,7 +15,7 @@ You lead a colony on an alien planet. Fighting hunger, water shortages, oxygen s
   - **Breakout:** target 75 inhabitants, start with prepared buildings and a fence.
   - **Endurance:** target 90 inhabitants, a large colony under hard conditions.
 - **Free play:** sandbox without a mission target. From 100 inhabitants the target counts as reached, but you can keep building.
-- **Multiplayer:** 2–4 players on a shared planet. The number of rounds comes from the game mode (Fast 8, Standard 16, Hard 24); after that, the largest colony wins.
+- **Multiplayer:** 2–4 players on a shared planet. The number of rounds comes from the game mode (Fast 8, Standard 16, Hard 24); after that you play together: there is no single winner.
 
 A mission is won as soon as the target population is reached. It is lost when no inhabitant is alive anymore.
 
@@ -181,9 +181,9 @@ Rules in multiplayer:
 
 - Everyone plays on the same planet. Each tile and each deposit can be used by only one player. Deposits have a shared stock and are mined by all players together.
 - Each player has their own base and game state. You build in your own area; the server checks every action.
-- **Trade:** offer raw materials or accept an offer. Up to 5 open offers per player are possible.
+- **Trade:** offer raw materials or accept an offer. Fair trades give both sides +3 satisfaction; one-sided offers cost the sender 5 satisfaction. Up to 5 open offers per player are possible.
 - **Rounds:** when you are done, press "Ready for the next round". The round starts as soon as everyone is ready. A player who sends no sign of life for more than 15 seconds (e.g. because the browser is closed) counts as ready and does not block the round. If all players are away, no round continues.
-- The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colony with the most inhabitants wins; on a tie, satisfaction and health decide.
+- The number of rounds comes from the game mode: Fast 8, Standard 16, Hard 24. After the last round, the colonies are judged together; there is no single winner.
 - No account needed: multiplayer remembers your seat in the browser. After a reload (F5) you return automatically to the same room and your seat as long as the game is running.
 - **Session link:** in the lobby and during the game, "Copy session link" copies a link that contains the room code and your personal access. Open it in the same or another browser (e.g. another tab or device) to continue as the same player. The access sits in the URL fragment after the `#` and is not sent to the server as part of the address; the game sends it only in the `Authorization` header or request body. Do not share the link with other players, or they will take over your seat.
 
