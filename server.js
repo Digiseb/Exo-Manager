@@ -597,6 +597,14 @@ function handleAction(room, player, action) {
     return Object.assign({ ok: true }, roomView(room, player));
   }
 
+  if (type === 'upgrade') {
+    const res = L.buyUpgrade(player.state, String(action.id || ''));
+    if (!res.ok) return { ok: false, error: res.error || 'upgrade', view: roomView(room, player) };
+    saveDb();
+    broadcast(room.code);
+    return Object.assign({ ok: true, upgrade: res.upgrade }, roomView(room, player));
+  }
+
   if (type === 'repair') {
     attachBlocked(room, player);
     const res = L.repairBuilding(player.state, Number(action.id));

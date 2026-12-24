@@ -36,7 +36,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 4 | PWA: Offline-Modus und Installation | Erledigt | mittel |
 | 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Erledigt | groß |
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Erledigt | mittel |
-| 7 | Forschungsbaum mit gezielten Upgrades | Offen | groß |
+| 7 | Forschungsbaum mit gezielten Upgrades | Erledigt (2026-12-24) | groß |
 | 8 | Modding über JSON-Dateien | Offen | groß |
 | 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
 | 10 | Code-Signing für die Desktop-Apps | Wartet auf Zulieferung | mittel |
@@ -208,10 +208,83 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   bestanden. Nicht geprüft: Klickstrecke im Browser (Modusauswahl, Anzeige
   der Stufe live) und echtes Langzeitspiel mit Gebäuden.
 
-### 7. Forschungsbaum mit gezielten Upgrades – Offen
+### 7. Forschungsbaum mit gezielten Upgrades – Erledigt (2026-12-24)
 
 - **Ziel:** Forschungspunkte werden in gewählte Verbesserungen investiert
   statt nur alle 10 Punkte automatisch einen Durchbruch zu geben.
+- **Entwurf (vor dem Umstellen notiert):**
+  - Forschungspunkte aus Forschungslaboren (3 pro Runde mit Strom, 1 ohne)
+    sind eine Währung. Der automatische Durchbruch alle 10 Punkte entfällt.
+    Stattdessen kauft man im neuen Bereich „Forschungsbaum“ (Seitenleiste,
+    Karte unter „Politik“) gezielte, dauerhafte Upgrades. Alte Spielstände
+    behalten ihre Punkte; `state.upgrades` fehlt dort und wird als leere
+    Liste ergänzt.
+  - 4 Zweige mit je 2 Stufen (Stufe 2 setzt Stufe 1 voraus):
+    - Energie: „Solaranlagen“ – Solaranlagen +25 % (6 Punkte); „Energienetz“
+      – Windräder und Wohnhabitate +25 % Energie (10 Punkte).
+    - Gesundheit: „Impfstoff“ – Pandemien halb so wahrscheinlich, 1 Runde
+      kürzer, 1 Todesfall weniger, mindestens 1 (6 Punkte); „Kliniknetz“ –
+      Kliniken +50 % Medizin und +1 Gesundheit je Klinik (10 Punkte).
+    - Erträge: „Bohrgeräte“ – Erz, Silizium und Eis +25 % (6 Punkte);
+      „Gewächshaustechnik“ – Gewächshäuser +25 % Nahrung, Recycling-Stationen
+      +50 % Metall (10 Punkte).
+    - Bau: „Isolierung“ – Bewohner brauchen 20 % weniger Nahrung, Wasser und
+      Sauerstoff (6 Punkte); „Wartungsroboter“ – unbezahlte Wartung verursacht
+      nur halb so viel Verschleiß (10 Punkte).
+  - Wirkung nur im Spielstand, für Kampagne, freies Spiel und Multiplayer
+    gleich; im Multiplayer prüft der Server die neue Aktion `upgrade` (gleiche
+    Logik in `server.js` und `worker.js`).
+  - Oberfläche: Knopf je Upgrade mit Name, Beschreibung, Kosten oder
+    „Erforscht“; zu wenig Punkte → Hinweis; Voraussetzung fehlt → gesperrt
+    mit „Benötigt {name}“. Die Prognose zeigt die Wirkung über die
+    bestehenden Werte (Energie, Verbrauch, Minen, Gewächshaus, Klinik,
+    Wartung, Pandemiechance).
+  - Betroffene Dateien: `js/logic.js`, `js/main.js`, `index.html`,
+    `styles.css`, `js/lang/*.js`, `server.js`, `worker.js`, Anleitungen
+    DE/EN, `README.md`, `CHANGELOG.md`. Kein `js/render.js`, weil die Karte
+    unverändert bleibt.
+  - Prüfung: Logik-Test für Kosten, Voraussetzungen, Wirkung und alten
+    Spielstand ohne `upgrades`; Server-Test für die Aktion `upgrade`; Build
+    und Check; Browser-Prüfung auf der Preview.
+- **Stand (2026-12-24):** Umgesetzt wie entworfen, auf `dev` committet.
+  - `js/logic.js`: Zweige/Upgrades (`UPGRADE_BRANCHES`, `UPGRADES`,
+    `UPGRADE_ORDER`), `state.upgrades` (alte Spielstände → leere Liste,
+    unbekannte/doppelte IDs werden entfernt), `hasUpgrade`,
+    `upgradeEffects`, `buyUpgrade` (Fehler: `phase`, `upgradeUnknown`,
+    `upgradeOwned`, `upgradeRequires`, `upgradePoints`); alle Effekte in
+    `computeFlow`, `eventInfoFor` und `resolveRound`; kein automatischer
+    Durchbruch mehr, Forschungspunkte bleiben erhalten. Labor-Kurztext und
+    -Beschreibung angepasst.
+  - `server.js` und `worker.js`: Aktion `upgrade` mit derselben Prüfung.
+  - `js/main.js`, `index.html`, `styles.css`: Karte „Forschungsbaum“ in der
+    Seitenleiste nach „Politik“, Punkteanzeige, Knopf je Upgrade (Name,
+    Beschreibung, Kosten oder „Erforscht“; gesperrt mit „Benötigt {name}“),
+    Hinweis bei zu wenig Punkten, Aktualisierung nach jeder Runde.
+  - `js/lang/*.js`: 30 neue Texte in allen 44 Sprachen (maschinell
+    übersetzt, nicht muttersprachlich geprüft).
+  - `docs/SPIELANLEITUNG.md` und `.en.md`, `README.md` (DE/EN),
+    `CHANGELOG.md` ergänzt; übrige 42 Anleitungen unverändert.
+- **Geprüft (2026-12-24):**
+  - `node scripts/build.js` und `node scripts/check.js`:
+    `files=62 packs=44 keys=913 plurals=46 loadtests=4 used=587 guides=44
+    fail=0`.
+  - Logik-Test `upgrade-test.js` (`UPGRADE_TEST_OK`): Kosten 6/10, alle
+    Fehlerfälle, Voraussetzungen, Wirkung aller 8 Upgrades (Energie 80 →
+    86 → 94, Verbrauch 60 → 48, Erz 8 → 10/Silizium 3 → 4/Eis 4 → 5,
+    Nahrung 40 → 50, Recycling-Metall 1 → 2, Medizin 2 → 3, Klinik-
+    Gesundheit 3 → 4, Pandemiechance 0,04 → 0,02, Todesfälle 2 → 1,
+    Ausbruch 4 → 3 Runden, Verschleiß 20 → 10), kein Durchbruch-Bonus
+    mehr, alter Spielstand ohne `upgrades`, Aufräumen ungültiger IDs,
+    Speichern/Laden, Kampagne.
+  - Server-Test `mp-upgrade-test.js` (`MP_UPGRADE_TEST_OK`): Aktion
+    `upgrade` im Raum lehnt unbekannte ID, fehlende Voraussetzung und zu
+    wenig Punkte mit den richtigen Codes ab; andere Aktionen gehen weiter.
+  - Browser-Prüfung auf der Preview (siehe Bericht).
+  - Nicht geprüft: Erfolgreicher Kauf über die Multiplayer-Aktion im
+    Server (Logik deckt den Kauf ab, im Server nur die Fehlerfälle
+    getestet); echte Klickstrecke mit erspielten Forschungspunkten über
+    viele Runden; Übersetzungen nicht muttersprachlich geprüft; `worker.js`
+    nur mit `node --check` und Codevergleich geprüft, nicht in der Cloud.
 - **Ideen:** Zweige wie Energie (Solaranlagen, Windräder), Gesundheit
   (Impfstoff gegen Pandemien, Klinik), Erträge (Minen, Gewächshaus,
   Recycling), Bau (Verbrauch, Haltbarkeit). Der bisherige automatische

@@ -146,6 +146,26 @@
     quarantine: Object.freeze({ id: 'quarantine', name: 'Quarantine', short: '−55 % output · −4 satisfaction', description: 'Isolation and quarantine: all facilities work at only 45 % output (−55 % productivity) and satisfaction drops by 4 per round. A pandemic spreads much more slowly and causes far fewer deaths. A political tool against epidemics.', workMult: 0.45, pandemicMult: 0.25, satisfactionBonus: -4 }),
   });
 
+  // Forschungsbaum: dauerhafte Upgrades, die mit Forschungspunkten aus Forschungslaboren
+  // gekauft werden. Stufe 2 eines Zweigs setzt Stufe 1 voraus.
+  const UPGRADE_BRANCHES = Object.freeze([
+    Object.freeze({ id: 'energy', name: 'Energy' }),
+    Object.freeze({ id: 'health', name: 'Health' }),
+    Object.freeze({ id: 'yield', name: 'Yields' }),
+    Object.freeze({ id: 'build', name: 'Building' }),
+  ]);
+  const UPGRADES = Object.freeze({
+    solar1: Object.freeze({ id: 'solar1', branch: 'energy', tier: 1, cost: 6, requires: null, name: 'Solar Efficiency', description: 'Solar arrays produce 25 % more energy.' }),
+    grid: Object.freeze({ id: 'grid', branch: 'energy', tier: 2, cost: 10, requires: 'solar1', name: 'Energy Grid', description: 'Wind turbines and habitats produce 25 % more energy.' }),
+    vaccine: Object.freeze({ id: 'vaccine', branch: 'health', tier: 1, cost: 6, requires: null, name: 'Vaccine', description: 'Pandemics are half as likely, last 1 round less and cause 1 fewer death (at least 1).' }),
+    clinicNet: Object.freeze({ id: 'clinicNet', branch: 'health', tier: 2, cost: 10, requires: 'vaccine', name: 'Clinic Network', description: 'Clinics produce 50 % more medicine and give +1 health each.' }),
+    drills: Object.freeze({ id: 'drills', branch: 'yield', tier: 1, cost: 6, requires: null, name: 'Mining Drills', description: 'Ore mines, silicon quarries and ice extractors produce 25 % more.' }),
+    ghTech: Object.freeze({ id: 'ghTech', branch: 'yield', tier: 2, cost: 10, requires: 'drills', name: 'Greenhouse Techniques', description: 'Greenhouses produce 25 % more food; recycling stations recover 50 % more metal.' }),
+    insulation: Object.freeze({ id: 'insulation', branch: 'build', tier: 1, cost: 6, requires: null, name: 'Insulation', description: 'Residents need 20 % less food, water and oxygen.' }),
+    robots: Object.freeze({ id: 'robots', branch: 'build', tier: 2, cost: 10, requires: 'insulation', name: 'Maintenance Robots', description: 'Unpaid maintenance causes only half the wear on buildings.' }),
+  });
+  const UPGRADE_ORDER = Object.freeze(Object.keys(UPGRADES));
+
   // Alle Werte gelten pro Runde. "powered" = normale Energieversorgung,
   // "unpowered" = Energiemangel (halbe Kraft).
   const BUILDINGS = Object.freeze({
@@ -165,7 +185,7 @@
     pondPump: Object.freeze({ id: 'pondPump', category: 'industrie', name: 'Pond Pump', cost: { metal: 5 }, workers: 2, energyUse: 6, feeds: 'water', icon: 'pondPump', accent: '#63d0ff', card: '+20 water per round (through a Water Plant)', upkeep: '6 energy', summary: 'Draws liquid water from a pond. A Water Plant turns it into drinking water.' }),
     treatment: Object.freeze({ id: 'treatment', category: 'industrie', name: 'Wastewater Plant', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, treat: { powered: 120, unpowered: 60 }, recycle: { powered: 80, unpowered: 40 }, icon: 'treatment', accent: '#6fe0c0', card: 'Cleans 120 wastewater → 80 water', upkeep: '6 energy', summary: 'Cleans wastewater, returns water and lowers the infection risk.' }),
     recycler: Object.freeze({ id: 'recycler', category: 'industrie', name: 'Recycling Station', cost: { metal: 8, chips: 1 }, workers: 2, energyUse: 6, wasteTreat: { powered: 60, unpowered: 30 }, wastePerMetal: { powered: 30, unpowered: 60 }, icon: 'recycler', accent: '#8de28d', card: 'Cleans 60 waste → 2 metal', upkeep: '6 energy', summary: 'Recycles waste and recovers metal. Keeps hygiene high.' }),
-    lab: Object.freeze({ id: 'lab', category: 'industrie', name: 'Research Lab', cost: { metal: 10, chips: 4 }, workers: 3, energyUse: 8, research: { powered: 3, unpowered: 1 }, icon: 'lab', accent: '#b48cff', card: '+3 research per round · breakthrough at 10', upkeep: '8 energy', summary: 'Runs experiments and collects research points. Every 10 points trigger a breakthrough: bonus metal, semiconductors, medicine and satisfaction.' }),
+    lab: Object.freeze({ id: 'lab', category: 'industrie', name: 'Research Lab', cost: { metal: 10, chips: 4 }, workers: 3, energyUse: 8, research: { powered: 3, unpowered: 1 }, icon: 'lab', accent: '#b48cff', card: '+3 research per round', upkeep: '8 energy', summary: 'Runs experiments and collects research points. Spend the points on upgrades in the research tree.' }),
   });
 
   const ORDER = Object.freeze(['home', 'oxygen', 'greenhouse', 'clinic', 'solar', 'wind', 'mine', 'siliconMine', 'iceDrill', 'smelter', 'fab', 'lab', 'waterPlant', 'wellPump', 'pondPump', 'treatment', 'recycler']);
@@ -677,7 +697,7 @@
       resources: Object.assign({ waste: 0, research: 0 }, mode === 'sandbox' ? sandboxStart(gameMode) : level.start),
       pendingEvent: null, pandemic: null, dust: null, built: [],
       satisfaction: level.satisfaction, health: level.health, birthProgress: 0,
-      focus: 'balanced', tutorialStep: 0, log: [],
+      focus: 'balanced', upgrades: [], tutorialStep: 0, log: [],
     };
     // Wasserquelle des Planeten: Auf flüssigen Planeten ersetzen Pumpen den Eis-Zweig
     // (Ice Extractor + Water Plant) aus den vorbereiteten Missionen.
@@ -1236,6 +1256,17 @@
     // Kaputte Zahlenwerte sanieren (z. B. aus beschädigten Spielständen).
     const num = (v, lo, hi, fallback) => (typeof v === 'number' && isFinite(v) ? clamp(v, lo, hi) : fallback);
     if (state.mode === 'sandbox') state.gameMode = normalizeGameMode(state.gameMode);
+    // Forschungsbaum: alte Spielstände haben keine Upgrades. Nur bekannte Kennungen,
+    // keine Doppelten; die Reihenfolge bleibt erhalten.
+    if (!Array.isArray(state.upgrades)) state.upgrades = [];
+    else {
+      const kept = [];
+      for (let i = 0; i < state.upgrades.length; i += 1) {
+        const id = state.upgrades[i];
+        if (Object.prototype.hasOwnProperty.call(UPGRADES, id) && kept.indexOf(id) === -1) kept.push(id);
+      }
+      state.upgrades = kept;
+    }
     state.round = Math.floor(num(state.round, 1, 1e6, 1));
     state.roundsCompleted = Math.floor(num(state.roundsCompleted, 0, 1e6, Math.max(0, state.round - 1)));
     if (!Object.prototype.hasOwnProperty.call(FOCUSES, state.focus)) state.focus = 'balanced';
@@ -1446,13 +1477,45 @@
     return { ok: true, focus: focusId };
   }
 
+  function hasUpgrade(state, id) {
+    return Boolean(state && Array.isArray(state.upgrades) && state.upgrades.indexOf(id) !== -1);
+  }
+
+  // Wirkung aller gekauften Upgrades als Schalter für die Rundenströme.
+  function upgradeEffects(state) {
+    return {
+      solar: hasUpgrade(state, 'solar1'), grid: hasUpgrade(state, 'grid'),
+      vaccine: hasUpgrade(state, 'vaccine'), clinic: hasUpgrade(state, 'clinicNet'),
+      drills: hasUpgrade(state, 'drills'), greenhouse: hasUpgrade(state, 'ghTech'),
+      insulation: hasUpgrade(state, 'insulation'), robots: hasUpgrade(state, 'robots'),
+    };
+  }
+
+  // Kauft ein Upgrade mit Forschungspunkten. Fehler: phase, upgradeUnknown,
+  // upgradeOwned, upgradeRequires, upgradePoints.
+  function buyUpgrade(state, id) {
+    if (!state || state.phase !== 'playing') return { ok: false, error: 'phase' };
+    const def = Object.prototype.hasOwnProperty.call(UPGRADES, id) ? UPGRADES[id] : null;
+    if (!def) return { ok: false, error: 'upgradeUnknown' };
+    if (!Array.isArray(state.upgrades)) state.upgrades = [];
+    if (state.upgrades.indexOf(id) !== -1) return { ok: false, error: 'upgradeOwned' };
+    if (def.requires && state.upgrades.indexOf(def.requires) === -1) return { ok: false, error: 'upgradeRequires' };
+    const points = Math.max(0, Math.floor((state.resources && state.resources.research) || 0));
+    if (points < def.cost) return { ok: false, error: 'upgradePoints' };
+    state.resources.research = points - def.cost;
+    state.upgrades.push(id);
+    return { ok: true, upgrade: id, cost: def.cost };
+  }
+
   // ---------------------------------------------------------------------------
   // Rundenströme
   // ---------------------------------------------------------------------------
 
-  function industry(amount, focus) {
+  function industry(amount, focus, mult) {
     if (amount <= 0) return 0;
-    return focus.industryMult ? Math.ceil(amount * focus.industryMult) : amount;
+    let value = focus.industryMult ? amount * focus.industryMult : amount;
+    if (mult && mult !== 1) value *= mult;
+    return Math.ceil(value - 1e-9);
   }
 
   function computeFlow(state) {
@@ -1468,7 +1531,8 @@
     // geregelt; die Kampagne bleibt bei ihren festen Werten.
     const modeDef = state.mode === 'sandbox' ? GAME_MODES[normalizeGameMode(state.gameMode)] : null;
     const endless = endlessInfo(state);
-    const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) * (endless ? endless.consumeMult : 1) - 1e-9));
+    const up = upgradeEffects(state);
+    const consume = (base) => Math.max(0, Math.ceil(base * (modeDef ? modeDef.consumptionMult : 1) * (endless ? endless.consumeMult : 1) * (up.insulation ? 0.8 : 1) - 1e-9));
 
     // Nur angeschlossene Gebäude arbeiten. "on" zählt die betriebsbereiten Anlagen je Typ.
     const on = {};
@@ -1478,14 +1542,25 @@
     // Arbeitskräfte: Jede betriebsbereite Anlage braucht ihre Arbeiter. Reichen die
     // Erwachsenen nicht, bleiben die zuletzt gebauten Anlagen unbesetzt und stehen still.
     const work = { adults: pop.adults, jobs: 0, staffedJobs: 0, idleAdults: 0, efficiency: 1, productivity: 100, shortage: false };
-    let energyHome = 0, energyVar = 0;
+    let energyHome = 0, energyVar = 0, solarGenSum = 0, windGenSum = 0;
     for (let i = 0; i < state.buildings.length; i += 1) {
       const b = state.buildings[i];
       if (!status[b.id].operational) continue;
       const d = BUILDINGS[b.type];
       work.jobs += d.workers || 0;
       on[b.type] += 1;
-      if (d.energyGen) { if (b.type === 'home') energyHome += d.energyGen; else energyVar += d.energyGen; }
+      if (d.energyGen) {
+        let gen = d.energyGen;
+        if (b.type === 'solar' && up.solar) gen *= 1.25;
+        if (b.type === 'wind' && up.grid) gen *= 1.25;
+        if (b.type === 'home' && up.grid) gen *= 1.25;
+        if (b.type === 'home') energyHome += gen;
+        else {
+          energyVar += gen;
+          if (b.type === 'solar') solarGenSum += gen;
+          if (b.type === 'wind') windGenSum += gen;
+        }
+      }
       if (d.energyUse) energyDemand += d.energyUse;
     }
     // Arbeitskräfte verteilen sich auf alle Arbeitsplätze. Sind es weniger Erwachsene
@@ -1506,12 +1581,12 @@
     const scaleStaff = (value) => Math.floor(value * staffEff + 1e-9);
     // Windräder liefern nur auf Planeten mit Atmosphäre Strom.
     const windIdle = state.atmosphere === false ? on.wind : 0;
-    if (windIdle > 0) energyVar -= windIdle * BUILDINGS.wind.energyGen;
+    if (windIdle > 0) energyVar -= windGenSum;
     // Kometenstaub verdunkelt den Himmel: Solaranlagen liefern keinen Strom.
     const dustActive = Boolean(state.dust && state.dust.roundsLeft > 0);
     const solarIdle = dustActive ? on.solar : 0;
-    if (solarIdle > 0) energyVar -= solarIdle * BUILDINGS.solar.energyGen;
-    energyGeneration = BASE_ENERGY + energyHome + scaleStaff(energyVar);
+    if (solarIdle > 0) energyVar -= solarGenSum;
+    energyGeneration = BASE_ENERGY + Math.floor(energyHome) + scaleStaff(energyVar);
     const powerShortage = r.energy + energyGeneration < energyDemand;
     const mode = powerShortage ? 'unpowered' : 'powered';
 
@@ -1523,14 +1598,16 @@
     const wasteCap = scale(on.recycler * rc.wasteTreat[mode]);
     const wasteTreated = Math.min(r.waste + wasteProduced, wasteCap);
     const wasteAfter = r.waste + wasteProduced - wasteTreated;
-    const recycledMetal = wasteTreated > 0 ? Math.floor(wasteTreated / rc.wastePerMetal[mode]) : 0;
+    let recycledMetal = wasteTreated > 0 ? Math.floor(wasteTreated / rc.wastePerMetal[mode]) : 0;
+    if (up.greenhouse && recycledMetal > 0) recycledMetal = Math.ceil(recycledMetal * 1.5);
     const wasteOver = Math.max(0, wasteAfter - WASTE_LIMIT);
     const wastePenalty = Math.min(40, Math.ceil(wasteOver / 10));
 
     // Rohstoffe fördern und verarbeiten (nur betriebsbereite Anlagen)
-    const oreMined = industry(scale(on.mine * BUILDINGS.mine.ore[mode]), focus);
-    const siliconMined = industry(scale(on.siliconMine * BUILDINGS.siliconMine.silicon[mode]), focus);
-    const iceMined = industry(scale(on.iceDrill * BUILDINGS.iceDrill.ice[mode]), focus);
+    const drillMult = up.drills ? 1.25 : 1;
+    const oreMined = industry(scale(on.mine * BUILDINGS.mine.ore[mode]), focus, drillMult);
+    const siliconMined = industry(scale(on.siliconMine * BUILDINGS.siliconMine.silicon[mode]), focus, drillMult);
+    const iceMined = industry(scale(on.iceDrill * BUILDINGS.iceDrill.ice[mode]), focus, drillMult);
 
     const sm = BUILDINGS.smelter;
     const smIn = sm.inputPer[mode], smOut = sm.outputPer[mode];
@@ -1555,7 +1632,7 @@
         maintenance.paid += 1;
         maintenance.paidMetal += cost;
       } else {
-        const wear = Math.min(100, MAINTENANCE.baseWear * (1 + (b.neglect || 0)));
+        const wear = Math.min(100, MAINTENANCE.baseWear * (up.robots ? 0.5 : 1) * (1 + (b.neglect || 0)));
         maintenance.unpaid.push({ id: b.id, type: b.type, wear: wear, next: Math.max(0, conditionOf(b) - wear) });
         maintenance.unpaidIds.push(b.id);
       }
@@ -1670,7 +1747,8 @@
       else if (!st || !st.operational) plantsUnconnected += 1;
     }
 
-    const ghFood = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
+    const ghFoodBase = scale(fundedGH * BUILDINGS.greenhouse.food[mode]);
+    const ghFood = up.greenhouse && ghFoodBase > 0 ? Math.ceil(ghFoodBase * 1.25 - 1e-9) : ghFoodBase;
     const ghOxygen = scale(fundedGH * BUILDINGS.greenhouse.oxygen[mode]);
     const oxygenProduction = scale(on.oxygen * BUILDINGS.oxygen.oxygen[mode]) + ghOxygen + supplyBonus.oxygen;
     const oxygenConsumption = consume(pop.total) + on.home * BUILDINGS.home.oxygenUse;
@@ -1684,9 +1762,10 @@
     const foodRaw = r.food + foodNet;
     const foodAfter = Math.max(0, foodRaw);
 
-    const medicineProduced = scale(fundedClinics * BUILDINGS.clinic.medicine);
+    const medicineBase = scale(fundedClinics * BUILDINGS.clinic.medicine);
+    const medicineProduced = up.clinic && medicineBase > 0 ? Math.ceil(medicineBase * 1.5 - 1e-9) : medicineBase;
     const researchProduced = scale(on.lab * BUILDINGS.lab.research[mode]);
-    const healthFromClinics = scale(fundedClinics * BUILDINGS.clinic.healthBonus[mode]);
+    const healthFromClinics = scale(fundedClinics * BUILDINGS.clinic.healthBonus[mode]) + (up.clinic ? fundedClinics : 0);
     const energyStockAfter = powerShortage ? 0 : r.energy + energyGeneration - energyDemand;
     const waterShortagePeople = waterPeople < needPeopleServed || cutOffHomes > 0;
 
@@ -1712,6 +1791,7 @@
       hygiene: { total: hygiene, overcrowdPenalty: hygieneOvercrowd, wastePenalty, wasteOver },
       medicine: { produced: medicineProduced, clinics: fundedClinics },
       research: { produced: researchProduced },
+      upgrades: up,
       healthFromClinics,
       ore: { mined: oreMined, used: oreUsed, net: oreMined - oreUsed, after: r.ore + oreMined - oreUsed },
       silicon: { mined: siliconMined, used: siliconUsed, net: siliconMined - siliconUsed, after: r.silicon + siliconMined - siliconUsed },
@@ -1767,9 +1847,10 @@
   }
 
   // Erwartete Todesfälle durch die Pandemie in einer Runde. Quarantäne senkt sie
-  // auf ein Viertel; die Politik Sicherheit senkt sie um 1 (mindestens 1).
-  function pandemicDeathsFor(popTotal, tier, focus) {
-    const base = Math.max(1, 1 + tier + Math.floor(popTotal / 30) - (focus && focus.id === 'safety' ? 1 : 0));
+  // auf ein Viertel; die Politik Sicherheit und der Impfstoff senken sie um je 1
+  // (mindestens 1).
+  function pandemicDeathsFor(popTotal, tier, focus, vaccine) {
+    const base = Math.max(1, 1 + tier + Math.floor(popTotal / 30) - (focus && focus.id === 'safety' ? 1 : 0) - (vaccine ? 1 : 0));
     return focus && focus.pandemicMult ? Math.max(0, Math.floor(base * focus.pandemicMult)) : base;
   }
 
@@ -1793,6 +1874,7 @@
     // die Zahl der Todesfälle bei Zwischenfällen.
     const end = endlessInfo(state);
     const danger = end ? end.chanceMult : 1;
+    const up = upgradeEffects(state);
     const strength = Math.max(1, 4 + tier * 2 + Math.floor(popTotal / 8) + Math.floor(state.round / 6) + (end ? end.stage - 1 : 0) - (safety ? focus.beastReduction : 0));
     const enclosed = Boolean(flow.fence && flow.fence.enclosed);
     const needed = Math.max(1, 1 + tier + Math.floor(popTotal / 25) - (safety ? focus.medicineReduction : 0));
@@ -1813,8 +1895,8 @@
     // Glücksfälle: positives Gegenstück zu den Zwischenfällen. Kein Glücksfall im
     // Tutorial, in Runden mit festem Ereignis oder während einer Pandemie.
     const fortuneChance = level.tutorial ? 0 : (scripted || pandemicActive ? 0 : (level.fortuneChance || 0));
-    const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) * danger + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.6);
-    const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus) : 0;
+    const pandemicChance = level.tutorial ? 0 : clamp((level.pandemicChance || 0) * danger * (up.vaccine ? 0.5 : 1) + Math.min(0.12, flow.housing.overcrowdRatio * 0.25) + wasteHygieneRisk + (flow.hygiene && flow.hygiene.total < 60 ? 0.04 : 0), 0, 0.6);
+    const pandemicDeaths = pandemicActive ? pandemicDeathsFor(popTotal, level.sandbox ? 0 : level.index, focus, up.vaccine) : 0;
     return {
       scripted, nextBeastsRound: nextScriptedB, nextInfectionRound: nextScriptedI,
       beasts: { chance: scripted ? (scripted === 'beasts' && animals ? 1 : 0) : beastsChance, strength, enclosed, safe: !animals || enclosed, animals },
@@ -1913,22 +1995,18 @@
     const flow = computeFlow(state);
     const focus = flow.focus;
     const info = eventInfoFor(state, flow);
+    const up = upgradeEffects(state);
 
     // Arbeitswerte nach Produktion und Verbrauch
     let oxygen = flow.oxygen.after, food = flow.food.after, water = flow.water.after, energy = flow.energy.stockAfter;
     let medicine = before.medicine + flow.medicine.produced;
     let metal = Math.max(0, before.metal + flow.metal.produced + flow.metal.recycled - flow.maintenance.paidMetal);
     let chips = before.chips + flow.chips.produced;
-    // Forschungspunkte: Alle 10 Punkte gibt es einen Durchbruch mit Bonusmaterial.
+    // Forschungspunkte sind eine Währung für den Forschungsbaum. Sie bleiben als
+    // Bestand erhalten, bis ein Upgrade gekauft wird (kein automatischer Durchbruch).
     let research = (before.research || 0) + flow.research.produced;
-    const breakthroughs = Math.floor(research / 10);
-    if (breakthroughs > 0) {
-      research -= breakthroughs * 10;
-      metal += breakthroughs * 15;
-      chips += breakthroughs * 3;
-      medicine += breakthroughs * 1;
-    }
-    let satisfactionDelta = satisfactionDeltaFor(flow, focus) + breakthroughs * 3;
+    const breakthroughs = 0;
+    let satisfactionDelta = satisfactionDeltaFor(flow, focus);
     let healthDelta = healthDeltaFor(flow, focus);
     let bonusBirths = 0;
     const pop = { adults: state.population.adults, children: state.population.children.slice(), adultAges: adultAgesOf(state.population) };
@@ -2107,7 +2185,7 @@
       const tier = level.sandbox ? 0 : level.index;
       const quarantined = Boolean(focus.pandemicMult);
       if (state.pandemic && state.pandemic.roundsLeft > 0) {
-        const deaths = killFromPop(pop, pandemicDeathsFor(flow.population.total, tier, focus));
+        const deaths = killFromPop(pop, pandemicDeathsFor(flow.population.total, tier, focus, up.vaccine));
         state.pandemic.roundsLeft -= quarantined ? 2 : 1;
         if (quarantined) { healthDelta -= 2; satisfactionDelta -= 8; }
         else { healthDelta -= 8; satisfactionDelta -= 6; }
@@ -2115,9 +2193,9 @@
         if (state.pandemic.roundsLeft <= 0) { state.pandemic = null; outcome = 'over'; }
         event = { type: 'pandemic', outcome, title: 'Pandemic', deaths, quarantined, roundsLeft: state.pandemic ? state.pandemic.roundsLeft : 0 };
       } else {
-        state.pandemic = { roundsLeft: PANDEMIC_ROUNDS };
+        state.pandemic = { roundsLeft: up.vaccine ? PANDEMIC_ROUNDS - 1 : PANDEMIC_ROUNDS };
         healthDelta -= 6; satisfactionDelta -= 6;
-        event = { type: 'pandemic', outcome: 'outbreak', title: 'Pandemic outbreak', deaths: 0, quarantined, roundsLeft: PANDEMIC_ROUNDS };
+        event = { type: 'pandemic', outcome: 'outbreak', title: 'Pandemic outbreak', deaths: 0, quarantined, roundsLeft: state.pandemic.roundsLeft };
       }
     }
 
@@ -2185,7 +2263,7 @@
       const st = flow.network.status[b.id];
       if (!st || !st.operational || !maintenanceDue(state, b)) continue;
       if (flow.maintenance.unpaidIds.indexOf(b.id) === -1) { b.neglect = 0; continue; }
-      const wear = Math.min(100, MAINTENANCE.baseWear * (1 + b.neglect));
+      const wear = Math.min(100, MAINTENANCE.baseWear * (up.robots ? 0.5 : 1) * (1 + b.neglect));
       b.neglect += 1;
       b.condition = Math.max(0, b.condition - wear);
       decayed.push({ id: b.id, type: b.type });
@@ -2890,6 +2968,7 @@
   return {
     COLS, ROWS, BASE_TILE, MAP_OFFSET, BASE_CAPACITY, BASE_ENERGY, CHILDHOOD_ROUNDS, BASE_BIRTH_RATE, ADULT_LIFESPAN, PANDEMIC_ROUNDS, INCIDENT_ORDER, FORTUNE_ORDER, COMET_DUST_ROUNDS, WASTE_NOTICE, WASTE_LIMIT, OPTIMAL_OCCUPANCY_MIN,
     GAME_MODES, GAME_MODE_ORDER, ENDLESS, SANDBOX_START, normalizeGameMode, normalizeMpGameMode, isEndless, endlessStage, endlessInfo, sandboxStart,
+    UPGRADE_BRANCHES, UPGRADES, UPGRADE_ORDER, hasUpgrade, upgradeEffects, buyUpgrade,
     RESOURCE_NAMES, TERRAIN_NAMES, DEPOSIT_NAMES, CATEGORIES, FOCUS_ORDER, FOCUSES, BUILDINGS, BUILDING_RULES, BUILDING_TREE, ORDER, UTILITIES, UTILITY_ORDER, FENCE, TOOL_ORDER, TUTORIAL_STEPS, LEVELS, PLANETS, SANDBOX_LEVEL,
     planetWater, toolAvailable, toolRequires, missingRequirement, toolLocked, unlockedSet, RUNS_PER_PROCESSOR,
     createGame, getLevel, getPlanet, levelIndexForId, getPopulation, countBuildings, inBounds, isForeignTile, tileAt, isBaseTile, buildingAt, coordLabel, terrainName,

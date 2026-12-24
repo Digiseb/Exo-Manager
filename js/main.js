@@ -1013,6 +1013,70 @@
     }).join('');
   }
 
+  // Forschungsbaum: Knöpfe einmal aufbauen, Zustand (erforscht, gesperrt, Kosten)
+  // bei jedem Oberflächen-Update nur setzen, damit der Tastaturfokus bleibt.
+  function upgradeErrorText(error) {
+    const map = {
+      upgradeUnknown: 'Unknown upgrade.',
+      upgradeOwned: 'Already researched.',
+      upgradeRequires: 'Finish the previous upgrade in this branch first.',
+      upgradePoints: 'Not enough research points.',
+      researchStock: 'Not enough research points.',
+      phase: 'Unknown upgrade.',
+    };
+    return tr(map[error] || 'Unknown upgrade.');
+  }
+  function renderUpgradeButtons() {
+    if (!el.upgradeList) return;
+    el.upgradeList.innerHTML = L.UPGRADE_BRANCHES.map(function (branch) {
+      const items = L.UPGRADE_ORDER.filter(function (id) { return L.UPGRADES[id].branch === branch.id; }).map(function (id) {
+        const def = L.UPGRADES[id];
+        return '<button type="button" class="upgrade-btn" data-upgrade="' + def.id + '" aria-pressed="false">' +
+          '<span class="upgrade-head"><b class="upgrade-name">' + escapeHtml(tr(def.name)) + '</b><span class="upgrade-cost"></span></span>' +
+          '<span class="upgrade-desc"></span></button>';
+      }).join('');
+      return '<div class="upgrade-branch"><h4 class="upgrade-branch-title">' + escapeHtml(tr(branch.name)) + '</h4>' + items + '</div>';
+    }).join('');
+  }
+  function renderUpgradeState() {
+    if (!state || !el.upgradeList) return;
+    const points = Math.max(0, Math.floor((state.resources && state.resources.research) || 0));
+    if (el.researchPoints) el.researchPoints.textContent = tr('Research points: {points}', { points: points });
+    const owned = Array.isArray(state.upgrades) ? state.upgrades : [];
+    Array.prototype.forEach.call(el.upgradeList.querySelectorAll('.upgrade-btn'), function (btn) {
+      const id = btn.getAttribute('data-upgrade');
+      const def = L.UPGRADES[id];
+      if (!def) return;
+      const isOwned = owned.indexOf(id) !== -1;
+      const locked = Boolean(def.requires && owned.indexOf(def.requires) === -1);
+      btn.classList.toggle('is-owned', isOwned);
+      btn.classList.toggle('is-locked', locked);
+      btn.disabled = isOwned || locked;
+      btn.setAttribute('aria-pressed', isOwned ? 'true' : 'false');
+      const cost = btn.querySelector('.upgrade-cost');
+      if (cost) cost.textContent = isOwned ? tr('Researched') : tr('Research · {cost} points', { cost: def.cost });
+      const desc = btn.querySelector('.upgrade-desc');
+      if (desc) desc.textContent = locked ? tr('Requires {name}', { name: tr(L.UPGRADES[def.requires].name) }) : tr(def.description);
+      btn.title = tr(def.description);
+    });
+  }
+  function handleUpgrade(id) {
+    if (!state || state.phase !== 'playing') return;
+    if (mpActive()) {
+      mpAct({ type: 'upgrade', id: id }).then(function (res) {
+        if (!res.ok && mp) setHint('bad', upgradeErrorText(res.error), '');
+      });
+      return;
+    }
+    const res = L.buyUpgrade(state, id);
+    if (!res.ok) { setHint('bad', upgradeErrorText(res.error), ''); return; }
+    const def = L.UPGRADES[id];
+    autoSave();
+    updateUI();
+    setHint('good', tr('Researched: {name}.', { name: tr(def.name) }), tr(def.description));
+    scheduleDraw();
+  }
+
   function updateBrand() {
     if (!state) { syncLanguageSelects(); return; }
     const planet = L.getPlanet(state.planetId);
@@ -2394,6 +2458,8 @@
       btn.setAttribute('aria-pressed', active);
     });
     $('focus-desc').textContent = tr(L.FOCUSES[state.focus].description);
+    // Forschungsbaum
+    renderUpgradeState();
 
     // Bilanz
     const rows = [];
@@ -2703,7 +2769,7 @@
     [
       'hint-bar', 'hint-icon', 'hint-text', 'hint-detail', 'level-tabs', 'tutorial-box', 'tutorial-count', 'tutorial-title', 'tutorial-hint', 'tutorial-list', 'tutorial-toggle',
       'val-satisfaction', 'val-health', 'delta-satisfaction', 'delta-health', 'fill-satisfaction', 'fill-health', 'val-housing', 'val-occupancy', 'val-hygiene', 'val-adults', 'val-children', 'val-workers', 'birth-box', 'birth-label', 'birth-pct', 'fill-birth', 'birth-note',
-      'focus-grid', 'focus-desc', 'flow-list', 'flow-note', 'threat-list', 'log-list', 'category-tabs', 'build-cards', 'next-round', 'round-sub', 'end-overlay', 'end-badge', 'end-title', 'end-text', 'end-stats', 'next-level', 'restart-button', 'tutorial-button',
+      'focus-grid', 'focus-desc', 'upgrade-list', 'research-points', 'flow-list', 'flow-note', 'threat-list', 'log-list', 'category-tabs', 'build-cards', 'next-round', 'round-sub', 'end-overlay', 'end-badge', 'end-title', 'end-text', 'end-stats', 'next-level', 'restart-button', 'tutorial-button',
       'goal-fill', 'goal-current', 'goal-target', 'goal-remain', 'mission-eyebrow', 'mission-name', 'mission-intro', 'fill-birth', 'res-round', 'sub-round', 'tile-readout', 'board-stage', 'map', 'canvas-shell',
       'building-card', 'building-name', 'building-sub', 'building-body', 'building-close', 'building-ico', 'building-use', 'sidebar',
     ].forEach(function (id) { el[id] = $(id); });
@@ -2742,6 +2808,8 @@
     el.tutorialList = $('tutorial-list');
     el.tutorialToggle = $('tutorial-toggle');
     el.focusGrid = $('focus-grid');
+    el.upgradeList = $('upgrade-list');
+    el.researchPoints = $('research-points');
     el.flowList = $('flow-list');
     el.threatList = $('threat-list');
     el.logList = $('log-list');
@@ -3020,6 +3088,13 @@
     el.focusGrid.addEventListener('click', function (e) {
       const btn = e.target.closest ? e.target.closest('[data-focus]') : null;
       if (btn) handleFocus(btn.getAttribute('data-focus'));
+    });
+
+    // Forschungsbaum
+    renderUpgradeButtons();
+    if (el.upgradeList) el.upgradeList.addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('[data-upgrade]') : null;
+      if (btn && !btn.disabled) handleUpgrade(btn.getAttribute('data-upgrade'));
     });
 
     // Gebäude-Info schließen
