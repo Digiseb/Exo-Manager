@@ -46,6 +46,8 @@ Ohne Server geht Einzelspieler auch als reine Webseite: `index.html`, `styles.cs
 
 Für Linux, Windows und macOS gibt es das Spiel als fertige App mit eigenem Fenster. Node.js muss auf dem Rechner nicht installiert sein, denn die App bringt alles mit. Die App startet den lokalen Spielserver auf `127.0.0.1` an einem freien Port. Konten und Spielstände bleiben im App-Profil auf dem Rechner.
 
+**Stand der Umstellung auf Tauri:** Die Downloads unten kommen derzeit noch von der Electron-App (`desktop/`). Der neue Weg mit Tauri ist in `desktop-tauri/` vorbereitet (kleinere Pakete, Rust statt Electron), aber noch nicht gebaut und nicht geprüft. Deshalb bleibt Electron vorerst bestehen; wie man die Tauri-App baut, steht in [`desktop-tauri/README.md`](desktop-tauri/README.md) und unter „Entwicklung“.
+
 **Linux (AppImage)**
 
 1. Lade `Exo-Manager-<Version>-x86_64.AppImage` von den [GitHub-Releases](https://github.com/Digiseb/Exo-Manager/releases) herunter.
@@ -129,7 +131,10 @@ scripts/build-icons.js  Erzeugt die PWA-Symbole in icons/ (ohne Abhängigkeiten)
 scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
 scripts/build-desktop.js  Baut die Desktop-Apps: Linux-AppImage, Windows Portable EXE, macOS (DMG/ZIP)
 scripts/build-appimage.js  Kurzer Aufruf für die Linux-AppImage
-desktop/                Desktop-App für Linux, Windows und macOS: main.js, package.json, icon.png (Spieldateien werden nach desktop/game kopiert)
+scripts/build-tauri.js  Baut die neue Tauri-App (in Vorbereitung): kopiert die Spieldateien, gleicht die Version ab, ruft `cargo tauri build`
+scripts/build-tauri-icons.js  Erzeugt die Symbole für die Tauri-App (PNG, ICO, ICNS, ohne Abhängigkeiten)
+desktop-tauri/           Neue Desktop-App mit Tauri für Linux, Windows und macOS (in Vorbereitung, noch nicht gebaut); README mit Voraussetzungen und Bau-Befehlen
+desktop/                Bisherige Desktop-App (Electron) für Linux, Windows und macOS: main.js, package.json, icon.png (Spieldateien werden nach desktop/game kopiert); bleibt, bis Tauri geprüft ist
 .github/workflows/check.yml  GitHub-Action: führt scripts/check.js bei jedem Push aus
 docs/SPIELANLEITUNG.md  Spielanleitung und Dokumentation (Deutsch)
 docs/SPIELANLEITUNG.*.md Spielanleitung in 43 weiteren Sprachen
@@ -166,6 +171,7 @@ Der Ordner `data/` wird nicht versioniert. Multiplayer-Räume werden dort gespei
   - `linux`: `Exo-Manager-<Version>-x86_64.AppImage`
   - `win`: `Exo-Manager-<Version>-x64.exe` (Portable EXE). Geht auch unter Linux; electron-builder lädt dafür einmalig Wine herunter.
   - `mac`: `Exo-Manager-<Version>-<Architektur>.dmg` und `.zip`. Geht nur auf einem Mac.
+- Die neue Desktop-App mit Tauri (in Vorbereitung) braucht Rust (rustup), `cargo tauri` (`cargo install tauri-cli --locked`) und die System-WebView mit Entwicklungs-Paketen (Linux: `libwebkit2gtk-4.1-dev`, `build-essential`, `libgtk-3-dev`, `libsoup-3.0-dev`, `librsvg2-dev`, `libayatana-appindicator3-dev`; Windows: WebView2 und MSVC-Build-Tools; macOS: Xcode Command Line Tools). Dann: `node scripts/build.js`, `node scripts/build-tauri.js --prepare` und `node scripts/build-tauri.js [linux|win|mac]`. `--prepare` kopiert die Spieldateien nach `desktop-tauri/src-tauri/game`, erzeugt die Symbole und gleicht die Version an; `--check` meldet nur die Voraussetzungen. Gebaut wird nur auf dem jeweiligen Betriebssystem; die Pakete liegen danach unter `desktop-tauri/src-tauri/target/release/bundle/`. In der Cloud-Umgebung ohne Rust und Systempakete ist der Bau nicht möglich. Einzelheiten in [`desktop-tauri/README.md`](desktop-tauri/README.md).
 - Vor dem Push die geänderten Dateien mit `node --check` prüfen und die geänderte Logik mit Node oder im Browser testen.
 
 ### Veröffentlichung
@@ -201,7 +207,7 @@ Neue Änderungen und Funktionen laufen zuerst über den Branch `dev` und die Pre
 2. Die Version aus `dev` auf der Preview-Adresse veröffentlichen (Anleitung unten). Die Public-Adresse bleibt dabei unberührt.
 3. Der Besitzer probiert die Änderung auf der Preview-Adresse aus.
 4. Änderungen und Bugfixes sammeln: Es gibt nicht für jede Änderung ein Release. Erst wenn der Besitzer ein Release möchte oder sich genug Änderungen angesammelt haben, wird `dev` nach `main` gemergt.
-5. Für ein Release: Version in [`VERSION`](VERSION) nach Semantic Versioning setzen (für die Preview-Adresse darf sie auf `dev` schon gesetzt sein), die Einträge in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` zu einem Release-Eintrag mit Datum zusammenfassen, `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html` und `desktop/package.json` sowie `desktop/package-lock.json` anpassen, committen, `dev` nach `main` mergen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
+5. Für ein Release: Version in [`VERSION`](VERSION) nach Semantic Versioning setzen (für die Preview-Adresse darf sie auf `dev` schon gesetzt sein), die Einträge in [`CHANGELOG.md`](CHANGELOG.md) unter `Unreleased` zu einem Release-Eintrag mit Datum zusammenfassen, `APP_VERSION` in `js/main.js`, die Versionsangaben in `index.html`, `desktop/package.json` sowie `desktop/package-lock.json` und (für Tauri) `desktop-tauri/src-tauri/tauri.conf.json` sowie `Cargo.toml` anpassen, committen, `dev` nach `main` mergen, Tag `vMAJOR.MINOR.PATCH` setzen und `main` samt Tag pushen.
 6. Danach die Public-Adresse aus `main` veröffentlichen und die Versionsnummer per `curl` prüfen.
 7. Desktop-Pakete bauen (`node scripts/build-desktop.js linux+win`), ein GitHub-Release für den Tag mit den Paketen anlegen und danach alle älteren GitHub-Releases löschen, sodass nur das neueste Release zum Download steht (die Git-Tags bleiben als Versionshistorie erhalten).
 
@@ -288,6 +294,8 @@ Single-player also works without a server as a plain website: `index.html`, `sty
 
 For Linux, Windows and macOS, the game is available as a ready-made app with its own window. Node.js does not need to be installed on the computer because the app includes everything. The app starts the local game server on `127.0.0.1` on a free port. Accounts and saves stay in the app profile on the computer.
 
+**Status of the move to Tauri:** The downloads below still come from the Electron app (`desktop/`) for now. The new Tauri path is prepared in `desktop-tauri/` (smaller packages, Rust instead of Electron) but has not been built or tested yet. Electron therefore stays until then; how to build the Tauri app is described in [`desktop-tauri/README.md`](desktop-tauri/README.md) and under "Development".
+
 **Linux (AppImage)**
 
 1. Download `Exo-Manager-<version>-x86_64.AppImage` from the [GitHub releases](https://github.com/Digiseb/Exo-Manager/releases).
@@ -367,7 +375,10 @@ scripts/build-icons.js  Builds the PWA icons in icons/ (no dependencies)
 scripts/check.js        Checks syntax, i18n keys, placeholders and guides
 scripts/build-desktop.js  Builds the desktop apps: Linux AppImage, Windows portable EXE, macOS (DMG/ZIP)
 scripts/build-appimage.js  Shortcut for the Linux AppImage
-desktop/                Desktop app for Linux, Windows and macOS: main.js, package.json, icon.png (game files are copied to desktop/game)
+scripts/build-tauri.js  Builds the new Tauri app (in preparation): copies the game files, syncs the version, runs `cargo tauri build`
+scripts/build-tauri-icons.js  Generates the Tauri app icons (PNG, ICO, ICNS, no dependencies)
+desktop-tauri/           New desktop app with Tauri for Linux, Windows and macOS (in preparation, not built yet); README with requirements and build commands
+desktop/                Previous desktop app (Electron) for Linux, Windows and macOS: main.js, package.json, icon.png (game files are copied to desktop/game); stays until Tauri is tested
 .github/workflows/check.yml  GitHub Action: runs scripts/check.js on every push
 js/profile.js           Accounts, profile and saves
 js/mp.js                Multiplayer client
@@ -408,6 +419,7 @@ The `data/` folder is not versioned. Multiplayer rooms are stored there and clea
   - `linux`: `Exo-Manager-<version>-x86_64.AppImage`
   - `win`: `Exo-Manager-<version>-x64.exe` (portable EXE). Also works on Linux; electron-builder downloads Wine once for this.
   - `mac`: `Exo-Manager-<version>-<arch>.dmg` and `.zip`. Works only on a Mac.
+- The new desktop app with Tauri (in preparation) needs Rust (rustup), `cargo tauri` (`cargo install tauri-cli --locked`) and the system WebView with development packages (Linux: `libwebkit2gtk-4.1-dev`, `build-essential`, `libgtk-3-dev`, `libsoup-3.0-dev`, `librsvg2-dev`, `libayatana-appindicator3-dev`; Windows: WebView2 and MSVC build tools; macOS: Xcode Command Line Tools). Then run `node scripts/build.js`, `node scripts/build-tauri.js --prepare` and `node scripts/build-tauri.js [linux|win|mac]`. `--prepare` copies the game files to `desktop-tauri/src-tauri/game`, generates the icons and syncs the version; `--check` only reports the prerequisites. Building works only on the matching operating system; the packages are then in `desktop-tauri/src-tauri/target/release/bundle/`. In the cloud environment without Rust and system packages, the build is not possible. Details are in [`desktop-tauri/README.md`](desktop-tauri/README.md).
 - Before pushing, check changed files with `node --check` and test changed logic with Node or in the browser.
 
 ### Deployment
@@ -443,7 +455,7 @@ New changes and features go through the branch `dev` and the Preview address fir
 2. Publish the version from `dev` to the Preview address (instructions below). The Public address stays untouched.
 3. The owner tries the change on the Preview address.
 4. Collect changes and bug fixes: there is no release for every change. Only when the owner wants a release or enough changes have piled up is `dev` merged into `main`.
-5. For a release: set the version in [`VERSION`](VERSION) according to Semantic Versioning (it may already be set on `dev` for the Preview address), turn the entries under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md) into one release entry with a date, update `APP_VERSION` in `js/main.js`, the version strings in `index.html` and `desktop/package.json` plus `desktop/package-lock.json`, commit, merge `dev` into `main`, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
+5. For a release: set the version in [`VERSION`](VERSION) according to Semantic Versioning (it may already be set on `dev` for the Preview address), turn the entries under `Unreleased` in [`CHANGELOG.md`](CHANGELOG.md) into one release entry with a date, update `APP_VERSION` in `js/main.js`, the version strings in `index.html`, `desktop/package.json` plus `desktop/package-lock.json` and (for Tauri) `desktop-tauri/src-tauri/tauri.conf.json` plus `Cargo.toml`, commit, merge `dev` into `main`, add the tag `vMAJOR.MINOR.PATCH` and push `main` and the tag.
 6. Then publish the Public address from `main` and check the version number with `curl`.
 7. Build the desktop packages (`node scripts/build-desktop.js linux+win`), create a GitHub release for the tag with the packages, and then delete all older GitHub releases so that only the newest release is available for download (the git tags stay as version history).
 

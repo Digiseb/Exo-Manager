@@ -1,0 +1,23 @@
+[package]
+name = "exo-manager"
+version = "1.31.0"
+description = "Exo-Manager – Aufbau- und Koloniespiel als Desktop-App (Tauri)"
+authors = ["Digiseb"]
+license = "GPL-3.0-only"
+homepage = "https://github.com/Digiseb/Exo-Manager"
+repository = "https://github.com/Digiseb/Exo-Manager"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

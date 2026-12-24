@@ -24,7 +24,7 @@ hierher, dann wird gearbeitet.
 Status: **Erledigt**, **In Arbeit**, **Offen**, **Wartet auf Zulieferung** (z. B.
 Konto oder Zertifikat von außen).
 
-Stand: 2026-12-24, Version 1.30.0 auf `dev` (nicht veröffentlicht; letzter Release 1.29.0).
+Stand: 2026-12-24, Version 1.31.0 auf `dev` (nicht veröffentlicht; letzter Release 1.29.0).
 
 ## Übersicht
 
@@ -38,7 +38,7 @@ Stand: 2026-12-24, Version 1.30.0 auf `dev` (nicht veröffentlicht; letzter Rele
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Erledigt | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Erledigt (2026-12-24) | groß |
 | 8 | Modding über JSON-Dateien | Erledigt (2026-12-24) | groß |
-| 9 | Desktop-Apps: Tauri statt Electron | Offen | groß |
+| 9 | Desktop-Apps: Tauri statt Electron | In Arbeit (Struktur fertig, Bau in der Cloud nicht möglich) | groß |
 | 10 | Code-Signing für die Desktop-Apps | Wartet auf Zulieferung | mittel |
 | 11 | Echtzeit-Updates im Multiplayer über Server-Sent Events | Erledigt | – |
 
@@ -406,10 +406,54 @@ Stand: 2026-12-24, Version 1.30.0 auf `dev` (nicht veröffentlicht; letzter Rele
     separat in der Cloud; `EXO_MODS_DIR` im Browser (nur Server);
     Übersetzungen nicht muttersprachlich geprüft.
 
-### 9. Desktop-Apps: Tauri statt Electron – Offen
+### 9. Desktop-Apps: Tauri statt Electron – In Arbeit (Struktur fertig, Bau offen)
 
 - **Ziel:** Deutlich kleinere Desktop-Pakete und weniger Arbeitsspeicher.
   Heute: EXE 129,7 MB, AppImage 129,6 MB (v1.29.0).
+- **Vorprüfung der Arbeitsumgebung (2026-12-24):** Ein Tauri-Bau ist in
+  dieser Cloud-Umgebung nicht möglich. Es gibt kein Rust (`cargo`, `rustc`
+  fehlen), kein Root-Recht (`sudo` gesperrt, UID kein Root), keine
+  apt-Paketlisten und damit kein `libwebkit2gtk-4.1-dev`, `libgtk-3-dev`
+  oder `libsoup-3.0-dev` (pkg-config findet `webkit2gtk-4.1` nicht). Netz
+  zu rustup/crates.io ist da, das reicht ohne Systempakete nicht. Deshalb
+  wird die Tauri-Struktur so weit wie möglich fertig aufgebaut, aber nicht
+  gebaut; Electron bleibt unangetastet, bis die Tauri-Pakete auf allen drei
+  Plattformen geprüft sind.
+- **Entwurf (vor dem Umstellen notiert):**
+  - `desktop-tauri/src-tauri/` mit `Cargo.toml`, `build.rs`,
+    `tauri.conf.json`, `src/main.rs` und Symbolen (`icons/`). Tauri 2,
+    Abhängigkeiten nur `tauri` und `tauri-build`.
+  - Die App bringt keinen Node-Server mit. `src/main.rs` startet einen
+    kleinen HTTP-Server nur mit Rust-Bordmitteln (`std::net`) auf
+    `127.0.0.1` an einem freien Port und liefert die Spieldateien aus
+    `game/` aus (Index, JS, Styles, Sprachen, Anleitung, Bilder); Schutz
+    gegen Pfadausbrüche, MIME-Typen, nur GET/HEAD. Er öffnet das Fenster
+    (1280×860, Mindestgröße 760×560) auf dieser Adresse und lässt nur
+    Navigation zu dieser Adresse zu. Kein `sw.js` im Paket, damit kein
+    alter Cache hängt. Multiplayer braucht wie im Browser einen Server;
+    der lokale Ping ist nicht vorhanden, also bleibt der Multiplayer-Knopf
+    aus. Das ist eine bekannte Lücke gegenüber Electron (dort lief
+    `server.js` mit) und wird nach dem ersten Tauri-Bau geprüft.
+  - `scripts/build-tauri.js`: kopiert die Spieldateien nach
+    `desktop-tauri/src-tauri/game/` (ohne `sw.js`, ohne `worker.js`, ohne
+    `data/`), gleicht die Version in `tauri.conf.json`, `Cargo.toml` und
+    `Cargo.lock` ab, prüft `cargo` und `cargo tauri` und startet dann
+    `cargo tauri build` (linux → AppImage, win → NSIS-Installer, mac → DMG/App).
+    `--prepare` richtet nur ein und prüft, ohne zu bauen; `--check` meldet
+    nur die fehlenden Voraussetzungen. Dazu `scripts/build-tauri-icons.js`
+    (erzeugt `icon.ico` und `icon.icns` aus den vorhandenen PNGs, ohne
+    Abhängigkeiten).
+  - `desktop-tauri/README.md` nennt Voraussetzungen (Rust, `cargo tauri`
+    über `cargo install tauri-cli --locked`, Systempakete je Plattform),
+    Bau-Befehle und den Stand.
+  - Version auf 1.31.0 (VERSION, `js/main.js`, `index.html`,
+    `desktop/package.json` und Lock, `desktop-tauri`-Dateien, `sw.js`
+    über den Build), damit die Preview nicht am alten Cache hängt.
+  - README DE/EN: Desktop-Abschnitt und Projektstruktur nennen Tauri als
+    neuen Weg in Vorbereitung, Electron bleibt derzeit für Downloads.
+  - Electron (`desktop/`, `scripts/build-desktop.js`,
+    `scripts/build-appimage.js`) bleibt unverändert, bis die Tauri-Pakete
+    auf Linux, Windows und macOS gebaut und geprüft sind.
 - **Teilschritte:** Prüfen, ob der Bauumgebung Rust und die nötigen
   Systembibliotheken zur Verfügung stehen; Desktop-Hülle in `desktop-tauri/`
   (Rust, lokaler Server wie bisher oder direkt die Dateien), Bau-Skript,
@@ -418,12 +462,36 @@ Stand: 2026-12-24, Version 1.30.0 auf `dev` (nicht veröffentlicht; letzter Rele
 - **Offene Frage:** Tauri braucht die System-WebView (WebView2 unter Windows,
   WebKitGTK unter Linux). Auf älteren Linux-Systemen ist das eine zusätzliche
   Abhängigkeit; Electron bringt alles mit.
-- **Betroffene Dateien:** `desktop-tauri/` (neu), `scripts/build-desktop.js`,
-  `desktop/`, `.github/workflows/` (nur wenn nötig), `README.md`,
-  `CHANGELOG.md`.
-- **Prüfung:** Bau auf der jeweils verfügbaren Plattform; hier in der
-  Arbeitsumgebung ist vermutlich nur ein Teil baubar. Ergebnis wird ehrlich
-  berichtet.
+- **Betroffene Dateien:** `desktop-tauri/` (neu: `README.md`,
+  `src-tauri/Cargo.toml`, `Cargo.lock`, `build.rs`, `tauri.conf.json`,
+  `src/main.rs`, `icons/`), `scripts/build-tauri.js`,
+  `scripts/build-tauri-icons.js`, `.gitignore`, `VERSION`, `js/main.js`,
+  `index.html`, `desktop/package.json`, `desktop/package-lock.json`,
+  `sw.js`, `README.md`, `CHANGELOG.md`. `scripts/check.js` und Electron
+  (`desktop/main.js`, `scripts/build-desktop.js`,
+  `scripts/build-appimage.js`) bleiben unverändert.
+- **Prüfung:** Vorprüfung der Umgebung; `node --check` der neuen Skripte;
+  `node scripts/build-tauri-icons.js` (PNG-Größen und Aufbau von ICO/ICNS
+  nachgemessen); `node scripts/build-tauri.js --prepare` (Spieldateien
+  kopiert, Versionen abgeglichen, Konfiguration als JSON geprüft);
+  `--check` und `linux` meldet fehlende Voraussetzungen mit Exit-Code 2;
+  `node scripts/build.js` und `node scripts/check.js`; `cargo metadata`
+  (löst `tauri` 2.13.1, `tauri-build` 2.8.1 und 378 Pakete auf, erzeugt
+  `Cargo.lock`); `cargo check` scheitert an fehlendem `glib-2.0`
+  (`glib-sys`), also wird `src/main.rs` noch nicht übersetzt. Preview und
+  Browser-Kurzprüfung für Version 1.31.0.
+- **Stand (2026-12-24):** Die Tauri-Struktur ist fertig aufgebaut und
+  vorbereitet, aber **nicht gebaut und nicht geprüft**. Rust wurde zur
+  Prüfung nach `/tmp` installiert (nicht Teil des Projekts); damit klappte
+  die Abhängigkeitsauflösung, nicht der Bau, weil `glib-2.0`, `gtk+-3.0`
+  und `webkit2gtk-4.1` als System-Entwicklungspakete fehlen und es kein
+  Root/apt gibt. Die alten Electron-Dateien sind unangetastet.
+- **Was zum Bauen auf einem Rechner mit Rust nötig ist:**
+  1. Rust über <https://rustup.rs> (ab 1.77, `cargo` und `rustc`).
+  2. `cargo install tauri-cli --locked` (für `cargo tauri`).
+  3. Systempakete: Linux `sudo apt install libwebkit2gtk-4.1-dev build-essential libgtk-3-dev libsoup-3.0-dev librsvg2-dev libayatana-appindicator3-dev`; Windows WebView2-Runtime und Visual Studio Build Tools (C++); macOS `xcode-select --install`.
+  4. Im Projektordner: `node scripts/build.js`, dann `node scripts/build-tauri.js --prepare`, dann `node scripts/build-tauri.js linux` (oder `win`/`mac`; nur auf dem jeweiligen System). Die Pakete liegen danach unter `desktop-tauri/src-tauri/target/release/bundle/`.
+- **Offen:** erster Bau und Test der Tauri-Pakete auf Linux, Windows und macOS (Start, Spielen, Speichern, Mods, Anleitung, Sprachwechsel, Symbole, Fenstertitel); Größenvergleich mit Electron (EXE 129,7 MB, AppImage 129,6 MB bei v1.29.0); Multiplayer in der Desktop-App; externe Links; Electron erst entfernen, wenn die Tauri-Pakete auf allen drei Plattformen nachweislich funktionieren. Ein Merge nach `main` braucht weiter Zustimmung.
 
 ### 10. Code-Signing für die Desktop-Apps – Wartet auf Zulieferung
 

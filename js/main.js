@@ -18,7 +18,7 @@
     subscribe: function () { return function () {}; },
   };
   const MP_TRADE_RESOURCES = ['ore', 'silicon', 'ice', 'metal', 'chips', 'food', 'water', 'oxygen', 'energy', 'medicine'];
-  const APP_VERSION = '1.30.0';
+  const APP_VERSION = '1.31.0';
 
   // Mods (nur Daten, aus mods/*.json über js/mods-data.js) vor dem Profil laden,
   // damit ein gespeicherter Mod-Planet gültig bleibt. Fehler stoppen das Spiel nicht.
@@ -2078,12 +2078,12 @@
     if (user && startView === 'stats') renderStats();
     renderAuth();
     renderMpStart();
+    renderModsStatus();
     if (user && startView === 'new') {
       el.startManager.value = profile.manager;
       el.startColony.value = profile.colonyName;
       renderPlanets();
       renderCampaignList();
-      renderModsStatus();
     }
     if (user && startView === 'saves') renderResumeList();
     mpKickSync();

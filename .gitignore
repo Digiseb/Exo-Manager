@@ -3,3 +3,7 @@ site-assets/
 desktop/node_modules/
 desktop/game/
 desktop/dist/
+
+# Tauri-Bau (erzeugt von scripts/build-tauri.js)
+desktop-tauri/src-tauri/game/
+desktop-tauri/src-tauri/target/

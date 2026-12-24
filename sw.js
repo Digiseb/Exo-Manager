@@ -11,7 +11,7 @@
  */
 'use strict';
 
-const CACHE_VERSION = '1.30.0';
+const CACHE_VERSION = '1.31.0';
 const CACHE_NAME = 'exo-manager-' + CACHE_VERSION;
 const CORE = [
   './',
