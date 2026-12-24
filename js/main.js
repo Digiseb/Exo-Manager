@@ -987,6 +987,7 @@
     updateSoundButton();
     weatherKey = '';
     renderFocusButtons();
+    renderUpgradeButtons();
     if (el.startScreen && !el.startScreen.hidden) {
       renderStart();
     } else if (state) {
