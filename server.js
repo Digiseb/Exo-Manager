@@ -781,6 +781,7 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
@@ -811,7 +812,7 @@ function pickEncoding(req) {
 
 // Textdateien werden komprimiert ausgeliefert (Brotli, sonst gzip), wenn der
 // Browser es annimmt. Bilder bleiben unverändert. Der Inhalt bleibt gleich.
-const COMPRESSIBLE = /^(\.html|\.js|\.css|\.json|\.svg|\.txt|\.md)$/;
+const COMPRESSIBLE = /^(\.html|\.js|\.css|\.json|\.webmanifest|\.svg|\.txt|\.md)$/;
 
 function serveStatic(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405, withSecurity({})); res.end(); return; }

@@ -8994,6 +8994,11 @@ fitCanvas();
 };
 T.loadOrFallback(initialLang, APP_VERSION).then(function (lang) { finishInit(lang); });
 }
+if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+window.addEventListener('load', function () {
+navigator.serviceWorker.register('sw.js').catch(function () {   });
+});
+}
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
 })();

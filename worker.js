@@ -827,6 +827,7 @@ function plainError(status, text) {
 }
 
 function assetCacheControl(pathname, versioned) {
+  if (pathname === '/sw.js') return 'no-cache';
   if (pathname === '/' || pathname === '/index.html' || pathname.slice(-5) === '.html') return 'no-cache';
   if (versioned && (pathname.indexOf('/js/') === 0 || pathname === '/styles.css' || pathname.indexOf('/docs/') === 0)) {
     return 'public, max-age=31536000, immutable';

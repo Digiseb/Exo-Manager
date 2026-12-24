@@ -74,7 +74,7 @@ function decodeHtml(text) {
 // 1. Syntax
 // ---------------------------------------------------------------------------
 
-const jsFiles = ['server.js', 'worker.js'].concat(listJs('js'), listJs('scripts'), exists('desktop/main.js') ? ['desktop/main.js'] : []);
+const jsFiles = ['server.js', 'worker.js'].concat(exists('sw.js') ? ['sw.js'] : [], listJs('js'), listJs('scripts'), exists('desktop/main.js') ? ['desktop/main.js'] : []);
 jsFiles.forEach(function (rel) {
   stats.files += 1;
   const res = spawnSync(process.execPath, ['--check', path.join(ROOT, rel)], { encoding: 'utf8' });

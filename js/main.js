@@ -3145,6 +3145,13 @@
     T.loadOrFallback(initialLang, APP_VERSION).then(function (lang) { finishInit(lang); });
   }
 
+  // PWA: Service Worker für den Offline-Modus registrieren (nur über http/https).
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* Offline-Modus nicht verfügbar */ });
+    });
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

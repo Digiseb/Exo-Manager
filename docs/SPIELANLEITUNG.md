@@ -19,6 +19,8 @@ Du führst eine Kolonie auf einem fremden Planeten. Im Kampf gegen Hunger, Wasse
 
 Eine Mission ist gewonnen, sobald die Zielbevölkerung erreicht ist. Sie ist verloren, wenn kein Bewohner mehr lebt.
 
+Das Spiel lässt sich im Browser als App installieren (PWA) und dann auch ohne Internet im Einzelspieler nutzen; Multiplayer braucht Internet.
+
 ## 2. Startseite
 
 Der Startbildschirm öffnet sich mit einem kleinen „Willkommen“. Wählen Sie dann Ihre Sprache mit den Sprachtasten (English, Deutsch, Français, Español, Türkçe, العربية, Русский, 中文, 日本語, Esperanto, Klingon, Italiano, Українська, Ελληνικά, Latina, Kiswahili, हिन्दी, Hausa, አማርኛ, Português, Tok Pisin, Vosa Vakaviti, Gagana Samoa, Te Reo Māori, Bahasa Indonesia, বাংলা, עברית, Svenska, Suomi, Polski, Dansk, Nederlands, Eesti, Latviešu, Lietuvių, Malti, Slovenčina, Slovenščina, Čeština, Magyar, Български, Gaeilge, Română, Hrvatski). Bei Arabisch und Hebräisch verläuft die Oberfläche von rechts nach links. Wenn der Browser keine unterstützte Sprache meldet, ist Englisch standardmäßig ausgewählt.

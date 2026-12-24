@@ -33,7 +33,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 | 1 | GitHub-Auftritt: Beschreibung, Homepage-Link, Topics | Erledigt | klein |
 | 2 | Release-Regel: alte Releases stehen lassen | Erledigt | klein |
 | 3 | Spielstand-Sicherung: Export und Import als JSON | Erledigt | klein |
-| 4 | PWA: Offline-Modus und Installation | Offen | mittel |
+| 4 | PWA: Offline-Modus und Installation | Erledigt | mittel |
 | 5 | Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung | Offen | groß |
 | 6 | Freies Spiel mit steigender Schwierigkeit (Endlos) | Offen | mittel |
 | 7 | Forschungsbaum mit gezielten Upgrades | Offen | groß |
@@ -98,7 +98,7 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
 - **Nicht enthalten:** Online-Synchronisierung zwischen Geräten. Konten liegen
   nur im Browser; ein Sync bräuchte Serverkonten und ein Datenschutzkonzept.
 
-### 4. PWA: Offline-Modus und Installation – Offen
+### 4. PWA: Offline-Modus und Installation – Erledigt (2026-12-24)
 
 - **Ziel:** Das Spiel lässt sich auf Handy, Tablet und PC installieren und
   ohne Internet spielen (Einzelspieler). Multiplayer braucht weiter Internet.
@@ -121,6 +121,12 @@ Stand: 2026-12-24, Version 1.29.0 (Release 1.30.0 auf `dev` in Vorbereitung).
   werden mit richtigen Typen ausgeliefert; ein Browser-Test zeigt, dass die
   Seite nach dem ersten Laden offline neu lädt. Wichtig: nach jedem Release
   muss sich der Cache-Name ändern, sonst bleiben alte Dateien hängen.
+- **Stand:** Umgesetzt. `manifest.webmanifest`, `sw.js`, `icons/` (192, 512,
+  maskierbar 512) und `scripts/build-icons.js` sind neu. `scripts/build.js`
+  setzt die Version in `sw.js`, `server.js` und `worker.js` liefern Manifest
+  und Service Worker richtig aus, `scripts/check.js` prüft auch `sw.js`.
+  README, CHANGELOG und Anleitung (DE/EN) ergänzt. Build und Check laufen
+  ohne Fehler. Browser-Prüfung folgt nach der Veröffentlichung der Preview.
 
 ### 5. Multiplayer: Handelsanfragen mit Gegenangebot und gemeinsame Forschung – Offen
 

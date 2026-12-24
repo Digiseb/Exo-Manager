@@ -73,6 +73,7 @@ Die App ist nicht signiert. Wenn macOS den Start blockiert, klicke mit der recht
 
 - Vier Planeten mit eigenen Vorkommen, eigenem Wasserweg und eigener Optik.
 - Kampagne mit drei Missionen und freies Spiel (Sandkasten).
+- Als App installierbar und offline spielbar (PWA): Web-App-Manifest, Symbole und ein Service Worker halten Startseite, Skripte, Gestaltung und geladene Sprachpakete im Cache. Einzelspieler läuft nach dem ersten Laden auch ohne Internet; Multiplayer braucht weiter den Server. Der Cache trägt die Version, deshalb kommen Updates mit jedem Release an.
 - Drei Spielmodi für freies Spiel und Multiplayer: Schnell (8 Runden), Standard (16 Runden) und Schwer (24 Runden) mit eigenen Startvorräten und eigenem Verbrauch.
 - Spielanleitung direkt im Spiel und auf der Startseite: Der Knopf „Spielanleitung lesen“ auf der Startseite (zwischen Sprachauswahl und Spieloptionen) und der Knopf „Anleitung“ oben im Header öffnen die Anleitung in der gewählten Sprache.
 - Barrierefreie Bedienung: Tastatur- und Screenreader-Unterstützung, sichtbarer Fokus, Sprung zum Hauptinhalt, beschriftete Fortschrittsbalken und Formulare sowie größere Schrift und Touch-Ziele auf Mobilgeräten. Die Bauleiste steht mobil direkt unter der Karte.
@@ -109,6 +110,9 @@ styles.css              Gestaltung
 server.js               Lokaler Server und Multiplayer-API (nur Node-Bordmittel)
 worker.js               Cloudflare-Worker für die Website (Dateien + Multiplayer-API)
 site-manifest.json      Vorlage für die Veröffentlichung
+manifest.webmanifest   Web-App-Manifest (Name, Farben, Symbole) für die Installation
+sw.js                   Service Worker: Offline-Cache (Version kommt aus VERSION)
+icons/                  Symbole für die Installation (192 und 512 Pixel, erzeugt von scripts/build-icons.js)
 js/logic.js             Spiellogik, Regeln, Runden, Prognose
 js/render.js            Zeichnen der Karte und Gebäude auf Canvas
 js/input.js             Maus, Touch und Tastatur
@@ -118,7 +122,8 @@ js/mp.js                Multiplayer-Client
 js/i18n.js              Sprachumschaltung
 js/lang/*.js            Sprachpakete (44 Sprachen, werden bei Bedarf einzeln geladen)
 js/app.bundle.js        Gebündelte Browser-Skripte (erzeugt von scripts/build.js)
-scripts/build.js        Bündelt die Browser-Skripte zu js/app.bundle.js
+scripts/build.js        Bündelt die Browser-Skripte zu js/app.bundle.js und setzt die Version in sw.js
+scripts/build-icons.js  Erzeugt die PWA-Symbole in icons/ (ohne Abhängigkeiten)
 scripts/check.js        Prüft Syntax, Sprachschlüssel, Platzhalter und Anleitungen
 scripts/build-desktop.js  Baut die Desktop-Apps: Linux-AppImage, Windows Portable EXE, macOS (DMG/ZIP)
 scripts/build-appimage.js  Kurzer Aufruf für die Linux-AppImage
@@ -175,7 +180,7 @@ Einstieg ist `worker.js` (Cloudflare Worker, ESM), Speicher eine D1-Datenbank mi
 Für eine neue Veröffentlichung zuerst `node scripts/build.js` ausführen (bündelt die Skripte aus `js/` zu `js/app.bundle.js`, die Sprachdateien bleiben einzeln) und dann die öffentlichen Dateien nach `site-assets/` kopieren:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+rsync -a --delete index.html styles.css LICENSE manifest.webmanifest sw.js icons js docs images site-assets/
 ```
 
 Dann `site-manifest.json` mit dem Freebuff-Sites-Werkzeug veröffentlichen: Aktion `deploy`, `siteId: "3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10"`, `manifestPath: "site-manifest.json"`, eine neue `requestId` und `environment: "production"` für die Public-Adresse (`main`) oder `environment: "preview"` für die Preview-Adresse (`dev`). `worker.js` und `js/logic.js` sind die Module, `site-assets/` sind die statischen Dateien. Der Worker liefert `/api/mp/*` aus und blockiert interne Dateien wie `/server.js` und `/data/`.
@@ -206,7 +211,7 @@ Die Preview-Adresse neu veröffentlichen (Branch `dev`, `environment: "preview"`
 git checkout dev
 node scripts/build.js
 node scripts/check.js
-rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+rsync -a --delete index.html styles.css LICENSE manifest.webmanifest sw.js icons js docs images site-assets/
 ```
 
 Danach im Freebuff-Sites-Werkzeug `deploy` mit `siteId: "3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10"`, `environment: "preview"`, `manifestPath: "site-manifest.json"` und einer neuen `requestId` ausführen (die `requestId` muss bei jedem Deploy neu sein; nach einem Fehler dieselbe `requestId` erneut verwenden). Die Public-Adresse wird mit demselben Aufruf und `environment: "production"` nur beim Release aus `main` veröffentlicht. Prüfen:
@@ -308,6 +313,7 @@ The app is not signed. If macOS blocks the start, right-click the app and choose
 
 - Four planets with their own deposits, water source and look.
 - Campaign with three missions and free play (sandbox).
+- Installable and playable offline as an app (PWA): a web app manifest, icons and a service worker keep the start page, scripts, styles and loaded language packs in the cache. Single player runs without internet after the first load; multiplayer still needs the server. The cache carries the version, so updates arrive with every release.
 - Three game modes for free play and multiplayer: Fast (8 rounds), Standard (16 rounds) and Hard (24 rounds) with their own starting resources and consumption.
 - Game guide directly in the game and on the start screen: the "Read the game guide" button on the start screen (between the language choice and the play options) and the "Guide" button at the top of the header open the guide in the selected language.
 - Accessible controls: keyboard and screen reader support, visible focus, skip link to the main content, labelled progress bars and forms, and larger text and touch targets on mobile. On mobile, the build bar sits directly below the map.
@@ -344,12 +350,16 @@ styles.css              Styling
 server.js               Local server and multiplayer API (Node built-ins only)
 worker.js               Cloudflare Worker for the website (files + multiplayer API)
 site-manifest.json      Deployment manifest
+manifest.webmanifest   Web app manifest (name, colours, icons) for installation
+sw.js                   Service worker: offline cache (version comes from VERSION)
+icons/                  Icons for installation (192 and 512 pixels, built by scripts/build-icons.js)
 js/logic.js             Game logic, rules, rounds, forecast
 js/render.js            Drawing the map and buildings on canvas
 js/input.js             Mouse, touch and keyboard
 js/main.js              Connects logic, drawing, interface and multiplayer
 js/app.bundle.js        Bundled browser scripts (built by scripts/build.js)
-scripts/build.js        Bundles the browser scripts into js/app.bundle.js
+scripts/build.js        Bundles the browser scripts into js/app.bundle.js and sets the version in sw.js
+scripts/build-icons.js  Builds the PWA icons in icons/ (no dependencies)
 scripts/check.js        Checks syntax, i18n keys, placeholders and guides
 scripts/build-desktop.js  Builds the desktop apps: Linux AppImage, Windows portable EXE, macOS (DMG/ZIP)
 scripts/build-appimage.js  Shortcut for the Linux AppImage
@@ -410,7 +420,7 @@ The entry point is `worker.js` (Cloudflare Worker, ESM); storage is a D1 databas
 For a new deployment, first run `node scripts/build.js` (bundles the scripts from `js/` into `js/app.bundle.js`; the language files stay separate) and then copy the public files into `site-assets/`:
 
 ```bash
-rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+rsync -a --delete index.html styles.css LICENSE manifest.webmanifest sw.js icons js docs images site-assets/
 ```
 
 Then deploy `site-manifest.json` with the Freebuff Sites tool: action `deploy`, `siteId: "3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10"`, `manifestPath: "site-manifest.json"`, a new `requestId`, and `environment: "production"` for the Public address (`main`) or `environment: "preview"` for the Preview address (`dev`). `worker.js` and `js/logic.js` are the modules, `site-assets/` holds the static files. The worker serves `/api/mp/*` and blocks internal files such as `/server.js` and `/data/`.
@@ -441,7 +451,7 @@ Publish the Preview address again (branch `dev`, `environment: "preview"`, site 
 git checkout dev
 node scripts/build.js
 node scripts/check.js
-rsync -a --delete index.html styles.css LICENSE js docs images site-assets/
+rsync -a --delete index.html styles.css LICENSE manifest.webmanifest sw.js icons js docs images site-assets/
 ```
 
 Then run the Freebuff Sites tool `deploy` with `siteId: "3f6c1a52-8b7d-4e2a-9c41-5a2d7e9b6c10"`, `environment: "preview"`, `manifestPath: "site-manifest.json"` and a new `requestId` (the `requestId` must be new for every deploy; after an error, use the same `requestId` again). The Public address is published with the same call and `environment: "production"` only at a release from `main`. Check:

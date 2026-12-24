@@ -229,6 +229,15 @@ function build() {
   const output = header + parts.join('\n') + '\n';
   fs.writeFileSync(path.join(ROOT, OUT), output);
   console.log('Built ' + OUT + ' from ' + SOURCES.length + ' files (version ' + version + ', ' + output.length + ' bytes).');
+  // Der Service Worker trägt die Version im Cache-Namen. Bei jedem Release
+  // ändert sich damit der Cache, und alte Caches werden beim Aktivieren gelöscht.
+  const swPath = path.join(ROOT, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    const swSrc = fs.readFileSync(swPath, 'utf8');
+    const safeVersion = version.replace(/[^0-9A-Za-z._-]/g, '');
+    const swNext = swSrc.replace(/const CACHE_VERSION = '[^']*';/, "const CACHE_VERSION = '" + safeVersion + "';");
+    if (swNext !== swSrc) fs.writeFileSync(swPath, swNext);
+  }
 }
 
 if (require.main === module) build();
