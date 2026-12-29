@@ -519,7 +519,9 @@ Stand: 2026-12-24, Version 1.31.0 veröffentlicht (Release v1.31.0; davor 1.29.0
 - Online-Sync für Spielstände (braucht Serverkonten und Datenschutzkonzept).
 - Freie Nachrichten im Multiplayer (nur mit Moderation und Konten sinnvoll).
 
-Ideen, die noch nicht auf der Roadmap stehen, sammelt das
-[Ideen-Log](docs/IDEEN-LOG.md). Dort wird nichts umgesetzt: Eine Idee wird
-erst angefasst, wenn sie als Punkt hier im Backlog steht und abgestimmt ist.
-Ins Ideen-Log schauen wir, wenn eine neue Idee ähnlich ist oder dazu passt.
+Ideen, die noch nicht auf der Roadmap stehen, sammelt das Ideen-Log im
+Backlog-Repository (nicht Teil dieses Repositories):
+<https://github.com/Digiseb/buffbacklog/blob/main/projects/exo-manager/ideen-log.md>.
+Dort wird nichts umgesetzt: Eine Idee wird erst angefasst, wenn sie als Punkt
+hier im Backlog steht und abgestimmt ist. Ins Ideen-Log schauen wir, wenn
+eine neue Idee ähnlich ist oder dazu passt.
